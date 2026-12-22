@@ -1,0 +1,13 @@
+{
+  "name": "Kotoba no Tabi · 言葉の旅",
+  "short_name": "Kotoba",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14121c",
+  "theme_color": "#14121c",
+  "icons": [
+    { "src": "img/icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/icono-540.png", "sizes": "540x540", "type": "image/png" }
+  ]
+}

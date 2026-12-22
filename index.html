@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kotoba">
+  <meta name="theme-color" content="#14121c">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
+  <link rel="icon" href="img/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>言葉の旅 · Kotoba no Tabi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=34">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="screen" width="960" height="640"></canvas>
+
+    <div id="title" class="hidden">
+      <div class="tjp">言葉の旅</div>
+      <div class="ten">Kotoba no Tabi</div>
+      <div class="tsub">Un viaje por Japón, del hiragana al N1</div>
+      <div class="tpress"><span class="nt">Pulsa Z / Enter o toca la pantalla</span><span class="ot">Toca la pantalla</span></div>
+    </div>
+
+    <div id="banner" class="box hidden"></div>
+    <div id="bhud" class="hidden">
+      <div id="bFoe" class="box hudbox"></div>
+      <div id="bMe" class="box hudbox"></div>
+    </div>
+    <div id="quiz" class="box hidden"></div>
+    <div id="dialog" class="box hidden"></div>
+    <div id="layer"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="pad">
+    <div class="dpad">
+      <button data-k="up" class="u">▲</button>
+      <button data-k="left" class="l">◀</button>
+      <button data-k="right" class="r">▶</button>
+      <button data-k="down" class="d">▼</button>
+    </div>
+    <div class="abtn">
+      <button data-k="start" class="m">MENÚ</button>
+      <button data-k="b" class="b">B</button>
+      <button data-k="a" class="a">A</button>
+    </div>
+  </div>
+
+  <script src="js/pixel.js?v=34"></script>
+  <script src="js/vocab.js?v=34"></script>
+  <script src="js/vocab3.js?v=34"></script>
+  <script src="js/vocab2.js?v=34"></script>
+  <script src="js/vocab1.js?v=34"></script>
+  <script src="js/kanji.js?v=34"></script>
+  <script src="js/grammar.js?v=34"></script>
+  <script src="js/data.js?v=34"></script>
+  <script src="js/maps.js?v=34"></script>
+  <script src="js/layouts.js?v=34"></script>
+  <script src="js/scenery.js?v=34"></script>
+  <script src="js/sprites.js?v=34"></script>
+  <script src="js/game.js?v=34"></script>
+  <script>
+    // sin conexión: solo en la versión publicada (o con ?sw para probarlo)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) {
+      navigator.serviceWorker.register('sw.js?v=34').catch(() => {});
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    }
+  </script>
+</body>
+</html>
