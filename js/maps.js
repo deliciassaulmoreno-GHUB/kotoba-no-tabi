@@ -12,8 +12,9 @@ const MAPS = {
     water: 'El río 隅田川 (Sumida-gawa) atraviesa el este de Tokio.',
     yokai: ['chochin', 'tanuki'],
     exits: [{ to: 'tokaido', req: 'stamp_asakusa', reqMsg: ['¡Alto! Primero consigue el sello 御朱印 del templo 浅草寺 (al norte).'] }],
-    signs: { plano: ['Asakusa · {浅草|あさくさ} (Tokio)', '↑ 雷門 · Templo 浅草寺 (Sensō-ji)  ·  → Río 隅田川  ·  ↓ Ruta 東海道 (Tōkaidō)'] },
+    signs: { plano: ['Asakusa · {浅草|あさくさ} (Tokio)', '↑ 雷門 · Templo 浅草寺 (Sensō-ji)  ·  → Río 隅田川  ·  ↓ Ruta 東海道 (Tōkaidō)', '← Estación de metro 地下鉄: 上野 (Ueno), 秋葉原 (Akihabara), 渋谷 (Shibuya) y 新宿 (Shinjuku)'] },
     doors: {
+      metro: { train: true },
       ryokan: { heal: true, place: 'el ryokan 旅館', who: 'Okami' },
       escuela: { name: 'Estudiante', lines: [{ who: 'Estudiante', jp: '{私|わたし}は {学生|がくせい}です。', es: 'Soy estudiante.' }, 'Esta es la escuela de la profesora Sakura.'], teach: ['w_watashi', 'w_gakusei', 'w_sensei', 'w_namae'], after: ['¡Estudia mucho! がんばって！ (¡Ánimo!)'] },
       dulces: { name: 'Pastelero', lines: [{ who: 'Pastelero', jp: '{人形焼|にんぎょうやき}は いかがですか？', es: '¿Quiere ningyō-yaki? Son pastelitos rellenos de judía roja.' }, 'Se hacen en Asakusa desde la era Meiji.'] },
@@ -23,7 +24,7 @@ const MAPS = {
     },
     npcs: [
       { id: 'sakura', name: 'Sakura', look: 'sakura', x: 9, y: 15, dir: 'right',
-        lines: [{ who: 'Sakura', jp: '{浅草|あさくさ}へ ようこそ！', es: '¡Bienvenido/a a Asakusa!' }, 'Habla con la gente: te enseñarán palabras nuevas. En la hierba alta del jardín se esconden los 妖怪 (yōkai).', 'Cuando estés listo/a, desafía al monje del templo para conseguir tu primer sello.'],
+        lines: [{ who: 'Sakura', jp: '{浅草|あさくさ}へ ようこそ！', es: '¡Bienvenido/a a Asakusa!' }, 'Habla con la gente: te enseñarán palabras nuevas. En la hierba alta del jardín se esconden los 妖怪 (yōkai).', 'Cuando estés listo/a, desafía al monje del templo para conseguir tu primer sello.', 'Y si quieres conocer más Tokio, toma el metro en la estación, al oeste de esta avenida: Ueno te espera.'],
         teach: ['w_konnichiwa', 'w_ohayou', 'w_arigatou'],
         after: [{ who: 'Sakura', jp: 'がんばって！', es: '¡Ánimo! Abre el menú (X) para ver tu diccionario cuando quieras.' }] },
       { id: 'monk1', name: 'Monje', look: 'monk', x: 13, y: 5, dir: 'down',
@@ -257,6 +258,7 @@ const MAPS = {
 
 // Todo lo que ningún personaje enseña en su diálogo se reparte entre los
 // habitantes de su región, de fácil a difícil y mezclando palabras, kanji y gramática.
+Object.assign(MAPS, MAPS_TOKIO);
 for (const id in MAPS) {
   const m = MAPS[id], folk = m.npcs.filter(n => n.teach && !n.battle), taught = new Set(m.npcs.flatMap(n => n.teach || []));
   const rest = [VOCAB, KANJI, GRAMMAR].flatMap(list => {

@@ -46,12 +46,13 @@ const LAYOUT = {
     m.b('machiya', 22, 12, 4, 4, { door: 1, text: '宿', noren: 'blue', id: 'ryokan' }).b('machiya', 22, 19, 4, 4, { door: 2, noren: 'red', id: 'dulces' }).b('machiya', 22, 27, 4, 4, { door: 1, noren: 'leaf', fill: 'sand', lamp: false, id: 'escuela' });
     // jardín del templo Denbō-in, al oeste de Nakamise
     m.r('~', 4, 21, 4, 3).r(',', 2, 26, 6, 4).r(',', 5, 30, 3, 3).r('f', 3, 25, 4, 1).p('toro', 8, 22).p('rock', 3, 24).T('pine', 2, 19).T('sakura', 6, 18).T('sakura', 2, 31).p('koi', 5, 22);
+    m.b('estacion', 2, 32, 6, 4, { door: 3, line: 'gold', text: '浅草駅', H: 40, id: 'metro' });
     m.sign('plano', 13, 36).p('lamp', 10, 36).p('lamp', 21, 36).p('vend', 22, 34);
     m.b('infocenter', 18, 41, 4, 3).b('modern', 9, 41, 4, 3, { H: 52, awn: 'leaf' }).b('modern', 3, 41, 5, 3, { H: 60, awn: 'blue' }).b('modern', 23, 41, 4, 3, { H: 56, awn: 'red' });
     for (let y = 1; y < 35; y += 4) m.T(y % 8 === 1 ? 'sakura' : 'sakura', 26, y).r('c', 26, y + 2, 2, 2);
     m.b('skytree', 32, 18, 3, 2).b('flame', 32, 29, 4, 3).b('modern', 32, 10, 4, 3, { H: 50 }).b('modern', 32, 24, 4, 3, { H: 60, ramp: 'plaster' }).solid(32, 0, 4, 44).solid(26, 0, 2, 8);
     m.F('leaf leaf cedar', 0, 0, 27, 9).F('leaf leaf leaf2', 0, 9, 2, 27).F('leaf cedar', 2, 9, 5, 7).F('leaf', 0, 33, 11, 3).F('leaf', 0, 40, 36, 4);
-    return Object.assign(m, { npc: { sakura: [15, 36, 'down'], monk1: [22, 11, 'left'], shop1: [15, 22, 'left'], kid1: [13, 13, 'right'], guide: [19, 36, 'left'], girl1: [10, 11, 'right'], oldman1: [9, 27, 'left'], guard1: [17, 41, 'left'] }, exits: [{ x: [14, 17], y: [43, 43], tx: 57, ty: 11 }], spawn: [16, 36], arrive: [15, 42] });
+    return Object.assign(m, { npc: { sakura: [15, 36, 'down'], monk1: [22, 11, 'left'], shop1: [15, 22, 'left'], kid1: [13, 13, 'right'], guide: [19, 36, 'left'], girl1: [10, 11, 'right'], oldman1: [9, 27, 'left'], guard1: [17, 41, 'left'] }, exits: [{ x: [14, 17], y: [43, 43], tx: 57, ty: 11 }], spawn: [16, 36], arrive: [15, 42], station: [5, 36] });
   },
   // De este a oeste, como la ruta: cedros de Hakone y lago Ashi, té de Shizuoka, río Fuji y costa de Yui
   tokaido() {
@@ -141,10 +142,74 @@ const LAYOUT = {
     m.F('leaf', 40, 3, 2, 3).F('cedar maple', 31, 19, 11, 3).F('maple cedar', 39, 12, 3, 20).F('cedar leaf maple', 8, 31, 34, 7).F('maple cedar', 28, 27, 14, 5).F('leaf', 25, 12, 14, 2).F('pine', 21, 23, 3, 3);
     return Object.assign(m, { sea: 1, npc: { deer1: [34, 11, 'left'], deer2: [21, 30, 'right'], ferry: [38, 3, 'left'], katabackpacker: [30, 11, 'down'], oyster: [36, 11, 'left'], mikomiya: [17, 22, 'left'], hiker: [34, 26, 'left'], itsuki: [10, 21, 'right'] }, exits: [{ x: [35, 37], y: [0, 0], tx: 27, ty: 28 }, { x: [15, 17], y: [37, 37] }] });
   },
+  // ---------- TOKIO ----------
+  // Museo Nacional al norte, fuente y avenida, zoo y estanque Shinobazu al oeste, Saigō, Ameyoko y estación al sureste
+  ueno() {
+    const m = new MB(38, 40);
+    m.r('p', 10, 7, 18, 9).r('c', 17, 16, 4, 21).r('c', 21, 30, 17, 7).r('c', 0, 37, 38, 1).r('a', 0, 38, 38, 2);
+    m.b('museo', 12, 2, 14, 5, { id: 'museo' }, { door: 6 }).r('~', 17, 10, 4, 3).p('spray', 18, 11, 8).solid(17, 10, 4, 3).r('f', 12, 9, 3, 2).r('f', 23, 9, 3, 2).r('f', 12, 13, 3, 2).r('f', 23, 13, 3, 2);
+    m.b('modern', 30, 7, 6, 4, { H: 48, ramp: 'brick', awn: 'copper', door: 2, noren: 'leaf', id: 'ciencia' }).r('c', 28, 11, 8, 2).b('zoo', 1, 9, 8, 3, { door: 3, id: 'zoo' }).r('c', 1, 12, 9, 2);
+    m.b('machiya', 3, 15, 4, 4, { door: 2, text: '宿', noren: 'blue', id: 'ryokan' }).r('c', 2, 19, 15, 1).r('c', 8, 14, 2, 5);
+    m.r('~', 1, 22, 13, 14).r('c', 14, 20, 3, 17).r('p', 3, 30, 7, 3).b('hall', 3, 26, 7, 4, { wall: 26, rh: 34, pod: 4, steps: 26, roof: 'copper', id: 'bentendo' }, { door: 3 }).hb('b', 10, 31, 4, 2, 'verm').b('bote', 10, 24, 2, 1, {}, { walk: 1 }).b('bote', 4, 34, 2, 1, {}, { walk: 1 });
+    m.r(',', 21, 18, 7, 3).r(',', 30, 13, 5, 6).r('p', 21, 23, 7, 6).b('saigo', 24, 24, 2, 2).sign('parque', 21, 16).p('lamp', 16, 21).p('lamp', 21, 22).p('lamp', 16, 29).p('vend', 21, 29);
+    m.b('estacion', 29, 26, 8, 4, { door: 3, text: '上野駅', id: 'metro' }).b('arco', 30, 31, 5, 1, { text: 'アメ横', H: 58 }, { walk: 1 }).solid(30, 31).solid(34, 31).r('p', 31, 31, 3, 6).b('nakamise', 28, 32, 3, 5, { side: 1 }).b('nakamise', 34, 32, 3, 5, { side: -1 });
+    for (const [k, x, y] of [['sakura', 10, 17], ['sakura', 13, 17], ['sakura', 22, 16], ['sakura', 25, 16], ['leaf2', 28, 13], ['sakura', 12, 7], ['sakura', 24, 7]]) if (y !== 7) m.T(k, x, y);
+    m.F('leaf cedar', 0, 0, 38, 7).F('leaf leaf2', 0, 7, 11, 13).F('leaf leaf2', 28, 7, 10, 19).F('sakura leaf', 21, 16, 9, 7).F('leaf', 10, 16, 7, 4).F('leaf', 28, 19, 10, 7).F('leaf', 0, 20, 14, 2).F('leaf', 0, 36, 14, 1);
+    return Object.assign(m, { npc: { mai: [16, 11, 'right'], mama: [15, 25, 'left'], pintor: [15, 33, 'left'], ameya: [32, 34, 'down'], jubilado: [23, 27, 'up'], hanami: [18, 19, 'down'] }, exits: [], station: [32, 30], arrive: [32, 30] });
+  },
+  // Avenida Chūō-dōri de norte a sur, vía elevada con la estación al este y santuario Kanda Myōjin al noroeste
+  akihabara() {
+    const m = new MB(36, 39, 'c');
+    m.r('a', 14, 0, 8, 39).r('x', 14, 19, 8, 2).r('x', 14, 32, 8, 2).r('.', 0, 0, 12, 12).r('p', 3, 7, 6, 5).r('p', 9, 9, 4, 2);
+    m.b('hall', 1, 2, 10, 5, { wall: 28, rh: 40, pod: 6, steps: 34, roof: 'copper', bell: 1 }).p('toro', 3, 8).p('toro', 8, 8).tori(4, 11, 4, 46, { ramp: 'verm' });
+    const M = (x, y, w, o) => m.b('modern', x, y, w, 4, o);
+    M(23, 1, 6, { H: 58, awn: 'blue', signs: [[8, -52, 50, 12, 'blue']] }); M(29, 1, 7, { H: 56, awn: 'gold', ramp: 'plaster' }); M(23, 7, 13, { H: 40, awn: 'leaf', ramp: 'brick' });
+    m.b('viaducto', 0, 13, 36, 2, { gaps: [[13, 23]], train: 3, cars: 2, line: 'gold' }); for (let y = 13; y < 15; y++) for (let x = 13; x < 23; x++) if (x !== 13 && x !== 22) m.open(x, y);
+    m.b('estacion', 24, 15, 9, 4, { door: 4, line: 'gold', text: '秋葉原駅', id: 'metro' }).solid(33, 15, 3, 4);
+    M(0, 16, 6, { H: 76, ramp: 'metal', awn: 'red', signs: [[8, -70, 60, 16, 'red', 'gold'], [8, -50, 12, 18, 'gold', 'red', 1]], door: 3, noren: 'gold', id: 'radio' }); M(6, 16, 7, { H: 88, awn: 'blue', signs: [[8, -82, 78, 16, 'blue'], [92, -62, 13, 32, 'verm', 'white', 1]], door: 3, noren: 'blue', id: 'electro' });
+    M(0, 22, 5, { H: 66, ramp: 'plaster', awn: 'sakura', signs: [[8, -60, 40, 13, 'sakura', 'red']] }); M(5, 22, 8, { H: 92, ramp: 'metal', awn: 'gold', signs: [[8, -86, 96, 18, 'verm', 'gold'], [8, -62, 14, 28, 'leaf', 'white', 1], [104, -62, 14, 28, 'blue', 'white', 1]], door: 3, noren: 'verm', id: 'arcade' });
+    M(23, 22, 7, { H: 94, awn: 'sakura', ramp: 'plaster', signs: [[8, -88, 86, 18, 'sakura', 'blue'], [92, -64, 13, 30, 'red', 'white', 1]], door: 3, noren: 'sakura', id: 'manga' }); M(30, 22, 6, { H: 70, ramp: 'metal', awn: 'leaf', signs: [[8, -64, 48, 14, 'leaf']] });
+    M(0, 28, 6, { H: 70, awn: 'gold', signs: [[8, -64, 40, 14, 'gold', 'red']] }); m.b('machiya', 7, 28, 5, 4, { door: 2, text: '宿', noren: 'blue', id: 'ryokan' }).solid(6, 28, 7, 4); m.door('ryokan', 9, 31); M(23, 28, 6, { H: 84, ramp: 'metal', awn: 'blue', signs: [[8, -78, 74, 16, 'blue', 'gold']] }); M(29, 28, 7, { H: 64, awn: 'red' });
+    M(0, 35, 7, { H: 58, awn: 'leaf' }); M(7, 35, 6, { H: 72, ramp: 'metal', awn: 'red', signs: [[8, -66, 12, 34, 'red', 'white', 1]] }); M(23, 35, 7, { H: 66, awn: 'gold' }); M(30, 35, 6, { H: 74, ramp: 'plaster', awn: 'blue' });
+    for (const y of [8, 16, 23, 28, 36]) m.p('ginkgo', 13, y).p('ginkgo', 22, y); m.sign('denki', 13, 21).p('vend', 13, 26).p('vend', 22, 26).p('lamp', 13, 31).p('lamp', 22, 31);
+    m.F('cedar leaf', 0, 0, 12, 13);
+    return Object.assign(m, { npc: { gamer: [10, 26, 'down'], hakase: [27, 26, 'down'], mikokanda: [6, 8, 'down'], otaku: [18, 24, 'left'], tecnico: [4, 21, 'down'] }, exits: [], station: [28, 19], arrive: [28, 19] });
+  },
+  // El gran cruce en el centro, con pasos en las cuatro calles y en diagonal; Hachikō y la estación al sureste
+  shibuya() {
+    const m = new MB(38, 38, 'c');
+    m.r('a', 0, 17, 38, 5).r('a', 15, 0, 6, 38).r('x', 15, 14, 6, 2).r('x', 15, 23, 6, 2).r('y', 12, 17, 2, 5).r('y', 22, 17, 2, 5); for (let i = 0; i < 5; i++) m.r('x', 15 + i, 17 + i, 1, 1).r('x', 20 - i, 17 + i, 1, 1);
+    const M = (x, y, w, o) => m.b('modern', x, y, w, 4, o);
+    m.b('cilindro', 4, 9, 9, 5, { H: 104, door: 3, id: 'moda' }); M(0, 10, 4, { H: 70, awn: 'blue', ramp: 'plaster' }); m.b('pantalla', 22, 9, 8, 5, { H: 108, door: 3, id: 'estudio' }); M(30, 10, 8, { H: 80, ramp: 'metal', awn: 'gold', signs: [[8, -74, 70, 14, 'gold', 'red'], [100, -74, 14, 40, 'blue', 'white', 1]] });
+    M(0, 1, 7, { H: 56, awn: 'red' }); M(7, 1, 7, { H: 58, awn: 'sakura', signs: [[8, -52, 60, 12, 'verm']], ramp: 'metal' }); M(22, 1, 7, { H: 58, awn: 'verm', ramp: 'plaster', signs: [[8, -52, 70, 13, 'black', 'gold']], door: 3, noren: 'verm', id: 'disco' }); M(29, 1, 9, { H: 54, awn: 'blue' });
+    m.r('p', 22, 23, 16, 15).b('estacion', 26, 24, 12, 4, { door: 5, text: '渋谷駅', H: 56, id: 'metro' }).b('hachiko', 24, 31, 2, 1).r('l', 28, 32, 4, 3).T('sakura', 28, 32).T('leaf', 30, 33).T('leaf', 35, 31).T('sakura', 35, 34).p('lamp', 22, 29).p('lamp', 33, 32).p('vend', 25, 27);
+    M(0, 25, 7, { H: 62, awn: 'leaf', ramp: 'brick', signs: [[8, -56, 40, 12, 'leaf']] }); M(7, 25, 7, { H: 72, awn: 'gold', ramp: 'metal', signs: [[90, -66, 13, 32, 'verm', 'white', 1]] }); M(0, 32, 7, { H: 66, awn: 'blue', ramp: 'plaster', door: 3, noren: 'blue', text: '宿', id: 'ryokan' }); M(7, 32, 7, { H: 58, awn: 'red' });
+    m.sign('cruce', 22, 16).p('lamp', 14, 16).p('lamp', 14, 22).p('ginkgo', 14, 7).p('ginkgo', 21, 7).p('ginkgo', 14, 29).p('ginkgo', 21, 30).p('ginkgo', 14, 35).p('ginkgo', 21, 35);
+    return Object.assign(m, { npc: { yumi: [23, 32, 'right'], ken: [27, 6, 'down'], cafe: [3, 30, 'down'], cliente: [10, 30, 'left'], estilista: [9, 15, 'down'], policia: [22, 22, 'left'] }, exits: [], station: [31, 28], arrive: [31, 28] });
+  },
+  // Rascacielos y sede del Gobierno al oeste, la estación en el centro, Kabukichō y el jardín Gyoen al sur
+  shinjuku() {
+    const m = new MB(42, 40, 'c');
+    m.r('.', 0, 0, 14, 15).r('a', 0, 18, 42, 4).r('a', 20, 0, 4, 18).r('y', 16, 18, 2, 4).r('y', 34, 18, 2, 4).r('x', 20, 16, 4, 2);
+    const M = (x, y, w, o) => m.b('modern', x, y, w, 4, { night: 1, ...o });
+    m.b('tocho', 2, 10, 8, 5, { night: 1, door: 3, id: 'tocho' }); m.r('c', 10, 0, 10, 16); M(11, 11, 4, { H: 128, ramp: 'metal', awn: 'blue' }); M(15, 11, 5, { H: 104, awn: 'gold', signs: [[8, -98, 50, 14, 'gold', 'red']], door: 2, noren: 'leaf', id: 'oficina' }); m.solid(10, 0, 10, 11).solid(10, 11, 1, 4);
+    M(11, 1, 9, { H: 40 }); m.b('viaducto', 24, 7, 18, 2, { train: 1, cars: 3, line: 'leaf' }).solid(24, 0, 18, 11); M(24, 1, 9, { H: 58, ramp: 'metal' }); M(33, 1, 9, { H: 64 });
+    m.b('estacion', 25, 11, 14, 4, { door: 6, text: '新宿駅', H: 54, id: 'metro' }).solid(24, 11, 1, 4).solid(39, 11, 3, 4).p('pole', 40, 14).p('lamp', 24, 15).p('lamp', 19, 15);
+    m.r('p', 13, 23, 6, 17).b('arco', 13, 23, 6, 1, { text: '歌舞伎町', H: 60 }, { walk: 1 }).solid(13, 23).solid(18, 23);
+    M(0, 24, 6, { H: 60, awn: 'blue', signs: [[8, -54, 60, 12, 'blue', 'gold']] }); M(6, 24, 7, { H: 74, ramp: 'metal', awn: 'sakura', signs: [[8, -68, 80, 15, 'sakura', 'white'], [92, -68, 13, 38, 'red', 'gold', 1]] }); m.b('machiya', 20, 24, 5, 4, { door: 2, noren: 'red', id: 'ramen' }).solid(19, 24, 1, 4).solid(25, 24, 1, 4).p('toro', 19, 28);
+    M(0, 31, 6, { H: 66, ramp: 'plaster', awn: 'verm', signs: [[8, -60, 12, 30, 'verm', 'gold', 1]] }); M(6, 31, 7, { H: 78, awn: 'blue', ramp: 'metal', door: 3, noren: 'blue', text: '宿', signs: [[8, -72, 70, 15, 'black', 'gold']], id: 'ryokan' }); M(19, 31, 7, { H: 70, awn: 'red', signs: [[8, -64, 80, 14, 'red'], [94, -48, 12, 16, 'leaf', 'white', 1]] });
+    m.solid(0, 38, 13, 2).b('hut', 1, 38, 3, 1, { noren: 'red' }).b('hut', 5, 38, 3, 1, { noren: 'gold' }).b('hut', 9, 38, 3, 1, { noren: 'verm' }).b('hut', 20, 38, 3, 1, { noren: 'gold' }).r('p', 0, 36, 28, 2);
+    // jardín Shinjuku Gyoen
+    m.r('l', 28, 24, 14, 16).r('w', 28, 26, 3, 12).r('w', 28, 26, 13, 2).r('w', 26, 28, 3, 2).r('~', 32, 30, 7, 4).r(',', 31, 35, 9, 3).p('toro', 31, 29).p('rock', 38, 34).T('pine', 39, 29).T('sakura', 30, 23).T('maple', 39, 32).T('sakura', 34, 28);
+    m.sign('shinjuku', 19, 22).p('vend', 12, 22).p('ginkgo', 26, 16).p('ginkgo', 32, 16).p('ginkgo', 38, 16).p('ginkgo', 6, 16).p('ginkgo', 12, 16);
+    m.F('leaf cedar', 0, 0, 10, 15).F('leaf pine', 28, 38, 14, 2).F('leaf', 28, 24, 14, 2).F('leaf', 40, 24, 2, 16);
+    m.lights = [[256, 380, 70, '#ff4050'], [60, 420, 60, '#5080ff'], [150, 420, 60, '#ff70b0'], [360, 440, 46, '#ff8040'], [150, 530, 56, '#60a0ff'], [50, 520, 50, '#ff6040'], [360, 530, 56, '#ff5040'], [40, 600, 34, '#ff7040'], [104, 600, 34, '#ffc050'], [168, 600, 34, '#ff7040'], [344, 600, 34, '#ffc050'], [512, 220, 90, '#fff0c0'], [280, 215, 50, '#ffe0a0'], [96, 215, 60, '#ffe8b0'], [392, 210, 36, '#ffe090'], [312, 210, 36, '#ffe090'], [312, 455, 30, '#ffc060']];
+    return Object.assign(m, { npc: { turista: [37, 16, 'left'], ekiin: [29, 15, 'down'], oficinista: [14, 16, 'down'], companera: [16, 34, 'left'], fotografo: [8, 16, 'left'], jardinera: [30, 31, 'right'] }, exits: [], station: [31, 15], arrive: [31, 15] });
+  },
 };
 for (const id in LAYOUT) {
   const l = LAYOUT[id](), m = MAPS[id], pickD = (o, src) => Object.fromEntries(Object.entries(o).map(([k, n]) => [k, src[n]]));
-  Object.assign(m, { tiles: l.til.map(r => r.join('')), gnd: l.gnd, trees: l.trees, props: l.props, bld: l.bld, sea: l.sea, vista: l.vista, camY: l.camY || 0, lights: l.lights, doors: pickD(l.doors, m.doors), signs: pickD(l.signs, m.signs) });
+  Object.assign(m, { tiles: l.til.map(r => r.join('')), gnd: l.gnd, trees: l.trees, props: l.props, bld: l.bld, sea: l.sea, vista: l.vista, camY: l.camY || 0, lights: l.lights, station: l.station, doors: pickD(l.doors, m.doors), signs: pickD(l.signs, m.signs) });
   m.npcs.forEach(n => { const p = l.npc[n.id]; if (p) [n.x, n.y, n.dir] = p; });
   m.exits = m.exits.map((e, i) => ({ ...e, ...l.exits[i] }));
 }

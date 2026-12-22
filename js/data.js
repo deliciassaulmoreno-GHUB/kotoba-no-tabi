@@ -32,6 +32,10 @@ const RANKS = ['Turista', 'Viajero', 'Peregrino', 'Explorador', 'Erudito', 'Sens
 
 const REGIONS = {
   asakusa: { name: 'Asakusa', jp: '{浅草|あさくさ}', pref: 'Tokio', order: 0 },
+  ueno:      { name: 'Tokio · Ueno', jp: '{上野|うえの}', pref: 'Tokio', order: .2, city: 'asakusa' },
+  akihabara: { name: 'Tokio · Akihabara', jp: '{秋葉原|あきはばら}', pref: 'Tokio', order: .4, city: 'asakusa' },
+  shibuya:   { name: 'Tokio · Shibuya', jp: '{渋谷|しぶや}', pref: 'Tokio', order: .6, city: 'asakusa' },
+  shinjuku:  { name: 'Tokio · Shinjuku', jp: '{新宿|しんじゅく}', pref: 'Tokio', order: .8, city: 'asakusa' },
   tokaido: { name: 'Ruta Tōkaidō', jp: '{東海道|とうかいどう}', pref: 'Shizuoka · vista al Fuji', order: 1 },
   kyoto:   { name: 'Kioto · Fushimi Inari', jp: '{伏見稲荷|ふしみいなり}', pref: 'Kioto', order: 2 },
   osaka:   { name: 'Osaka · Dōtonbori', jp: '{道頓堀|どうとんぼり}', pref: 'Osaka', order: 3 },
@@ -43,7 +47,7 @@ const REGIONS = {
 const WORLD = [
   { id: 'sapporo',   name: 'Sapporo',   jp: '札幌', x: 190, y: 22,  open: false },
   { id: 'sendai',    name: 'Sendai',    jp: '仙台', x: 178, y: 72,  open: false },
-  { id: 'asakusa',   name: 'Tokio · Asakusa', jp: '浅草', x: 166, y: 96, open: true },
+  { id: 'asakusa',   name: 'Tokio (5 barrios)', jp: '東京', x: 166, y: 96, open: true },
   { id: 'tokaido',   name: 'Tōkaidō · Fuji',  jp: '東海道', x: 152, y: 102, open: true },
   { id: 'kyoto',     name: 'Kioto',     jp: '京都', x: 126, y: 106, open: true },
   { id: 'osaka',     name: 'Osaka',     jp: '大阪', x: 119, y: 112, open: true },
@@ -54,6 +58,10 @@ const WORLD = [
 ];
 
 const STAMPS = [
+  { id: 'ueno', kanji: '上野', name: 'Estación de Ueno', place: 'Ueno, Tokio', eki: true },
+  { id: 'akihabara', kanji: '秋葉原', name: 'Estación de Akihabara', place: 'Akihabara, Tokio', eki: true },
+  { id: 'shibuya', kanji: '渋谷', name: 'Estación de Shibuya', place: 'Shibuya, Tokio', eki: true },
+  { id: 'shinjuku', kanji: '新宿', name: 'Estación de Shinjuku', place: 'Shinjuku, Tokio', eki: true },
   { id: 'asakusa', kanji: '浅草寺', name: 'Sensō-ji', place: 'Asakusa, Tokio' },
   { id: 'kyoto', kanji: '稲荷', name: 'Fushimi Inari', place: 'Kioto' },
   { id: 'osaka', kanji: '道頓堀', name: 'Dōtonbori', place: 'Osaka' },
@@ -485,12 +493,13 @@ const YOKAI = {
 // ---------- Construcción de índices ----------
 const ENTRY = {};
 const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], jp: r[1], kana: r[2], romaji: r[3], es: r[4], lvl: r[5], region: r[6], ex: r[7], exEs: r[8], cat: 'word' }));
-(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim()).split('\n').reduce((at, line) => {
+(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim()).split('\n').reduce((at, line) => {
   if (line[0] === '@') { const [region, l] = line.slice(1).split(' '); return { region, lvl: +l }; }
   const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line);
   VOCAB.push({ id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' });
   return at;
 }, null);
+for (const id in TOKYO_WORDS) TOKYO_WORDS[id].split(' ').forEach(jp => { VOCAB.find(v => v.jp === jp).region = id; });
 // los separadores «|» del furigana {漢字|かな} no cuentan
 function splitEntry(line) { return line.replace(/\{([^|}]+)\|([^}]+)\}/g, '{$1\u0001$2}').split('|').map(s => s.replace(/\u0001/g, '|')); }
 (EXAMPLES_MORE.trim() + '\n' + EXAMPLES_MORE_2.trim()).split('\n').forEach(l => { const [jp, ex, exEs] = splitEntry(l), v = VOCAB.find(v => v.jp === jp); if (v && !v.ex) { v.ex = ex; v.exEs = exEs; } });

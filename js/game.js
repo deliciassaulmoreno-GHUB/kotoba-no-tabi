@@ -87,20 +87,75 @@ function spoken(t) {
   const p = String(t).replace(RUBY_RE, '$1').replace(/<[^>]*>|\(.*?\)|[＿〜]/g, '');
   return (/[一-龯]/.test(p) ? p.replace(/([、。！？])\s+/g, '$1').replace(/[ 　]+/g, '') : p).trim();
 }
-function speak(t) {
+// Texto que hay que decir de una entrada: las palabras llevan su lectura, porque un mismo kanji puede leerse de varias formas
+const sayOf = e => e.cat === 'grammar' ? e.ex : e.jp === e.kana ? e.jp : `{${e.jp}|${e.kana}}`;
+const ONE_RUBY = /^\{([^|}]+)\|([^}]+)\}$/;
+
+// ---------- Voces grabadas (VOICEVOX) ----------
+// js/voces.js: por cada paquete de audio/ una línea «#nombre» y, debajo, «clave<tab>bytes» de cada audio, en orden.
+const VOICES = new Map(), PACKS = [], VOICE_CACHE = 'kotoba-voces', packs = {};
+if (typeof VOICE_INDEX === 'string') {
+  let off = 0;
+  for (const l of VOICE_INDEX.trim().split('\n')) {
+    if (l[0] === '#') { PACKS.push(l.slice(1)); off = 0; continue; }
+    const [k, n] = l.split('\t'), same = n[0] === '=';      // «=clave»: el mismo audio que otra
+    if (same) VOICES.set(k, VOICES.get(n.slice(1))); else { VOICES.set(k, [PACKS.length - 1, off, +n]); off += +n; }
+  }
+}
+const packURL = i => `audio/${PACKS[i]}.bin`;
+function getPack(i) {
+  return packs[i] = packs[i] || (async () => {
+    const c = window.caches ? await caches.open(VOICE_CACHE).catch(() => null) : null;
+    let r = c && await c.match(packURL(i));
+    if (!r) { r = await fetch(packURL(i)); if (!r.ok) throw new Error('voces ' + r.status); if (c) await c.put(packURL(i), r.clone()).catch(() => { }); }
+    return r.arrayBuffer();
+  })().catch(e => { delete packs[i]; throw e; });
+}
+// Se descargan de fondo, poco a poco, para poder jugar sin conexión. Las de versiones antiguas se borran.
+let packsReady = 0;
+async function downloadVoices() {
+  if (!window.caches || !PACKS.length) return;
+  try {
+    const c = await caches.open(VOICE_CACHE), want = new Set(PACKS.map((_, i) => new URL(packURL(i), location.href).href));
+    for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
+    packsReady = 0;
+    for (let i = 0; i < PACKS.length; i++) { if (!await c.match(packURL(i))) { const r = await fetch(packURL(i)); if (!r.ok) return; await c.put(packURL(i), r); } packsReady++; }
+  } catch (e) { }
+}
+if (location.protocol === 'https:' && !(navigator.connection && navigator.connection.saveData)) { setTimeout(downloadVoices, 4000); addEventListener('online', downloadVoices); }
+
+const VOX = new Audio(); let voxURL = '', sayN = 0;
+function deviceVoice(t) {
   try {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel(); loadVoices();
-    const text = spoken(t), u = new SpeechSynthesisUtterance(text);
+    const one = String(t).match(ONE_RUBY), text = one ? one[2] : spoken(t), u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = text.length > 8 ? .95 : .85;
     speechSynthesis.speak(u);
   } catch (e) { }
+}
+function voiceOf(t, who) {
+  const one = String(t).match(ONE_RUBY), k = one ? `${one[1]}|${one[2]}` : spoken(t);
+  return (who && VOICES.get(`${who}：${k}`)) || VOICES.get(k);
+}
+// Suena la voz grabada; la del dispositivo solo queda para lo que no esté grabado o no se pueda descargar
+async function speak(t, who) {
+  const n = ++sayN, v = voiceOf(t, who);
+  VOX.pause(); try { speechSynthesis.cancel(); } catch (e) { }
+  if (!v) return deviceVoice(t);
+  try {
+    const buf = await Promise.race([getPack(v[0]), new Promise((_, no) => setTimeout(() => no(new Error('lento')), 5000))]);
+    if (n !== sayN) return;
+    if (voxURL) URL.revokeObjectURL(voxURL);
+    VOX.src = voxURL = URL.createObjectURL(new Blob([buf.slice(v[1], v[1] + v[2])], { type: 'audio/mpeg' }));
+    await VOX.play();
+  } catch (e) { if (n === sayN && e.name !== 'AbortError') deviceVoice(t); }
 }
 
 let AC = null;
 const SFX = { sel: [[880, .04]], ok: [[660, .08], [880, .08], [1320, .14]], ko: [[220, .14], [150, .22]], hit: [[300, .05], [150, .08]],
   learn: [[523, .08], [659, .08], [784, .08], [1047, .16]], heal: [[523, .1], [659, .1], [784, .1], [1047, .1], [1319, .22]],
-  enc: [[440, .06], [330, .06], [440, .06], [330, .06], [523, .14]], stamp: [[392, .1], [523, .1], [659, .1], [784, .32]], bump: [[90, .06]] };
+  enc: [[440, .06], [330, .06], [440, .06], [330, .06], [523, .14]], stamp: [[392, .1], [523, .1], [659, .1], [784, .32]], bump: [[90, .06]], door: [[180, .05], [240, .07]] };
 function sfx(type) {
   if (S && !S.opts.sound) return;
   try {
@@ -136,7 +191,7 @@ document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === 'Shift') held.run = true;
   const k = KEYMAP[e.code]; if (!k) return;
-  e.preventDefault(); held[k] = true;
+  e.preventDefault(); held[k] = held[k] || performance.now();
   if (e.repeat && !DIRK.includes(k)) return;
   press(k);
 });
@@ -144,7 +199,7 @@ document.addEventListener('keyup', e => { if (e.key === 'Shift') held.run = fals
 document.querySelectorAll('#pad button').forEach(b => {
   const k = b.dataset.k;
   b.addEventListener('pointerdown', e => {
-    e.preventDefault(); held[k] = true;
+    e.preventDefault(); held[k] = performance.now();
     if (k === 'b' && G.scene === 'map' && !modals.length) held.run = true;   // B mantenido = correr; el menú tiene su botón
     else press(k);
   });
@@ -154,9 +209,12 @@ document.querySelectorAll('#pad button').forEach(b => {
 let voiceReady = false;
 if (TOUCH) document.addEventListener('touchend', () => {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { }
-  if (!voiceReady && window.speechSynthesis) { voiceReady = true; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+  if (voiceReady) return;
+  voiceReady = true;
+  if (VOX.paused && !VOX.src) { VOX.src = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=='; VOX.play().catch(() => { }); }
+  if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
 }, { passive: true });
-document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
+document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say, s.dataset.who); } }, true);
 
 function waitKey(keys = ['a', 'b']) {
   return new Promise(res => { const m = { key(k) { if (keys.includes(k)) { popModal(m); res(k); } } }; pushModal(m); });
@@ -165,12 +223,12 @@ function waitKey(keys = ['a', 'b']) {
 // ============================================================
 //  UI: diálogo, elecciones, avisos, tarjetas
 // ============================================================
-const spkBtn = t => `<button class="spk" data-say="${esc(spoken(t))}">🔊</button>`;
+const spkBtn = (t, who) => `<button class="spk" data-say="${esc(t)}"${who ? ` data-who="${esc(who)}"` : ''}>🔊</button>`;
 function lineHTML(ln) {
   if (typeof ln === 'string') return `<div class="txt">${jpHTML(ln)}</div>`;
   let h = ln.who ? `<div class="who">${esc(ln.who)}</div>` : '';
   if (ln.jp) {
-    h += `<div class="jp">${jpHTML(ln.jp)} ${spkBtn(ln.jp)}</div>`;
+    h += `<div class="jp">${jpHTML(ln.jp)} ${spkBtn(ln.say || ln.jp, ln.who)}</div>`;
     if (!S || S.opts.romaji) h += `<div class="ro">${esc(romaji(ln.jp))}</div>`;
   }
   if (ln.es) h += `<div class="es">${jpHTML(ln.es)}</div>`;
@@ -184,7 +242,7 @@ async function say(lines) {
   for (const ln of lines) {
     box.innerHTML = lineHTML(ln) + '<div class="next">▼</div>';
     box.classList.remove('hidden');
-    if (ln && ln.jp && S && S.opts.voice) speak(ln.jp);
+    if (ln && ln.jp && S && S.opts.voice) speak(ln.say || ln.jp, ln.who);
     await waitKey();
     sfx('sel');
   }
@@ -247,11 +305,11 @@ function entryDetailHTML(e) {
   }
   if (e.cat === 'kanji') {
     const ro = t => S.opts.romaji ? ` <span class="ro">${esc(romaji(t.replace(/\./g, '') + '*').slice(0, -1))}</span>` : '';
-    return `<div class="big">${e.jp} ${spkBtn(e.kana)}</div><div class="mean">${esc(e.es)}</div>
+    return `<div class="big">${e.jp} ${spkBtn(sayOf(e))}</div><div class="mean">${esc(e.es)}</div>
       <div class="kread">${e.kun ? `<div><b>kun</b> ${e.kun}${ro(e.kun)}</div>` : ''}${e.on ? `<div><b>on</b> ${e.on}${ro(e.on)}</div>` : ''}</div>
       ${e.words.slice(0, 3).map(w => `<div class="kword"><ruby>${w.jp}<rt>${w.kana}</rt></ruby> <span>${esc(w.es)}</span></div>`).join('')}${tags}`;
   }
-  let h = `<div class="big">${wordHTML(e)} ${spkBtn(e.kana)}</div><div class="ro" style="font-size:18px">${esc(e.romaji)}</div><div class="mean">${esc(e.es)}</div>`;
+  let h = `<div class="big">${wordHTML(e)} ${spkBtn(sayOf(e))}</div><div class="ro" style="font-size:18px">${esc(e.romaji)}</div><div class="mean">${esc(e.es)}</div>`;
   if (e.cat === 'word' && lvl() === 0 && e.jp !== e.kana) h += `<div class="small">Se escribe con kanji: ${e.jp}</div>`;
   if (e.ex) h += `<div class="exj">${jpHTML(e.ex)} ${spkBtn(e.ex)}</div>${S.opts.romaji ? `<div class="ro">${esc(romaji(e.ex))}</div>` : ''}<div class="exe">${esc(e.exEs)}</div>`;
   return h + tags;
@@ -261,7 +319,7 @@ async function wordCard(e, title) {
   learn(e.id);
   title = title || (e.cat === 'grammar' ? '¡Nueva gramática!' : e.cat === 'kanji' ? '¡Nuevo kanji!' : '¡Nueva palabra!');
   sfx('learn');
-  if (S.opts.voice) speak(e.cat === 'grammar' ? e.ex : e.kana);
+  if (S.opts.voice) speak(sayOf(e));
   await showOverlay('card', `<div class="ctitle">${title}</div>${entryDetailHTML(e)}<div class="hint">📖 Añadida al diccionario · Z o toca para continuar</div>`);
 }
 function kanaTip(list) {
@@ -291,7 +349,8 @@ function newSave(name) {
   return { v: 1, name, level: 0, map: 'asakusa', x: 10, y: 15, dir: 'left', hp: 6, xp: 0, rank: 0, known: {}, flags: {}, stamps: [],
     opts: { romaji: true, furigana: true, voice: false, sound: true }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
 }
-const maxHP = () => 6 + 2 * S.stamps.length;
+const isEki = id => !!STAMPS.find(s => s.id === id)?.eki;   // sellos de estación: suben la mitad
+const maxHP = () => 6 + S.stamps.reduce((n, id) => n + (isEki(id) ? 1 : 2), 0);
 
 function learn(id) {
   if (S.known[id]) return false;
@@ -370,14 +429,14 @@ function wordQ(e) {
   const type = pick(types); let q;
   const ro = o => S.opts.romaji ? `<small>${esc(o.romaji)}</small>` : '';
   if (type === 'meaning') {
-    q = { prompt: '¿Qué significa?', big: wordHTML(e), sub: S.opts.romaji ? e.romaji : '', speak: e.kana, opts: [e, ...distractors(e, 3, o => o.es)].map(o => esc(o.es)) };
+    q = { prompt: '¿Qué significa?', big: wordHTML(e), sub: S.opts.romaji ? e.romaji : '', speak: sayOf(e), opts: [e, ...distractors(e, 3, o => o.es)].map(o => esc(o.es)) };
   } else if (type === 'reverse') {
     q = { prompt: `¿Cómo se dice «<b>${esc(e.es)}</b>» en japonés?`, big: '', opts: [e, ...distractors(e, 3, o => o.kana)].map(o => wordHTML(o) + ro(o)) };
   } else {
     const ds = distractors(e, 12, o => o.kana).sort((a, b) => Math.abs(a.kana.length - e.kana.length) - Math.abs(b.kana.length - e.kana.length)).slice(0, 3);
     q = { prompt: '¿Cómo se lee este kanji?', big: e.jp, opts: [e, ...ds].map(o => o.kana) };
   }
-  q.entry = e; q.speakAfter = e.kana;
+  q.entry = e; q.speakAfter = sayOf(e);
   q.explain = `${wordHTML(e)} <span class="ro">(${esc(e.romaji)})</span> = ${esc(e.es)}`;
   return finalizeQ(q);
 }
@@ -405,7 +464,7 @@ function kanjiQ(e) {
   if (type === 'meaning') q = { prompt: '¿Qué significa este kanji?', big: `<span style="font-size:48px">${e.jp}</span>`, opts: [e, ...three].map(o => esc(o.es)) };
   else if (type === 'reverse') q = { prompt: `¿Qué kanji significa «<b>${esc(e.es)}</b>»?`, big: '', opts: kopts };
   else q = { prompt: `¿Qué kanji falta en <b>${w.kana}</b> («${esc(w.es)}»)?`, big: w.jp.replace(e.jp, '<span class="gap">＿</span>'), sub: S.opts.romaji ? w.romaji : '', opts: kopts };
-  q.entry = e; q.speakAfter = type === 'fill' ? w.kana : e.kana;
+  q.entry = e; q.speakAfter = sayOf(type === 'fill' ? w : e);
   q.explain = `${e.jp} = ${esc(e.es)}${w ? ` · <ruby>${w.jp}<rt>${w.kana}</rt></ruby> ${esc(w.es)}` : ''}`;
   return finalizeQ(q);
 }
@@ -471,24 +530,25 @@ function askQuestion(q, o = {}) {
 // ============================================================
 //  MAPA
 // ============================================================
-const WALK = '.,=pBfZkclwatbe';
+const WALK = '.,=pBfZkclwatbexy';
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
 const free = (id, x, y) => { const m = MAPS[id], r = m && m.tiles[y]; return r && WALK.includes(r[x] || '#') && !m.npcs.some(n => n.x === x && n.y === y); };
 // partidas de antes de rehacer los mapas: se recoloca al jugador en la entrada de su zona
-const ENTRY_AT = { asakusa: [16, 36], tokaido: [57, 11], kyoto: [38, 5], osaka: [6, 1], hiroshima: [40, 3], miyajima: [36, 3] };
+const ENTRY_AT = { asakusa: [16, 36], tokaido: [57, 11], kyoto: [38, 5], osaka: [6, 1], hiroshima: [40, 3], miyajima: [36, 3], ...Object.fromEntries(STATIONS.slice(1).map(s => [s.map, MAPS[s.map].station])) };
 function migrate() { backfill(); if (S.mapv === MAPV) return; S.mapv = MAPV; [S.x, S.y] = ENTRY_AT[S.map]; S.ryokan = { ...HOME }; }
 function loadMap(id, x, y, dir) {
+  MAPS[id].npcs.forEach(homeNPC);
   if (!free(id, x, y)) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0]]) if (free(id, x + a, y + b)) { x += a; y += b; break; }
   G.mapId = id; G.map = MAPS[id];
   S.map = id; S.x = x; S.y = y; if (dir) S.dir = dir;
   S.flags['visit_' + G.map.region] = true;
-  G.mv = null; G.scene = 'map';
+  G.mv = null; G.fx = []; G.door = null; G.going = false; G.turn = 0; G.bump = 0; G.scene = 'map';
   showBanner(); save();
 }
 const tileAt = (x, y) => { const r = G.map.tiles[y]; return r ? r[x] : undefined; };
-const npcAt = (x, y) => G.map.npcs.find(n => n.x === x && n.y === y);
+const npcAt = (x, y) => G.map.npcs.find(n => (n.x === x && n.y === y) || (n.mv && n.x - n.mv.dx === x && n.y - n.mv.dy === y));
 const exitAt = (x, y) => G.map.exits.find(e => x >= e.x[0] && x <= e.x[1] && y >= e.y[0] && y <= e.y[1]);
 function blocked(x, y) { const t = tileAt(x, y); return t === undefined || !WALK.includes(t) || !!npcAt(x, y); }
 
@@ -506,23 +566,74 @@ async function runScript(fn) {
   finally { G.busy = false; G.lock = true; }
 }
 
-function updateMap(dt) {
-  if (G.mv) {
-    G.mv.p += dt * (G.mv.run ? .14 : .075);
-    if (G.mv.p >= 16) { S.x += G.mv.dx; S.y += G.mv.dy; G.mv = null; G.stepN++; onStep(); }
-    if (G.mv || G.busy) return;
+// Tiempos de los juegos de GBA (59,7 fotogramas/s): andar una casilla son 16 fotogramas; correr, 8
+const STEP_MS = 268, RUN_MS = 134, TURN_MS = 100, BUMP_MS = 536;
+
+// ---------- la gente también se mueve ----------
+const STROLL = ['kid', 'girl', 'tourist', 'traveler', 'deer', 'maiko2'], LOOK_AROUND = ['oldman', 'oldlady', 'monk', 'maiko', 'sakura'];
+function homeNPC(n) {
+  if (n.hx === undefined) { n.hx = n.x; n.hy = n.y; n.hd = n.dir; }
+  n.x = n.hx; n.y = n.hy; n.dir = n.hd; n.mv = null; n.steps = 0; n.wait = 600 + Math.random() * 2600;
+}
+// solo pasea a una casilla de su sitio y por terreno despejado, para no cerrar nunca el paso
+function canStroll(n, x, y) {
+  if (Math.abs(x - n.hx) > 1 || Math.abs(y - n.hy) > 1 || npcAt(x, y) || exitAt(x, y)) return false;
+  if ((x === S.x && y === S.y) || (G.mv && x === S.x + G.mv.dx && y === S.y + G.mv.dy)) return false;
+  for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const t = tileAt(x + a, y + b); if (t === undefined || !WALK.includes(t)) return false; }
+  return tileAt(x, y) !== ',';
+}
+function updateNPCs(dt) {
+  const still = G.busy || modals.length;
+  for (const n of G.map.npcs) {
+    if (n.mv) { n.mv.p += dt * 16 / STEP_MS; if (n.mv.p >= 16) { n.mv = null; n.steps++; } continue; }
+    if (still || n.battle || !(STROLL.includes(n.look) || LOOK_AROUND.includes(n.look)) || (n.wait -= dt) > 0) continue;
+    n.wait = 700 + Math.random() * 2800;
+    const d = pick(DIRK), [dx, dy] = DIRS[d]; n.dir = n.look === 'deer' && dy ? n.dir : d;
+    if (STROLL.includes(n.look) && Math.random() < .6 && canStroll(n, n.x + dx, n.y + dy)) { n.x += dx; n.y += dy; n.mv = { dx, dy, p: 0 }; }
   }
-  if (G.busy || modals.length) return;
-  const d = DIRK.find(k => held[k]);
-  if (G.lock) { if (!d) G.lock = false; return; }
-  if (!d) return;
-  S.dir = d;
+}
+const stepFrame = (p, n) => p < 8 ? 1 + (n % 2) : 0;
+
+function updateMap(dt) {
+  updateNPCs(dt);
+  G.fx = G.fx.filter(f => (f.t += dt) < f.ms);
+  if (G.door) G.door.k = Math.max(0, Math.min(1, G.door.k + (G.door.open ? dt : -dt) / 200));
+  let rest = 0;
+  if (G.mv) {
+    G.mv.p += dt * 16 / (G.mv.run ? RUN_MS : STEP_MS);
+    if (G.mv.p < 16) return;
+    rest = G.mv.p - 16;                                   // lo que sobra pasa a la casilla siguiente: sin tirones
+    if (tileAt(S.x, S.y) === 'Z') G.fx.push({ k: 'foot', x: S.x, y: S.y, dir: S.dir, left: G.stepN & 1, t: 0, ms: 900 });
+    S.x += G.mv.dx; S.y += G.mv.dy; G.mv = null; G.stepN++; onStep();
+  }
+  if (G.busy || modals.length) { G.going = false; G.bump = 0; return; }
+  // manda la última dirección pulsada
+  const d = DIRK.filter(k => held[k]).sort((a, b) => held[b] - held[a])[0];
+  if (G.lock) { if (!d) G.lock = false; G.going = false; return; }
+  if (!d) { G.going = false; G.bump = 0; G.turn = Math.max(0, G.turn - dt); return; }
+  // parado, un toque corto solo gira; si se mantiene, echa a andar
+  if (d !== S.dir) { S.dir = d; G.bump = 0; if (!G.going) G.turn = TURN_MS; }
+  if (G.turn > 0) { G.turn -= dt; return; }
   const [dx, dy] = DIRS[d], nx = S.x + dx, ny = S.y + dy;
   const ex = exitAt(nx, ny);
   if (ex && ex.req && !S.flags[ex.req]) return runScript(() => say(ex.reqMsg));
-  if (tileAt(nx, ny) === 'D' && G.map.doors[nx + ',' + ny]) return runScript(() => doorEvent(G.map.doors[nx + ',' + ny]));
-  if (blocked(nx, ny)) { if (G.t - (G.bumpT || 0) > 300) { G.bumpT = G.t; sfx('bump'); } return; }
-  G.mv = { dx, dy, p: 0, run: !!held.run };
+  if (tileAt(nx, ny) === 'D' && G.map.doors[nx + ',' + ny]) return runScript(() => openDoor(nx, ny));
+  if (blocked(nx, ny)) {                                  // contra un obstáculo anda en el sitio, despacio
+    if (!G.bump || G.bump >= BUMP_MS) { G.bump = 1; G.bumpN = (G.bumpN || 0) + 1; sfx('bump'); } else G.bump += dt;
+    return;
+  }
+  G.bump = 0; G.going = true;
+  G.mv = { dx, dy, p: Math.min(rest, 8), run: !!held.run };
+  if (tileAt(nx, ny) === ',') G.fx.push({ k: 'grass', x: nx, y: ny, t: 0, ms: 330 });
+}
+function playerFrame() {
+  if (G.mv) return G.mv.run ? (G.mv.p < 10 ? 4 + (G.stepN % 2) : 3) : stepFrame(G.mv.p, G.stepN);
+  if (G.bump) return G.bump < BUMP_MS / 2 ? 1 + (G.bumpN % 2) : 0;
+  return G.turn > TURN_MS / 3 ? 1 : 0;
+}
+async function openDoor(x, y) {
+  G.door = { x, y, k: 0, open: true }; sfx('door'); await sleep(230);
+  try { await doorEvent(G.map.doors[x + ',' + y]); } finally { if (G.door) G.door.open = false; }
 }
 
 function onStep() {
@@ -541,7 +652,7 @@ function mapPress(k) {
     if (n) return runScript(() => talkNPC(n));
     const t = tileAt(x, y);
     if (t === 'S' && G.map.signs[key]) return runScript(() => say(G.map.signs[key]));
-    if (t === 'D' && G.map.doors[key]) return runScript(() => doorEvent(G.map.doors[key]));
+    if (t === 'D' && G.map.doors[key]) return runScript(() => openDoor(x, y));
     if (t === '~' && G.map.water) return runScript(() => say(G.map.water));
   } else if (k === 'b' || k === 'start') runScript(mainMenu);
 }
@@ -551,6 +662,15 @@ async function fadeTo(v, ms = 220) {
   for (;;) { const k = Math.min(1, (performance.now() - t0) / ms); G.fade = s + (v - s) * k; if (k >= 1) break; await sleep(16); }
 }
 
+// reflejo en el agua de quien está en la orilla de arriba
+function drawReflection(o, m, t) {
+  const tx = Math.floor(o.x / 16), ty = Math.floor((o.y - 8) / 16) + 1, wet = (x, y) => (m.gnd[y] || [])[x] === '~';
+  if (!wet(tx, ty)) return;
+  const soft = isSoft(m.gnd[ty - 1][tx]), top = ty * 16 + (soft ? 4 : 9), wob = [0, 1, 0, -1][Math.floor(t / 320) & 3];
+  ctx.save(); ctx.beginPath();
+  for (let x = tx - 1; x <= tx + 1; x++) for (let y = ty; y < ty + 3 && wet(x, y); y++) ctx.rect(x * 16, Math.max(top, y * 16), 16, 16 - Math.max(0, top - y * 16));
+  ctx.clip(); ctx.globalAlpha = .38; ctx.translate(0, 2 * o.y + 2); ctx.scale(1, -1); blit(ctx, o.s, o.x + wob, o.y); ctx.restore();
+}
 function drawMap() {
   const m = G.map, art = getMapArt(G.mapId), mw = m.tiles[0].length, mh = m.tiles.length, q = Math.round, t = G.t;
   let ppx = S.x * 16, ppy = S.y * 16;
@@ -560,19 +680,32 @@ function drawMap() {
   ctx.save(); ctx.translate(-cx, -cy);
   const x0 = Math.floor(cx / 16), y0 = Math.floor(cy / 16);
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (m.gnd[y] && m.gnd[y][x] === '~') drawRipples(ctx, x * 16, y * 16, x, y, t);
-  const frame = G.mv ? (G.mv.p < 8 ? 1 + (G.stepN % 2) : 0) : 0;
+  // flores: reposo, un lado, reposo, otro lado
+  const sway = [0, 1, 0, -1][Math.floor(t / 270) & 3];
+  if (sway) for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (m.gnd[y] && m.gnd[y][x]) { const f = flowerPatch(m, G.mapId, x, y, sway); if (f) ctx.drawImage(f, x * 16, y * 16); }
+  G.fx.forEach(f => { if (f.k === 'foot') drawFootprint(ctx, f.x * 16, f.y * 16, f.dir, f.t / f.ms, f.left); });
+  const frame = playerFrame();
   const list = art.objs.filter(o => o.x - o.s.ax < cx + W && o.x - o.s.ax + o.s.w > cx && o.y + 8 > cy && o.y - o.s.h < cy + H);
-  m.npcs.forEach(n => list.push({ s: charSprite(n.look, n.dir, 0), x: n.x * 16 + 8, y: n.y * 16 + 14, key: n.y * 16 + 2 }));
-  const me = { s: charSprite('player', S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: ppy + 2, me: true }; list.push(me);
-  const gx = Math.round(ppx / 16), gy = Math.round(ppy / 16);
+  m.npcs.forEach(n => { const b = n.mv ? 16 - n.mv.p : 0, nx = n.x * 16 - (n.mv ? n.mv.dx * b : 0), ny = n.y * 16 - (n.mv ? n.mv.dy * b : 0); list.push({ s: charSprite(n.look, n.dir, n.mv ? stepFrame(n.mv.p, n.steps) : 0), x: q(nx + 8), y: q(ny + 14), key: ny + 2, who: true }); });
+  const me = { s: charSprite('player', S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: ppy + 2, me: true, who: true }; list.push(me);
+  list.forEach(o => { if (o.who) drawReflection(o, m, t); });
+  if (G.door && G.door.k) list.push({ door: G.door, key: G.door.y * 16 + 9 });
+  const under = [[S.x, S.y]]; if (G.mv) under.push([S.x + G.mv.dx, S.y + G.mv.dy]);
   list.sort((a, b) => a.key - b.key).forEach(o => {
+    if (o.door) return drawDoorway(ctx, o.door.x * 16, o.door.y * 16 + 13, o.door.k);
     blit(ctx, o.s, o.x, o.y);
-    if (o.me && tileAt(gx, gy) === ',') blit(ctx, tallTop(), gx * 16 + 8, gy * 16 + 16); // la hierba tapa los pies
+    if (o.me) under.forEach(([x, y]) => { // la hierba tapa los pies, y se agita al entrar
+      if (tileAt(x, y) !== ',') return;
+      const f = G.fx.find(f => f.k === 'grass' && f.x === x && f.y === y);
+      if (f) drawRustle(ctx, x * 16, y * 16, f.t / f.ms); else blit(ctx, tallTop(), x * 16 + 8, y * 16 + 16);
+    });
   });
-  ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; // silueta si queda detrás de algo
+  if (!under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
-  if (m.region === 'osaka') { // noche de neones
+  m.npcs.forEach(n => { const k = questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
+  for (const key in m.doors) { const d = m.doors[key], k = d.id && questMark(d.id); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
+  if (m.lights) { // noche de neones
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#8c84d0'; ctx.fillRect(cx, cy, W, H); ctx.globalCompositeOperation = 'lighter';
     art.lights.forEach(([x, y, r, c], i) => { const l = ctx.createRadialGradient(x, y, 1, x, y, r), k = Math.sin(G.t / 700 + i) > -.2 ? '55' : '44'; l.addColorStop(0, c + k); l.addColorStop(1, c + '00'); ctx.fillStyle = l; ctx.fillRect(x - r, y - r, r * 2, r * 2); });
   }
@@ -597,7 +730,9 @@ function teachList(ids) {
 const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { who, es: l } : l);
 
 async function talkNPC(n) {
+  while (n.mv) await sleep(16);                            // termina el paso antes de atenderte
   if (n.x !== undefined) n.dir = OPP[S.dir];
+  if (await questTalk(n)) return;
   if (n.battle) return trainerEvent(n);
   let lines = n.lines;
   if (n.flagLines) for (const f in n.flagLines) if (S.flags[f]) lines = n.flagLines[f];
@@ -630,6 +765,73 @@ async function teach(news, who) {
   save(); checkRank();
 }
 
+// ---------- MISIONES ----------
+// S.quests[id]: paso en el que va (0…); al terminar, 'fin'
+const questOf = id => QUESTS.find(q => q.id === id);
+const questState = id => (S.quests || {})[id];
+const questDone = id => questState(id) === 'fin';
+const openQuests = () => QUESTS.filter(q => typeof questState(q.id) === 'number');
+const stepFor = at => openQuests().find(q => q.steps[questState(q.id)].at === at);
+const questMark = at => (!at ? null : stepFor(at) ? '?' : QUESTS.some(q => q.giver === at && questState(q.id) === undefined) ? '!' : null);
+function setQuest(id, v) { (S.quests = S.quests || {})[id] = v; save(); }
+
+// Primero se oye la frase en japonés sin traducir; después hay que demostrar que se ha entendido
+async function questAsk(who, a) {
+  const isJp = t => /[ぁ-んァ-ヶ一-龯]/.test(t);
+  for (let tries = 0; ; tries++) {
+    await say({ who, jp: a.jp });
+    const { ok } = await askQuestion(finalizeQ({ prompt: a.q, big: jpHTML(a.jp), sub: S.opts.romaji ? romaji(a.jp) : '',
+      opts: a.o.map(o => jpHTML(o) + (S.opts.romaji && isJp(o) ? `<small>${esc(romaji(o))}</small>` : '')), explain: `«${esc(a.es)}»` }), { feedback: true });
+    S.stats[ok ? 'ok' : 'ko']++;
+    if (ok) return tries;
+    await say({ who, es: '¿Me has entendido bien? Te lo repito despacio.' });
+  }
+}
+async function questTalk(n) {
+  const id = n.id, q = stepFor(id);
+  if (q) {
+    const i = questState(q.id), st = q.steps[i];
+    if (st.ask) { const tries = await questAsk(n.name, st.ask); S.xp += tries ? 3 : 8; }
+    if (st.end) await say({ who: n.name, ...st.end });
+    if (i + 1 < q.steps.length) { setQuest(q.id, i + 1); sfx('sel'); toast(`📜 ${q.steps[i + 1].hint}`); return true; }
+    setQuest(q.id, 'fin'); S.xp += 25; sfx('stamp'); save();
+    await showOverlay('card', `<div class="ctitle">¡Misión cumplida!</div><div class="big" style="font-size:22px">📜 ${esc(q.title)}</div><div class="mean">Has recibido: <b>${esc(q.reward)}</b></div><div class="small">+25 de experiencia</div><div class="hint">Z para continuar</div>`, ['a']);
+    checkRank(); return true;
+  }
+  const nw = QUESTS.find(q => q.giver === id && questState(q.id) === undefined);
+  if (!nw) return false;
+  const c = await choose(['Claro, dime', 'Ahora no'], { prompt: { who: n.name, jp: 'すみません、{手伝|てつだ}って くれませんか？', es: 'Perdona, ¿podrías echarme una mano?' } });
+  if (c !== 0) return false;
+  await questAsk(n.name, nw.offer);
+  setQuest(nw.id, 0); sfx('stamp'); toast(`📜 Nueva misión: <b>${esc(nw.title)}</b>`);
+  await say(`<b>${nw.title}</b><br>${nw.steps[0].hint}`);
+  return true;
+}
+function drawMark(g, x, y, k, t) {
+  const b = Math.round(Math.sin(t / 260) * 1.5), X = Math.round(x) - 5, Y = Math.round(y) - 13 + b;
+  g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 9, 12); g.fillRect(X, Y + 1, 11, 10); g.fillRect(X + 4, Y + 12, 3, 2);
+  g.fillStyle = k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = '#c83028';
+  if (k === '!') { g.fillRect(X + 4, Y + 2, 3, 5); g.fillRect(X + 4, Y + 8, 3, 2); }
+  else { g.fillRect(X + 3, Y + 2, 5, 1); g.fillRect(X + 7, Y + 3, 1, 2); g.fillRect(X + 5, Y + 5, 2, 1); g.fillRect(X + 5, Y + 6, 1, 1); g.fillRect(X + 5, Y + 8, 1, 2); }
+}
+async function showQuests() {
+  const rows = QUESTS.map(q => { const s = questState(q.id), pl = REGIONS[q.map].name.replace('Tokio · ', '');
+    if (s === undefined) return S.flags['visit_' + q.map] ? `<div class="pcard">❔ <b>Alguien necesita ayuda</b> · ${pl}<div class="small">Busca a quien tenga un ! encima.</div></div>` : '';
+    return s === 'fin' ? `<div class="pcard">✅ <b>${esc(q.title)}</b> · ${pl}<div class="small">Recuerdo: ${esc(q.reward)}</div></div>` : `<div class="pcard">📜 <b>${esc(q.title)}</b> · ${pl}<div class="small">${jpHTML(q.steps[s].hint)}</div></div>`; }).join('');
+  await showOverlay('panel', `<h2>📜 Misiones</h2><div class="small">${QUESTS.filter(q => questDone(q.id)).length} de ${QUESTS.length} cumplidas</div>${rows || '<div class="pcard">Todavía no conoces a nadie que necesite ayuda. Toma el metro en la estación de Asakusa y visita Ueno.</div>'}<button class="close">✖</button>`);
+}
+
+// ---------- METRO ----------
+async function trainEvent() {
+  const list = STATIONS.filter(s => s.map !== G.mapId), open = s => !s.need || S.flags[s.need];
+  const c = await choose([...list.map(s => `${open(s) ? '🚃' : '🔒'} ${jpHTML(s.jp)} ${s.name}`), 'Salir'], { prompt: { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Adónde quieres ir?' } });
+  const s = list[c]; if (!s) return;
+  if (!open(s)) { const p = STATIONS[STATIONS.indexOf(s) - 1]; return say(`Para viajar a ${s.name} necesitas el sello de la estación de ${p.name}.`); }
+  await fadeTo(1); sfx('sel'); const [x, y] = MAPS[s.map].station;
+  loadMap(s.map, x, y, 'down'); await fadeTo(0);
+  await say(arrival(s));
+}
+
 async function doorEvent(d) {
   if (d.heal) {
     const c = await choose(['Descansar', 'No, gracias'], { prompt: { who: d.who, jp: 'いらっしゃいませ！', es: `Bienvenido/a a ${d.place}. ¿Quieres descansar?` } });
@@ -637,7 +839,7 @@ async function doorEvent(d) {
     await fadeTo(1); sfx('heal'); S.hp = maxHP(); S.ryokan = { map: G.mapId, x: S.x, y: S.y }; save(); await sleep(500); await fadeTo(0);
     return say({ who: d.who, jp: 'ゆっくり やすんで ください。', es: 'Descansa tranquilo/a. Has recuperado toda tu energía (気) y se ha guardado la partida.' });
   }
-  if (d.battle) return trainerEvent(d);
+  if (d.train) return trainEvent();
   return talkNPC(d);
 }
 
@@ -650,6 +852,8 @@ async function trainerEvent(n) {
     return;
   }
   await say(asLines(n.lines, n.name));
+  const todo = (n.needs || []).filter(id => !questDone(id)).map(questOf);
+  if (todo.length) return say({ who: n.name, es: `Pero antes, ayuda a la gente del barrio. ${todo.length > 1 ? 'Quedan estas misiones' : 'Queda esta misión'}: ${todo.map(q => `<b>${q.title}</b>`).join(' y ')}. Busca a quien tenga un <b>!</b> encima.` });
   const c = await choose(['¡Acepto!', 'Todavía no'], { prompt: { who: n.name, es: '¿Aceptas el desafío?' } });
   if (c !== 0) return say({ who: n.name, es: 'Vuelve cuando estés listo/a. ¡Repasa tu diccionario en el menú!' });
   await trainerBattle(n, false);
@@ -716,11 +920,13 @@ function updateHUD() {
   $('#bMe').innerHTML = `<div class="hn">${esc(S.name)} <span class="hj">気 ${S.hp}/${maxHP()}</span></div>${hpBar(S.hp, maxHP())}`;
 }
 
+async function wipe(a, b, ms) { const t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / ms); G.wipe = a + (b - a) * k; if (k >= 1) break; await sleep(16); } }
 async function battle(cfg) {
   const B = G.battle = { cfg, foeHP: cfg.hp, foeMax: cfg.hp, hurt: -9999, shake: -9999, gone: 0 };
   sfx('enc');
   for (let i = 0; i < 3; i++) { G.flash = 1; await sleep(80); G.flash = 0; await sleep(80); }
-  G.scene = 'battle'; $('#banner').classList.add('hidden'); updateHUD(); $('#bhud').classList.remove('hidden');
+  await wipe(0, 1, 420);
+  G.scene = 'battle'; wipe(1, 0, 320); $('#banner').classList.add('hidden'); updateHUD(); $('#bhud').classList.remove('hidden');
   if (cfg.kind === 'wild') {
     await say(`¡Un yōkai salvaje aparece: <b>${cfg.name}</b> (${cfg.jp})!`);
     const seenKey = 'seen_' + cfg.id;
@@ -782,16 +988,17 @@ function drawBattle() {
 async function mainMenu() {
   let i = 0;
   for (;;) {
-    const c = await choose(['📖 Diccionario', `🔁 Repasar (${dueList().length})`, '🎓 Camino al N1', '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
+    const c = await choose(['📖 Diccionario', `🔁 Repasar (${dueList().length})`, '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
     if (c >= 0) i = c;
     if (c === 0) await openDict();
     else if (c === 1) await review();
     else if (c === 2) await roadToN1();
-    else if (c === 3) await showStamps();
-    else if (c === 4) await showWorld();
-    else if (c === 5) await showPlayer();
-    else if (c === 6) await options();
-    else if (c === 7) { save(); toast('💾 Partida guardada'); }
+    else if (c === 3) await showQuests();
+    else if (c === 4) await showStamps();
+    else if (c === 5) await showWorld();
+    else if (c === 6) await showPlayer();
+    else if (c === 7) await options();
+    else if (c === 8) { save(); toast('💾 Partida guardada'); }
     else return;
   }
 }
@@ -878,7 +1085,7 @@ function openDict() {
       else if (k === 'down') sel = isK ? vmove(l, 1) : Math.min(l.length - 1, sel + 1);
       else if (k === 'left') sel = Math.max(0, sel - 1);
       else if (k === 'right') sel = Math.min(l.length - 1, sel + 1);
-      else if (k === 'a') { const e = l[sel]; if (e && S.known[e.id]) speak(e.cat === 'grammar' ? e.ex : e.kana); return; }
+      else if (k === 'a') { const e = l[sel]; if (e && S.known[e.id]) speak(sayOf(e)); return; }
       moveSel(); renderDet();
     } };
     el.addEventListener('click', e => {
@@ -895,7 +1102,7 @@ async function showStamps() {
     const got = S.stamps.includes(s.id);
     return `<div><div class="stamp ${got ? '' : 'empty'}">${got ? s.kanji : '？'}</div>${got ? s.name : (s.future ? s.place : '— ' + s.place)}</div>`;
   }).join('');
-  await showOverlay('panel', `<h2>御朱印帳 · Libro de sellos</h2><div class="small">Consigue sellos venciendo a los maestros de cada lugar. Cada sello aumenta tu energía máxima.</div><div class="stamps">${cells}</div><button class="close">✖</button>`);
+  await showOverlay('panel', `<h2>御朱印帳 · Libro de sellos</h2><div class="small">Consigue sellos venciendo a los maestros de cada lugar. Cada sello aumenta tu energía máxima; los de las estaciones de Tokio, la mitad.</div><div class="stamps">${cells}</div><button class="close">✖</button>`);
 }
 
 const JAPAN = [
@@ -911,7 +1118,7 @@ async function showWorld() {
   JAPAN.forEach(p => { [[-1, 0], [1, 0], [0, -1], [0, 2]].forEach(([a, b], i) => P.poly(p.map(([x, y]) => [x + a, y + b]), 'sand', { l: T5(i === 3 ? 1 : 4) })); P.poly(p, 'grass', { l: (x, y, u) => T5(h01(x >> 2, y >> 2, 4) > .72 ? 2 : u < -.6 ? 4 : 3) }); });
   P.poly([[149, 101], [155, 93], [157, 93], [163, 101]], 'fuji', { l: (x, y) => T5(y < 96 ? 4 : 2) });
   g.drawImage(P.canvas(), 0, 0);
-  const here = G.map.region;
+  const here = REGIONS[G.map.region].city || G.map.region;
   let labels = '';
   WORLD.forEach(w => {
     const cur = here === w.id;
@@ -921,7 +1128,7 @@ async function showWorld() {
     labels += `<div class="wlab ${w.open ? '' : 'off'}" style="left:${w.x * 1.75}px;top:${w.y * 1.75}px">${w.jp}${cur ? ' ◀' : ''}</div>`;
   });
   const list = WORLD.map(w => `<div class="${w.open ? '' : 'off'}">${w.open ? (S.flags['visit_' + w.id] ? '🔴' : '🟡') : '🔒'} ${w.jp} ${w.name}</div>`).join('');
-  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[here].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 próximamente</div></div></div><button class="close">✖</button>`);
+  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 próximamente</div></div></div><button class="close">✖</button>`);
   el.querySelector('.wmap').prepend(c);
   el.addEventListener('click', () => press('a'));
   await waitKey(); el.remove();
@@ -941,12 +1148,18 @@ async function showPlayer() {
     <div><b>Sellos:</b> ${S.stamps.length}/${STAMPS.filter(s => !s.future).length}</div></div><button class="close">✖</button>`);
 }
 
+const VOICE_CAST = ['四国めたん (Shikoku Metan)', '玄野武宏 (Kurono Takehiro)', '春日部つむぎ (Kasukabe Tsumugi)', '九州そら (Kyūshū Sora)', '雀松朱司 (Wakamatsu Akashi)', '白上虎太郎 (Shirakami Kotarō)', '麒ヶ島宗麟 (Kigashima Sōrin)'];
+async function credits() {
+  const st = packsReady >= PACKS.length ? 'Voces guardadas en este dispositivo: funcionan sin conexión.' : packsReady ? `Descargando las voces para jugar sin conexión: ${Math.round(packsReady / PACKS.length * 100)}%.` : '';
+  await showOverlay('panel', `<h2>Créditos</h2><div class="pcard"><b>Voces</b><br>${VOICE_CAST.map(v => 'VOICEVOX:' + v).join('<br>')}</div>
+    <div class="pcard"><b>Diccionarios de consulta</b><br>JMdict y KANJIDIC2, del EDRDG (CC BY-SA 4.0)</div><div class="small">${st}</div><button class="close">✖</button>`);
+}
 async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
     const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Sonido: ${yn(o.sound)}`,
-      `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Volver'], { cls: 'menu wide', start: i });
+      `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
     else if (c === 1) o.furigana = !o.furigana;
@@ -954,6 +1167,7 @@ async function options() {
     else if (c === 3) o.sound = !o.sound;
     else if (c === 4) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
     else if (c === 5) { const L = await placementTest(true); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 6) await credits();
     else { save(); return; }
   }
 }
@@ -963,7 +1177,7 @@ async function options() {
 // ============================================================
 async function showLetter() {
   const n = cert();
-  const rows = LETTER.map((l, i) => i < n ? `<div class="lt"><div class="ljp">${jpHTML(l.jp)} ${spkBtn(l.jp)}</div><div class="exe">${l.es}</div></div>`
+  const rows = LETTER.map((l, i) => i < n ? `<div class="lt"><div class="ljp">${jpHTML(l.jp)} ${spkBtn(l.jp, 'Abuela')}</div><div class="exe">${l.es}</div></div>`
     : `<div class="lt lock"><div class="ljp">${reading(l.jp).replace(/./g, '〰').slice(0, 16)}</div><div class="exe">Podrás leerlo al aprobar el examen de ${LEVELS[i].tag}</div></div>`).join('');
   await showOverlay('panel letter', `<h2>✉️ La carta de la abuela</h2>${rows}<button class="close">✖</button>`);
 }
@@ -1096,10 +1310,10 @@ async function newGame() {
   ]);
   const name = await askName();
   S = newSave(name);
-  await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, es: `¡Encantada, ${name}!` });
+  await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1126,6 +1340,7 @@ async function titleScreen() {
     migrate(); await fadeTo(1); loadMap(S.map, S.x, S.y, S.dir); await fadeTo(0);
     toast(`おかえり、${esc(S.name)}！ (¡Bienvenido/a de nuevo!)`);
     if (!S.flags.story) { S.flags.story = true; await say([...STORY, { who: 'Sakura', es: 'Lo tienes todo en Menú → Camino al N1.' }]); save(); }
+    if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
     return;
   }
   if (saved) {
@@ -1164,6 +1379,7 @@ function frame(now) {
   else if (G.scene === 'title') drawTitle();
   else if (G.scene === 'intro') drawIntro();
   if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  if (G.wipe > 0) { ctx.fillStyle = '#000'; const w = Math.round(W * G.wipe); for (let y = 0, i = 0; y < H; y += 8, i++) ctx.fillRect(i & 1 ? W - w : 0, y, w, 8); }
   if (G.fade > 0) { ctx.fillStyle = `rgba(0,0,0,${G.fade})`; ctx.fillRect(0, 0, W, H); }
   octx.drawImage(cv, 0, 0, W * K, H * K);
   requestAnimationFrame(frame);

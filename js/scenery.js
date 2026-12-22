@@ -10,13 +10,14 @@ const GRASSY = '.,fol', isLand = c => c !== '~';
 const TUFT = ['2.2.2', '.222.', '..1..'], DAISY = ['.4.', '434', '.4.'];
 const stampAt = (pat, x, y, px, py) => { const r = pat[y - py]; const c = r && r[x - px]; return c && c !== '.' ? +c : -1; };
 // devuelve [rampa, tono] del píxel (px,py) de una casilla
+let SWAY = 0; // vaivén de las flores al calcular sus fotogramas
 function groundPx(ch, x, y, tx, ty, sea) {
   const X = tx * 16 + x, Y = ty * 16 + y, h = hash(tx, ty, 5); let t;
   switch (ch) {
     case '.': case 'f': case 'o':
-      if (ch === 'f') { const q = (x >> 3) + (y >> 3) * 2, fx = x & 7, fy = y & 7, d = stampAt(DAISY, fx, fy, 2, 2); if (d >= 0) return [d === 3 ? 'gold' : ['red', 'white', 'sakura', 'white'][(q + h) & 3], d === 3 ? 3 : 3]; if (fy === 5 && (fx === 2 || fx === 4)) return ['grass', 1]; return ['grass', 3]; }
+      if (ch === 'f') { const q = (x >> 3) + (y >> 3) * 2, fx = x & 7, fy = y & 7, d = stampAt(DAISY, fx, fy, 2 + SWAY, 2); if (d >= 0) return [d === 3 ? 'gold' : ['red', 'white', 'sakura', 'white'][(q + h) & 3], d === 3 ? 3 : 3]; if (fy === 5 && (fx === 2 || fx === 4)) return ['grass', 1]; return ['grass', 3]; }
       if (ch === 'o') { const v = Y % 8, b = (X + (Y / 8 | 0) * 3) % 5; return ['tea', v === 7 ? 0 : v === 6 ? 1 : v === 0 ? (b < 3 ? 4 : 3) : v < 3 ? (b === 2 ? 4 : 3) : (b === 4 ? 1 : 2)]; }
-      t = stampAt(TUFT, x, y, 2 + (h & 1), 3); if (t < 0) t = stampAt(TUFT, x, y, 9 + (h >> 2 & 1), 11); if (t < 0 && h % 5 === 0) t = stampAt(DAISY, x, y, 11, 3) >= 0 ? 4 : -1;
+      t = stampAt(TUFT, x, y, 2 + (h & 1), 3); if (t < 0) t = stampAt(TUFT, x, y, 9 + (h >> 2 & 1), 11); if (t < 0 && h % 5 === 0) t = stampAt(DAISY, x, y, 11 + SWAY, 3) >= 0 ? 4 : -1;
       return ['grass', t < 0 ? 3 : t];
     case ',': { const a = X % 8, b = Y % 8, k = Math.abs(a - 3.5) | 0; return ['leaf', b < 2 ? (k === 0 ? 4 : k === 3 ? 1 : 2) : b < 5 ? (k < 2 ? 3 : k === 2 ? 4 : 1) : b < 7 ? (k === 3 ? 3 : k === 0 ? 1 : 2) : 1]; }
     case 'l': return ['lawn', ((tx + ty) & 1) ? 3 : (X + Y) % 7 === 0 && Y % 3 === 0 ? 2 : 3];
@@ -25,6 +26,7 @@ function groundPx(ch, x, y, tx, ty, sea) {
     case 'p': { const r = Y >> 3, w = (X + (r & 1) * 8) % 16, v = Y % 8, q = hash((X + (r & 1) * 8) >> 4, r, 2) % 6; return ['stone', v === 7 || w === 15 ? 1 : v === 0 || w === 0 ? 4 : q === 0 ? 2 : 3]; }
     case 'c': return ['concrete', y === 15 || x === 15 ? 2 : y === 0 || x === 0 ? 4 : 3];
     case 'w': return ['stone', (X * 3 + Y * 5) % 11 === 0 ? 2 : (X + Y * 2) % 5 === 0 ? 4 : 3 + ((X ^ Y) & 1)];
+    case 'x': case 'y': { const u = (ch === 'x' ? X : Y) % 16; return u >= 3 && u < 11 ? ['white', h01(X, Y, 4) > .93 ? 2 : 3] : ['asphalt', 2]; } // paso de peatones
     case 'a': return ['asphalt', h01(X, Y, 1) > .97 ? 3 : 2];
     case 't': return y === 3 || y === 12 ? ['metal', 3] : y === 4 || y === 13 ? ['metal', 1] : ['concrete', x % 8 === 7 || y === 0 ? 1 : 2];
     case 'B': return ['wood', X % 4 === 3 ? 1 : (y === 2 || y === 13) && X % 4 === 1 ? 1 : ((X >> 2) * 7) % 5 === 0 ? 2 : 3];
@@ -56,6 +58,36 @@ function paintGround(P, m) {
       P.put((ty * 16 + y) * P.w + tx * 16 + x, RID[q[0]], T5(q[1]));
     }
   }
+}
+// Flores: solo los píxeles que cambian respecto al suelo ya pintado (null si la casilla no tiene o toca otro terreno)
+const flowerCache = {};
+function flowerPatch(m, id, tx, ty, sway) {
+  const key = `${id}_${tx}_${ty}_${sway}`; if (key in flowerCache) return flowerCache[key];
+  const c = m.gnd[ty][tx], at = (x, y) => (m.gnd[y] || [])[x] || c;
+  if (!(c === 'f' || c === '.' && hash(tx, ty, 5) % 5 === 0) || ![at(tx - 1, ty), at(tx + 1, ty), at(tx, ty - 1), at(tx, ty + 1)].every(n => GRASSY.includes(n))) return flowerCache[key] = null;
+  const cv = mkCanvas(16, 16), g = cv.getContext('2d');
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const a = groundPx(c, x, y, tx, ty); SWAY = sway; const b = groundPx(c, x, y, tx, ty); SWAY = 0;
+    if (a[0] !== b[0] || a[1] !== b[1]) { g.fillStyle = `rgb(${RAMPS[RID[b[0]]][b[1]]})`; g.fillRect(x, y, 1, 1); }
+  }
+  return flowerCache[key] = cv;
+}
+// Hierba alta que se agita al pisarla (k de 0 a 1): las hojas se abren y saltan unas briznas
+function drawRustle(g, px, py, k) {
+  const f = Math.min(3, k * 4 | 0), dx = [1, -1, 1, 0][f], s = tallTop();
+  g.drawImage(s.c, 0, 0, 8, 9, px - [1, 2, 1, 0][f], py + 7 + (f === 1 ? 1 : 0), 8, 9); g.drawImage(s.c, 8, 0, 8, 9, px + 8 + [1, 2, 1, 0][f], py + 7 + (f === 1 ? 1 : 0), 8, 9);
+  if (f < 3) for (let i = 0; i < 4; i++) { const a = [-6, -2, 3, 7][i]; g.fillStyle = `rgb(${RAMPS[RID.leaf][3 + (i & 1)]})`; g.fillRect(Math.round(px + 8 + a * (1 + k * .5)) + dx, Math.round(py + 7 - Math.sin(k * 3.1) * (5 + (i & 1) * 3)), 2, 1); }
+}
+function drawFootprint(g, x, y, dir, k, left) {
+  if (k > .6 && (k * 24 | 0) & 1) return;                 // parpadea antes de borrarse
+  g.fillStyle = `rgb(${RAMPS[RID.sand][1]})`; const v = dir === 'up' || dir === 'down';
+  [0, 1].forEach(i => { const o = i ? 2 : -3, l = i ^ left ? 2 : -2; v ? g.fillRect(x + 8 + o, y + 9 + l, 2, 3) : g.fillRect(x + 7 + l, y + 11 + o / 2 | 0, 3, 2); });
+}
+// Puerta corredera que se abre (k de 0 a 1) sobre la dibujada en la fachada
+function drawDoorway(g, x, y, k) {
+  const w = Math.round(12 * Math.ceil(k * 3) / 3); if (!w) return;
+  g.fillStyle = `rgb(${RAMPS[RID.dark][0]})`; g.fillRect(x + 2, y - 8, w, 8);
+  g.fillStyle = `rgb(${RAMPS[RID.glow][2]})`; g.fillRect(x + 2, y - 2, w, 1); g.fillStyle = `rgb(${RAMPS[RID.glow][1]})`; g.fillRect(x + 2, y - 3, w, 1);
 }
 const WAVE = ['..444...........', '.4...4..........', '................', '................', '..........444...', '.........4...4..'];
 function drawRipples(g, px, py, x, y, t) { // 4 fotogramas, como el agua animada de la época
@@ -174,6 +206,65 @@ const ST = {
   // barandillas: se colocan delante (parte baja) y detrás del puente
   rail: { h: () => 16, m: 0, fn(P, W, D, o) { const r = o.ramp || 'verm'; for (let x = 1; x < W; x += 15) { P.part(); colm(P, x + 1, -13, 0, 3, r); P.rect(x - .5, -15, 3, 2, r === 'verm' ? 'gold' : r, T5(3)); } beam(P, 0, -11, W, 2, r); beam(P, 0, -6, W, 2, r); } },
   vrail: { h: (W, o, D) => D * 16 + 10, m: 2, fn(P, W, D, o) { const r = o.ramp || 'verm', x = o.right ? W - 3 : 0; P.rect(x, -D * 16 - 8, 3, D * 16 + 4, r, a => T5(a < 1 ? 4 : a < 2 ? 3 : 1)); for (let y = -D * 16 + 8; y <= 0; y += 16) { P.part(); colm(P, x + 1.5, y - 14, y, 4, r); P.rect(x, y - 15, 3, 2, r === 'verm' ? 'gold' : r, T5(4)); } } },
+  // ---------- Tokio ----------
+  // Museo Nacional: muros de piedra clara y gran cubierta de tejas
+  museo: { h: () => 104, m: 12, fn(P, W, D) {
+    const c = W / 2; stonebase(P, 0, W, 8); P.rect(6, -42, W - 12, 34, 'sand', (x, y) => T5(y < 1 ? 4 : y % 7 < 1 ? 2 : 3)); for (let x = 14; x < W - 20; x += 16) if (Math.abs(x + 5 - c) > 30) { pane(P, x, -36, 9, 11); pane(P, x, -21, 9, 9); }
+    beam(P, 4, -45, W - 8, 4, 'copper'); roof(P, c, c + 8, -76, -43, { rh: c * .74, up: 4, ramp: 'kawara' });
+    P.part().rect(c - 27, -46, 54, 38, 'sand', (x, y) => T5(x < 1 ? 4 : x > 51 ? 1 : 3)); P.rect(c - 18, -38, 36, 30, 'dark', T5(1)); [-20, -8, 8, 20].forEach(x => colm(P, c + x, -40, -8, 5, 'plaster')); roof(P, c, 36, -88, -44, { rh: 14, up: 4, ramp: 'kawara' }); P.part().poly([[c - 15, -50], [c, -66], [c + 15, -50]], 'plaster', { l: T5(3) }).ell(c, -55, 3, 3, 'gold'); steps(P, c - 20, 40, 8);
+  } },
+  // estación de tren: marquesina con la franja de la línea, reloj y torniquetes
+  estacion: { h: (W, o) => (o.H || 50) + 14, m: 4, fn(P, W, D, o) {
+    const H = o.H || 50, l = o.line || 'leaf', d = o.door * 16 + 8, c = W / 2; P.rect(0, -H, W, H, 'plaster', (x, y) => T5(y < 1 ? 4 : x < 1 ? 4 : x >= W - 3 ? 1 : 3)).rect(0, -H + 14, W, 5, l, (x, y) => T5(y < 1 ? 4 : 2));
+    P.part().rect(3, -24, W - 6, 24, 'glass', (x, y) => T5(x % 12 < 1 ? 0 : y < 4 ? 1 : (x + y) % 11 < 2 ? 4 : 3)); P.part().rect(-3, -29, W + 6, 5, 'metal', (x, y) => T5(y < 1 ? 4 : y > 3 ? 1 : 3));
+    P.part().rect(d - 11, -23, 22, 23, 'black', T5(1)); for (let i = 0; i < 3; i++) P.rect(d - 9 + i * 7, -9, 4, 9, 'metal', (x, y) => T5(y < 2 ? 4 : 2)); shade(P, 3, -24, W - 6, 3);
+    const n = [...(o.text || '駅')].length, w = n * 11 + 6; P.part().rect(c - w / 2, -H - 9, w, 15, l, (x, y) => T5(y < 1 || x < 1 ? 4 : y > 13 ? 1 : 2)); P.text(o.text || '駅', c, -H - 1.5, 10, 'white', T5(4)); P.part().ell(W - 12, -H + 7, 5, 5, 'white', { b: .3 }).line(W - 12, -H + 7, W - 12, -H + 4, 'black', T5(0), .5).line(W - 12, -H + 7, W - 9, -H + 8, 'black', T5(0), .5);
+  } },
+  // vía elevada con su tren; se pasa por debajo donde hay calle (gaps)
+  viaducto: { h: () => 74, m: 0, fn(P, W, D, o) {
+    const l = o.line || 'gold'; for (let x = 0; x < W; x += 16) if (!(o.gaps || []).some(([a, b]) => x >= a * 16 && x < b * 16)) { P.rect(x, -26, 16, 26, 'brick', (a, b, X, Y) => T5((b | 0) % 4 === 0 || (a + ((b >> 2) & 1) * 4) % 8 < 1 ? 1 : 3)); if (x % 48 === 16) P.rect(x + 1, -18, 14, 18, 'dark', T5(1)).ell(x + 8, -18, 6.8, 5, 'dark', { k: 0, b: -.4 }); }
+    (o.gaps || []).forEach(([a, b]) => { P.part(); colm(P, a * 16 + 2, -26, 0, 5, 'metal'); colm(P, b * 16 - 2, -26, 0, 5, 'metal'); });
+    P.part().rect(0, -36, W, 10, 'metal', (x, y) => T5(y < 1 ? 4 : y > 8 ? 0 : x % 16 < 1 ? 1 : 2)); const a = (o.train ?? 2) * 16, w = Math.min(W - a, (o.cars || 3) * 80);
+    for (let x = a; x < a + w - 8; x += 80) { P.part().rect(x, -64, 78, 27, 'metal', (q, y) => T5(y < 1 ? 4 : y < 3 ? 3 : 3)).rect(x, -46, 78, 4, l, T5(3)).rect(x, -62, 78, 2, l, T5(3)); for (let q = 4; q < 72; q += 18) { pane(P, x + q, -58, 9, 9); P.rect(x + q + 11, -58, 5, 18, 'metal', T5(2)).rect(x + q + 13, -58, 1, 18, 'metal', T5(1)); } P.rect(x + 2, -38, 74, 2, 'black', T5(1)); }
+  } },
+  // entrada del zoo, con un panda sobre el arco
+  zoo: { h: () => 70, m: 4, fn(P, W, D, o) {
+    const c = W / 2, d = o.door * 16 + 8; [[0, 34], [W - 34, 34]].forEach(([x, w]) => { P.part().rect(x, -28, w, 28, 'plaster', (a, b) => T5(b < 1 ? 4 : 3)).rect(x + 5, -21, w - 10, 11, 'dark', T5(1)).rect(x + 6, -20, w - 12, 9, 'glow', T5(3)); roof(P, x + w / 2, w / 2 + 3, -39, -27, { rh: w / 2 - 5, up: 1, ramp: 'copper' }); });
+    P.part().rect(34, -14, W - 68, 14, 'metal', x => T5(x % 5 < 1 ? 3 : 1)).rect(d - 8, -20, 16, 20, 'dark', T5(1)); P.part().rect(28, -44, W - 56, 13, 'leaf', (x, y) => T5(y < 1 ? 4 : y > 11 ? 1 : 2)); P.text('動物園', c, -37, 10, 'white', T5(4));
+    P.part().ell(c, -49, 10, 8, 'white', { b: .25 }); [-1, 1].forEach(s => { P.part().ell(c + s * 8, -62, 3.4, 3.4, 'black', { b: -.1 }); }); P.part().ell(c, -57, 9, 7.4, 'white', { b: .3 }); [-1, 1].forEach(s => P.ell(c + s * 4, -57, 2.4, 2.8, 'black', { rot: s * .5, b: -.1 }).dot(c + s * 3.6, -57.6, 'white', .95).part().ell(c + s * 8, -46, 3, 4.4, 'black', { b: -.1 })); P.ell(c, -53.6, 1.6, 1.1, 'black');
+  } },
+  // estatua de Saigō Takamori con su perro, sobre pedestal
+  saigo: { h: () => 72, m: 2, fn(P, W) {
+    const c = W / 2; P.rect(1, -8, W - 2, 8, 'stone', (x, y) => T5(y < 1 ? 4 : 2)).rect(4, -24, W - 8, 16, 'stone', (x, y) => T5(y < 1 ? 4 : y % 6 < 1 || (x + (y / 6 | 0) * 4) % 9 < 1 ? 1 : 2)); P.part().poly([[c - 7, -24], [c + 5, -24], [c + 5, -42], [c - 6, -42]], 'copper', { l: (x, y, u) => T5(u < -.4 ? 3 : u > .5 ? 0 : 1) }).part().ell(c - 1, -45, 7, 8, 'copper', { b: -.12 }).rect(c - 6, -41, 11, 2, 'copper', T5(3)).part().cap(c + 4, -48, c + 9, -39, 2.2, 2, 'copper', { b: -.1 }).cap(c - 7, -48, c - 8, -38, 2.2, 2, 'copper', { b: -.05 }).part().ell(c - 1, -57, 4.4, 5, 'copper');
+    P.part().ell(c + 10, -29, 4, 3, 'copper').ell(c + 13, -33, 2.4, 2.4, 'copper').cap(c + 8, -27, c + 8, -24, 1, 1, 'copper').cap(c + 12, -27, c + 12, -24, 1, 1, 'copper');
+  } },
+  // Hachikō, el perro fiel
+  hachiko: { h: () => 44, m: 2, fn(P, W) {
+    const c = W / 2; P.rect(2, -17, W - 4, 17, 'stone', (x, y) => T5(y < 1 ? 4 : x < 1 ? 3 : x > W - 6 ? 1 : 2)).rect(c - 6, -12, 12, 7, 'gold', T5(1)).rect(c - 4, -10, 8, 1, 'gold', T5(3)).rect(c - 4, -8, 6, 1, 'gold', T5(3));
+    P.part().ell(c + 1, -22, 6, 6, 'brick', { b: -.05 }).part().ell(c - 1, -26, 4.4, 6, 'brick').cap(c - 4, -24, c - 4, -18, 1.6, 1.4, 'brick').cap(c + 1, -24, c + 1, -18, 1.6, 1.4, 'brick').part().ell(c - 1, -34, 4.6, 4, 'brick', { b: .1 }).ell(c - 4.6, -33, 2.4, 1.8, 'brick').dot(c - 7, -33.6, 'black', .1).dot(c - 3, -35, 'black', .1).poly([[c - 3, -37], [c - 3, -41], [c, -38]], 'brick', { l: T5(3) }).poly([[c + 1, -38], [c + 4, -39], [c + 3, -34]], 'brick', { l: T5(1) }).part().ell(c + 7, -25, 2.6, 2.6, 'brick');
+  } },
+  // edificio de la esquina en forma de cilindro (moda de Shibuya)
+  cilindro: { h: (W, o) => (o.H || 100) + 14, m: 6, fn(P, W, D, o) {
+    const H = o.H || 100, r = 25, c = W - r, d = o.door * 16 + 8; P.rect(0, -H + 14, W - r, H - 14, 'metal', (x, y) => T5(y < 1 ? 4 : x < 1 ? 4 : y % 9 < 1 ? 2 : 3)); signb(P, 6, -H + 22, 20, 38, 'red', 'white', 1); for (let y = -H + 24; y < -34; y += 13) for (let x = 32; x < W - r * 2 - 8; x += 11) pane(P, x, y, 9, 8);
+    P.part().rect(c - r, -H, r * 2, H, 'metal', (x, y) => { const u = (x - r) / r; return T5(y < 2 ? 4 : u < -.75 ? 2 : u < -.1 ? 4 : u < .55 ? 3 : u < .85 ? 2 : 1); }); for (let y = -H + 32; y < -34; y += 8) P.rect(c - r, y, r * 2, 1, 'metal', T5(1)); P.part().rect(c - r + 5, -H + 7, r * 2 - 10, 18, 'red', (x, y) => T5(y < 1 ? 4 : 3)); P.text('渋谷', c, -H + 16, 15, 'white', T5(4));
+    P.part().rect(1, -24, W - 2, 24, 'glass', (x, y) => T5(x % 12 < 1 ? 0 : y < 4 ? 1 : (x + y) % 11 < 2 ? 4 : 3)); door(P, d, 0, 14, 19, { noren: 'sakura' }); P.part().rect(-1, -30, W + 2, 6, 'red', (x, y) => T5(y < 1 ? 4 : y > 4 ? 1 : 3));
+  } },
+  // fachada de cristal con pantalla gigante
+  pantalla: { h: (W, o) => (o.H || 104) + 4, m: 6, fn(P, W, D, o) {
+    const H = o.H || 104, a = 8, b = -H + 10, w = W - 16, h = 46; P.rect(0, -H, W, H, 'glass', (x, y) => T5(y < 1 ? 4 : x % 9 < 1 || y % 11 < 1 ? 1 : (x + y * 2) % 47 < 9 ? 4 : 2)); P.part().rect(a - 2, b - 2, w + 4, h + 4, 'black', T5(1)).rect(a, b, w, h, 'blue', (x, y) => T5(y < h * .3 ? 4 : y < h * .6 ? 3 : 2));
+    P.ell(a + w * .72, b + h * .38, 7, 7, 'gold', { k: 0, b: .3 }).poly([[a + 4, b + h - 1], [a + w * .3, b + h * .35], [a + w * .56, b + h - 1]], 'sakura', { l: (x, y, u) => T5(u < 0 ? 4 : 3) }).rect(a, b + h - 9, w, 9, 'dark', T5(0)); P.text(o.text || '新曲発売中', a + w / 2, b + h - 4.5, 8, 'gold', T5(4)); P.part().rect(0, -30, W, 6, o.awn || 'blue', (x, y) => T5(y < 1 ? 4 : 2)).rect(1, -24, W - 2, 24, 'glow', (x, y) => T5(x % 12 < 1 ? 0 : y < 4 ? 1 : 3)); if (o.door !== undefined) door(P, o.door * 16 + 8, 0, 14, 19, { noren: 'blue' });
+  } },
+  // torres gemelas del Gobierno Metropolitano
+  tocho: { h: () => 206, m: 4, fn(P, W, D, o) {
+    const c = W / 2, r = o.night ? 'glow' : 'glass', tower = (x, w, H) => { P.part().rect(x, -H, w, H, 'concrete', (a, b) => T5(a < 1 || b < 1 ? 4 : a >= w - 3 ? 1 : a % 6 < 1 ? 1 : 3)); for (let y = -H + 6; y < -40; y += 7) for (let a = x + 3; a < x + w - 5; a += 6) P.rect(a, y, 4, 4, hash(a, y, 3) % 3 ? r : 'glass', T5(hash(a, y) % 2 ? 2 : 1)); };
+    tower(c - 26, 52, 128); tower(c - 46, 32, 186); tower(c + 14, 32, 186); [c - 30, c + 30].forEach(x => { P.part().rect(x - 11, -200, 22, 15, 'concrete', (a, b) => T5(b < 1 ? 4 : a % 4 < 1 ? 1 : 2)).rect(x - 1, -205, 2, 6, 'red', T5(3)); }); P.part().rect(0, -40, W, 40, 'concrete', (x, y) => T5(y < 1 ? 4 : x < 1 ? 4 : x >= W - 3 ? 1 : 2)); for (let x = 5; x < W - 8; x += 11) P.rect(x, -34, 7, 12, r, T5(2)); P.part().rect(4, -18, W - 8, 18, 'black', T5(1)); for (let x = 8; x < W; x += 18) colm(P, x, -19, 0, 4, 'concrete'); if (o.door !== undefined) door(P, o.door * 16 + 8, 0, 14, 17, { ramp: 'metal' });
+  } },
+  // barca de remos
+  bote: { h: () => 22, m: 4, fn(P, W) { P.poly([[0, -9], [W, -9], [W - 6, 0], [6, 0]], 'wood', { l: (x, y, u, v) => T5(v < .25 ? 4 : v > .8 ? 1 : 3) }).rect(4, -8, W - 8, 3, 'dark', T5(1)).rect(W / 2 - 4, -8, 4, 3, 'wood', T5(4)); P.part().cap(W / 2, -9, W / 2 - 13, -1, .8, .8, 'wood', { b: .2 }).ell(W * .62, -13, 3, 3.6, 'red').ell(W * .62, -17, 2.4, 2.4, 'dark'); } },
+  // arco luminoso a la entrada de una calle; se pasa por debajo
+  arco: { h: (W, o) => (o.H || 56) + 6, m: 6, fn(P, W, D, o) {
+    const H = o.H || 56, r = o.ramp || 'red', c = W / 2; [4, W - 4].forEach(x => { P.part(); colm(P, x, -H + 8, 0, 5, r); P.rect(x - 4, -4, 8, 4, 'stone', T5(2)); }); P.part().rect(-3, -H, W + 6, 17, r, (x, y) => T5(y < 1 ? 4 : y > 15 ? 0 : y < 3 || y > 13 ? 3 : 2)); for (let x = 0; x < W; x += 5) P.rect(x, -H + 1, 2, 1, 'glow', T5(4)).rect(x, -H + 15, 2, 1, 'glow', T5(4)); P.text(o.text, c, -H + 8.5, 11, 'white', T5(4));
+  } },
 };
 const struct = (type, w, d, o = {}) => { const t = ST[type], W = w * 16, m = t.m, H = Math.ceil(t.h(W, o, d)) + 4; return pxSprite(`st_${type}_${w}_${d}_${JSON.stringify(o)}`, W + m * 2, H + 2, m, H, P => t.fn(P, W, d, o), { outline: true }); };
 
@@ -188,6 +279,7 @@ const PROP = {
   vend: [16, 28, P => { P.rect(-7, -23, 14, 23, 'red', (x, y) => T5(x < 1 ? 4 : x >= 13 ? 1 : 3)).rect(-5, -21, 10, 9, 'glass', T5(4)); for (let i = 0; i < 6; i++) P.rect(-4 + (i % 3) * 3, -20 + (i / 3 | 0) * 4, 2, 3, ['blue', 'gold', 'leaf', 'red', 'white', 'verm'][i], T5(2)); P.rect(-4, -6, 8, 3, 'black', T5(1)); }],
   ginkgo: [26, 48, P => { P.cap(0, 0, 0, -16, 2.4, 1.8, 'bark'); crown(P, [[-5, -17, 5.5], [5, -17, 5.5], [0, -24, 8.5], [0, -34, 6], [0, -40, 3.6]], 'leaf2', 0, -26, 12); }],
   pole: [22, 58, P => { colm(P, 0, -54, 0, 3, 'concrete'); P.rect(-9, -50, 18, 2, 'metal', T5(1)).rect(-7, -44, 14, 2, 'metal', T5(1)).rect(2, -42, 5, 8, 'metal', T5(3)); }],
+  spray: [44, 34, P => { P.part().ell(0, -3, 9, 3, 'stone', { b: .1 }).ell(0, -4, 7, 1.8, 'water', { b: .2 }); for (let i = -3; i <= 3; i++) for (let k = 0; k < 14; k++) { const u = k / 13; P.dot(i * 5 * u, -5 - (26 - Math.abs(i) * 4) * 4 * u * (1 - u * .82) * .62, 'water', T5(4)).dot(i * 5 * u + 1, -5 - (26 - Math.abs(i) * 4) * 4 * u * (1 - u * .82) * .62, 'white', T5(4)); } }],
   koi: [16, 10, P => P.ell(0, -4, 4, 1.8, 'verm').ell(4, -4, 1.6, 2, 'white')],
 };
 const propS = k => pxSprite('prop_' + k, PROP[k][0], PROP[k][1], PROP[k][0] / 2, PROP[k][1] - 2, PROP[k][2]);
@@ -203,13 +295,13 @@ const ridge = (P, base, h, ramp, seed, t = 3) => P.scan(0, base - h * 1.5, P.w, 
 // ---------- composición del mapa ----------
 let mapArt = {};
 function getMapArt(id) { if (!mapArt[id]) mapArt = { [id]: paintMap(MAPS[id]) }; return mapArt[id]; }
-function clearArt() { mapArt = {}; for (const k in spriteCache) delete spriteCache[k]; }
+function clearArt() { mapArt = {}; for (const k in flowerCache) delete flowerCache[k]; for (const k in spriteCache) delete spriteCache[k]; }
 function paintMap(m) {
   const w = m.gnd[0].length, h = m.gnd.length, P = new Px(w * 16, h * 16), objs = [], lights = m.lights || []; paintGround(P, m);
   if (m.vista) m.vista(P);
   m.trees.forEach(([k, x, y]) => { P.shadow(x * 16 + 18, y * 16 + 30, 15, 5, .2); objs.push({ s: TREES[k](k), x: x * 16 + 16, y: y * 16 + 30, key: y * 16 + 16 }); });
   m.props.forEach(([k, x, y, dx = 0]) => { const s = k.startsWith('bush_') ? bush(k.slice(5)) : propS(k); if (m.gnd[y][x] !== '~') P.shadow(x * 16 + 9, y * 16 + 14, 8, 3, .2); objs.push({ s, x: x * 16 + 8 + dx, y: y * 16 + 14, key: y * 16 }); });
-  m.bld.forEach(b => { const s = struct(b.t, b.w, b.d, b.o); if (!['rail', 'vrail', 'torii', 'toribeam', 'boat'].includes(b.t) && !b.o.open) P.light((b.x + b.w) * 16, (b.y) * 16 + 6, 5, b.d * 16 - 6, -.2); objs.push({ s, x: b.x * 16, y: (b.y + b.d) * 16 - (b.up || 0), key: (b.key ?? (b.y + b.d - 1)) * 16 + (b.front ? 8 : b.t === 'torii' ? 1 : 0) }); });
+  m.bld.forEach(b => { const s = struct(b.t, b.w, b.d, b.o); if (!['rail', 'vrail', 'torii', 'toribeam', 'boat', 'bote', 'arco', 'viaducto'].includes(b.t) && !b.o.open) P.light((b.x + b.w) * 16, (b.y) * 16 + 6, 5, b.d * 16 - 6, -.2); objs.push({ s, x: b.x * 16, y: (b.y + b.d) * 16 - (b.up || 0), key: (b.key ?? (b.y + b.d - 1)) * 16 + (b.front ? 8 : b.t === 'torii' || b.t === 'arco' ? 1 : 0) }); });
   return { base: P.canvas(), objs, lights };
 }
 function drawFlame(g, x, y, t) { const f = Math.floor(t / 130) % 3, c = (r, k) => `rgb(${RAMPS[RID[r]][k]})`, F = [[0, 5, 3, 'verm', 2], [f - 1, 9, 2, 'verm', 3], [0, 5, 2, 'glow', 3], [(f + 1) % 3 - 1, 12, 1, 'gold', 3], [0, 3, 1, 'glow', 4]]; F.forEach(([dx, h, w, r, k]) => { g.fillStyle = c(r, k); g.fillRect(x + dx - w, y - h, w * 2, h); }); }

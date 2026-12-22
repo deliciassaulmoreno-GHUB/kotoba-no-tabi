@@ -23,6 +23,17 @@ const LOOKS = {
   maiko2:  { hs: 'maiko', hair: '231c22', fit: 'kimono', a: '6a50a0', b: 'd9ae4c', skin: 'f3e4dc', f: 1, pat: 1, pin: 'e8c25a' },
   miko:    { hs: 'long', hair: '201a20', fit: 'hakama', a: 'efeeec', b: 'b8322c', c: 'b8322c', f: 1, tie: 1 },
   priest:  { hs: 'short', hair: '262027', fit: 'hakama', a: 'ece7d8', b: '5f86b4', c: '587fae', hat: 'eboshi', hatc: '1e1c22' },
+  kidgirl: { hs: 'pony', hair: '3a2a2c', fit: 'casual', a: 'e8a03c', b: 'f4efe8', c: 'b04a62', skirt: 1, f: 1, k: .78 },
+  mama:    { hs: 'long', hair: '2e2226', fit: 'casual', a: '7c9cc0', b: 'f0ece0', c: '4a5270', skirt: 1, hat: 'straw', hatc: 'd03438', f: 1 },
+  painter: { hs: 'short', hair: '6a5a50', fit: 'casual', a: '4a6a5c', b: 'e8e0cc', c: '3c3a44', hat: 'cap', hatc: '8c3040', beard: '6a5a50', apron: 'd8ccb0' },
+  chefgirl:{ hs: 'bob', hair: '2c2428', fit: 'casual', a: 'd9b23f', b: 'f0ece0', c: '3f4460', apron: 'b03a34', hat: 'band', hatc: 'e6e4de', f: 1 },
+  geek:    { hs: 'short', hair: '1e1a20', fit: 'casual', a: '3f7a5c', b: 'e8e4d8', c: '6b6350', open: 1, pack: '35333c' },
+  labcoat: { hs: 'bob', hair: '3a2622', fit: 'casual', a: 'eceef2', b: '5f86b4', c: '3a3f52', open: 1, f: 1 },
+  teen:    { hs: 'long', hair: 'c07a48', fit: 'casual', a: '2f2c3a', b: 'e88aa4', c: 'd0486a', skirt: 1, open: 1, f: 1 },
+  ken:     { hs: 'spiky', hair: '3a2a24', fit: 'casual', a: 'f0f0f2', b: 'f0f0f2', c: '2f3a5c' },
+  waiter:  { hs: 'pony', hair: '2c2226', fit: 'casual', a: '2c2a34', b: 'f4f0e8', c: '2c2a34', apron: '6a4632', f: 1 },
+  suit:    { hs: 'short', hair: '221e26', fit: 'casual', a: '343a4c', b: 'eceaf0', c: '2c3142', open: 1 },
+  suitf:   { hs: 'bob', hair: '2a2024', fit: 'casual', a: '4a4458', b: 'f0ecf0', c: '3a3648', open: 1, skirt: 1, f: 1 },
   chef:    { hs: 'short', hair: '262027', fit: 'casual', a: 'e8e6e2', b: 'b8322c', c: '37343e', hat: 'band', hatc: 'b03a34', apron: '2f3d58' },
 };
 function drawFigure(P, L, dir, f) {
@@ -111,9 +122,10 @@ function drawFigure(P, L, dir, f) {
     if (L.hat === 'eboshi') P.poly([[-4.6, hy - 5], [-4.4, hy - 13], [-1, hy - 16.6], [2.6, hy - 15.6], [4.4, hy - 10], [4.6, hy - 5]], C, { round: .7, l: .5 }); }
   P.s = s0;
 }
-function drawDeer(P) { // ciervo sika de perfil, mirando a la derecha
+function drawDeer(P, f = 0) { // ciervo sika de perfil, mirando a la derecha
   const F = mk('a8713f'), spot = (x, y) => (h01(x / 3 | 0, y / 3 | 0, 2) > .72 && y < -19 ? .34 : 0) + (y > -15 ? .3 : 0) + (h01(x * 2 | 0, y * 2 | 0, 1) - .5) * .12;
-  [[-9, -.14], [8, -.14], [-11.6, 0], [10.4, 0]].forEach(([x, b]) => { P.part().cap(x, -16, x - (x < 0 ? 1.6 : 0), -8, 2.6, 1.3, F, { b }).cap(x - (x < 0 ? 1.6 : 0), -8, x, -1.4, 1.3, 1.1, F, { b: b - .05 }); P.ell(x + .4, -.8, 1.6, 1.1, 'black'); });
+  const go = f === 1 ? 3.4 : f === 2 ? -3.4 : 0;
+  [[-9, -.14, 1], [8, -.14, -1], [-11.6, 0, -1], [10.4, 0, 1]].forEach(([x, b, k]) => { const z = x + go * k; P.part().cap(x, -16, x - (x < 0 ? 1.6 : 0) + go * k * .5, -8, 2.6, 1.3, F, { b }).cap(x - (x < 0 ? 1.6 : 0) + go * k * .5, -8, z, -1.4, 1.3, 1.1, F, { b: b - .05 }); P.ell(z + .4, -.8, 1.6, 1.1, 'black'); });
   P.part().ell(0, -19.5, 14, 6.6, F, { tex: spot }).ell(8.6, -20.4, 6, 6.6, F, { tex: spot }).ell(-10, -19.6, 5.4, 6.2, F, { tex: spot }); P.part().ell(-15.6, -21.6, 2.4, 3.4, 'white', { rot: .4 });
   P.part().cap(11, -23, 17, -34, 4.4, 2.8, F, { tex: (x, y) => (x > 14.4 + (y + 30) * -.3 ? .1 : 0) }); P.part().ell(19, -36.4, 4.2, 3.3, F, { rot: .2 }).cap(20, -35.8, 25.4, -34.4, 2.4, 1.6, F).ell(26.4, -34.8, 1, 1, 'black'); P.ell(13.6, -39, 3.3, 1.6, F, { rot: .6, b: -.08 }).ell(13.8, -39, 2, .8, 'skin', { rot: .6 }); P.dot(20, -37.6, 'black', .1).dot(21, -37.6, 'black', .1).dot(20, -38.4, 'white', .9);
   const W = mk('8a6a48'); [[16.6, 0], [18.6, 1.6]].forEach(([x, d]) => { P.part().cap(x, -39, x - 4 + d, -50, 1, .8, W).cap(x - 4 + d, -50, x + 1 + d, -57, .8, .5, W).cap(x - 1.6, -43.6, x + 4, -47.6, .8, .5, W).cap(x - 3.4 + d, -50, x - 7 + d, -54, .7, .5, W); });
@@ -141,6 +153,15 @@ const OW = {
   strawD: [-2, '......oooo......', '....ooqzqqoo....', '...oqzzqqqqQo...', '...oqqqqqqqQo...', '.oorrrrrrrrrroo.', 'oqzzqqqqqqqqqQQo', 'oQQQqqqqqqqQQQQo', '.oooooooooooooo.'],
   bandD: [4, '.owwwwwwwwwwwwo.', '.orrrrrrrrrrrro.'], eboshiD: [-7, '......oooo......', '.....oqqqQo.....', '.....ozqqQo.....', '....ozqqqqQo....', '....ozqqqqQo....', '....ozqqqqQo....', '....oqqqqqQo....', '....oqqqqqQo....', '...oqqqqqqqQo...'],
   topD: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '..oaoaabbaAoAo..', '..osoaabbaAoSo..', '..ooocccccCooo..'], topU: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '..oaoaaaaaAoAo..', '..osoaaaaaAoSo..', '..ooocccccCooo..'], topR: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaAAaabo....', '....oaAAaabo....', '....oaSsaaAo....', '....occcccCo....'],
+  // paso (1 y 2): brazos y piernas en oposición · carrera (3 = apoyo, 4 y 5 = zancada)
+  topD1: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '..oaoaabbaAoSo..', '..oaoaabbaAooo..', '..osoccccCo.....', '..ooo...........'], topD2: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '..osoaabbaAoAo..', '..oooaabbaAoAo..', '....occccCoSo...', '...........ooo..'],
+  topU1: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '..osoaaaaaAoAo..', '..oooaaaaaAoAo..', '....occccCoSo...', '...........ooo..'], topU2: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '..oaoaaaaaAoSo..', '..oaoaaaaaAooo..', '..osoccccCo.....', '..ooo...........'],
+  topR1: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaaAAabo....', '....oaaaAAAoo...', '....oaaaaAoSo...', '....occcccCoo...'], topR2: [11, '.....oaaaao.....', '....oaaaaabo....', '...oAAaaaabo....', '..oAAoaaaabo....', '..oSooaaaaAo....', '...oocccccCo....'],
+  topD4: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '.oAsSaabbaAoAAo.', '..oooaabbaAoSSo.', '....occcccCooo..'], topD5: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '.oaaoaabbaAsSAo.', '.osSoaabbaAooo..', '..ooocccccCo....'],
+  topU4: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '.oaaoaaaaaAoAAo.', '..oooaaaaaAoSSo.', '....occcccCooo..'], topU5: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '.oaaoaaaaaAoAAo.', '.osSoaaaaaAooo..', '..ooocccccCo....'],
+  topR4: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaaAAaboo...', '....oaaaAAASSo..', '....oaaaaaAoo...', '....occcccCo....'], topR5: [11, '.....oaaaao.....', '...ooaaaaabo....', '..oAAAaaaabo....', '..oSooaaaabo....', '...ooaaaaaAo....', '....occcccCo....'],
+  leg4: [17, '....occCccCo....', '....okKoocCo....', '....okKookKo....', '.....ooookkKo...', '........oooo....'], leg5: [17, '....occCccCo....', '....occookKo....', '....okKookKo....', '...okkKoooo.....', '....oooo........'],
+  legR3: [17, '....occcccCo....', '...okoccCo......', '...okKokkKo.....', '....oooooo......'], legR4: [17, '...occcccccCo...', '.okoccooocccCo..', '.okKoo...ookkKo.', '..ooo.....oooo..'],
   leg0: [17, '....occCccCo....', '....occoocCo....', '....okKookKo....', '....oooooooo....'], leg1: [17, '....occCccCo....', '....okKoocCo....', '....ooookkKo....', '........oooo....'], leg2: [17, '....occCccCo....', '....occookKo....', '....okkKoooo....', '....oooo........'],
   legR0: [17, '....occcccCo....', '.....occCo......', '.....okkKo......', '.....ooooo......'], legR1: [17, '....occcccCo....', '...occoooccCo...', '..okKo..okkKo...', '..oooo..ooooo...'], legR2: [17, '....occcccCo....', '....occoccCo....', '...okKookkKo....', '...ooooooooo....'],
   skirt: [16, '...occcccccCo...', '..occcccccccCo..', '....osSoosSo....', '....okKookKo....', '....oooooooo....'], skirt1: [16, '...occcccccCo...', '..occcccccccCo..', '....okKoosSo....', '....ooookkKo....', '........oooo....'], skirt2: [16, '...occcccccCo...', '..occcccccccCo..', '....osSookKo....', '....okkKoooo....', '....oooo........'],
@@ -156,22 +177,27 @@ function owSprite(look, dir, f) {
   const set = (l, hex, tones) => { const r = RID[hex] !== undefined ? hex : mk(hex); [...l].forEach((c, i) => { C[c] = [RID[r], T5(tones[i])]; }); };
   set('sS', L.skin || 'skin', [3, 2]); set('hHi', L.hair, [3, 2, 4]); set('aA', L.a, [3, 2]); set('b', L.b, [3]); set('cC', L.c || L.a, [3, 2]); set('kK', '6a4634', [3, 2]); set('w', 'white', [4]); set('t', L.beard || L.kesa || L.apron || (L.fit === 'hakama' ? L.b : L.b), [3]); set('r', L.pin || 'd84040', [3]); set('qQz', L.hatc || L.a, [3, 2, 4]); set('gG', L.pack || L.a, [3, 2]); set('y', L.scarf || L.a, [3]); C.o = [RID.black, T5(1)]; C.e = [RID.black, T5(0)];
   const pen = P => {
-    const lay = (n, dy = 0) => { const q = OW[n]; if (!q) return; for (let i = 1; i < q.length; i++) for (let x = 0; x < 16; x++) { const c = C[q[i][x]]; if (c) { const y = q[0] + i - 1 + dy + 9; if (y >= 0 && y < 32) P.put(y * 16 + x, c[0], c[1]); } } };
-    const by = f && !long ? 0 : 0, hd = kid ? 2 : 0;
-    if (long) { lay('kim' + D); if (L.fit === 'hakama') lay(D === 'R' ? 'hakR' : 'hakD'); }
-    else { lay('top' + D); if (L.skirt) lay('skirt' + (D === 'R' ? 'R' : '') + (D === 'R' ? f : f || '')); else lay('leg' + (D === 'R' ? 'R' : '') + f); }
-    if (D === 'D') { if (L.kesa) lay('kesaD'); if (L.apron) lay('apronD'); if (L.sailor) lay('sailorD'); if (L.camera) lay('cameraD'); if (L.pack) lay('packD'); }
-    if (L.pack && D !== 'D') lay('pack' + D); if (L.scarf) lay('scarf' + D);
-    if (L.hs === 'long' && D !== 'D') lay('long' + D);
-    lay('head' + D, by + hd); if (L.hs !== 'bald') lay('hair' + D, by + hd); if (!['short', 'bald'].includes(L.hs)) lay(L.hs + D, by + hd);
-    if (L.beard && D !== 'U') lay('beard' + D); if (L.hat) lay(({ cap: 'cap' + D, officer: 'cap' + D, straw: 'strawD', band: 'bandD', eboshi: 'eboshiD' })[L.hat], by + hd);
+    const lay = (n, dy = 0, dx = 0) => { const q = OW[n]; if (!q) return; for (let i = 1; i < q.length; i++) for (let x = 0; x < 16; x++) { const c = C[q[i][x - dx]]; if (c) { const y = q[0] + i - 1 + dy + 9; if (y >= 0 && y < 32) P.put(y * 16 + x, c[0], c[1]); } } };
+    // al dar el paso el cuerpo baja un píxel; al correr, además, se echa hacia delante
+    const run = f > 2, dy = f ? 1 : 0, dx = run && D === 'R' ? 1 : 0, hy = dy + (kid ? 2 : 0) + (run && D === 'D' ? 1 : 0), hx = dx, R_ = D === 'R';
+    const body = n => lay(n, dy, dx), head = n => lay(n, hy, hx);
+    if (long) { lay('kim' + D); if (L.fit === 'hakama') lay(R_ ? 'hakR' : 'hakD'); }
+    else {
+      body('top' + D + (f && f !== 3 ? f : ''));
+      if (L.skirt) lay('skirt' + (R_ ? 'R' + (f % 3) : f % 3 || '')); else lay(R_ ? 'legR' + (f > 3 ? 4 : f) : 'leg' + (f === 3 ? 0 : f));
+    }
+    if (D === 'D') { if (L.kesa) lay('kesaD'); if (L.apron) body('apronD'); if (L.sailor) body('sailorD'); if (L.camera) body('cameraD'); if (L.pack) body('packD'); }
+    if (L.pack && D !== 'D') body('pack' + D); if (L.scarf) body('scarf' + D);
+    if (L.hs === 'long' && D !== 'D') body('long' + D);
+    head('head' + D); if (L.hs !== 'bald') head('hair' + D); if (!['short', 'bald'].includes(L.hs)) head(L.hs + D);
+    if (L.beard && D !== 'U') body('beard' + D); if (L.hat) head(({ cap: 'cap' + D, officer: 'cap' + D, straw: 'strawD', band: 'bandD', eboshi: 'eboshiD' })[L.hat]);
   };
   const P = new Px(16, 32); pen(P); return { c: P.canvas({ max: 15 }), w: 16, h: 32, ax: 8, ay: 30 };
 }
 // s = 1: mapa (16×32) · s > 1: combate (64×64)
 function charSprite(look, dir, f, s = 1) {
   const key = `ch_${look}_${dir}_${f}_${s}`; if (spriteCache[key]) return spriteCache[key];
-  if (look === 'deer') { const r = pxSprite('deer_r', 32, 32, 15, 29, drawDeer, { outline: true, inner: .12, max: 15 }, .46); return (spriteCache[key] = dir === 'left' || dir === 'down' ? mirror(r) : r); }
+  if (look === 'deer') { const r = pxSprite('deer_r' + f, 32, 32, 15, 29, P => drawDeer(P, f), { outline: true, inner: .12, max: 15 }, .46); return (spriteCache[key] = dir === 'left' || dir === 'down' ? mirror(r) : r); }
   if (dir === 'left') return (spriteCache[key] = mirror(charSprite(look, 'right', f, s)));
   if (s === 1) return (spriteCache[key] = owSprite(look, dir, f));
   return pxSprite(key, 64, 64, 32, 62, P => drawFigure(P, LOOKS[look] || LOOKS.player, dir, f), { outline: true, inner: .16, max: 15 }, LOOKS[look] && LOOKS[look].hat === 'eboshi' ? 1.02 : 1.15);
@@ -246,12 +272,21 @@ function backdrop(id) {
   } else if (id === 'osaka') {
     paintSky(P, 0, hz + 6, 'night'); for (let i = 0; i < 14; i++) { const x = i * 18 - 4, h = 26 + hash(i, 2) % 30; P.rect(x, hz + 6 - h, 17, h, 'night', (a, b, X, Y) => T5(a < 1 ? 2 : 0)); for (let y = hz + 9 - h; y < hz; y += 5) for (let a = 3; a < 14; a += 4) if (hash(x + a, y) % 3) P.rect(x + a, y, 2, 3, 'glow', T5(3)); }
     put(struct('modern', 5, 4, { night: 1, H: 44, deco: 'crab', awn: 'red' }), 0, hz + 8); put(struct('modern', 5, 4, { night: 1, H: 40, deco: 'octopus', awn: 'verm' }), 160, hz + 8); put(struct('modern', 5, 4, { night: 1, H: 34, awn: 'blue', signs: [[8, -31, 40, 12, 'gold', 'red']] }), 80, hz + 6); floor(P, hz + 8, 'night', [3, 3, 2, 3]);
+  } else if (id === 'ueno') {
+    paintSky(P, 0, hz + 4, 'sky', 7); for (let i = 0; i < 9; i++) if (i < 2 || i > 6) tree('leaf', i * 30, hz + 4); put(struct('museo', 9, 5), 48, hz + 4); P.rect(0, hz + 4, 240, 4, 'stone', T5(3)); tree('sakura', 14, hz + 16); tree('sakura', 226, hz + 16); floor(P, hz + 8, 'lawn', [3, 3, 2, 3]);
+  } else if (id === 'akihabara') {
+    paintSky(P, 0, hz + 6, 'sky', 4); put(struct('modern', 5, 4, { H: 60, ramp: 'metal', awn: 'red', signs: [[8, -54, 60, 14, 'red', 'gold']] }), 0, hz + 8); put(struct('modern', 5, 4, { H: 52, awn: 'sakura', signs: [[8, -46, 56, 13, 'sakura', 'blue']] }), 160, hz + 8); put(struct('viaducto', 5, 2, { train: 0, cars: 1, line: 'gold', gaps: [[0, 5]] }), 80, hz + 8); floor(P, hz + 8, 'concrete', [3, 2, 3, 3]);
+  } else if (id === 'shibuya') {
+    paintSky(P, 0, hz + 6, 'dusk', 5); put(struct('cilindro', 6, 5, { H: 60, door: 1 }), 0, hz + 8); put(struct('pantalla', 5, 5, { H: 62 }), 160, hz + 8); put(struct('modern', 4, 4, { H: 44, awn: 'gold', signs: [[8, -38, 46, 12, 'gold', 'red']] }), 96, hz + 6); floor(P, hz + 8, 'asphalt', [2, 3, 2, 2]); for (let i = 0; i < 9; i++) P.poly([[20 + i * 24, hz + 14], [30 + i * 24, hz + 14], [26 + i * 26, hz + 24], [12 + i * 26, hz + 24]], 'white', { l: T5(3) });
+  } else if (id === 'shinjuku') {
+    paintSky(P, 0, hz + 6, 'night'); for (let i = 0; i < 14; i++) { const x = i * 18 - 4, h = 30 + hash(i, 7) % 30; P.rect(x, hz + 6 - h, 17, h, 'night', (a, b) => T5(a < 1 ? 2 : 0)); for (let y = hz + 9 - h; y < hz; y += 5) for (let a = 3; a < 14; a += 4) if (hash(x + a, y) % 3) P.rect(x + a, y, 2, 3, 'glow', T5(3)); }
+    put(struct('arco', 6, 1, { text: '歌舞伎町', H: 54 }), 72, hz + 8); put(struct('modern', 4, 4, { night: 1, H: 46, awn: 'sakura', signs: [[8, -40, 46, 13, 'sakura']] }), 0, hz + 8); put(struct('modern', 4, 4, { night: 1, H: 50, awn: 'blue', signs: [[8, -44, 46, 13, 'blue', 'gold']] }), 176, hz + 8); floor(P, hz + 8, 'night', [3, 3, 2, 3]);
   } else if (id === 'hiroshima') {
     paintSky(P, 0, hz + 4, 'sky', 7); ridge(P, hz + 4, 16, 'haze', 7, 2); for (let i = 0; i < 9; i++) if (i < 3 || i > 6) tree('leaf', i * 30, hz + 4); put(struct('dome', 5, 4), 96, hz + 4); P.rect(0, hz + 4, 240, 3, 'stone', T5(2)).rect(0, hz + 7, 240, 12, 'water', (x, y, X) => T5((X + y * 7) % 19 < 4 ? 4 : y < 2 ? 1 : 3)).rect(0, hz + 19, 240, 2, 'stone', (x, y) => T5(y < 1 ? 4 : 1)); floor(P, hz + 21, 'lawn', [3, 3, 2, 3]);
   } else {
     paintSky(P, 0, hz + 4, 'dusk', 6); ridge(P, hz + 2, 26, 'haze', 12, 0); P.rect(0, hz + 2, 240, 24, 'sea', (x, y, X, Y) => T5((X + Y * 11) % 27 < 7 && Y % 3 === 0 ? 4 : y < 7 ? 3 : 2)); put(struct('torii', 4, 1, { H: 52, w: 5, legs: 1, plate: 1 }), 76, hz + 16); P.rect(72, hz + 17, 74, 1, 'white', T5(4)); P.rect(0, hz + 25, 240, 2, 'white', T5(4)); floor(P, hz + 27, 'sand', [3, 3, 2, 3]); tree('maple', 6, hz + 34); tree('maple', 236, hz + 32);
   }
-  if (!['title', 'intro'].includes(id)) { const r = { asakusa: 'grass', tokaido: 'grass', kyoto: 'maple', osaka: 'night', hiroshima: 'lawn' }[id] || 'sand', t = r === 'night' ? 3 : r === 'maple' ? 2 : 2; P.part(); if (r === 'maple') { disc(P, 182, 66, 40, 9, 'dirt', 2); disc(P, 60, 108, 52, 11, 'dirt', 2); } else { disc(P, 182, 66, 40, 9, r, t); disc(P, 60, 108, 52, 11, r, t); } }
+  if (!['title', 'intro'].includes(id)) { const r = { asakusa: 'grass', tokaido: 'grass', kyoto: 'maple', osaka: 'night', hiroshima: 'lawn', ueno: 'lawn', akihabara: 'stone', shibuya: 'asphalt', shinjuku: 'night' }[id] || 'sand', t = r === 'night' ? 3 : r === 'maple' ? 2 : 2; P.part(); if (r === 'maple') { disc(P, 182, 66, 40, 9, 'dirt', 2); disc(P, 60, 108, 52, 11, 'dirt', 2); } else { disc(P, 182, 66, 40, 9, r, t); disc(P, 60, 108, 52, 11, r, t); } }
   return (bgCache[id] = P.canvas());
 }
 const drawBackdrop = (g, id) => g.drawImage(backdrop(id), 0, 0);
