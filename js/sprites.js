@@ -283,10 +283,11 @@ function backdrop(id) {
     put(struct('arco', 6, 1, { text: '歌舞伎町', H: 54 }), 72, hz + 8); put(struct('modern', 4, 4, { night: 1, H: 46, awn: 'sakura', signs: [[8, -40, 46, 13, 'sakura']] }), 0, hz + 8); put(struct('modern', 4, 4, { night: 1, H: 50, awn: 'blue', signs: [[8, -44, 46, 13, 'blue', 'gold']] }), 176, hz + 8); floor(P, hz + 8, 'night', [3, 3, 2, 3]);
   } else if (id === 'hiroshima') {
     paintSky(P, 0, hz + 4, 'sky', 7); ridge(P, hz + 4, 16, 'haze', 7, 2); for (let i = 0; i < 9; i++) if (i < 3 || i > 6) tree('leaf', i * 30, hz + 4); put(struct('dome', 5, 4), 96, hz + 4); P.rect(0, hz + 4, 240, 3, 'stone', T5(2)).rect(0, hz + 7, 240, 12, 'water', (x, y, X) => T5((X + y * 7) % 19 < 4 ? 4 : y < 2 ? 1 : 3)).rect(0, hz + 19, 240, 2, 'stone', (x, y) => T5(y < 1 ? 4 : 1)); floor(P, hz + 21, 'lawn', [3, 3, 2, 3]);
-  } else {
+  } else if (FONDOS[id]) paintFondo(P, FONDOS[id], hz, put, tree, floor);
+  else {
     paintSky(P, 0, hz + 4, 'dusk', 6); ridge(P, hz + 2, 26, 'haze', 12, 0); P.rect(0, hz + 2, 240, 24, 'sea', (x, y, X, Y) => T5((X + Y * 11) % 27 < 7 && Y % 3 === 0 ? 4 : y < 7 ? 3 : 2)); put(struct('torii', 4, 1, { H: 52, w: 5, legs: 1, plate: 1 }), 76, hz + 16); P.rect(72, hz + 17, 74, 1, 'white', T5(4)); P.rect(0, hz + 25, 240, 2, 'white', T5(4)); floor(P, hz + 27, 'sand', [3, 3, 2, 3]); tree('maple', 6, hz + 34); tree('maple', 236, hz + 32);
   }
-  if (!['title', 'intro'].includes(id)) { const r = { asakusa: 'grass', tokaido: 'grass', kyoto: 'maple', osaka: 'night', hiroshima: 'lawn', ueno: 'lawn', akihabara: 'stone', shibuya: 'asphalt', shinjuku: 'night' }[id] || 'sand', t = r === 'night' ? 3 : r === 'maple' ? 2 : 2; P.part(); if (r === 'maple') { disc(P, 182, 66, 40, 9, 'dirt', 2); disc(P, 60, 108, 52, 11, 'dirt', 2); } else { disc(P, 182, 66, 40, 9, r, t); disc(P, 60, 108, 52, 11, r, t); } }
+  if (!['title', 'intro'].includes(id)) { const r = { asakusa: 'grass', tokaido: 'grass', kyoto: 'maple', osaka: 'night', hiroshima: 'lawn', ueno: 'lawn', akihabara: 'stone', shibuya: 'asphalt', shinjuku: 'night' }[id] || FONDOS[id]?.floor || 'sand', t = r === 'night' ? 3 : r === 'maple' ? 2 : 2; P.part(); if (r === 'maple') { disc(P, 182, 66, 40, 9, 'dirt', 2); disc(P, 60, 108, 52, 11, 'dirt', 2); } else { disc(P, 182, 66, 40, 9, r, t); disc(P, 60, 108, 52, 11, r, t); } }
   return (bgCache[id] = P.canvas());
 }
 const drawBackdrop = (g, id) => g.drawImage(backdrop(id), 0, 0);

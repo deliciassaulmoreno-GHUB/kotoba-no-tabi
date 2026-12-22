@@ -245,16 +245,6 @@ const MAPS_TOKIO = {
   },
 };
 
-// ---------- ESTACIONES: cada una se abre con el sello de la anterior ----------
-const STATIONS = [
-  { map: 'asakusa', jp: '{浅草|あさくさ}', name: 'Asakusa' },
-  { map: 'ueno', jp: '{上野|うえの}', name: 'Ueno' },
-  { map: 'akihabara', jp: '{秋葉原|あきはばら}', name: 'Akihabara', need: 'stamp_ueno' },
-  { map: 'shibuya', jp: '{渋谷|しぶや}', name: 'Shibuya', need: 'stamp_akihabara' },
-  { map: 'shinjuku', jp: '{新宿|しんじゅく}', name: 'Shinjuku', need: 'stamp_shibuya' },
-];
-const arrival = s => ({ who: 'Megafonía', jp: `{次|つぎ}は ${s.jp}、${s.jp}です。`, es: `Próxima parada: ${s.name}.` });
-
 // ---------- MISIONES ----------
 // giver: quien la encarga. steps: a quién hay que ver (at), qué dice y qué hay que entender.
 // En ask, la primera opción es la correcta; la frase en japonés se enseña sin traducir hasta acertar.

@@ -132,7 +132,7 @@ ruby rt { font-size: 0.45em; color: #b03060; }
 .wmap canvas { width: 420px; height: 280px; border-radius: 8px; }
 .wlab { position: absolute; font-size: 12px; color: #fff; text-shadow: 0 0 3px #123, 0 0 3px #123, 0 1px 2px #123; white-space: nowrap; transform: translate(8px, -8px); }
 .wlab.off { color: #c8d0e0; }
-.wlist { font-size: 15px; line-height: 1.7; }
+.wlist { font-size: 13px; line-height: 1.45; } .tall .wlist { font-size: 15px; line-height: 1.7; }
 .wlist .off { color: #99a; }
 
 .pcard { font-size: 18px; line-height: 1.8; }

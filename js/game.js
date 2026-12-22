@@ -350,7 +350,7 @@ function newSave(name) {
     opts: { romaji: true, furigana: true, voice: false, sound: true }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
 }
 const isEki = id => !!STAMPS.find(s => s.id === id)?.eki;   // sellos de estación: suben la mitad
-const maxHP = () => 6 + S.stamps.reduce((n, id) => n + (isEki(id) ? 1 : 2), 0);
+const maxHP = () => Math.min(20, 6 + S.stamps.reduce((n, id) => n + (isEki(id) ? 1 : 2), 0)); // con tope: la energía no sustituye a saber
 
 function learn(id) {
   if (S.known[id]) return false;
@@ -362,7 +362,9 @@ const MIN = 6e4, DAY = 864e5, GAP = [0, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DA
 const dueList = () => { const now = Date.now(); return knownList(e => (S.known[e.id].due || 0) <= now); };
 function record(e, ok) {
   const k = S.known[e.id] || (S.known[e.id] = { m: 0, ok: 0, ko: 0 });
-  if (ok) { k.ok++; k.m = Math.min(5, k.m + 1); S.stats.ok++; S.xp += 5; if (k.m === 5 && k.ok === 5) toast(`★ ¡Dominada: ${e.title ? jpHTML(e.title) : wordHTML(e)}!`); }
+  const ready = !k.due || Date.now() >= k.due - 6e4;   // repetirla antes de tiempo es práctica: no sube de estrella
+  if (ok && !ready) { k.ok++; S.stats.ok++; S.xp += 1; return; }
+  if (ok) { k.ok++; k.m = Math.min(5, k.m + 1); S.stats.ok++; S.xp += 5; if (k.m === 5 && !k.top && (k.top = 1)) toast(`★ ¡Dominada: ${e.title ? jpHTML(e.title) : wordHTML(e)}!`); }
   else { k.ko++; k.m = Math.max(0, k.m - 1); S.stats.ko++; }
   k.due = ok ? Date.now() + GAP[k.m] : 0;
 }
@@ -387,12 +389,12 @@ function backfill() {
 }
 // ---------- Camino al N1: exámenes de nivel ----------
 const cert = () => S.cert ?? S.level;              // escalones superados (6 = N1 aprobado)
-const PASS = .8, READY = .5;
+const PASS = .8, SECT = .6, READY = .6, STAMPS_FOR = [1, 4, 9, 14, 20, 26]; // sellos para presentarse a cada examen
 function levelPool(L) {
   if (L === 0) return KANA.filter(k => k.script === 'hira');
   return [...VOCAB, ...KANJI, ...GRAMMAR].filter(e => L === 1 ? e.lvl <= 1 : e.lvl === L);
 }
-function readiness(L) { const p = levelPool(L); return p.filter(e => mastery(e.id) >= 2).length / p.length; }
+function readiness(L) { const p = levelPool(L); return p.filter(e => mastery(e.id) >= 3).length / p.length; }
 const RANK_XP = [0, 150, 800, 2500, 6000, 12000];
 const rank = () => Math.max(S.rank || 0, RANK_XP.filter(x => S.xp >= x).length - 1); // un rango ganado no se pierde
 function checkRank() { const r = rank(); if (r > (S.rank || 0)) { S.rank = r; sfx('stamp'); toast(`⭐ ¡Nuevo rango: ${RANKS[r]}!`); } }
@@ -477,7 +479,16 @@ function grammarQ(g) {
   q.explain = `<b>${jpHTML(g.title)}</b>: ${jpHTML(g.explain)}`;
   return finalizeQ(q);
 }
-const makeQuestion = e => e.cat === 'grammar' ? grammarQ(e) : e.cat === 'kana' ? kanaQ(e) : e.cat === 'kanji' ? kanjiQ(e) : wordQ(e);
+// Frase completa: leerla (o solo oírla) y elegir qué significa
+const sentences = VOCAB.concat(GRAMMAR).filter(e => e.ex && e.exEs && !e.lent);
+function sentenceQ(e, listen) {
+  const len = o => Math.abs(o.exEs.length - e.exEs.length), ds = shuffle(sentences.filter(o => o.exEs !== e.exEs && o.ex !== e.ex && Math.abs(o.lvl - e.lvl) <= 1)).sort((a, b) => Math.round(len(a) / 6) - Math.round(len(b) / 6)).slice(0, 9);
+  const q = { prompt: listen ? '🔊 Escucha. ¿Qué ha dicho?' : '¿Qué dice esta frase?', big: listen ? '🎧' : jpHTML(e.ex), sub: !listen && S.opts.romaji ? romaji(e.ex) : '', speak: e.ex, auto: listen, opts: [e, ...shuffle(ds).slice(0, 3)].map(o => esc(o.exEs)), entry: e, speakAfter: listen ? null : e.ex, explain: `${jpHTML(e.ex)} «${esc(e.exEs)}»` };
+  return finalizeQ(q);
+}
+const canHear = () => S.opts.listen !== false && VOICES.size > 0;
+// a partir de ★★★ ya no basta con la palabra suelta: también dentro de una frase, leída u oída
+const makeQuestion = e => mastery(e.id) >= 3 && e.ex && e.exEs && !e.lent && Math.random() < .5 ? sentenceQ(e, canHear() && Math.random() < .5) : e.cat === 'grammar' ? grammarQ(e) : e.cat === 'kana' ? kanaQ(e) : e.cat === 'kanji' ? kanjiQ(e) : wordQ(e);
 
 // Panel de pregunta (4 opciones)
 function askQuestion(q, o = {}) {
@@ -523,20 +534,20 @@ function askQuestion(q, o = {}) {
       const d = e.target.closest('[data-i]');
       if (!answered && d) answer(+d.dataset.i); else if (answered) press('a');
     };
-    render(); el.classList.remove('hidden'); pushModal(m);
+    render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak);
   });
 }
 
 // ============================================================
 //  MAPA
 // ============================================================
-const WALK = '.,=pBfZkclwatbexy';
+const WALK = '.,=pBfZkclwatbexyn';
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
 const free = (id, x, y) => { const m = MAPS[id], r = m && m.tiles[y]; return r && WALK.includes(r[x] || '#') && !m.npcs.some(n => n.x === x && n.y === y); };
 // partidas de antes de rehacer los mapas: se recoloca al jugador en la entrada de su zona
-const ENTRY_AT = { asakusa: [16, 36], tokaido: [57, 11], kyoto: [38, 5], osaka: [6, 1], hiroshima: [40, 3], miyajima: [36, 3], ...Object.fromEntries(STATIONS.slice(1).map(s => [s.map, MAPS[s.map].station])) };
+const ENTRY_AT = { asakusa: [16, 36], tokaido: [57, 11], kyoto: [38, 5], osaka: [6, 1], hiroshima: [40, 3], miyajima: [36, 3], ...Object.fromEntries([...Object.keys(MAPS_TOKIO), ...Object.keys(MAPS_JAPON)].map(id => [id, MAPS[id].arrive])) };
 function migrate() { backfill(); if (S.mapv === MAPV) return; S.mapv = MAPV; [S.x, S.y] = ENTRY_AT[S.map]; S.ryokan = { ...HOME }; }
 function loadMap(id, x, y, dir) {
   MAPS[id].npcs.forEach(homeNPC);
@@ -617,6 +628,7 @@ function updateMap(dt) {
   const [dx, dy] = DIRS[d], nx = S.x + dx, ny = S.y + dy;
   const ex = exitAt(nx, ny);
   if (ex && ex.req && !S.flags[ex.req]) return runScript(() => say(ex.reqMsg));
+  if (ex && ex.to && !isOpen(ex.to)) return runScript(() => say(lockMsg(ex.to)));
   if (tileAt(nx, ny) === 'D' && G.map.doors[nx + ',' + ny]) return runScript(() => openDoor(nx, ny));
   if (blocked(nx, ny)) {                                  // contra un obstáculo anda en el sitio, despacio
     if (!G.bump || G.bump >= BUMP_MS) { G.bump = 1; G.bumpN = (G.bumpN || 0) + 1; sfx('bump'); } else G.bump += dt;
@@ -705,6 +717,7 @@ function drawMap() {
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
   m.npcs.forEach(n => { const k = questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
   for (const key in m.doors) { const d = m.doors[key], k = d.id && questMark(d.id); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
+  if (m.snow) { ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const v = .018 + (i % 5) * .006; ctx.fillRect(cx + Math.floor(((i * 53 + Math.sin(t / 900 + i) * 8 - cx) % W + W) % W), cy + Math.floor(((i * 37 + t * v - cy) % H + H) % H), i % 4 ? 1 : 2, i % 4 ? 1 : 2); } }
   if (m.lights) { // noche de neones
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#8c84d0'; ctx.fillRect(cx, cy, W, H); ctx.globalCompositeOperation = 'lighter';
     art.lights.forEach(([x, y, r, c], i) => { const l = ctx.createRadialGradient(x, y, 1, x, y, r), k = Math.sin(G.t / 700 + i) > -.2 ? '55' : '44'; l.addColorStop(0, c + k); l.addColorStop(1, c + '00'); ctx.fillStyle = l; ctx.fillRect(x - r, y - r, r * 2, r * 2); });
@@ -818,18 +831,7 @@ async function showQuests() {
   const rows = QUESTS.map(q => { const s = questState(q.id), pl = REGIONS[q.map].name.replace('Tokio · ', '');
     if (s === undefined) return S.flags['visit_' + q.map] ? `<div class="pcard">❔ <b>Alguien necesita ayuda</b> · ${pl}<div class="small">Busca a quien tenga un ! encima.</div></div>` : '';
     return s === 'fin' ? `<div class="pcard">✅ <b>${esc(q.title)}</b> · ${pl}<div class="small">Recuerdo: ${esc(q.reward)}</div></div>` : `<div class="pcard">📜 <b>${esc(q.title)}</b> · ${pl}<div class="small">${jpHTML(q.steps[s].hint)}</div></div>`; }).join('');
-  await showOverlay('panel', `<h2>📜 Misiones</h2><div class="small">${QUESTS.filter(q => questDone(q.id)).length} de ${QUESTS.length} cumplidas</div>${rows || '<div class="pcard">Todavía no conoces a nadie que necesite ayuda. Toma el metro en la estación de Asakusa y visita Ueno.</div>'}<button class="close">✖</button>`);
-}
-
-// ---------- METRO ----------
-async function trainEvent() {
-  const list = STATIONS.filter(s => s.map !== G.mapId), open = s => !s.need || S.flags[s.need];
-  const c = await choose([...list.map(s => `${open(s) ? '🚃' : '🔒'} ${jpHTML(s.jp)} ${s.name}`), 'Salir'], { prompt: { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Adónde quieres ir?' } });
-  const s = list[c]; if (!s) return;
-  if (!open(s)) { const p = STATIONS[STATIONS.indexOf(s) - 1]; return say(`Para viajar a ${s.name} necesitas el sello de la estación de ${p.name}.`); }
-  await fadeTo(1); sfx('sel'); const [x, y] = MAPS[s.map].station;
-  loadMap(s.map, x, y, 'down'); await fadeTo(0);
-  await say(arrival(s));
+  await showOverlay('panel', `<h2>📜 Misiones</h2><div class="small">${QUESTS.filter(q => questDone(q.id)).length} de ${QUESTS.length} cumplidas</div>${S.ekiben ? `<div class="small">🍱 Ekiben probados: ${Object.keys(S.ekiben).length} de ${Object.keys(EKIBEN).length}</div>` : ''}${rows || '<div class="pcard">Todavía no conoces a nadie que necesite ayuda. Toma el metro en la estación de Asakusa y visita Ueno.</div>'}<button class="close">✖</button>`);
 }
 
 async function doorEvent(d) {
@@ -854,11 +856,18 @@ async function trainerEvent(n) {
   await say(asLines(n.lines, n.name));
   const todo = (n.needs || []).filter(id => !questDone(id)).map(questOf);
   if (todo.length) return say({ who: n.name, es: `Pero antes, ayuda a la gente del barrio. ${todo.length > 1 ? 'Quedan estas misiones' : 'Queda esta misión'}: ${todo.map(q => `<b>${q.title}</b>`).join(' y ')}. Busca a quien tenga un <b>!</b> encima.` });
+  const st = zoneStudy(b.region);
+  if (st.have < st.need) return say([{ who: n.name, es: `Todavía no estás a punto. Quiero que lleves a ★★ al menos <b>${st.need}</b> entradas de esta zona; tienes <b>${st.have}</b>.` }, { who: n.name, es: 'Habla con la gente de aquí, usa Menú → Repasar y vuelve dentro de un rato: lo que se recuerda pasado un tiempo es lo que de verdad se sabe.' }]);
   const c = await choose(['¡Acepto!', 'Todavía no'], { prompt: { who: n.name, es: '¿Aceptas el desafío?' } });
   if (c !== 0) return say({ who: n.name, es: 'Vuelve cuando estés listo/a. ¡Repasa tu diccionario en el menú!' });
   await trainerBattle(n, false);
 }
 
+// lo aprendido de una zona, contando solo lo cercano al nivel de quien juega
+function zoneStudy(region) {
+  const L = lvl(), pool = [...VOCAB, ...KANA, ...KANJI, ...GRAMMAR].filter(e => e.region === region && e.lvl <= L + 1 && e.lvl >= Math.min(1, L) && e.lvl >= L - 1 && (L === 0 || e.cat !== 'kana') && !(L === 0 && e.cat === 'kanji'));
+  return { have: pool.filter(e => mastery(e.id) >= 2).length, need: Math.min(10, Math.ceil(pool.length * .5)) };
+}
 async function trainerBattle(n, practice) {
   const b = n.battle, L = lvl();
   const usable = b.grammar.filter(id => ENTRY[id].lvl <= L + 1);
@@ -881,7 +890,7 @@ async function stampCeremony(id) {
   const s = STAMPS.find(x => x.id === id);
   sfx('stamp');
   await showOverlay('card', `<div class="ctitle">¡Has conseguido un 御朱印 (goshuin)!</div><div class="stamp big">${s.kanji}</div>
-    <div class="mean">${s.name} · ${s.place}</div><div class="small">Tu energía máxima (気) sube a ${maxHP()}. Míralo en Menú → Sellos.</div><div class="hint">Z para continuar</div>`, ['a']);
+    <div class="mean">${s.name} · ${s.place}</div><div class="small">${S.stamps.length} de ${STAMPS.length} sellos · energía máxima (気): ${maxHP()}. Míralo en Menú → Sellos.</div><div class="hint">Z para continuar</div>`, ['a']);
 }
 
 // ============================================================
@@ -1102,7 +1111,7 @@ async function showStamps() {
     const got = S.stamps.includes(s.id);
     return `<div><div class="stamp ${got ? '' : 'empty'}">${got ? s.kanji : '？'}</div>${got ? s.name : (s.future ? s.place : '— ' + s.place)}</div>`;
   }).join('');
-  await showOverlay('panel', `<h2>御朱印帳 · Libro de sellos</h2><div class="small">Consigue sellos venciendo a los maestros de cada lugar. Cada sello aumenta tu energía máxima; los de las estaciones de Tokio, la mitad.</div><div class="stamps">${cells}</div><button class="close">✖</button>`);
+  await showOverlay('panel', `<h2>御朱印帳 · Libro de sellos</h2><div class="small">Consigue sellos venciendo a los maestros de cada lugar. Cada sello aumenta tu energía máxima; los de las estaciones de Tokio, la mitad (hasta un máximo de 20).</div><div class="stamps">${cells}</div><button class="close">✖</button>`);
 }
 
 const JAPAN = [
@@ -1118,17 +1127,16 @@ async function showWorld() {
   JAPAN.forEach(p => { [[-1, 0], [1, 0], [0, -1], [0, 2]].forEach(([a, b], i) => P.poly(p.map(([x, y]) => [x + a, y + b]), 'sand', { l: T5(i === 3 ? 1 : 4) })); P.poly(p, 'grass', { l: (x, y, u) => T5(h01(x >> 2, y >> 2, 4) > .72 ? 2 : u < -.6 ? 4 : 3) }); });
   P.poly([[149, 101], [155, 93], [157, 93], [163, 101]], 'fuji', { l: (x, y) => T5(y < 96 ? 4 : 2) });
   g.drawImage(P.canvas(), 0, 0);
-  const here = REGIONS[G.map.region].city || G.map.region;
+  const here = REGIONS[G.map.region].city || G.map.region, seen = w => S.flags['visit_' + w.id], open = w => MAPS[w.id] && isOpen(w.id);
   let labels = '';
   WORLD.forEach(w => {
     const cur = here === w.id;
-    g.fillStyle = !w.open ? '#9aa4b8' : S.flags['visit_' + w.id] ? '#d8322c' : '#f2c12e';
-    { const f = g.fillStyle; g.fillStyle = '#fff'; g.fillRect(w.x - 3, w.y - 3, 6, 6); g.fillStyle = f; g.fillRect(w.x - 2, w.y - 2, 4, 4); }
+    g.fillStyle = '#fff'; g.fillRect(w.x - 3, w.y - 3, 6, 6); g.fillStyle = seen(w) ? '#d8322c' : open(w) ? '#f2c12e' : '#9aa4b8'; g.fillRect(w.x - 2, w.y - 2, 4, 4);
     if (cur) { g.strokeStyle = '#d8413c'; g.lineWidth = 1; g.strokeRect(w.x - 4.5, w.y - 4.5, 9, 9); }
-    labels += `<div class="wlab ${w.open ? '' : 'off'}" style="left:${w.x * 1.75}px;top:${w.y * 1.75}px">${w.jp}${cur ? ' ◀' : ''}</div>`;
+    if (!w.small || cur) labels += `<div class="wlab ${open(w) ? '' : 'off'}" style="left:${w.x * 1.75}px;top:${(w.y + w.dy) * 1.75}px">${w.jp}${cur ? ' ◀' : ''}</div>`;
   });
-  const list = WORLD.map(w => `<div class="${w.open ? '' : 'off'}">${w.open ? (S.flags['visit_' + w.id] ? '🔴' : '🟡') : '🔒'} ${w.jp} ${w.name}</div>`).join('');
-  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 próximamente</div></div></div><button class="close">✖</button>`);
+  const list = WORLD.map(w => `<div class="${open(w) ? '' : 'off'}">${seen(w) ? '🔴' : open(w) ? '🟡' : '🔒'} ${w.jp} ${w.name}</div>`).join('');
+  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 necesitas otro sello</div></div></div><button class="close">✖</button>`);
   el.querySelector('.wmap').prepend(c);
   el.addEventListener('click', () => press('a'));
   await waitKey(); el.remove();
@@ -1158,16 +1166,17 @@ async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
-    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Sonido: ${yn(o.sound)}`,
+    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Sonido: ${yn(o.sound)}`, `Preguntas de escucha: ${yn(o.listen !== false)}`,
       `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
     else if (c === 1) o.furigana = !o.furigana;
     else if (c === 2) { o.voice = !o.voice; if (o.voice) speak('こんにちは'); }
     else if (c === 3) o.sound = !o.sound;
-    else if (c === 4) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 5) { const L = await placementTest(true); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
-    else if (c === 6) await credits();
+    else if (c === 4) o.listen = o.listen === false;
+    else if (c === 5) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
+    else if (c === 6) { const L = await placementTest(true); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 7) await credits();
     else { save(); return; }
   }
 }
@@ -1183,37 +1192,46 @@ async function showLetter() {
 }
 async function roadToN1() {
   for (;;) {
-    const L = S.level, n = cert(), r = readiness(L), done = n > L, can = done || r >= READY;
+    const L = S.level, n = cert(), r = readiness(L), done = n > L, seals = S.stamps.length, wantS = STAMPS_FOR[L], can = done || (r >= READY && seals >= wantS);
     const steps = LEVELS.map((l, i) => `<div class="step ${i < n ? 'ok' : i === L ? 'now' : ''}"><b>${i < n ? '✓' : i === 5 ? '🏆' : ''} ${l.tag}</b><small>${l.name}</small></div>`).join('');
     const need = Math.ceil(levelPool(L).length * READY), have = Math.round(r * levelPool(L).length);
     const el = overlay('panel', `<h2>🎓 Camino al N1 · 日本語能力試験</h2><div class="road">${steps}</div>
-      <div class="pcard">${n >= 6 ? '🏆 ¡Has aprobado el N1! La carta de tu abuela ya no guarda secretos.' : `Preparación para el examen de <b>${LEVELS[L].tag}</b>: tienes ${have} entradas y necesitas ${need}`}</div>
+      <div class="pcard">${n >= 6 ? '🏆 ¡Has aprobado el N1! La carta de tu abuela ya no guarda secretos.' : `Preparación para el examen de <b>${LEVELS[L].tag}</b>: tienes ${have} entradas y necesitas ${need} · Sellos: ${seals} de ${wantS}`}</div>
       <div class="pbar big"><i style="width:${Math.min(100, r / READY * 100)}%"></i></div>
-      <div class="small">Cuentan las entradas de tu nivel con al menos ★★ en el diccionario. Para aprobar necesitas un ${PASS * 100}% de aciertos, sin romaji. Cada aprobado te sube de nivel y desvela un fragmento de la carta.</div>`);
+      <div class="small">Cuentan las entradas de tu nivel con al menos ★★★: las que recuerdas pasados unos días. Repetirlas el mismo día es buena práctica, pero no da más estrellas. El examen tiene tres partes (vocabulario y kanji, gramática y lectura, y escucha): necesitas un ${PASS * 100}% en total y al menos un ${SECT * 100}% en cada una. Cada aprobado te sube de nivel y desvela un fragmento de la carta.</div>`);
     const c = await choose([can ? `📝 Examen de ${LEVELS[L].tag}${done ? ' (repetir)' : ''}` : `🔒 Examen de ${LEVELS[L].tag}`, '✉️ Leer la carta', 'Volver'], { cls: 'over' });
     el.remove();
     if (c === 1) await showLetter();
-    else if (c === 0) { if (can) await levelExam(L); else await say({ who: 'Sakura', es: `Aún te falta un poco: sube ${need - have} entradas más de nivel ${LEVELS[L].tag} a ★★ hablando con la gente y calmando yōkai.` }); }
+    else if (c === 0) { if (can) await levelExam(L); else await say({ who: 'Sakura', es: 'Aún te falta un poco: ' + [need > have ? `subir a ★★★ ${need - have} entradas más de nivel ${LEVELS[L].tag}, con el repaso diario` : '', seals < wantS ? `conseguir ${wantS - seals} ${wantS - seals === 1 ? 'sello' : 'sellos'} más por Japón` : ''].filter(Boolean).join(' y ') + '.' }); }
     else return;
   }
 }
+// Tres partes, como el examen oficial: 文字・語彙 (vocabulario y kanji), 文法・読解 (gramática y lectura) y 聴解 (escucha)
 async function levelExam(L) {
-  const pool = levelPool(L), n = Math.min(pool.length, L === 5 || pool.length > 100 ? 15 : 10), gram = shuffle(pool.filter(e => e.cat === 'grammar')).slice(0, Math.ceil(n * .3));
-  const qs = shuffle([...gram, ...shuffle(pool.filter(e => e.cat !== 'grammar')).slice(0, n - gram.length)]), keep = { ...S.opts }, bad = [];
-  await say([{ who: 'Sakura', es: `Examen de <b>${LEVELS[L].tag}</b>: ${qs.length} preguntas, sin romaji${L >= 2 ? ' ni furigana' : ''}. Necesitas ${Math.ceil(qs.length * PASS)} aciertos.` }, { who: 'Sakura', jp: 'がんばって！', es: '¡Ánimo!' }]);
+  const pool = levelPool(L), some = (l, n) => shuffle(l).slice(0, n), sent = sentences.filter(e => L <= 1 ? e.lvl === 1 : e.lvl === L), hear = canHear();
+  const parts = L === 0 ? [['Hiragana', some(pool, 20).map(e => ({ e, q: () => makeQuestion(e) }))]] : [
+    ['文字・語彙 Vocabulario y kanji', some(pool.filter(e => e.cat !== 'grammar'), 14).map(e => ({ e, q: () => e.cat === 'kanji' ? kanjiQ(e) : wordQ(e) }))],
+    ['文法・読解 Gramática y lectura', [...some(pool.filter(e => e.cat === 'grammar'), 6).map(e => ({ e, q: () => grammarQ(e) })), ...some(sent, 4).map(e => ({ e, q: () => sentenceQ(e, false) }))]],
+    ...(hear ? [['聴解 Escucha', some(sent, 6).map(e => ({ e, q: () => sentenceQ(e, true) }))]] : [])];
+  const total = parts.reduce((n, p) => n + p[1].length, 0), keep = { ...S.opts }, bad = [], score = []; let i = 0;
+  await say([{ who: 'Sakura', es: `Examen de <b>${LEVELS[L].tag}</b>: ${total} preguntas${parts.length > 1 ? ` en ${parts.length} partes` : ''}, sin romaji${L >= 2 ? ' ni furigana' : ''}. Necesitas ${Math.ceil(total * PASS)} aciertos${parts.length > 1 ? ` y al menos un ${SECT * 100}% en cada parte` : ''}.${hear && L ? ' La última es de escucha: sube el volumen.' : ''}` }, { who: 'Sakura', jp: 'がんばって！', es: '¡Ánimo!' }]);
   try {
     S.opts.romaji = false; if (L >= 2) S.opts.furigana = false;
-    for (let i = 0; i < qs.length; i++) {
-      const q = makeQuestion(qs[i]); q.speak = null; if (qs[i].cat === 'grammar') q.prompt = 'Completa la frase';
-      const header = `<div class="prog">Examen de ${LEVELS[L].tag} · pregunta ${i + 1} de ${qs.length}<div class="pbar"><i style="width:${i / qs.length * 100}%"></i></div></div>`;
-      const { ok } = await askQuestion(q, { dontKnow: true, feedback: false, header, full: true });
-      sfx('sel'); record(qs[i], ok); if (!ok) bad.push(qs[i]);
+    for (const [name, qs] of parts) {
+      let hits = 0;
+      for (const { e, q: mk } of qs) {
+        const q = mk(); if (!q.auto) q.speak = null; if (e.cat === 'grammar' && q.big.includes('gap')) q.prompt = 'Completa la frase';
+        const header = `<div class="prog">${name} · pregunta ${i + 1} de ${total}<div class="pbar"><i style="width:${i / total * 100}%"></i></div></div>`;
+        const { ok } = await askQuestion(q, { dontKnow: true, feedback: false, header, full: true });
+        sfx('sel'); record(e, ok); i++; if (ok) hits++; else bad.push(e);
+      }
+      score.push([name, hits, qs.length]);
     }
   } finally { S.opts = keep; }
-  const hit = qs.length - bad.length, pass = hit >= Math.ceil(qs.length * PASS), first = pass && cert() <= L;
-  const review = bad.length ? `<div class="small">Para repasar:</div><div class="miss">${bad.map(e => `<div>${e.cat === 'grammar' ? jpHTML(e.title) : wordHTML(e)}<small>${e.cat === 'grammar' ? '' : esc(e.es)}</small></div>`).join('')}</div>` : '<div class="small">¡Ni un solo fallo!</div>';
+  const hit = total - bad.length, pass = hit >= Math.ceil(total * PASS) && score.every(([, a, b]) => a >= b * SECT), first = pass && cert() <= L;
+  const review = bad.length ? `<div class="small">Para repasar:</div><div class="miss">${[...new Set(bad)].map(e => `<div>${e.cat === 'grammar' ? jpHTML(e.title) : wordHTML(e)}<small>${e.cat === 'grammar' ? '' : esc(e.es)}</small></div>`).join('')}</div>` : '<div class="small">¡Ni un solo fallo!</div>';
   sfx(pass ? 'stamp' : 'ko');
-  await showOverlay('card', `<div class="ctitle">Examen de ${LEVELS[L].tag}</div><br><div class="goukaku ${pass ? '' : 'no'}">${pass ? '合格' : '不合格'}</div><div class="mean">${hit} de ${qs.length} · ${pass ? '¡Aprobado!' : 'Todavía no'}</div>${review}<div class="hint">Z para continuar</div>`, ['a']);
+  await showOverlay('card', `<div class="ctitle">Examen de ${LEVELS[L].tag}</div><br><div class="goukaku ${pass ? '' : 'no'}">${pass ? '合格' : '不合格'}</div><div class="mean">${hit} de ${total} · ${pass ? '¡Aprobado!' : 'Todavía no'}</div><div class="small">${score.map(([n, a, b]) => `${n}: <b>${a}/${b}</b>${a >= b * SECT ? '' : ' ✗'}`).join('<br>')}</div>${review}<div class="hint">Z para continuar</div>`, ['a']);
   if (first) {
     S.cert = S.exam = L + 1; S.xp += 50;
     if (L < 5) {
@@ -1313,7 +1331,7 @@ async function newGame() {
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1340,7 +1358,8 @@ async function titleScreen() {
     migrate(); await fadeTo(1); loadMap(S.map, S.x, S.y, S.dir); await fadeTo(0);
     toast(`おかえり、${esc(S.name)}！ (¡Bienvenido/a de nuevo!)`);
     if (!S.flags.story) { S.flags.story = true; await say([...STORY, { who: 'Sakura', es: 'Lo tienes todo en Menú → Camino al N1.' }]); save(); }
-    if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
+    if (!S.flags.news_japon) { S.flags.news_japon = S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Muchas novedades! Ahora puedes ir <b>andando</b> de un barrio de Tokio a otro, viajar en <b>Shinkansen</b> desde las grandes estaciones y visitar ciudades y pueblos de todo Japón.' }, { who: 'Sakura', es: 'Y una cosa importante: para subir de estrella una palabra tendrás que recordarla <b>otro día</b>. Los exámenes tienen ahora parte de lectura y de escucha, como el JLPT de verdad. ¡Repasa un poquito cada día!' }]); }
+    else if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
     return;
   }
   if (saved) {
@@ -1376,6 +1395,7 @@ function frame(now) {
   const dt = Math.min(50, now - lastT); lastT = now; G.t += dt;
   if (G.scene === 'map' && G.map) { updateMap(dt); drawMap(); }
   else if (G.scene === 'battle' && G.battle) drawBattle();
+  else if (G.scene === 'trip' && G.trip) drawTrip();
   else if (G.scene === 'title') drawTitle();
   else if (G.scene === 'intro') drawIntro();
   if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }

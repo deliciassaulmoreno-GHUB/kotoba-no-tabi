@@ -6,7 +6,7 @@
 // ============================================================
 
 // ---------- suelo ----------
-const GRASSY = '.,fol', isLand = c => c !== '~';
+const GRASSY = '.,foln', isLand = c => c !== '~';
 const TUFT = ['2.2.2', '.222.', '..1..'], DAISY = ['.4.', '434', '.4.'];
 const stampAt = (pat, x, y, px, py) => { const r = pat[y - py]; const c = r && r[x - px]; return c && c !== '.' ? +c : -1; };
 // devuelve [rampa, tono] del píxel (px,py) de una casilla
@@ -20,6 +20,7 @@ function groundPx(ch, x, y, tx, ty, sea) {
       t = stampAt(TUFT, x, y, 2 + (h & 1), 3); if (t < 0) t = stampAt(TUFT, x, y, 9 + (h >> 2 & 1), 11); if (t < 0 && h % 5 === 0) t = stampAt(DAISY, x, y, 11 + SWAY, 3) >= 0 ? 4 : -1;
       return ['grass', t < 0 ? 3 : t];
     case ',': { const a = X % 8, b = Y % 8, k = Math.abs(a - 3.5) | 0; return ['leaf', b < 2 ? (k === 0 ? 4 : k === 3 ? 1 : 2) : b < 5 ? (k < 2 ? 3 : k === 2 ? 4 : 1) : b < 7 ? (k === 3 ? 3 : k === 0 ? 1 : 2) : 1]; }
+    case 'n': t = h01(X, Y, 6); return ['snow', t > .985 ? 2 : (Y + (Math.sin(X / 7) * 2 | 0)) % 16 === 0 && h01(X >> 2, Y, 4) > .5 ? 2 : 3];
     case 'l': return ['lawn', ((tx + ty) & 1) ? 3 : (X + Y) % 7 === 0 && Y % 3 === 0 ? 2 : 3];
     case '=': t = h01(X, Y, 3); return ['dirt', t > .985 ? 1 : t > .96 ? 4 : t < .03 ? 2 : 3];
     case 'Z': return ['sand', (Y + (Math.sin(X / 5) * 1.6 | 0)) % 8 === 0 && h01(X >> 2, Y, 4) > .45 ? 2 : h01(X, Y, 9) > .985 ? 4 : 3];
@@ -294,7 +295,7 @@ const ridge = (P, base, h, ramp, seed, t = 3) => P.scan(0, base - h * 1.5, P.w, 
 
 // ---------- composición del mapa ----------
 let mapArt = {};
-function getMapArt(id) { if (!mapArt[id]) mapArt = { [id]: paintMap(MAPS[id]) }; return mapArt[id]; }
+function getMapArt(id) { if (!mapArt[id]) { const k = Object.keys(mapArt); if (k.length > 3) delete mapArt[k[0]]; mapArt[id] = paintMap(MAPS[id]); } return mapArt[id]; } // guarda los últimos para ir y volver sin esperas
 function clearArt() { mapArt = {}; for (const k in flowerCache) delete flowerCache[k]; for (const k in spriteCache) delete spriteCache[k]; }
 function paintMap(m) {
   const w = m.gnd[0].length, h = m.gnd.length, P = new Px(w * 16, h * 16), objs = [], lights = m.lights || []; paintGround(P, m);

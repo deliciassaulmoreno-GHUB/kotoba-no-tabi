@@ -2,7 +2,7 @@
 // Modo sin conexión: guarda el juego entero la primera vez y lo sirve desde el dispositivo.
 // La versión llega en la dirección (sw.js?v=N); al subirla se descarga todo de nuevo.
 const V = new URL(self.location).searchParams.get('v') || '0', CACHE = 'kotoba-' + V, FONTS = 'kotoba-fuentes', VOICES = 'kotoba-voces';
-const JS = ['pixel', 'vocab', 'vocab3', 'vocab2', 'vocab1', 'kanji', 'grammar', 'tokio', 'data', 'maps', 'voces', 'layouts', 'scenery', 'sprites', 'game'];
+const JS = ['pixel', 'vocab', 'vocab3', 'vocab2', 'vocab1', 'kanji', 'grammar', 'tokio', 'japon', 'data', 'maps', 'voces', 'planos', 'layouts', 'scenery', 'monumentos', 'sprites', 'viajes', 'game'];
 const FILES = ['./', 'css/style.css?v=' + V, ...JS.map(f => `js/${f}.js?v=${V}`), 'manifest.webmanifest', 'img/icono-180.png', 'img/icono-540.png'];
 
 self.addEventListener('install', e => e.waitUntil(

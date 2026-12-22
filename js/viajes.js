@@ -1,0 +1,122 @@
+'use strict';
+// ============================================================
+//  VIAJES: qué lugares están abiertos, trenes, autobuses y aviones,
+//  la experiencia de la estación y el viaje visto desde la ventana
+// ============================================================
+
+// Sello (o visita) que abre cada lugar. Con varios, basta uno. Lo ya visitado queda siempre abierto.
+const NEED = {
+  akihabara: ['ueno'], shibuya: ['akihabara'], shinjuku: ['shibuya'], tokio: ['akihabara'], harajuku: ['shibuya'], shiba: ['tokio'], odaiba: ['shiba'],
+  gotokuji: ['shibuya'], todoroki: ['gotokuji'], kichijoji: ['shinjuku'], nikko: ['ueno'], kamakura: ['tokio'], nagoya: ['tokio'], sendai: ['tokio'], kanazawa: ['tokio'],
+  tokaido: ['asakusa'], kyoto: ['asakusa', 'nagoya'], arashiyama: ['kyoto'], kinkaku: ['kyoto'], nara: ['kyoto'], osaka: ['kyoto'], osakajo: ['osaka'], hiroshima: ['osaka'], miyajima: ['osaka'], fukuoka: ['hiroshima'],
+  takayama: ['nagoya'], shirakawa: ['takayama', 'kanazawa'], sapporo: ['sendai'], naha: ['fukuoka'],
+};
+const CITY = { kyoto: 'Kioto', osaka: 'Osaka', hiroshima: 'Hiroshima' };
+const placeName = id => CITY[id] || REGIONS[MAPS[id].region].name;
+const isOpen = id => !NEED[id] || S.flags['visit_' + id] || (id === 'tokio' && S.flags.visit_kyoto) || NEED[id].some(s => S.stamps.includes(s));
+const lockMsg = id => `Para ir a <b>${placeName(id)}</b> necesitas el sello de ${NEED[id].map(s => `<b>${STAMPS.find(x => x.id === s).name}</b>`).join(' o de ')}.`;
+
+const METRO = ['asakusa', 'ueno', 'akihabara', 'tokio', 'shiba', 'odaiba', 'shibuya', 'harajuku', 'shinjuku', 'gotokuji', 'todoroki', 'kichijoji'];
+const SHINKANSEN = ['tokio', 'nagoya', 'kyoto', 'osaka', 'hiroshima', 'fukuoka'];
+const LINKS = [['asakusa', 'nikko', 'tren'], ['tokio', 'kamakura', 'tren'], ['kyoto', 'nara', 'tren'], ['osaka', 'nara', 'tren'], ['kyoto', 'arashiyama', 'tren'], ['kyoto', 'kinkaku', 'bus'], ['osaka', 'osakajo', 'metro'], ['nagoya', 'takayama', 'tren'],
+  ['takayama', 'shirakawa', 'bus'], ['kanazawa', 'shirakawa', 'bus'], ['tokio', 'sendai', 'shin'], ['tokio', 'kanazawa', 'shin'], ['sendai', 'sapporo', 'shin'], ['tokio', 'sapporo', 'avion'], ['tokio', 'naha', 'avion'], ['fukuoka', 'naha', 'avion']];
+const RIDE = { metro: { ico: '🚇', name: 'Metro' }, tren: { ico: '🚃', name: 'Tren' }, bus: { ico: '🚌', name: 'Autobús' }, shin: { ico: '🚄', name: 'Shinkansen' }, avion: { ico: '✈️', name: 'Avión' } };
+function linksFrom(id) {
+  const out = [], add = (to, kind) => { if (to !== id && MAPS[to] && !out.some(o => o.to === to && o.kind === kind)) out.push({ to, kind }); };
+  if (METRO.includes(id)) METRO.forEach(t => add(t, 'metro'));
+  if (SHINKANSEN.includes(id)) SHINKANSEN.forEach(t => add(t, 'shin'));
+  LINKS.forEach(([a, b, k]) => { if (a === id) add(b, k); if (b === id) add(a, k); });
+  return out;
+}
+
+// Bentos de estación (駅弁): uno por ciudad, para coleccionar
+const EKIBEN = {
+  tokio: ['{深川|ふかがわ}めし', 'arroz con almejas de Fukagawa'], nagoya: ['{味噌|みそ}カツ{弁当|べんとう}', 'cerdo empanado con salsa de miso'], kyoto: ['{湯葉|ゆば}{弁当|べんとう}', 'piel de tofu al estilo de Kioto'],
+  osaka: ['たこ{飯|めし}{弁当|べんとう}', 'arroz con pulpo'], hiroshima: ['あなごめし', 'arroz con anguila de mar'], fukuoka: ['かしわめし', 'arroz con pollo'], sendai: ['{牛|ぎゅう}たん{弁当|べんとう}', 'lengua de ternera a la brasa'],
+  kanazawa: ['ますの{寿司|すし}', 'sushi prensado de trucha'], sapporo: ['いくら{弁当|べんとう}', 'huevas de salmón'],
+};
+const cityOf = id => MAPS[id].station;
+const PLATFORMS = [['{十四番線|じゅうよんばんせん}', 14], ['{十六番線|じゅうろくばんせん}', 16], ['{二十番線|にじゅうばんせん}', 20], ['{二十三番線|にじゅうさんばんせん}', 23]];
+const L_CLERK = { who: 'Taquillero', jp: 'いらっしゃいませ。どちらまでですか？', es: 'Bienvenido/a. ¿Hasta dónde va?' };
+const L_SEAT = { who: 'Taquillero', jp: '{窓側|まどがわ}と {通路側|つうろがわ}、どちらが よろしいですか？', es: '¿Prefiere ventana o pasillo?' };
+const L_BENTO = { who: 'Vendedora de bentos', jp: '{駅弁|えきべん}は いかがですか？ この {町|まち}の {名物|めいぶつ}ですよ。', es: '¿Quiere un bento de estación? Es la especialidad de la ciudad.' };
+const L_MANNER = { who: 'Megafonía', jp: '{車内|しゃない}での {通話|つうわ}は ご{遠慮|えんりょ} ください。', es: 'Por favor, absténganse de hablar por teléfono en el vagón.' };
+const L_PLANE = { who: 'Auxiliar de vuelo', jp: 'シートベルトを お{締|し}め ください。', es: 'Abróchense el cinturón, por favor.' };
+const L_BUS = { who: 'Conductor', jp: 'お{降|お}りの {方|かた}は、ボタンを {押|お}して ください。', es: 'Quien vaya a bajar, pulse el botón.' };
+const platformLine = p => ({ who: 'Megafonía', jp: `まもなく、${p[0]}に {電車|でんしゃ}が まいります。{黄色|きいろ}い {線|せん}の {内側|うちがわ}まで お{下|さ}がり ください。`, es: `En breve llegará un tren a la vía ${p[1]}. Manténganse detrás de la línea amarilla.` });
+const arriveLine = id => ({ who: 'Megafonía', jp: `まもなく、${PLACE_JP[id]}です。お{忘|わす}れ{物|もの}の ないように ご{注意|ちゅうい} ください。`, es: `En breve llegaremos a ${placeName(id)}. No olviden sus pertenencias.` });
+const PLACE_JP = { tokio: '{東京|とうきょう}', nagoya: '{名古屋|なごや}', kyoto: '{京都|きょうと}', osaka: '{新大阪|しんおおさか}', hiroshima: '{広島|ひろしま}', fukuoka: '{博多|はかた}', sendai: '{仙台|せんだい}', kanazawa: '{金沢|かなざわ}', sapporo: '{札幌|さっぽろ}', naha: '{那覇|なは}',
+  nikko: '{日光|にっこう}', kamakura: '{鎌倉|かまくら}', nara: '{奈良|なら}', arashiyama: '{嵐山|あらしやま}', kinkaku: '{金閣寺|きんかくじ}', osakajo: '{大阪城|おおさかじょう}', takayama: '{高山|たかやま}', shirakawa: '{白川郷|しらかわごう}', asakusa: '{浅草|あさくさ}', ueno: '{上野|うえの}', akihabara: '{秋葉原|あきはばら}',
+  shibuya: '{渋谷|しぶや}', shinjuku: '{新宿|しんじゅく}', harajuku: '{原宿|はらじゅく}', shiba: '{芝公園|しばこうえん}', odaiba: 'お{台場|だいば}', gotokuji: '{豪徳寺|ごうとくじ}', todoroki: '{等々力|とどろき}', kichijoji: '{吉祥寺|きちじょうじ}' };
+// todas las frases fijas, para grabar sus voces
+const travelLines = () => [L_CLERK, L_SEAT, L_BENTO, L_MANNER, L_PLANE, L_BUS, ...PLATFORMS.map(platformLine), ...Object.keys(PLACE_JP).filter(id => MAPS[id]).map(arriveLine)];
+
+async function trainEvent() {
+  const all = linksFrom(G.mapId), kinds = Object.keys(RIDE).filter(k => all.some(l => l.kind === k));
+  let kind = kinds[0];
+  if (kinds.length > 1) { const c = await choose([...kinds.map(k => `${RIDE[k].ico} ${RIDE[k].name}`), 'Salir'], { prompt: { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Cómo quieres viajar?' } }); kind = kinds[c]; if (!kind) return; }
+  const list = all.filter(l => l.kind === kind), pr = kind === 'metro' ? { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Adónde quieres ir?' } : L_CLERK;
+  const c = await choose([...list.map(l => `${isOpen(l.to) ? RIDE[kind].ico : '🔒'} ${jpHTML(PLACE_JP[l.to])} ${placeName(l.to).replace('Tokio · ', '')}`), 'Salir'], { prompt: pr, cls: 'wide' });
+  const l = list[c]; if (!l) return;
+  if (!isOpen(l.to)) return say(lockMsg(l.to));
+  const go = async () => { const [x, y] = cityOf(l.to); loadMap(l.to, x, y, 'down'); };
+  if (kind === 'metro') { await fadeTo(1); sfx('sel'); await go(); await fadeTo(0); return say(arriveLine(l.to)); }
+  if (S.flags['ride_' + kind]) {
+    const q = await choose([`${RIDE[kind].ico} Con calma`, '⏩ Viaje rápido', 'Cancelar'], { prompt: { es: `¿Cómo quieres viajar a ${placeName(l.to)}?` } });
+    if (q === 1) { await fadeTo(1); await go(); await fadeTo(0); return say(arriveLine(l.to)); }
+    if (q !== 0) return;
+  }
+  await ride(kind, l.to, go);
+}
+async function ride(kind, to, go) {
+  const from = G.mapId; let seat = 0;
+  if (kind === 'shin' || kind === 'avion') {
+    await say(L_SEAT);
+    seat = await choose([`${jpHTML('{窓側|まどがわ}')} (ventana)`, `${jpHTML('{通路側|つうろがわ}')} (pasillo)`], { prompt: L_SEAT, cancel: false });
+  }
+  if (kind !== 'bus' && EKIBEN[from]) {
+    const [jp, es] = EKIBEN[from], c = await choose(['{一|ひと}つ ください。', 'いいえ、けっこうです。'].map(jpHTML), { prompt: L_BENTO });
+    if (c === 0) {
+      const first = !(S.ekiben = S.ekiben || {})[from]; S.ekiben[from] = 1; S.hp = maxHP(); sfx('heal');
+      await showOverlay('card', `<div class="ctitle">${first ? '¡Nuevo ekiben para tu colección!' : 'Ekiben 駅弁'}</div><div class="big" style="font-size:24px">🍱 ${jpHTML(jp)}</div><div class="mean">${es}</div><div class="small">Recuperas toda tu energía · Colección: ${Object.keys(S.ekiben).length} de ${Object.keys(EKIBEN).length}</div><div class="hint">Z para continuar</div>`, ['a']);
+    }
+  }
+  if (kind === 'shin' || kind === 'tren') { // hay que oír el andén en la megafonía
+    const p = pick(PLATFORMS), ln = platformLine(p);
+    for (let shown = lvl() < 1 || !canHear(); ; shown = true) {
+      if (shown) await say(ln); else speak(ln.jp, ln.who);
+      const { ok } = await askQuestion(finalizeQ({ prompt: '🔊 Escucha la megafonía. ¿Por qué vía llega tu tren?', big: shown ? jpHTML(p[0]) : '🔊', speak: ln.jp, opts: [p, ...shuffle(PLATFORMS.filter(x => x !== p))].map(x => `Vía ${x[1]}`), explain: jpHTML(ln.jp) }), { feedback: true });
+      S.stats[ok ? 'ok' : 'ko']++; if (ok) { S.xp += 5; break; }
+    }
+  }
+  await fadeTo(1);
+  G.trip = { kind, t0: G.t, seat, to }; G.scene = 'trip'; await fadeTo(0);
+  await sleep(1800); await say(kind === 'avion' ? L_PLANE : kind === 'bus' ? L_BUS : L_MANNER);
+  if (kind === 'shin' && (SHINKANSEN.includes(from) && from === 'tokio' || to === 'tokio') && !['sendai', 'kanazawa'].includes(to) && !['sendai', 'kanazawa'].includes(from)) await say(seat ? 'Desde el pasillo apenas se ve, pero toda la gente mira a la ventana: ¡es el 富士山 (monte Fuji)!' : '¡El 富士山 (monte Fuji) aparece por tu ventana!');
+  await sleep(1500);
+  S.flags['ride_' + kind] = true; S.xp += 5;
+  await say(arriveLine(to));
+  await fadeTo(1); G.trip = null; await go(); await fadeTo(0); save();
+}
+let tripArt = {};
+function tripLayer(k, h, paint) { return tripArt[k] = tripArt[k] || (() => { const P = new Px(480, h); paint(P); return P.canvas(); })(); }
+function drawTrip() {
+  const T = G.trip, t = G.t - T.t0, g = ctx, fly = T.kind === 'avion', sp = { shin: 1, tren: .55, bus: .4, avion: .3 }[T.kind], snow = ['sapporo', 'shirakawa'].includes(T.to);
+  const roll = (c, y, v) => { const x = -Math.floor(t * v * sp) % 480; g.drawImage(c, x, y); g.drawImage(c, x + 480, y); };
+  g.drawImage(tripLayer('sky' + fly, 104, P => paintSky(P, 0, 104, 'sky', fly ? 0 : 14)), 0, 0);
+  if (fly) { roll(tripLayer('cl1', 60, P => { for (let i = 0; i < 26; i++) P.ell(h01(i, 1, 1) * 460 + 10, 30 + h01(i, 2, 1) * 14, 16 + h01(i, 3, 1) * 18, 8, 'white', { b: .3 }); }), 46, .03); roll(tripLayer('cl2', 60, P => { for (let i = 0; i < 30; i++) P.ell(h01(i, 5, 1) * 460 + 10, 40 + h01(i, 6, 1) * 12, 20 + h01(i, 7, 1) * 20, 12, 'white', { b: .35 }); }), 66, .08); }
+  else {
+    if (T.kind === 'shin') { const x = 100 - Math.floor(t * .009); g.drawImage(tripLayer('fuji', 90, P => paintFuji(P, 120, 88, 62, 118)), x, 6); }
+    roll(tripLayer('far' + snow, 60, P => { ridge(P, 60, 26, 'haze', 5, 2); ridge(P, 60, 14, snow ? 'snow' : 'pine', 8, 2); }), 40, .03);
+    roll(tripLayer('mid' + snow, 60, P => { P.rect(0, 14, 480, 46, snow ? 'snow' : 'lawn', (x, y) => T5(y % 9 < 1 ? 2 : 3)); for (let i = 0; i < 16; i++) { const x = i * 30 + 6; if (i % 3) P.stamp(struct('machiya', 3, 3, { door: 1, noren: ['blue', 'red', 'leaf'][i % 3] }).P, x - 6, -28 + (i % 2) * 6); else P.stamp(TREES[snow ? 'abeto' : 'leaf'](snow ? 'abeto' : 'leaf').P, x, -14); } }), 70, .13);
+    if (T.kind !== 'bus') roll(tripLayer('pole', 110, P => { for (let x = 40; x < 480; x += 160) P.rect(x, 0, 3, 110, 'concrete', a => T5(a < 1 ? 4 : 1)); P.rect(0, 12, 480, 1, 'black', T5(1)); }), 0, .5);
+  }
+  // interior: marco de la ventana, asiento y pasajero
+  const k = tripLayer('in' + (fly ? 1 : 0), 160, P => {
+    const w = 480; P.rect(0, 0, w, 160, 'plaster', (x, y) => T5(y < 8 ? 2 : 3)); P.rect(0, 112, w, 48, 'concrete', (x, y) => T5(y < 2 ? 4 : y < 5 ? 1 : 2));
+    if (fly) for (const x of [24, 96, 168]) P.cut(x + 6, 24, 36, 66).cut(x, 32, 48, 50); else P.cut(10, 18, 104, 82).cut(126, 18, 104, 82);
+    for (let x = 0; x < 240; x += 80) P.part().rect(x + 6, 118, 66, 42, 'blue', (a, b) => T5(b < 3 ? 4 : a < 3 ? 3 : 2)).rect(x + 22, 104, 34, 18, 'white', (a, b) => T5(b < 2 ? 4 : 3));
+  });
+  g.drawImage(k, 0, 0); if (T.kind === 'bus') { g.fillStyle = '#d03030'; g.fillRect(118, 60, 5, 7); }
+  blit(g, charSprite('player', 'up', 0, 2), T.seat ? 200 : 60, 156 + (Math.floor(t / 300) % 4 === 0 ? 1 : 0));
+}

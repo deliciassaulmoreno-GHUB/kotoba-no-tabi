@@ -12,7 +12,7 @@ const MAPS = {
     water: 'El río 隅田川 (Sumida-gawa) atraviesa el este de Tokio.',
     yokai: ['chochin', 'tanuki'],
     exits: [{ to: 'tokaido', req: 'stamp_asakusa', reqMsg: ['¡Alto! Primero consigue el sello 御朱印 del templo 浅草寺 (al norte).'] }],
-    signs: { plano: ['Asakusa · {浅草|あさくさ} (Tokio)', '↑ 雷門 · Templo 浅草寺 (Sensō-ji)  ·  → Río 隅田川  ·  ↓ Ruta 東海道 (Tōkaidō)', '← Estación de metro 地下鉄: 上野 (Ueno), 秋葉原 (Akihabara), 渋谷 (Shibuya) y 新宿 (Shinjuku)'] },
+    signs: { plano: ['Asakusa · {浅草|あさくさ} (Tokio)', '↑ 雷門 · Templo 浅草寺 (Sensō-ji)  ·  → Río 隅田川  ·  ↓ Ruta 東海道 (Tōkaidō)', '← Estación 浅草駅: metro a todo Tokio y tren a 日光 (Nikkō)', '← Andando por la avenida, hacia el oeste: 上野 (Ueno), y desde allí al resto de barrios de Tokio'] },
     doors: {
       metro: { train: true },
       ryokan: { heal: true, place: 'el ryokan 旅館', who: 'Okami' },
@@ -98,7 +98,7 @@ const MAPS = {
       { to: 'osaka', req: 'stamp_kyoto', reqMsg: ['El camino a Osaka está abierto solo para quien tenga el sello de 伏見稲荷 (Fushimi Inari).'] },
     ],
     signs: {},
-    doors: {
+    doors: { metro: { train: true },
       ryokan: { heal: true, place: 'la casa de té de Gion', who: 'Okami' },
       yatsuhashi: { name: 'Dulcero', lines: [{ who: 'Dulcero', jp: '{八|や}ツ{橋|はし}は いかがですか？', es: '¿Quiere yatsuhashi? Es el dulce típico de Kioto, con canela.' }] },
       kimono: { name: 'Tienda de kimonos', lines: ['En Kioto puedes alquilar un kimono para pasear por las calles antiguas.'] },
@@ -142,7 +142,7 @@ const MAPS = {
       { to: 'hiroshima', req: 'stamp_osaka', reqMsg: ['El tren bala (新幹線) a 広島 (Hiroshima) solo admite a quien tenga el sello de 道頓堀. ¡Busca al Chef Tetsu!'] },
     ],
     signs: { dotonbori: ['{道頓堀|どうとんぼり} Dōtonbori (Osaka)', 'Famoso por su comida callejera, sus luces de neón y el cartel del corredor de Glico.'] },
-    doors: {
+    doors: { metro: { train: true },
       ryokan: { heal: true, place: 'el ryokan de Namba', who: 'Okami' },
       takoyaki: { name: 'Takoyakería', lines: [{ who: 'Cocinero', jp: 'おおきに！', es: '¡Gracias! (así se dice «gracias» en dialecto de Osaka, 大阪弁)' }] },
       kushikatsu: { name: 'Kushikatsu', lines: ['Restaurante de kushikatsu (brochetas fritas).', 'Cartel: 「ソースの {二度漬|にどづ}け {禁止|きんし}」 — ¡Prohibido mojar dos veces en la salsa!'] },
@@ -184,7 +184,7 @@ const MAPS = {
       cupula: ['{原爆|げんばく}ドーム · Cúpula de la Bomba Atómica', 'Uno de los pocos edificios que quedaron en pie el 6 de agosto de 1945. Hoy es Patrimonio de la Humanidad y símbolo de paz.'],
       grullas: ['{原爆|げんばく}の{子|こ}の{像|ぞう} · Monumento a los Niños por la Paz', 'Cada año llegan millones de grullas de papel (折り鶴) de todo el mundo.'],
     },
-    doors: {
+    doors: { metro: { train: true },
       ryokan: { heal: true, place: 'el ryokan de Hiroshima', who: 'Okami' },
       recuerdos: { name: 'Tienda de recuerdos', lines: [{ who: 'Dependienta', jp: 'もみじまんじゅうは いかがですか？', es: '¿Quiere momiji manjū? Pastelitos con forma de hoja de arce, típicos de Miyajima.' }] },
       okonomi: { name: 'Okonomimura', lines: ['お好み村 (Okonomimura): un edificio entero de puestos de okonomiyaki.', { who: 'Cocinera', jp: '{広島|ひろしま}{風|ふう}は そばが {入|はい}って いるよ！', es: '¡El estilo Hiroshima lleva fideos dentro!' }] },
@@ -196,7 +196,7 @@ const MAPS = {
       { id: 'conductor', name: 'Conductor', look: 'guard', x: 4, y: 3, dir: 'down',
         lines: [{ who: 'Conductor', jp: '{路面電車|ろめんでんしゃ}に {乗|の}りましょう！', es: '¡Subamos al tranvía!' }, 'Algunos tranvías de Hiroshima sobrevivieron a 1945 y todavía circulan.'],
         teach: ['w_densha', 'w_basu', 'w_takushii', 'w_hoteru', 'w_romen'] },
-      { id: 'cafe', name: 'Camarera', look: 'lady', x: 17, y: 7, dir: 'left',
+      { id: 'cafehiro', name: 'Camarera', look: 'lady', x: 17, y: 7, dir: 'left',
         lines: [{ who: 'Camarera', jp: 'コーヒーと アイス、どちらが いいですか？', es: '¿Prefieres café o helado?' }],
         teach: ['w_koohii', 'w_aisu', 'w_kamera', 'w_terebi', 'w_tomodachi'] },
       { id: 'cranekid', name: 'Niño', look: 'kid', x: 16, y: 11, dir: 'down',
@@ -219,7 +219,7 @@ const MAPS = {
     yokai: ['kodama', 'umibozu'],
     exits: [
       { to: 'hiroshima' },
-      { to: null, req: 'never', reqMsg: ['El sendero del monte 弥山 (Misen) sigue hacia el oeste... El viaje a 福岡 (Fukuoka) llegará pronto.'] },
+      { to: null, req: 'never', reqMsg: ['El sendero del monte 弥山 (Misen) sigue hacia el oeste... Para ir a 福岡 (Fukuoka) toma el Shinkansen en la estación de 広島 (Hiroshima).'] },
     ],
     signs: {
       torii: ['{大鳥居|おおとりい} · El gran torii flotante', 'Mide unos 16 metros y no está clavado al fondo: se sostiene por su propio peso. Con la marea baja se puede llegar andando.'],
@@ -258,7 +258,19 @@ const MAPS = {
 
 // Todo lo que ningún personaje enseña en su diálogo se reparte entre los
 // habitantes de su región, de fácil a difícil y mezclando palabras, kanji y gramática.
-Object.assign(MAPS, MAPS_TOKIO);
+Object.assign(MAPS, MAPS_TOKIO, MAPS_JAPON);
+// en japon.js las palabras se citan por su escritura
+{ const byJp = {}; VOCAB.forEach(v => { byJp[v.jp] = byJp[v.jp] || v.id; });
+  for (const id in MAPS_JAPON) [...MAPS[id].npcs, ...Object.values(MAPS[id].doors)].forEach(n => { if (n.teach) n.teach = n.teach.map(w => { if (!byJp[w]) throw new Error('Palabra desconocida en ' + id + ': ' + w); return byJp[w]; }); }); }
+// El vocabulario común se reparte entre todos los lugares: lo del N5, en los primeros del viaje (Tokio y alrededores)
+{ const fijo = new Set(Object.values(MAPS).flatMap(m => [...m.npcs, ...Object.values(m.doors)].flatMap(n => (n.teach || []).concat(n.battle?.grammar || []))));
+  const cerca = ['tokio', 'harajuku', 'shiba', 'odaiba', 'gotokuji', 'todoroki', 'kichijoji', 'nikko', 'kamakura'], medio = [...cerca, 'nagoya', 'nara', 'arashiyama', 'kinkaku', 'osakajo'], todos = Object.keys(MAPS_JAPON), viejas = ['asakusa', 'tokaido', 'kyoto', 'osaka', 'hiroshima', 'miyajima'], n = [0, 0, 0, 0, 0, 0], d = [0, 0, 0, 0, 0, 0];
+  [...VOCAB, ...KANJI, ...GRAMMAR].forEach(e => { if (!e.lvl || fijo.has(e.id) || !viejas.includes(e.region)) return; const k = n[e.lvl]++, a = e.lvl === 1 ? cerca : e.lvl === 2 ? medio : todos; if (k % 10 < 6) e.region = a[d[e.lvl]++ % a.length]; }); }
+// gramática de cada maestro nuevo: la de su zona y un repaso de N5 a N3, distinto en cada lugar
+Object.keys(MAPS_JAPON).forEach((id, i) => {
+  const own = GRAMMAR.filter(g => g.region === id), rep = [1, 1, 2, 2, 3].map((v, j) => { const l = GRAMMAR.filter(g => g.lvl === v); return l[(i * 2 + j) % l.length]; });
+  MAPS[id].doors.maestro.battle.grammar = [...new Set([...own, ...rep].map(g => g.id))];
+});
 for (const id in MAPS) {
   const m = MAPS[id], folk = m.npcs.filter(n => n.teach && !n.battle), taught = new Set(m.npcs.flatMap(n => n.teach || []));
   const rest = [VOCAB, KANJI, GRAMMAR].flatMap(list => {

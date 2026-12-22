@@ -43,19 +43,14 @@ const REGIONS = {
   miyajima:  { name: 'Miyajima · Itsukushima', jp: '{宮島|みやじま}', pref: 'Hiroshima · isla sagrada', order: 5 },
 };
 
-// Destinos futuros (mapa de Japón)
+Object.assign(REGIONS, REGIONS_JAPON);
+
+// Puntos del mapa de Japón (small: sin rótulo, para que no se pisen)
 const WORLD = [
-  { id: 'sapporo',   name: 'Sapporo',   jp: '札幌', x: 190, y: 22,  open: false },
-  { id: 'sendai',    name: 'Sendai',    jp: '仙台', x: 178, y: 72,  open: false },
-  { id: 'asakusa',   name: 'Tokio (5 barrios)', jp: '東京', x: 166, y: 96, open: true },
-  { id: 'tokaido',   name: 'Tōkaidō · Fuji',  jp: '東海道', x: 152, y: 102, open: true },
-  { id: 'kyoto',     name: 'Kioto',     jp: '京都', x: 126, y: 106, open: true },
-  { id: 'osaka',     name: 'Osaka',     jp: '大阪', x: 119, y: 112, open: true },
-  { id: 'hiroshima', name: 'Hiroshima', jp: '広島', x: 98,  y: 112, open: true },
-  { id: 'miyajima',  name: 'Miyajima',  jp: '宮島', x: 92,  y: 118, open: true },
-  { id: 'fukuoka',   name: 'Fukuoka',   jp: '福岡', x: 70,  y: 124, open: false },
-  { id: 'naha',      name: 'Okinawa',   jp: '沖縄', x: 30,  y: 150, open: false },
-];
+  ['sapporo', 'Sapporo', '札幌', 190, 22], ['sendai', 'Sendai', '仙台', 178, 72], ['nikko', 'Nikkō', '日光', 165, 86, 1], ['asakusa', 'Tokio (12 barrios)', '東京', 166, 96], ['kamakura', 'Kamakura', '鎌倉', 163, 103, 1],
+  ['tokaido', 'Tōkaidō · Fuji', '東海道', 152, 102, 1], ['kanazawa', 'Kanazawa', '金沢', 135, 92], ['shirakawa', 'Shirakawa-gō', '白川郷', 139, 97, 1], ['takayama', 'Takayama', '高山', 145, 95, 1], ['nagoya', 'Nagoya', '名古屋', 139, 104],
+  ['kyoto', 'Kioto (3 zonas)', '京都', 126, 106, 0, 9], ['nara', 'Nara', '奈良', 126, 113, 1], ['osaka', 'Osaka (2 zonas)', '大阪', 119, 112, 1], ['hiroshima', 'Hiroshima', '広島', 98, 112], ['miyajima', 'Miyajima', '宮島', 92, 118, 1], ['fukuoka', 'Fukuoka', '福岡', 70, 124], ['naha', 'Okinawa', '沖縄', 30, 150],
+].map(([id, name, jp, x, y, small, dy = 0]) => ({ id, name, jp, x, y, small, dy }));
 
 const STAMPS = [
   { id: 'ueno', kanji: '上野', name: 'Estación de Ueno', place: 'Ueno, Tokio', eki: true },
@@ -66,8 +61,7 @@ const STAMPS = [
   { id: 'kyoto', kanji: '稲荷', name: 'Fushimi Inari', place: 'Kioto' },
   { id: 'osaka', kanji: '道頓堀', name: 'Dōtonbori', place: 'Osaka' },
   { id: 'hiroshima', kanji: '厳島', name: 'Itsukushima', place: 'Miyajima, Hiroshima' },
-  { id: 'fukuoka', kanji: '太宰府', name: 'Dazaifu', place: 'Fukuoka (próximamente)', future: true },
-  { id: 'sapporo', kanji: '札幌', name: 'Sapporo', place: 'Hokkaidō (próximamente)', future: true },
+  ...STAMPS_JAPON,
 ];
 
 // ---------- KANA (hiragana) ----------
@@ -493,13 +487,13 @@ const YOKAI = {
 // ---------- Construcción de índices ----------
 const ENTRY = {};
 const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], jp: r[1], kana: r[2], romaji: r[3], es: r[4], lvl: r[5], region: r[6], ex: r[7], exEs: r[8], cat: 'word' }));
-(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim()).split('\n').reduce((at, line) => {
+(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim()).split('\n').reduce((at, line) => {
   if (line[0] === '@') { const [region, l] = line.slice(1).split(' '); return { region, lvl: +l }; }
   const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line);
   VOCAB.push({ id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' });
   return at;
 }, null);
-for (const id in TOKYO_WORDS) TOKYO_WORDS[id].split(' ').forEach(jp => { VOCAB.find(v => v.jp === jp).region = id; });
+for (const T of [TOKYO_WORDS, JAPON_WORDS]) for (const id in T) T[id].split(' ').forEach(jp => { VOCAB.find(v => v.jp === jp).region = id; });
 // los separadores «|» del furigana {漢字|かな} no cuentan
 function splitEntry(line) { return line.replace(/\{([^|}]+)\|([^}]+)\}/g, '{$1\u0001$2}').split('|').map(s => s.replace(/\u0001/g, '|')); }
 (EXAMPLES_MORE.trim() + '\n' + EXAMPLES_MORE_2.trim()).split('\n').forEach(l => { const [jp, ex, exEs] = splitEntry(l), v = VOCAB.find(v => v.jp === jp); if (v && !v.ex) { v.ex = ex; v.exEs = exEs; } });
