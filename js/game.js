@@ -71,15 +71,28 @@ function wordRomaji(e) {
 }
 [...VOCAB, ...KANJI].forEach(e => { if (!e.romaji) e.romaji = wordRomaji(e); });
 
+// De las voces japonesas del dispositivo se elige la más natural. iOS también ofrece voces sintéticas antiguas
+// (Eddy, Flo, Grandma...), que suenan robóticas y salen antes por orden alfabético.
 let jaVoice = null;
-function loadVoices() { try { jaVoice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ja')) || null; } catch (e) { } }
+function voiceScore(v) {
+  const n = `${v.name} ${v.voiceURI}`;
+  return (/eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(n) ? -100 : 0) + (/premium|natural|neural|siri/i.test(n) ? 40 : 0)
+    + (/enhanced|mejorada|拡張/i.test(n) ? 30 : 0) + (/google|online/i.test(n) ? 20 : 0) + (/kyoko|o-?ren|nanami/i.test(n) ? 10 : 0) + (/compact/i.test(n) ? -5 : 0);
+}
+function loadVoices() { try { jaVoice = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang || '')).sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null; } catch (e) { } }
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+// Las frases se leen con sus kanji y sin espacios: en kana y a trozos, la voz pierde la entonación.
+// Lo que va solo en kana conserva los espacios, que marcan dónde acaba cada palabra.
+function spoken(t) {
+  const p = String(t).replace(RUBY_RE, '$1').replace(/<[^>]*>|\(.*?\)|[＿〜]/g, '');
+  return (/[一-龯]/.test(p) ? p.replace(/([、。！？])\s+/g, '$1').replace(/[ 　]+/g, '') : p).trim();
+}
 function speak(t) {
   try {
     if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(reading(t).replace(/＿/g, ''));
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = 0.85;
+    speechSynthesis.cancel(); loadVoices();
+    const text = spoken(t), u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = text.length > 8 ? .95 : .85;
     speechSynthesis.speak(u);
   } catch (e) { }
 }
@@ -152,7 +165,7 @@ function waitKey(keys = ['a', 'b']) {
 // ============================================================
 //  UI: diálogo, elecciones, avisos, tarjetas
 // ============================================================
-const spkBtn = t => `<button class="spk" data-say="${esc(reading(t))}">🔊</button>`;
+const spkBtn = t => `<button class="spk" data-say="${esc(spoken(t))}">🔊</button>`;
 function lineHTML(ln) {
   if (typeof ln === 'string') return `<div class="txt">${jpHTML(ln)}</div>`;
   let h = ln.who ? `<div class="who">${esc(ln.who)}</div>` : '';
@@ -300,6 +313,8 @@ const knownList = f => Object.keys(S.known).map(id => ENTRY[id]).filter(e => e &
 function setLevel(L, defaults) {
   S.level = L;
   if (defaults) { S.opts.romaji = L <= 1; S.opts.furigana = L <= 3; }
+  // lo que se dio por sabido por estar en un nivel más alto, sin haberlo respondido nunca, vuelve a estar por aprender
+  for (const id in S.known) { const k = S.known[id], e = ENTRY[id]; if (e && k.m === 3 && !k.ok && !k.ko && (e.cat === 'kana' ? L < 1 : e.lvl > L - 2)) delete S.known[id]; }
   backfill();
 }
 // lo que ya se sabe por nivel se marca como conocido (también al cargar una partida anterior a una ampliación)
@@ -938,7 +953,7 @@ async function options() {
     else if (c === 2) { o.voice = !o.voice; if (o.voice) speak('こんにちは'); }
     else if (c === 3) o.sound = !o.sound;
     else if (c === 4) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 5) { const L = await placementTest(); setLevel(L, true); S.cert = Math.max(cert(), L); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 5) { const L = await placementTest(true); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
     else { save(); return; }
   }
 }
@@ -986,7 +1001,7 @@ async function levelExam(L) {
   sfx(pass ? 'stamp' : 'ko');
   await showOverlay('card', `<div class="ctitle">Examen de ${LEVELS[L].tag}</div><br><div class="goukaku ${pass ? '' : 'no'}">${pass ? '合格' : '不合格'}</div><div class="mean">${hit} de ${qs.length} · ${pass ? '¡Aprobado!' : 'Todavía no'}</div>${review}<div class="hint">Z para continuar</div>`, ['a']);
   if (first) {
-    S.cert = L + 1; S.xp += 50;
+    S.cert = S.exam = L + 1; S.xp += 50;
     if (L < 5) {
       S.level = L + 1; if (S.level >= 2) S.opts.romaji = false; if (S.level >= 4) S.opts.furigana = false;
       await say([{ who: 'Sakura', jp: 'おめでとう！', es: '¡Enhorabuena! Ya puedes leer un fragmento más de la carta.' }, { who: 'Sakura', es: `Ahora trabajarás el nivel <b>${LEVELS[S.level].tag}</b>: aparecerán palabras y gramática más difíciles.${S.level === 2 ? ' He quitado el romaji; puedes volver a activarlo en Opciones.' : S.level === 4 ? ' He quitado el furigana; puedes volver a activarlo en Opciones.' : ''}` }]);
@@ -1024,21 +1039,41 @@ function askName() {
   });
 }
 
-async function placementTest() {
-  await say([{ who: 'Sakura', es: 'Responde lo que sepas. Si no conoces una respuesta, elige «No lo sé»: ¡no pasa nada!' }, { who: 'Sakura', es: 'Las preguntas se van haciendo más difíciles. Si una parte se te resiste, pararemos antes.' }]);
-  const res = [0, 0, 0, 0, 0, 0];
-  const levelOf = () => { let L = 0; if (res[0] >= 2) L = 1; if (L === 1 && res[1] >= 2) L = 2; if (L === 2 && res[2] >= 2) L = 3; if (L === 3 && res[3] + res[4] >= 3) L = 4; if (L === 4 && res[4] + res[5] >= 4) L = 5; return L; };
-  for (let i = 0; i < PLACEMENT.length; i++) {
-    const p = PLACEMENT[i];
-    const q = finalizeQ({ prompt: p.prompt, big: p.big, opts: [...p.o] });
-    const header = `<div class="prog">Prueba de nivel · pregunta ${i + 1}<div class="pbar"><i style="width:${i / PLACEMENT.length * 100}%"></i></div></div>`;
-    const r = await askQuestion(q, { dontKnow: true, feedback: false, header, full: true });
-    sfx('sel');
-    if (r.ok) res[p.band]++;
-    const next = PLACEMENT[i + 1];
-    if (next && next.band !== p.band && p.band < 3 && levelOf() < p.band + 1) break; // parada temprana
-  }
-  return levelOf();
+// Una etapa por nivel, con preguntas al azar de ese nivel y sin ayudas. Solo se pasa a la siguiente con 10 aciertos de 12,
+// y se para en cuanto el resultado está decidido. Superar la etapa de un nivel lleva a trabajar el siguiente.
+const STAGE = { need: 10, max: 12 };
+function placementItems(L) {
+  const some = (list, n) => shuffle([...list]).slice(0, n), at = list => list.filter(e => e.lvl === L);
+  if (L === 0) return some(levelPool(0).filter(e => !e.qs), STAGE.max);
+  const kata = L === 1 ? some(KANA.filter(e => e.script === 'kata' && !e.qs), 2) : [];
+  // las palabras en katakana no cuentan: «kamera» se adivina sin saber japonés
+  const words = at(VOCAB).filter(e => !/^[ァ-ヶー・]+$/.test(e.jp)), kanji = some(at(KANJI), L === 1 ? 1 : 2), gram = some(at(GRAMMAR), 3);
+  return shuffle([...kata, ...kanji, ...gram, ...some(words, STAGE.max - kata.length - kanji.length - gram.length)]);
+}
+async function placementStage(L) {
+  const items = placementItems(L), keep = { level: S.level, opts: S.opts }; let ok = 0, ko = 0;
+  try {
+    S.level = L; S.opts = { ...S.opts, romaji: false, furigana: L <= 2 };
+    for (const e of items) {
+      const q = makeQuestion(e); q.speak = null; if (e.cat === 'grammar') q.prompt = 'Completa la frase';
+      const header = `<div class="prog">Prueba de nivel · ${LEVELS[L].tag} · pregunta ${ok + ko + 1}<div class="pbar"><i style="width:${(ok + ko) / STAGE.max * 100}%"></i></div></div>`;
+      const r = await askQuestion(q, { dontKnow: true, feedback: false, header, full: true });
+      sfx('sel'); if (r.ok) ok++; else ko++;
+      if (ok >= STAGE.need || ko > STAGE.max - STAGE.need) break;
+    }
+  } finally { S.level = keep.level; S.opts = keep.opts; }
+  return ok >= STAGE.need;
+}
+// devuelve el nivel elegido, o -1 si se prefiere dejarlo como estaba (al repetir la prueba)
+async function placementTest(again) {
+  await say([{ who: 'Sakura', es: 'Responde solo lo que sepas. Si dudas, elige «No lo sé»: si aciertas por suerte, el juego te resultará demasiado difícil.' }, { who: 'Sakura', es: 'Iremos nivel a nivel, y pararemos en cuanto encontremos el tuyo.' }]);
+  let L = 0;
+  while (L < 5 && await placementStage(L)) L++;
+  const name = l => `${LEVELS[l].tag} · ${LEVELS[l].name}`, opts = [`Empezar en ${LEVELS[L].tag}`], vals = [L];
+  if (L > 0) { opts.push(`Mejor un nivel más fácil (${LEVELS[L - 1].tag})`); vals.push(L - 1); }
+  if (again) { opts.push('Dejarlo como estaba'); vals.push(-1); }
+  if (opts.length === 1) return L;
+  return vals[await choose(opts, { prompt: { who: 'Sakura', es: `Tu nivel de trabajo: <b>${name(L)}</b>. ${L ? `Dominas lo esencial ${L === 1 ? 'del hiragana' : 'del ' + LEVELS[L - 1].tag}. ` : ''}¿Te parece bien?` }, cancel: false })];
 }
 
 const LEVEL_MSG = [
@@ -1062,7 +1097,7 @@ async function newGame() {
   const name = await askName();
   S = newSave(name);
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, es: `¡Encantada, ${name}!` });
-  const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una pequeña prueba de nivel? (máx. 14 preguntas)' }, cancel: false });
+  const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
   setLevel(L, true); S.cert = L; S.flags.story = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },

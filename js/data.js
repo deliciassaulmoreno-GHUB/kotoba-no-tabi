@@ -470,25 +470,6 @@ const GRAMMAR_RAW = [
     qs: [{ q: 'あなたの どりょくは しょうさんに ＿。(merece)', o: ['あたいする', 'すぎない', 'ほかならない', 'さきだつ'] }] },
 ];
 
-// ---------- PRUEBA DE NIVEL ----------
-// band: 0..5 (dificultad). o[0] = correcta.
-const PLACEMENT = [
-  { band: 0, prompt: '¿Cómo se lee este carácter?', big: 'あ', o: ['a', 'o', 'i', 'u'] },
-  { band: 0, prompt: '¿Qué significa?', big: 'ねこ', o: ['gato', 'perro', 'pez', 'pájaro'] },
-  { band: 0, prompt: '¿Cómo se dice «gracias»?', big: '', o: ['ありがとう', 'すみません', 'こんにちは', 'さようなら'] },
-  { band: 1, prompt: '¿Cómo se lee? (katakana)', big: 'カメラ', o: ['kamera', 'kamara', 'gamera', 'kumera'] },
-  { band: 1, prompt: 'Completa la frase:', big: 'わたし＿ がくせいです。', o: ['は', 'を', 'に', 'で'] },
-  { band: 1, prompt: '¿Cómo se lee este kanji?', big: '水', o: ['みず', 'き', 'かわ', 'ひ'] },
-  { band: 2, prompt: '«Ayer comí sushi»:', big: 'きのう すしを ＿。', o: ['たべました', 'たべます', 'たべない', 'たべて'] },
-  { band: 2, prompt: '¿Qué significa?', big: 'しゃしんを とっても いいですか。', o: ['¿Puedo hacer una foto?', 'Hice una foto.', 'Quiero hacer una foto.', 'No hagas fotos.'] },
-  { band: 3, prompt: 'Completa (Parece que va a llover):', big: 'あめが ふり＿です。', o: ['そう', 'ながら', 'たい', 'ので'] },
-  { band: 3, prompt: '¿Cómo se lee?', big: '経験', o: ['けいけん', 'きょうけん', 'けいげん', 'けんけい'] },
-  { band: 4, prompt: 'Completa:', big: 'あしたは しけんだから、あそんでいる＿には いかない。', o: ['わけ', 'こと', 'もの', 'はず'] },
-  { band: 4, prompt: '¿Qué significa?', big: '雰囲気', o: ['ambiente', 'paisaje', 'tradición', 'ofrenda'] },
-  { band: 5, prompt: '¿Cómo se lee?', big: '礎', o: ['いしずえ', 'みなもと', 'きずな', 'いただき'] },
-  { band: 5, prompt: 'Completa (deseo de todo corazón):', big: 'せかいの へいわを ねがって＿。', o: ['やまない', 'おかない', 'すまない', 'かなわない'] },
-];
-
 // ---------- YŌKAI (encuentros) ----------
 const YOKAI = {
   chochin:  { name: 'Chōchin-obake', jp: '提灯お化け', hp: 3, lore: 'Un farolillo de papel que cobró vida tras cien años.' },
