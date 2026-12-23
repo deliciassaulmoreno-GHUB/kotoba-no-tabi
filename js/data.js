@@ -18,6 +18,7 @@ const STORY = [
   { who: 'Sakura', es: 'Así que has venido a Japón con esta carta de tu abuela... Déjame verla.' },
   { who: 'Sakura', es: 'De joven recorrió todo el país, y te lo cuenta aquí. Pero está escrita en un japonés cada vez más difícil: para leerla entera hace falta el <b>N1</b>, el nivel más alto del examen oficial (日本語能力試験, JLPT).' },
   { who: 'Sakura', es: 'Ese será tu objetivo: seguir sus pasos por todo Japón y aprobar los exámenes, del N5 al <b>N1</b>. Con cada aprobado podrás leer un fragmento más.' },
+  { who: 'Sakura', es: 'Ella escribió además un <b>cuaderno de viaje</b>, pero sus páginas están repartidas por el país. Las guardan los <b>cronistas</b>, en templos, castillos y museos: te las darán si entiendes la historia de cada lugar. La primera es <b>Kiku</b>, junto al Sensō-ji. Búscala: lleva un <b>!</b> rojo encima.' },
 ];
 const LETTER = [
   { jp: 'わたしの だいすきな まごへ。', es: 'Para mi nieto o nieta, a quien tanto quiero.' },

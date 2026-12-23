@@ -13,8 +13,19 @@ const NEED = {
 };
 const CITY = { kyoto: 'Kioto', osaka: 'Osaka', hiroshima: 'Hiroshima' };
 const placeName = id => CITY[id] || REGIONS[MAPS[id].region].name;
-const isOpen = id => !NEED[id] || S.flags['visit_' + id] || (id === 'tokio' && S.flags.visit_kyoto) || NEED[id].some(s => S.stamps.includes(s));
-const lockMsg = id => `Para ir a <b>${placeName(id)}</b> necesitas el sello de ${NEED[id].map(s => `<b>${STAMPS.find(x => x.id === s).name}</b>`).join(' o de ')}.`;
+// capítulo de la historia principal que hace falta, además del sello
+const HNEED = {
+  tokaido: 'asakusa', kyoto: 'asakusa', akihabara: 'ueno', nikko: 'ueno', shiba: 'tokio', kamakura: 'tokio', nagoya: 'tokio', sendai: 'tokio', kanazawa: 'tokio', sapporo: 'sendai',
+  arashiyama: 'kyoto', kinkaku: 'kyoto', nara: 'kyoto', osaka: 'nara', hiroshima: 'osakajo', miyajima: 'osakajo', fukuoka: 'hiroshima', naha: 'fukuoka',
+};
+const histDone = id => (S.hist || {})[id] === 'fin';
+const sealOk = id => !NEED[id] || NEED[id].some(s => S.stamps.includes(s));
+const wasOpen = id => S.flags['visit_' + id] || (id === 'tokio' && S.flags.visit_kyoto) || (S.free || []).includes(id);   // S.free: lo que ya estaba abierto antes de haber historia
+const isOpen = id => !NEED[id] || wasOpen(id) || (sealOk(id) && (!HNEED[id] || histDone(HNEED[id])));
+const lockMsg = id => {
+  const h = HNEED[id] && !histDone(HNEED[id]) && HISTORIA.find(h => h.id === HNEED[id]);
+  return `Para ir a <b>${placeName(id)}</b> necesitas ${[!sealOk(id) && `el sello de ${NEED[id].map(s => `<b>${STAMPS.find(x => x.id === s).name}</b>`).join(' o de ')}`, h && `completar el capítulo <b>«${h.es}»</b> de la historia principal, en ${placeName(h.map)}`].filter(Boolean).join(' y ')}.`;
+};
 
 const METRO = ['asakusa', 'ueno', 'akihabara', 'tokio', 'shiba', 'odaiba', 'shibuya', 'harajuku', 'shinjuku', 'gotokuji', 'todoroki', 'kichijoji'];
 const SHINKANSEN = ['tokio', 'nagoya', 'kyoto', 'osaka', 'hiroshima', 'fukuoka'];

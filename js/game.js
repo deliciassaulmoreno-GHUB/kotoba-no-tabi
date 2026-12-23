@@ -228,7 +228,7 @@ if (TOUCH) document.addEventListener('touchend', () => {
   if (VOX.paused && !VOX.src) { VOX.src = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=='; VOX.play().catch(() => { }); }
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
 }, { passive: true });
-document.addEventListener('click', e => { const t = e.target.closest('[data-text]'); if (t) { e.stopPropagation(); playText(LECTURAS.find(o => o.id === t.dataset.text)); } }, true);
+document.addEventListener('click', e => { const t = e.target.closest('[data-text]'); if (t) { e.stopPropagation(); playText(textById(t.dataset.text)); } }, true);
 document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say, s.dataset.who); } }, true);
 
 function waitKey(keys = ['a', 'b']) {
@@ -361,7 +361,7 @@ const SAVE_KEY = 'kotoba-no-tabi-v1';
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } }
 function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return null; } }
 function newSave(name) {
-  return { v: 1, name, level: 0, map: 'asakusa', x: 10, y: 15, dir: 'left', hp: 6, xp: 0, rank: 0, known: {}, flags: {}, stamps: [],
+  return { v: 1, name, level: 0, map: 'asakusa', x: 10, y: 15, dir: 'left', hp: 6, xp: 0, rank: 0, known: {}, flags: {}, stamps: [], hist: {},
     opts: { romaji: true, furigana: true, voice: false, sound: true }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
 }
 const isEki = id => !!STAMPS.find(s => s.id === id)?.eki;   // sellos de estación: suben la mitad
@@ -574,6 +574,7 @@ function askQuestion(q, o = {}) {
 // ============================================================
 // S.reads[id]: mejor resultado; superado = todas las preguntas bien
 const textsOf = (L, k) => LECTURAS.filter(t => t.lvl === L && (!k || t.k === k));
+const textById = id => LECTURAS.find(o => o.id === id) || HISTORIA.flatMap(h => h.texts).find(o => o.id === id);
 const textOk = t => ((S.reads || {})[t.id] || 0) >= t.qs.length;
 const textBtn = t => `<button class="spk" data-text="${t.id}">🔊 Escuchar ${t.k === 'L' ? 'entero' : 'otra vez'}</button>`;
 function textQ(t, i, auto) {
@@ -600,14 +601,14 @@ async function doText(t) {
   else await say(`🎧 <b>${jpHTML(t.title)}</b><br>Escucha el diálogo y responde. Puedes oírlo las veces que quieras.`);
   let hits = 0;
   for (let i = 0; i < t.qs.length; i++) {
-    const header = `<div class="prog">${LEVELS[t.lvl].tag} · pregunta ${i + 1} de ${t.qs.length}</div>`;
+    const header = `<div class="prog">${t.tag || LEVELS[t.lvl].tag} · pregunta ${i + 1} de ${t.qs.length}</div>`;
     if ((await askQuestion(textQ(t, i, i === 0), { feedback: true, full: true, header })).ok) hits++;
   }
   const best = (S.reads = S.reads || {})[t.id] || 0;
   if (hits > best) S.xp += 10 * (hits - best);
   S.reads[t.id] = Math.max(best, hits); save();
   await textPanel(t, true, `${hits === t.qs.length ? '✅ ¡Superado!' : '📝 Casi:'} ${hits} de ${t.qs.length}`);
-  checkRank();
+  checkRank(); return hits;
 }
 async function showTexts(L = S.level) {
   if (S.level < 1) return say({ who: 'Sakura', es: 'Primero aprende el hiragana y el katakana. Al llegar a <b>N5</b> podrás leer textos y escuchar diálogos.' });
@@ -646,7 +647,10 @@ const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 const free = (id, x, y) => { const m = MAPS[id], r = m && m.tiles[y]; return r && WALK.includes(r[x] || '#') && !m.npcs.some(n => n.x === x && n.y === y); };
 // partidas de antes de rehacer los mapas: se recoloca al jugador en la entrada de su zona
 const ENTRY_AT = { asakusa: [16, 36], tokaido: [57, 11], kyoto: [38, 5], osaka: [6, 1], hiroshima: [40, 3], miyajima: [36, 3], ...Object.fromEntries([...Object.keys(MAPS_TOKIO), ...Object.keys(MAPS_JAPON)].map(id => [id, MAPS[id].arrive])) };
-function migrate() { backfill(); if (S.mapv === MAPV) return; S.mapv = MAPV; [S.x, S.y] = ENTRY_AT[S.map]; S.ryokan = { ...HOME }; }
+function migrate() {
+  // partidas anteriores a la historia principal: no se cierra nada de lo que ya estaba abierto
+  if (!S.hist) { S.hist = {}; S.free = Object.keys(NEED).filter(id => wasOpen(id) || sealOk(id)); }
+  backfill(); if (S.mapv === MAPV) return; S.mapv = MAPV; [S.x, S.y] = ENTRY_AT[S.map]; S.ryokan = { ...HOME }; }
 function loadMap(id, x, y, dir) {
   MAPS[id].npcs.forEach(homeNPC);
   if (!free(id, x, y)) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0]]) if (free(id, x + a, y + b)) { x += a; y += b; break; }
@@ -813,8 +817,8 @@ function drawMap() {
   if (!under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
-  m.npcs.forEach(n => { const k = questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
-  for (const key in m.doors) { const d = m.doors[key], k = d.id && questMark(d.id); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
+  m.npcs.forEach(n => { const k = histMark(n.id) || questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
+  for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
   if (m.snow) { ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const v = .018 + (i % 5) * .006; ctx.fillRect(cx + Math.floor(((i * 53 + Math.sin(t / 900 + i) * 8 - cx) % W + W) % W), cy + Math.floor(((i * 37 + t * v - cy) % H + H) % H), i % 4 ? 1 : 2, i % 4 ? 1 : 2); } }
   if (m.lights) { // noche de neones
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#8c84d0'; ctx.fillRect(cx, cy, W, H); ctx.globalCompositeOperation = 'lighter';
@@ -843,7 +847,7 @@ const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { 
 async function talkNPC(n) {
   while (n.mv) await sleep(16);                            // termina el paso antes de atenderte
   if (n.x !== undefined) n.dir = OPP[S.dir];
-  if (await questTalk(n)) return;
+  if (await histTalk(n) || await questTalk(n)) return;
   if (n.battle) return trainerEvent(n);
   let lines = n.lines;
   if (n.flagLines) for (const f in n.flagLines) if (S.flags[f]) lines = n.flagLines[f];
@@ -921,17 +925,99 @@ async function questTalk(n) {
   return true;
 }
 function drawMark(g, x, y, k, t) {
+  const main = k[1] === 'M'; k = k[0];   // historia principal: en rojo
   const b = Math.round(Math.sin(t / 260) * 1.5), X = Math.round(x) - 5, Y = Math.round(y) - 13 + b;
   g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 9, 12); g.fillRect(X, Y + 1, 11, 10); g.fillRect(X + 4, Y + 12, 3, 2);
-  g.fillStyle = k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = '#c83028';
+  g.fillStyle = main ? '#d8322c' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main ? '#fff' : '#c83028';
   if (k === '!') { g.fillRect(X + 4, Y + 2, 3, 5); g.fillRect(X + 4, Y + 8, 3, 2); }
   else { g.fillRect(X + 3, Y + 2, 5, 1); g.fillRect(X + 7, Y + 3, 1, 2); g.fillRect(X + 5, Y + 5, 2, 1); g.fillRect(X + 5, Y + 6, 1, 1); g.fillRect(X + 5, Y + 8, 1, 2); }
+}
+
+// ---------- HISTORIA PRINCIPAL (js/historia.js) ----------
+// S.hist[id]: 1 = hay que ver a alguien · 2 = toca leer · 'fin' = página conseguida
+const histOf = at => HISTORIA.find(h => h.giver === at || h.at === at);
+const histLeft = () => HISTORIA.filter(h => !histDone(h.id));
+const histReady = h => h.id !== 'naha' || histLeft().length === 1;   // el último capítulo pide todas las demás páginas
+function histMark(at) {
+  const h = at && histOf(at), s = h && S.hist[h.id];
+  if (!h || s === 'fin') return null;
+  return at === h.at ? (s === 1 ? '?M' : null) : s === undefined ? (histReady(h) ? '!M' : null) : s === 2 ? '?M' : null;
+}
+const setHist = (h, v) => { S.hist[h.id] = v; save(); };
+const histTier = () => (S.level >= 5 ? 2 : S.level >= 3 ? 1 : 0);
+async function histTalk(n) {
+  const h = histOf(n.id); if (!h) return false;
+  const s = S.hist[h.id];
+  if (n.id === h.at) {
+    if (s !== 1) return false;
+    S.xp += await questAsk(n.name, h.step) ? 3 : 8;
+    setHist(h, 2); sfx('sel'); toast(`⭐ ${h.end.hint}`); return true;
+  }
+  if (s === 'fin') {
+    const c = await choose(['Leer otra vez la historia', 'Ahora no'], { prompt: { who: h.who, jp: h.end.jp, es: h.end.es } });
+    if (c === 0) await histRead(h, true);
+    return true;
+  }
+  if (s === undefined) {
+    if (!histReady(h)) { await say({ who: h.who, es: `Vienes por el cuaderno, ¿verdad? Trae primero todas las demás páginas. Te faltan <b>${histLeft().length - 1}</b>: míralas en Menú → Misiones.` }); return true; }
+    const c = await choose(['Sí, quiero conocerla', 'Ahora no'], { prompt: { who: h.who, es: `Guardo una página del cuaderno de tu abuela. Para dártela, tienes que entender la historia de este lugar. ¿Empezamos?` } });
+    if (c !== 0) return true;
+    await questAsk(h.who, h.offer);
+    setHist(h, 1); sfx('stamp'); toast(`⭐ Historia principal: <b>${esc(h.es)}</b>`);
+    await say(`⭐ <b>${esc(h.es)}</b><br>${h.step.hint}`); return true;
+  }
+  if (s === 1) { await say({ who: h.who, es: h.step.hint }); return true; }
+  await say({ who: h.who, es: S.level ? 'Muy bien. Aquí tienes la historia de este lugar. Léela con calma: después te haré unas preguntas.' : 'Muy bien. Te cuento la historia de este lugar, con traducción. Cuando sepas más japonés, vuelve y léela por tu cuenta.' });
+  if (!await histRead(h)) { await say({ who: h.who, es: 'Todavía no la has entendido del todo. Vuelve a hablar conmigo cuando quieras intentarlo otra vez.' }); return true; }
+  setHist(h, 'fin'); S.xp += 60; sfx('stamp'); save();
+  await say({ who: h.who, jp: h.end.jp, es: h.end.es });
+  await histPage(h, '¡Nueva página del cuaderno!');
+  if (h.fin.length) {
+    await say(h.fin);
+    await showOverlay('card', `<div class="ctitle">⭐ ¡Historia principal completada!</div><div class="big" style="font-size:22px">📔</div><div class="mean">Has reunido las ${HISTORIA.length} páginas del cuaderno de tu abuela.</div><div class="small">Puedes releerlo en Menú → Misiones. La carta te espera en el camino al N1.</div><div class="hint">Z para continuar</div>`, ['a']);
+  }
+  const to = Object.keys(HNEED).filter(k => HNEED[k] === h.id && !wasOpen(k)), open = to.filter(isOpen), shut = to.filter(k => !isOpen(k));
+  if (open.length) await say(`🗾 Ya puedes ir a: ${open.map(k => `<b>${placeName(k)}</b>`).join(', ')}.`);
+  if (shut.length) await say(`Con esta página y el sello de ${[...new Set(shut.flatMap(k => NEED[k]))].filter(id => !S.stamps.includes(id)).map(id => `<b>${STAMPS.find(x => x.id === id).name}</b>`).join(' o de ')} podrás ir a: ${shut.map(k => `<b>${placeName(k)}</b>`).join(', ')}.`);
+  checkRank(); return true;
+}
+// La misma historia, en la versión de tu nivel (o más difícil); al releer, en la que quieras
+async function histRead(h, again) {
+  if (!S.level) { await textPanel(h.texts[0], true); return true; }
+  const min = histTier(), list = h.texts.filter((t, i) => again || i >= min), start = again ? min : 0;
+  for (;;) {
+    const c = list.length === 1 ? 0 : await choose(list.map((t, i) => `${textOk(t) ? '✅' : '📖'} ${t.tag}${i === start ? ' · tu nivel' : ''}`), { cls: 'menu', start, prompt: { who: h.who, es: '¿Qué versión quieres leer?' } });
+    if (c < 0 || c >= list.length) return false;
+    const t = list[c], hits = await doText(t);
+    if (again || hits > t.qs.length / 2) return true;
+    if (await choose(['Intentarlo otra vez', 'Más tarde'], { prompt: { who: h.who, es: `Has acertado ${hits} de ${t.qs.length}; hacen falta ${Math.floor(t.qs.length / 2) + 1}. ¿Lo intentas de nuevo?` } }) !== 0) return false;
+  }
+}
+const pageHTML = h => `<div class="small">Página ${HISTORIA.indexOf(h) + 1} de ${HISTORIA.length} · ${placeName(h.map)}</div><div class="lt"><div class="ljp">${jpHTML(h.page.jp)} ${spkBtn(h.page.jp, 'Abuela')}</div><div class="exe">${esc(h.page.es)}</div></div>`;
+const histPage = (h, title) => showOverlay('panel letter', `<h2>📔 ${title || 'El cuaderno de la abuela'}</h2>${pageHTML(h)}<button class="close">✖</button>`);
+const showDiary = () => showOverlay('panel letter', `<h2>📔 El cuaderno de la abuela</h2>${HISTORIA.filter(h => histDone(h.id)).map(pageHTML).join('') || '<div class="exe">Todavía no tienes ninguna página. La primera la guarda la cronista Kiku, junto al Sensō-ji de Asakusa.</div>'}<button class="close">✖</button>`);
+async function showHist() {
+  for (let i = Math.max(0, HISTORIA.findIndex(h => !histDone(h.id)));;) {
+    i = await choose([...HISTORIA.map(h => { const s = S.hist[h.id]; return `${s === 'fin' ? '✅' : s ? '⭐' : isOpen(h.map) && histReady(h) ? '❗' : '🔒'} ${esc(h.es)}<small>${placeName(h.map).replace('Tokio · ', '')}</small>`; }), 'Volver'], { cls: 'menu texts', start: i });
+    const h = HISTORIA[i]; if (!h) return;
+    const s = S.hist[h.id];
+    if (s === 'fin') {
+      const c = await choose(['📔 Página del cuaderno', '📖 Leer la historia', 'Volver'], { cls: 'menu' });
+      if (c === 0) await histPage(h); else if (c === 1) await histRead(h, true);
+    } else await say(s === 1 ? h.step.hint : s === 2 ? h.end.hint : !isOpen(h.map) ? lockMsg(h.map) : histReady(h) ? `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.` : 'Este es el último capítulo: antes tienes que reunir todas las demás páginas.');
+  }
+}
+async function showMissions() {
+  for (let i = 0;;) {
+    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, 'Volver'], { cls: 'menu', start: i });
+    if (i === 0) await showHist(); else if (i === 1) await showDiary(); else if (i === 2) await showQuests(); else return;
+  }
 }
 async function showQuests() {
   const rows = QUESTS.map(q => { const s = questState(q.id), pl = REGIONS[q.map].name.replace('Tokio · ', '');
     if (s === undefined) return S.flags['visit_' + q.map] ? `<div class="pcard">❔ <b>Alguien necesita ayuda</b> · ${pl}<div class="small">Busca a quien tenga un ! encima.</div></div>` : '';
     return s === 'fin' ? `<div class="pcard">✅ <b>${esc(q.title)}</b> · ${pl}<div class="small">Recuerdo: ${esc(q.reward)}</div></div>` : `<div class="pcard">📜 <b>${esc(q.title)}</b> · ${pl}<div class="small">${jpHTML(q.steps[s].hint)}</div></div>`; }).join('');
-  await showOverlay('panel', `<h2>📜 Misiones</h2><div class="small">${QUESTS.filter(q => questDone(q.id)).length} de ${QUESTS.length} cumplidas</div>${S.ekiben ? `<div class="small">🍱 Ekiben probados: ${Object.keys(S.ekiben).length} de ${Object.keys(EKIBEN).length}</div>` : ''}${rows || '<div class="pcard">Todavía no conoces a nadie que necesite ayuda. Toma el metro en la estación de Asakusa y visita Ueno.</div>'}<button class="close">✖</button>`);
+  await showOverlay('panel', `<h2>📜 Encargos</h2><div class="small">${QUESTS.filter(q => questDone(q.id)).length} de ${QUESTS.length} cumplidas</div>${S.ekiben ? `<div class="small">🍱 Ekiben probados: ${Object.keys(S.ekiben).length} de ${Object.keys(EKIBEN).length}</div>` : ''}${rows || '<div class="pcard">Todavía no conoces a nadie que necesite ayuda. Toma el metro en la estación de Asakusa y visita Ueno.</div>'}<button class="close">✖</button>`);
 }
 
 async function doorEvent(d) {
@@ -1103,7 +1189,7 @@ async function mainMenu() {
     else if (c === 1) await review();
     else if (c === 2) await showTexts();
     else if (c === 3) await roadToN1();
-    else if (c === 4) await showQuests();
+    else if (c === 4) await showMissions();
     else if (c === 5) await showStamps();
     else if (c === 6) await showWorld();
     else if (c === 7) await showPlayer();
@@ -1249,7 +1335,7 @@ async function showWorld() {
     if (!w.small || cur) labels += `<div class="wlab ${open(w) ? '' : 'off'}" style="left:${w.x * 1.75}px;top:${(w.y + w.dy) * 1.75}px">${w.jp}${cur ? ' ◀' : ''}</div>`;
   });
   const list = WORLD.map(w => `<div class="${open(w) ? '' : 'off'}">${seen(w) ? '🔴' : open(w) ? '🟡' : '🔒'} ${w.jp} ${w.name}</div>`).join('');
-  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 necesitas otro sello</div></div></div><button class="close">✖</button>`);
+  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 te falta un sello o un capítulo</div></div></div><button class="close">✖</button>`);
   el.querySelector('.wmap').prepend(c);
   el.addEventListener('click', () => press('a'));
   await waitKey(); el.remove();
@@ -1445,7 +1531,7 @@ async function newGame() {
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_10mil = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1478,6 +1564,7 @@ async function titleScreen() {
     if (!S.flags.news_gram) { S.flags.news_gram = true; save(); await say([{ who: 'Sakura', es: 'Y también hay <b>más del doble de gramática</b>: 269 estructuras nuevas, de lo más cotidiano (ね, よ, でしょう…) a lo más literario. Te las irá enseñando la gente en cada lugar.' }]); }
     if (!S.flags.news_10mil) { S.flags.news_10mil = true; save(); await say([{ who: 'Sakura', es: '¡El temario ha dado un salto enorme! El diccionario pasa de 3.000 a <b>casi 10.000 palabras</b>, todas con su frase de ejemplo y su voz.' }, { who: 'Sakura', es: 'El porcentaje de Menú → Camino al N1 habrá vuelto a bajar, porque hay más que aprender en cada nivel. No has perdido nada: ni palabras, ni sellos, ni nivel.' }]); }
     if (!S.flags.news_lect) { S.flags.news_lect = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes practicar <b>lectura y escucha</b> como en el JLPT! Hay 80 textos y diálogos con preguntas, de N5 a N1, en Menú → Lectura y escucha.' }, { who: 'Sakura', es: 'La gente también te los ofrecerá de vez en cuando, y a partir de ahora cada examen incluye un texto y un diálogo largos.' }]); }
+    if (!S.flags.news_hist) { S.flags.news_hist = true; save(); await say([{ who: 'Sakura', es: '¡Empieza la <b>historia principal</b>! Tu abuela dejó un cuaderno de viaje cuyas páginas guardan 12 cronistas, en templos, castillos y museos de todo Japón.' }, { who: 'Sakura', es: 'Para conseguir cada página tendrás que leer y entender la <b>historia real</b> de ese lugar, escrita para tu nivel. Para abrir lugares nuevos hará falta el sello y también el capítulo; lo que ya tenías abierto sigue abierto.' }, { who: 'Sakura', es: 'La primera es la cronista Kiku, junto al Sensō-ji de Asakusa. Los cronistas llevan un <b>!</b> rojo encima, y lo tienes todo en Menú → Misiones.' }]); }
     return;
   }
   if (saved) {

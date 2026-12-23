@@ -241,3 +241,4 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 .choice.texts { max-width: 420px; }
 .tall .choice.texts { left: 6px; } .tall #quiz.lec .opt { padding: 5px 10px; min-height: 40px; } .tall #quiz.lec .qp { font-size: 18px; }
 #quiz.lec .fb { top: 30px; bottom: auto; left: 8px; right: 8px; line-height: 1.7; }
+.choice small { display: block; font-size: 13px; line-height: 1.2; color: #667; padding-left: 28px; }
