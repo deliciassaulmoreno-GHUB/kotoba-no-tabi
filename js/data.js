@@ -490,7 +490,7 @@ const NEAR_PLACES = ['tokio', 'harajuku', 'shiba', 'odaiba', 'gotokuji', 'todoro
 const placeTurn = [0, 0, 0, 0, 0, 0], placeOf = l => { const a = l === 1 ? NEAR_PLACES : l === 2 ? MID_PLACES : Object.keys(REGIONS); return a[placeTurn[l]++ % a.length]; };
 const ENTRY = {};
 const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], jp: r[1], kana: r[2], romaji: r[3], es: r[4], lvl: r[5], region: r[6], ex: r[7], exEs: r[8], cat: 'word' }));
-(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim() + '\n' + VOCAB_TEXT_COMUN.trim() + '\n' + VOCAB_TEXT_COMUN_1.trim()).split('\n').reduce((at, line) => {
+(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim() + '\n' + VOCAB_TEXT_COMUN.trim() + '\n' + VOCAB_TEXT_COMUN_1.trim() + '\n' + VOCAB_TEXT_COMUN_2.trim() + '\n' + VOCAB_TEXT_COMUN_3.trim()).split('\n').reduce((at, line) => {
   if (line[0] === '@') { const [region, l] = line.slice(1).split(' '); return { region, lvl: +l }; }
   const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line), v = { id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' };
   if (v.region === '*') v.region = placeOf(v.lvl);
@@ -501,6 +501,8 @@ for (const T of [TOKYO_WORDS, JAPON_WORDS]) for (const id in T) T[id].split(' ')
 // los separadores «|» del furigana {漢字|かな} no cuentan
 function splitEntry(line) { return line.replace(/\{([^|}]+)\|([^}]+)\}/g, '{$1\u0001$2}').split('|').map(s => s.replace(/\u0001/g, '|')); }
 (EXAMPLES_MORE.trim() + '\n' + EXAMPLES_MORE_2.trim()).split('\n').forEach(l => { const [jp, ex, exEs] = splitEntry(l), v = VOCAB.find(v => v.jp === jp); if (v && !v.ex) { v.ex = ex; v.exEs = exEs; } });
+// «^palabra»: comparte el ejemplo de esa otra entrada
+{ const own = new Map(VOCAB.filter(v => v.ex && v.ex[0] !== '^').map(v => [v.jp, v])); VOCAB.forEach(v => { if (v.ex[0] !== '^') return; const o = own.get(v.ex.slice(1)); v.ex = o ? o.ex : ''; v.exEs = o ? o.exEs : ''; v.lent = !!o; }); }
 // palabras sin ejemplo: se toma prestado el de otra entrada donde aparezcan
 const stemOf = v => { let a = v.jp, b = v.kana; while (a.length > 1 && a.slice(-1) === b.slice(-1)) { a = a.slice(0, -1); b = b.slice(0, -1); } return `{${a}|${b}}`; };
 VOCAB.filter(v => !v.ex).forEach(v => {

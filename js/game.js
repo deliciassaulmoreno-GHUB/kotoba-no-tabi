@@ -92,12 +92,12 @@ const sayOf = e => e.cat === 'grammar' ? e.ex : e.jp === e.kana ? e.jp : `{${e.j
 const ONE_RUBY = /^\{([^|}]+)\|([^}]+)\}$/;
 
 // ---------- Voces grabadas (VOICEVOX) ----------
-// js/voces.js: por cada paquete de audio/ una línea «#nombre» y, debajo, «clave<tab>bytes» de cada audio, en orden.
-const VOICES = new Map(), PACKS = [], VOICE_CACHE = 'kotoba-voces', packs = {};
+// js/voces.js: por cada paquete de audio/ una línea «#nombre nivel» y, debajo, «clave<tab>bytes» de cada audio, en orden.
+const VOICES = new Map(), PACKS = [], PACK_LVL = [], VOICE_CACHE = 'kotoba-voces', packs = {};
 if (typeof VOICE_INDEX === 'string') {
   let off = 0;
   for (const l of VOICE_INDEX.trim().split('\n')) {
-    if (l[0] === '#') { PACKS.push(l.slice(1)); off = 0; continue; }
+    if (l[0] === '#') { const [name, l1] = l.slice(1).split(' '); PACKS.push(name); PACK_LVL.push(+l1 || 0); off = 0; continue; }
     const [k, n] = l.split('\t'), same = n[0] === '=';      // «=clave»: el mismo audio que otra
     if (same) VOICES.set(k, VOICES.get(n.slice(1))); else { VOICES.set(k, [PACKS.length - 1, off, +n]); off += +n; }
   }
@@ -111,16 +111,19 @@ function getPack(i) {
     return r.arrayBuffer();
   })().catch(e => { delete packs[i]; throw e; });
 }
-// Se descargan de fondo, poco a poco, para poder jugar sin conexión. Las de versiones antiguas se borran.
-let packsReady = 0;
+// Se descargan de fondo, poco a poco, para poder jugar sin conexión: solo las que hacen falta en el nivel de la partida
+// (las demás, al usarlas o al subir de nivel). Las de versiones antiguas se borran.
+let packsReady = 0, packsBusy = false;
+const packsWanted = () => { const L = (S || loadSave() || {}).level ?? 1; return PACKS.map((_, i) => i).filter(i => PACK_LVL[i] <= L + 1); };
 async function downloadVoices() {
-  if (!window.caches || !PACKS.length) return;
+  if (!window.caches || !PACKS.length || packsBusy) return;
+  packsBusy = true;
   try {
     const c = await caches.open(VOICE_CACHE), want = new Set(PACKS.map((_, i) => new URL(packURL(i), location.href).href));
     for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
     packsReady = 0;
-    for (let i = 0; i < PACKS.length; i++) { if (!await c.match(packURL(i))) { const r = await fetch(packURL(i)); if (!r.ok) return; await c.put(packURL(i), r); } packsReady++; }
-  } catch (e) { }
+    for (const i of packsWanted()) { if (!await c.match(packURL(i))) { const r = await fetch(packURL(i)); if (!r.ok) return; await c.put(packURL(i), r); } packsReady++; }
+  } catch (e) { } finally { packsBusy = false; }
 }
 if (location.protocol === 'https:' && !(navigator.connection && navigator.connection.saveData)) { setTimeout(downloadVoices, 4000); addEventListener('online', downloadVoices); }
 
@@ -382,7 +385,7 @@ function setLevel(L, defaults) {
 function backfill() {
   const L = S.level;
   // el repaso de lo que ya se traía sabido se escalona a lo largo de dos meses
-  const later = () => Date.now() + (4 + Math.random() * 56) * DAY;
+  const later = () => Date.now() + (4 + Math.random() * 176) * DAY;
   const mark = e => { const k = S.known[e.id] || (S.known[e.id] = { m: 3, ok: 0, ko: 0 }); if (k.m === 3 && !k.due && !k.ok && !k.ko) k.due = later(); };
   if (L >= 1) KANA.forEach(mark);
   [...VOCAB, ...KANJI, ...GRAMMAR].forEach(e => { if (e.lvl <= L - 2) mark(e); });
@@ -419,7 +422,12 @@ const nearGroups = new Map();                        // palabra → grupos de NE
 const groupsOf = jp => { let g = nearGroups.get(jp); if (!g) nearGroups.set(jp, g = NEAR.filter(x => x.includes(jp))); return g; };
 // acepciones sueltas de cada entrada («dinero (formal)» → «dinero»): si dos palabras comparten una, no pueden ser opciones de la misma pregunta
 const glosses = new Map(), glossOf = e => { let g = glosses.get(e.id); if (!g) glosses.set(e.id, g = e.es.replace(/\s*\(.*?\)/g, '').split(/[,;]\s*/).filter(Boolean)); return g; };
-const near = (a, b) => a.kana === b.kana || a.es === b.es || glossOf(a).some(x => glossOf(b).includes(x)) || groupsOf(a.jp).some(g => g.includes(b.jp));
+// js/sinonimos.js: palabra → todas las que comparten alguna acepción con ella
+const synonyms = new Map(); SYNONYMS.trim().split('\n').forEach(l => { const ws = l.split(' '); ws.forEach(w => { let s = synonyms.get(w); if (!s) synonyms.set(w, s = new Set()); ws.forEach(x => s.add(x)); }); });
+// raíces de las palabras con contenido («pequeña reunión» → peque, reuni): si coinciden, las traducciones se parecen demasiado
+const rootsMemo = new Map(), VOID = new Set(['algo', 'algui', 'para', 'como', 'hacer', 'estar', 'tener', 'poner', 'ponerse', 'perso', 'cosa', 'desde', 'hasta', 'entre', 'sobre', 'contr', 'forma', 'forml', 'conta', 'parte', 'much', 'muy', 'mas', 'pasar', 'dar', 'dejar']);
+const rootsOf = e => { let r = rootsMemo.get(e.id); if (!r) rootsMemo.set(e.id, r = e.es.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').split(/[^a-z]+/).filter(w => w.length > 3).map(w => w.slice(0, 5)).filter(w => !VOID.has(w))); return r; };
+const near = (a, b) => a.kana === b.kana || a.es === b.es || glossOf(a).some(x => glossOf(b).includes(x)) || (synonyms.get(a.jp) || VOID).has(b.jp) || rootsOf(a).some(x => rootsOf(b).includes(x)) || groupsOf(a.jp).some(g => g.includes(b.jp));
 function distractors(e, n, key) {
   const others = VOCAB.filter(o => o.id !== e.id && !near(e, o));
   const pref = shuffle(others.filter(o => (S.known[o.id] || o.region === e.region) && Math.abs(o.lvl - e.lvl) <= 1));
@@ -731,7 +739,7 @@ function drawMap() {
 // ============================================================
 //  PERSONAJES, PUERTAS, MAESTROS
 // ============================================================
-const DOSE = 4, KANA_DOSE = 10; // novedades por conversación
+const DOSE = () => [4, 4, 5, 6, 7, 8][lvl()], KANA_DOSE = 10; // novedades por conversación: a más nivel, más de golpe
 function teachList(ids) {
   const out = [];
   (ids || []).forEach(id => {
@@ -741,7 +749,7 @@ function teachList(ids) {
   // el kana, por filas enteras y sin mezclarlo con palabras
   const rows = [...new Set(out.filter(e => e.cat === 'kana').map(e => e.row))], kana = [];
   for (const r of rows) { const row = out.filter(e => e.row === r); if (kana.length && kana.length + row.length > KANA_DOSE) break; kana.push(...row); }
-  return kana.length ? kana : out.slice(0, DOSE);
+  return kana.length ? kana : out.slice(0, DOSE());
 }
 const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { who, es: l } : l);
 
@@ -1036,7 +1044,8 @@ function openDict() {
     const tabs = [['word', 'Palabras'], ['kanji', 'Kanji'], ['grammar', 'Gramática'], ['kana', 'Hiragana'], ['kata', 'Katakana']];
     const byRegion = (a, b) => !!S.known[b.id] - !!S.known[a.id] || REGIONS[a.region].order - REGIONS[b.region].order || a.lvl - b.lvl;
     const lists = { word: [...VOCAB].sort(byRegion), kanji: [...KANJI].sort(byRegion), grammar: [...GRAMMAR].sort(byRegion), kana: KANA.filter(e => e.script === 'hira'), kata: KANA.filter(e => e.script === 'kata') };
-    let tab = 0, sel = 0, query = '';
+    let tab = 0, sel = 0, query = '', shown = 0;                 // filas ya dibujadas: se añaden al ir bajando (son casi diez mil)
+    const ROWS = 150;
     const el = overlay('panel dict', `<div class="dhead"></div><div class="dlist"></div><div class="ddet"></div>
       <div class="dfoot">←→ / M: cambiar pestaña · ↑↓: elegir · Z: escuchar · X: salir</div><button class="close">✖</button>`);
     const head = el.querySelector('.dhead'), listEl = el.querySelector('.dlist'), det = el.querySelector('.ddet');
@@ -1060,22 +1069,28 @@ function openDict() {
       const inp = head.querySelector('input');
       if (inp) inp.addEventListener('input', () => { query = inp.value; sel = 0; renderList(); renderDet(); });
     }
+    const rowsHTML = (l, from, to) => l.slice(from, to).map((e, n) => {
+      const j = from + n;
+      const k = S.known[e.id];
+      const label = !k ? '？？？' : e.cat === 'grammar' ? jpHTML(e.title) : wordHTML(e);
+      const right = !k ? REGIONS[e.region].name : (e.cat === 'grammar' ? '' : esc(e.es)) + `<br><span class="stars">${stars(k.m)}</span>`;
+      return `<div class="drow ${k ? '' : 'lock'} ${j === sel ? 'sel' : ''}" data-j="${j}"><span>${label}</span><span class="m">${right}</span></div>`;
+    }).join('');
     function renderList() {
       const l = items(); sel = Math.max(0, Math.min(sel, l.length - 1));
       if (isKana()) {
         listEl.innerHTML = `<div class="kgrid">${cells(l).map(j => j < 0 ? '<i></i>' : [l[j], j]).map(c => typeof c === 'string' ? c : (([e, j]) => `<div class="kcell ${S.known[e.id] ? '' : 'lock'} ${j === sel ? 'sel' : ''}" data-j="${j}">${S.known[e.id] ? e.kana : '・'}<small>${S.known[e.id] ? e.romaji.replace('(vocal larga)', '(larga)') : '?'}</small></div>`)(c)).join('')}</div>`;
       } else {
-        listEl.innerHTML = l.length ? l.map((e, j) => {
-          const k = S.known[e.id];
-          const label = !k ? '？？？' : e.cat === 'grammar' ? jpHTML(e.title) : wordHTML(e);
-          const right = !k ? REGIONS[e.region].name : (e.cat === 'grammar' ? '' : esc(e.es)) + `<br><span class="stars">${stars(k.m)}</span>`;
-          return `<div class="drow ${k ? '' : 'lock'} ${j === sel ? 'sel' : ''}" data-j="${j}"><span>${label}</span><span class="m">${right}</span></div>`;
-        }).join('') : '<div class="small">Nada todavía.</div>';
+        shown = Math.max(ROWS, Math.ceil((sel + 1) / ROWS) * ROWS);
+        listEl.innerHTML = l.length ? rowsHTML(l, 0, shown) : '<div class="small">Nada todavía.</div>';
       }
       const s = listEl.querySelector('.sel'); if (s) s.scrollIntoView({ block: 'nearest' });
     }
-    // mover la selección sin redibujar la lista (son más de mil filas)
+    function moreRows() { const l = items(); if (isKana() || shown >= l.length) return; listEl.insertAdjacentHTML('beforeend', rowsHTML(l, shown, shown + ROWS)); shown += ROWS; }
+    listEl.addEventListener('scroll', () => { if (listEl.scrollTop + listEl.clientHeight > listEl.scrollHeight - 600) moreRows(); });
+    // mover la selección sin redibujar la lista
     function moveSel() {
+      while (!isKana() && sel >= shown && shown < items().length) moreRows();
       const old = listEl.querySelector('.sel'), now = listEl.querySelector(`[data-j="${sel}"]`);
       if (old) old.classList.remove('sel');
       if (now) { now.classList.add('sel'); now.scrollIntoView({ block: 'nearest' }); }
@@ -1161,7 +1176,7 @@ async function showPlayer() {
 
 const VOICE_CAST = ['四国めたん (Shikoku Metan)', '玄野武宏 (Kurono Takehiro)', '春日部つむぎ (Kasukabe Tsumugi)', '九州そら (Kyūshū Sora)', '雀松朱司 (Wakamatsu Akashi)', '白上虎太郎 (Shirakami Kotarō)', '麒ヶ島宗麟 (Kigashima Sōrin)'];
 async function credits() {
-  const st = packsReady >= PACKS.length ? 'Voces guardadas en este dispositivo: funcionan sin conexión.' : packsReady ? `Descargando las voces para jugar sin conexión: ${Math.round(packsReady / PACKS.length * 100)}%.` : '';
+  const nw = packsWanted().length, st = packsReady >= nw ? 'Voces de tu nivel guardadas en este dispositivo: funcionan sin conexión.' : packsReady ? `Descargando las voces de tu nivel para jugar sin conexión: ${Math.round(packsReady / nw * 100)}%.` : '';
   await showOverlay('panel', `<h2>Créditos</h2><div class="pcard"><b>Voces</b><br>${VOICE_CAST.map(v => 'VOICEVOX:' + v).join('<br>')}</div>
     <div class="pcard"><b>Diccionarios de consulta</b><br>JMdict y KANJIDIC2, del EDRDG (CC BY-SA 4.0)</div><div class="small">${st}</div><button class="close">✖</button>`);
 }
@@ -1238,7 +1253,7 @@ async function levelExam(L) {
   if (first) {
     S.cert = S.exam = L + 1; S.xp += 50;
     if (L < 5) {
-      S.level = L + 1; if (S.level >= 2) S.opts.romaji = false; if (S.level >= 4) S.opts.furigana = false;
+      S.level = L + 1; if (location.protocol === 'https:') downloadVoices(); if (S.level >= 2) S.opts.romaji = false; if (S.level >= 4) S.opts.furigana = false;
       await say([{ who: 'Sakura', jp: 'おめでとう！', es: '¡Enhorabuena! Ya puedes leer un fragmento más de la carta.' }, { who: 'Sakura', es: `Ahora trabajarás el nivel <b>${LEVELS[S.level].tag}</b>: aparecerán palabras y gramática más difíciles.${S.level === 2 ? ' He quitado el romaji; puedes volver a activarlo en Opciones.' : S.level === 4 ? ' He quitado el furigana; puedes volver a activarlo en Opciones.' : ''}` }]);
       await showLetter();
     } else {
@@ -1334,7 +1349,7 @@ async function newGame() {
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_gram = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_gram = S.flags.news_10mil = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1365,6 +1380,7 @@ async function titleScreen() {
     else if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
     if (!S.flags.news_vocab) { S.flags.news_vocab = true; save(); await say([{ who: 'Sakura', es: '¡El temario ha crecido! Hay más de <b>1.300 palabras</b> nuevas y ya están <b>todos los kanji de uso común</b>. Vuelve a hablar con la gente: tiene cosas nuevas que enseñarte.' }, { who: 'Sakura', es: 'Como ahora hay más que aprender, el porcentaje de Menú → Camino al N1 habrá bajado. Tranquilidad: no has perdido nada de lo aprendido, ni tus sellos ni tu nivel.' }]); }
     if (!S.flags.news_gram) { S.flags.news_gram = true; save(); await say([{ who: 'Sakura', es: 'Y también hay <b>más del doble de gramática</b>: 269 estructuras nuevas, de lo más cotidiano (ね, よ, でしょう…) a lo más literario. Te las irá enseñando la gente en cada lugar.' }]); }
+    if (!S.flags.news_10mil) { S.flags.news_10mil = true; save(); await say([{ who: 'Sakura', es: '¡El temario ha dado un salto enorme! El diccionario pasa de 3.000 a <b>casi 10.000 palabras</b>, todas con su frase de ejemplo y su voz.' }, { who: 'Sakura', es: 'El porcentaje de Menú → Camino al N1 habrá vuelto a bajar, porque hay más que aprender en cada nivel. No has perdido nada: ni palabras, ni sellos, ni nivel.' }]); }
     return;
   }
   if (saved) {
