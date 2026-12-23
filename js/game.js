@@ -1334,7 +1334,7 @@ async function newGame() {
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_gram = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1364,6 +1364,7 @@ async function titleScreen() {
     if (!S.flags.news_japon) { S.flags.news_japon = S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Muchas novedades! Ahora puedes ir <b>andando</b> de un barrio de Tokio a otro, viajar en <b>Shinkansen</b> desde las grandes estaciones y visitar ciudades y pueblos de todo Japón.' }, { who: 'Sakura', es: 'Y una cosa importante: para subir de estrella una palabra tendrás que recordarla <b>otro día</b>. Los exámenes tienen ahora parte de lectura y de escucha, como el JLPT de verdad. ¡Repasa un poquito cada día!' }]); }
     else if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
     if (!S.flags.news_vocab) { S.flags.news_vocab = true; save(); await say([{ who: 'Sakura', es: '¡El temario ha crecido! Hay más de <b>1.300 palabras</b> nuevas y ya están <b>todos los kanji de uso común</b>. Vuelve a hablar con la gente: tiene cosas nuevas que enseñarte.' }, { who: 'Sakura', es: 'Como ahora hay más que aprender, el porcentaje de Menú → Camino al N1 habrá bajado. Tranquilidad: no has perdido nada de lo aprendido, ni tus sellos ni tu nivel.' }]); }
+    if (!S.flags.news_gram) { S.flags.news_gram = true; save(); await say([{ who: 'Sakura', es: 'Y también hay <b>más del doble de gramática</b>: 269 estructuras nuevas, de lo más cotidiano (ね, よ, でしょう…) a lo más literario. Te las irá enseñando la gente en cada lugar.' }]); }
     return;
   }
   if (saved) {

@@ -518,6 +518,13 @@ for (const key in GRAMMAR_MORE) {
   const [region, l] = key.split(' ');
   GRAMMAR_MORE[key].forEach(([id, title, explain, ex, exEs, ...qs]) => GRAMMAR.push({ id, title, region, lvl: +l, explain, ex, exEs, qs: qs.map(([q, o]) => ({ q, o })), cat: 'grammar' }));
 }
+// ampliación (js/grammar2.js): cada línea da dos preguntas, la del propio ejemplo y otra, con las mismas opciones
+GRAMMAR_TEXT.trim().split('\n').reduce((l, line) => {
+  if (line[0] === '@') return +line.slice(1);
+  const [id, title, explain, ex, exEs, o, q1, q2] = line.split('|').map(s => s.replace(/¦/g, '|')), opts = o.split('/');
+  GRAMMAR.push({ id, title, region: placeOf(l), lvl: l, explain, ex, exEs, qs: [q1, q2].filter(Boolean).map(q => ({ q, o: opts })), cat: 'grammar' });
+  return l;
+}, 1);
 const toHiragana = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 const KANJI = [];
 KANJI_TEXT.trim().split('\n').reduce((l, line) => {

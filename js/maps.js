@@ -266,9 +266,9 @@ Object.assign(MAPS, MAPS_TOKIO, MAPS_JAPON);
 { const fijo = new Set(Object.values(MAPS).flatMap(m => [...m.npcs, ...Object.values(m.doors)].flatMap(n => (n.teach || []).concat(n.battle?.grammar || []))));
   const cerca = NEAR_PLACES, medio = MID_PLACES, todos = Object.keys(MAPS_JAPON), viejas = ['asakusa', 'tokaido', 'kyoto', 'osaka', 'hiroshima', 'miyajima'], n = [0, 0, 0, 0, 0, 0], d = [0, 0, 0, 0, 0, 0];
   [...VOCAB, ...KANJI, ...GRAMMAR].forEach(e => { if (!e.lvl || fijo.has(e.id) || !viejas.includes(e.region)) return; const k = n[e.lvl]++, a = e.lvl === 1 ? cerca : e.lvl === 2 ? medio : todos; if (k % 10 < 6) e.region = a[d[e.lvl]++ % a.length]; }); }
-// gramática de cada maestro nuevo: la de su zona y un repaso de N5 a N3, distinto en cada lugar
+// gramática de cada maestro nuevo: dos estructuras de su zona por nivel (el resto la enseña la gente) y un repaso de N5 a N3, distinto en cada lugar
 Object.keys(MAPS_JAPON).forEach((id, i) => {
-  const own = GRAMMAR.filter(g => g.region === id), rep = [1, 1, 2, 2, 3].map((v, j) => { const l = GRAMMAR.filter(g => g.lvl === v); return l[(i * 2 + j) % l.length]; });
+  const own = [1, 2, 3, 4, 5].flatMap(v => GRAMMAR.filter(g => g.region === id && g.lvl === v).slice(0, 2)), rep = [1, 1, 2, 2, 3].map((v, j) => { const l = GRAMMAR.filter(g => g.lvl === v); return l[(i * 2 + j) % l.length]; });
   MAPS[id].doors.maestro.battle.grammar = [...new Set([...own, ...rep].map(g => g.id))];
 });
 for (const id in MAPS) {
