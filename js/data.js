@@ -485,12 +485,16 @@ const YOKAI = {
 };
 
 // ---------- Construcción de índices ----------
+// Lugares donde se aprende el vocabulario común: lo del N5, al principio del viaje (Tokio y alrededores)
+const NEAR_PLACES = ['tokio', 'harajuku', 'shiba', 'odaiba', 'gotokuji', 'todoroki', 'kichijoji', 'nikko', 'kamakura'], MID_PLACES = [...NEAR_PLACES, 'nagoya', 'nara', 'arashiyama', 'kinkaku', 'osakajo'];
+const placeTurn = [0, 0, 0, 0, 0, 0], placeOf = l => { const a = l === 1 ? NEAR_PLACES : l === 2 ? MID_PLACES : Object.keys(REGIONS); return a[placeTurn[l]++ % a.length]; };
 const ENTRY = {};
 const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], jp: r[1], kana: r[2], romaji: r[3], es: r[4], lvl: r[5], region: r[6], ex: r[7], exEs: r[8], cat: 'word' }));
-(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim()).split('\n').reduce((at, line) => {
+(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim() + '\n' + VOCAB_TEXT_COMUN.trim() + '\n' + VOCAB_TEXT_COMUN_1.trim()).split('\n').reduce((at, line) => {
   if (line[0] === '@') { const [region, l] = line.slice(1).split(' '); return { region, lvl: +l }; }
-  const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line);
-  VOCAB.push({ id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' });
+  const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line), v = { id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' };
+  if (v.region === '*') v.region = placeOf(v.lvl);
+  VOCAB.push(v);
   return at;
 }, null);
 for (const T of [TOKYO_WORDS, JAPON_WORDS]) for (const id in T) T[id].split(' ').forEach(jp => { VOCAB.find(v => v.jp === jp).region = id; });
@@ -500,8 +504,8 @@ function splitEntry(line) { return line.replace(/\{([^|}]+)\|([^}]+)\}/g, '{$1\u
 // palabras sin ejemplo: se toma prestado el de otra entrada donde aparezcan
 const stemOf = v => { let a = v.jp, b = v.kana; while (a.length > 1 && a.slice(-1) === b.slice(-1)) { a = a.slice(0, -1); b = b.slice(0, -1); } return `{${a}|${b}}`; };
 VOCAB.filter(v => !v.ex).forEach(v => {
-  const hit = v.jp === v.kana ? o => new RegExp('(^|[ 、「])' + v.jp + '(?![ぁ-んー])').test(o.ex) : o => o.ex.includes(stemOf(v));
-  const o = VOCAB.find(o => o.ex && !o.lent && o.lvl <= v.lvl + 1 && hit(o));
+  const re = new RegExp('(^|[ 、「])' + v.jp + '(?![ぁ-んー])'), st = stemOf(v), hit = v.jp === v.kana ? o => re.test(o.ex) : o => o.ex.includes(st);
+  const own = VOCAB.filter(o => o.ex && !o.lent && hit(o)), o = own.find(o => o.lvl <= v.lvl + 1) || own.sort((a, b) => a.lvl - b.lvl)[0];
   if (o) { v.ex = o.ex; v.exEs = o.exEs; v.lent = true; }
 });
 const KANA = [];

@@ -264,7 +264,7 @@ Object.assign(MAPS, MAPS_TOKIO, MAPS_JAPON);
   for (const id in MAPS_JAPON) [...MAPS[id].npcs, ...Object.values(MAPS[id].doors)].forEach(n => { if (n.teach) n.teach = n.teach.map(w => { if (!byJp[w]) throw new Error('Palabra desconocida en ' + id + ': ' + w); return byJp[w]; }); }); }
 // El vocabulario común se reparte entre todos los lugares: lo del N5, en los primeros del viaje (Tokio y alrededores)
 { const fijo = new Set(Object.values(MAPS).flatMap(m => [...m.npcs, ...Object.values(m.doors)].flatMap(n => (n.teach || []).concat(n.battle?.grammar || []))));
-  const cerca = ['tokio', 'harajuku', 'shiba', 'odaiba', 'gotokuji', 'todoroki', 'kichijoji', 'nikko', 'kamakura'], medio = [...cerca, 'nagoya', 'nara', 'arashiyama', 'kinkaku', 'osakajo'], todos = Object.keys(MAPS_JAPON), viejas = ['asakusa', 'tokaido', 'kyoto', 'osaka', 'hiroshima', 'miyajima'], n = [0, 0, 0, 0, 0, 0], d = [0, 0, 0, 0, 0, 0];
+  const cerca = NEAR_PLACES, medio = MID_PLACES, todos = Object.keys(MAPS_JAPON), viejas = ['asakusa', 'tokaido', 'kyoto', 'osaka', 'hiroshima', 'miyajima'], n = [0, 0, 0, 0, 0, 0], d = [0, 0, 0, 0, 0, 0];
   [...VOCAB, ...KANJI, ...GRAMMAR].forEach(e => { if (!e.lvl || fijo.has(e.id) || !viejas.includes(e.region)) return; const k = n[e.lvl]++, a = e.lvl === 1 ? cerca : e.lvl === 2 ? medio : todos; if (k % 10 < 6) e.region = a[d[e.lvl]++ % a.length]; }); }
 // gramática de cada maestro nuevo: la de su zona y un repaso de N5 a N3, distinto en cada lugar
 Object.keys(MAPS_JAPON).forEach((id, i) => {

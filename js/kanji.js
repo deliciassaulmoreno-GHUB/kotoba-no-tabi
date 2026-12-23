@@ -915,4 +915,1250 @@ const KANJI_TEXT = `
 荘|ソウ||majestuoso; villa
 滑|カツ|すべ.る, なめ.らか|resbalar, liso
 庶|ショ||común, del pueblo
+@2
+以|イ|もっ.て|a partir de
+屋|オク|や|tienda, casa, tejado
+間|カン, ケン|ま, あいだ|intervalo, espacio
+急|キュウ|いそ.ぎ, いそ.ぐ|prisa, urgente
+区|ク||distrito
+県|ケン||prefectura
+元|ゲン, ガン|もと|origen
+好|コウ|この.む|gustar
+合|ゴウ, カッ|あい, あ.わす|juntar, encajar
+首|シュ|くび|cuello
+低|テイ|ひく.い, ひく.める|bajo
+田|デン|た|arrozal
+堂|ドウ||salón, edificio público
+便|ビン, ベン|たよ.り|comodidad; correo
+曜|ヨウ||día de la semana
+@3
+案|アン||idea, plan
+位|イ|くらい|rango, posición
+依|イ||depender de
+囲|イ|かこ.む, かこ.う|rodear
+委|イ|ゆだ.ねる|encomendar, delegar
+易|イ, エキ|やさ.しい, やす.い|fácil; adivinación
+衣|イ|ころも|vestimenta
+違|イ|ちが.い, ちが.う|diferir
+宇|ウ||cielo, universo
+羽|ウ|はね, わ|pluma, ala
+雲|ウン|くも|nube
+園|エン|その|jardín, parque
+塩|エン|しお|sal
+押|オウ|お.し, お.さえる|empujar
+横|オウ|よこ|lado, horizontal
+欧|オウ||Europa
+億|オク||cien millones
+科|カ||asignatura, sección
+河|カ|かわ|río grande
+荷|カ|に|carga, equipaje
+改|カイ|あらた.める, あらた.まる|reformar
+貝||かい|concha, molusco
+拡|カク||ampliar
+革|カク|かわ|cuero; renovar
+活|カツ||vida, actividad
+刊|カン||publicar
+完|カン||completo
+官|カン||funcionario, gobierno
+管|カン|くだ|tubo; administrar
+簡|カン||sencillo
+丸|ガン|まる, まる.める|redondo
+含|ガン|ふく.む, ふく.める|contener
+願|ガン|ねが.う|deseo, ruego
+危|キ|あぶ.ない, あや.うい|peligro
+喜|キ|よろこ.ばす, よろこ.ぶ|alegrarse
+季|キ||estación del año
+規|キ||norma, regla
+疑|ギ|うたが.う|dudar
+逆|ギャク|さか.さ, さか.らう|inverso
+久|キュウ|ひさ.しい|largo tiempo
+泣|キュウ|な.く|llorar
+級|キュウ||grado, clase
+旧|キュウ||antiguo, anterior
+巨|キョ||gigante
+恐|キョウ|おそ.れる, おそ.ろしい|temer
+橋|キョウ|はし|puente
+局|キョク||oficina
+曲|キョク|ま.がる, ま.げる|curva; melodía
+勤|キン|つと.める|trabajar, empleo
+均|キン||uniforme, igual
+君|クン|きみ|tú; señor
+係|ケイ|かかり, かか.わる|encargado, relación
+型|ケイ|かた|molde, modelo
+恵|エ, ケイ|めぐ.む, めぐ.み|favor, bendición
+警|ケイ||advertir
+迎|ゲイ|むか.える|recibir (a alguien)
+劇|ゲキ||drama, teatro
+血|ケツ|ち|sangre
+限|ゲン|かぎ.り, かぎ.る|límite
+個|コ||unidad, individuo
+呼|コ|よ.ぶ|llamar
+戸|コ|と|puerta (de casa)
+湖|コ|みずうみ|lago
+雇|コ|やと.う|emplear
+互|ゴ|たが.い|mutuo
+公|コウ|おおやけ|público
+効|コウ|き.く|efecto
+厚|コウ|あつ.い|grueso (plano)
+更|コウ|さら.に, ふ.ける|además; renovar
+号|ゴウ||número, señal
+骨|コツ|ほね|hueso
+婚|コン||matrimonio
+座|ザ|すわ.る|sentarse; asiento
+採|サイ|と.る|recolectar, adoptar
+歳|サイ||años de edad
+済|サイ|す.まない, す.ます|terminar, saldar
+坂|ハン|さか|cuesta
+昨|サク||ayer, pasado
+刷|サツ|す.る|imprimir
+札|サツ|ふだ|billete, tarjeta
+殺|サツ|ころ.す|matar
+皿||さら|plato
+散|サン|ち.らす, ち.らかす|esparcir
+算|サン||calcular
+司|シ|つかさど.る|dirigir, administrar
+史|シ||crónica, historia
+糸|シ|いと|hilo
+誌|シ||revista
+歯|シ|は|diente
+似|ジ|に.る|parecerse
+児|ジ, ニ|こ|niño pequeño
+寺|ジ|てら|templo budista
+辞|ジ|や.める|palabra; dimitir
+実|ジツ, シツ|み, みの.る|realidad; fruto
+守|シュ|まも.り, まも.る|proteger, guardar
+酒|シュ|さけ|alcohol, sake
+授|ジュ|さず.ける, さず.かる|conceder, instruir
+州|シュウ||provincia, estado
+拾|シュウ|ひろ.う|recoger
+祝|シュク|いわ.う|celebrar
+述|ジュツ|の.べる|exponer, relatar
+準|ジュン|じゅん.じる, じゅん.ずる|nivel, conforme
+処|ショ||tratar, disponer
+初|ショ|はつ, はじ.め|primera vez
+署|ショ||comisaría, firmar
+諸|ショ||varios
+除|ジ, ジョ|のぞ.く|excluir, quitar
+勝|ショウ|か.つ, まさ.る|ganar
+招|ショウ|まね.く|invitar
+昇|ショウ|のぼ.る|ascender
+照|ショウ|て.らす, て.れる|iluminar
+省|ショウ, セイ|かえり.みる, はぶ.く|ministerio; omitir
+紹|ショウ||presentar
+賞|ショウ||premio
+触|ショク|ふ.れる, さわ.る|tocar
+伸|シン|の.びる, の.ばす|estirar
+深|シン|ふか.い, ふか.まる|profundo
+臣|シン, ジン||súbdito, ministro
+身|シン|み|cuerpo, uno mismo
+針|シン|はり|aguja
+数|ス, スウ|かず, かぞ.える|número, contar
+制|セイ||sistema, control
+勢|セイ|いきお.い|fuerza, ímpetu
+昔||むかし|antaño
+績|セキ||logro; hilar
+接|セツ||contactar, unir
+折|セツ|おり, お.る|doblar, romper
+浅|セン|あさ.い|poco profundo
+善|ゼン||bien, bondad
+組|ソ|くみ, く.む|grupo; ensamblar
+捜|ソウ|さが.す|rastrear, buscar
+総|ソウ||total, conjunto
+草|ソウ|くさ|hierba
+臓|ゾウ||víscera
+蔵|ゾウ, ソウ|くら|almacén, bodega
+則|ソク||ley, regla
+束|ソク|たば, たば.ねる|haz, manojo
+続|ゾク|つづ.く, つづ.ける|continuar
+卒|ソツ||graduarse
+孫|ソン|まご|nieto
+帯|タイ|おび, お.びる|faja, zona
+替|タイ|か.える, か.え|reemplazar, relevar
+退|タイ|しりぞ.く, の.ける|retroceder
+宅|タク||vivienda
+探|タン|さぐ.る, さが.す|buscar
+炭|タン|すみ|carbón
+団|ダン||grupo, asociación
+置|チ|お.く|poner, colocar
+遅|チ|おく.れる, おく.らす|tarde, lento
+虫|チュウ|むし|insecto
+駐|チュウ||estacionar
+超|チョウ|こ.える, こ.す|sobrepasar
+痛|ツウ|いた.い, いた.む|dolor
+停|テイ||parar, detener
+庭|テイ|にわ|jardín (de casa)
+適|テキ||adecuado
+鉄|テツ||hierro
+徒|ト|あだ|a pie; discípulo
+渡|ト|わた.る, わた.す|cruzar; entregar
+党|トウ||partido político
+湯|トウ|ゆ|agua caliente
+当|トウ|あ.たる, あ.たり|acertar, corresponder
+童|ドウ||niño
+届||とど.ける, とど.く|entregar, llegar
+脳|ノウ||cerebro
+背|ハイ|せ, そむ.く|espalda
+倍|バイ||doble
+麦|バク|むぎ|trigo, cebada
+箱||はこ|caja
+畑||はたけ|campo de cultivo
+板|ハン, バン|いた|tabla
+版|ハン||edición, plancha
+犯|ハン|おか.す|cometer un delito
+般|ハン||general, clase
+販|ハン||vender (comercio)
+番|バン||turno, número de orden
+否|ヒ|いな|negar
+彼|ヒ|かれ, かの|él
+非|ヒ||no, in-
+美|ビ|うつく.しい|belleza
+鼻|ビ|はな|nariz
+必|ヒツ|かなら.ず|sin falta
+筆|ヒツ|ふで|pincel
+秒|ビョウ||segundo (tiempo)
+婦|フ||señora, mujer casada
+富|フ|と.む, とみ|riqueza, abundar
+普|フ||universal, corriente
+浮|フ|う.かれる, う.かぶ|flotar
+部|ブ||sección, parte
+副|フク||secundario, vice-
+幅|フク|はば|anchura
+複|フク||duplicado, compuesto
+払|フツ|はら.い, はら.う|pagar
+米|ベイ, マイ|こめ|arroz (grano)
+辺|ヘン|あた.り|alrededores, borde
+捕|ホ|と.らえる, と.らわれる|capturar
+暮|ボ|く.らす, く.れる|vivir; anochecer
+暴|ボウ|あば.れる|violento
+貿|ボウ||comerciar
+枚|マイ||hoja (contador)
+末|マツ|すえ|final, extremo
+未|ミ|ま.だ, ひつじ|aún no
+鳴|メイ|な.く, な.る|sonar, piar
+毛|モウ|け|pelo
+戻|レイ|もど.す, もど.る|volver, devolver
+役|ヤク, エキ||papel, servicio
+遊|ユ, ユウ|あそ.ぶ, あそ.ばす|jugar
+郵|ユウ||correo postal
+与|ヨ|あた.える|dar, otorgar
+預|ヨ|あず.かる, あず.ける|depositar
+様|ヨウ|さま|manera; señor/a (cortés)
+葉|ヨウ|は|hoja
+頼|ライ|たの.む, たの.もしい|pedir, confiar
+絡|ラク|から.む, から.まる|enlazar
+裏|リ|うら|reverso
+陸|リク||tierra firme
+留|リュウ, ル|と.まる, とど.める|quedarse, retener
+良|リョウ|よ.い|bueno
+量|リョウ|はか.る|cantidad
+緑|リョク|みどり|verde
+輪|リン|わ|rueda, anillo
+類|ルイ||clase, especie
+例|レイ|たと.える|ejemplo
+冷|レイ|ひ.や, ひ.ややか|frío (al tacto)
+齢|レイ|よわい|edad
+歴|レキ||transcurso, historial
+連|レン|つ.れる, つら.なる|llevar consigo, serie
+@4
+偉|イ|えら.い|grandioso, admirable
+胃|イ||estómago
+井|ショウ, セイ|い|pozo
+茨||いばら|espino
+衛|エ, エイ||defender
+液|エキ||líquido
+援|エン||auxilio
+岡||おか|colina (en nombres)
+俺||おれ|yo (informal)
+菓|カ||dulce, pastel
+貨|カ||mercancía, moneda
+我|ガ|わ.が, われ|yo, uno mismo
+芽|ガ|め|brote
+賀|ガ||felicitar
+灰|カイ|はい|ceniza
+皆|カイ|みな|todos
+閣|カク||torre; gabinete
+潟||かた|laguna, marisma
+乾|カン|かわ.く, かわ.かす|secarse
+幹|カン|みき|tronco
+汗|カン|あせ|sudor
+甘|カン|あま.える, あま.い|dulce (sabor)
+監|カン||supervisar
+韓|カン||Corea
+岐|キ||bifurcación
+机|キ|つくえ|escritorio
+旗|キ|はた|bandera
+祈|キ|いの.る|rezar
+喫|キツ||tomar, fumar
+詰|キツ|つ.める, つ.まる|llenar, apretar
+吸|キュウ|す.う|aspirar
+弓|キュウ|ゆみ|arco (arma)
+叫|キョウ|さけ.ぶ|gritar
+挟|キョウ|はさ.む|poner entre
+狭|キョウ|せま.い, せば.める|estrecho
+胸|キョウ|むね|pecho
+興|コウ, キョウ|おこ.す|interés; prosperar
+鏡|キョウ|かがみ|espejo
+玉|ギョク|たま|joya, bola
+筋|キン|すじ|músculo, fibra
+偶|グウ||pareja; casual
+隅|グウ|すみ|rincón
+靴|カ|くつ|zapato
+熊||くま|oso
+郡|グン||distrito rural
+径|ケイ||sendero, diámetro
+肩|ケン|かた|hombro
+賢|ケン|かしこ.い|sabio, listo
+軒|ケン|のき|alero; casa (contador)
+鍵|ケン|かぎ|llave
+御|ゴ, ギョ|お|prefijo honorífico
+誤|ゴ|あやま.る|errar
+喉|コウ|のど|garganta
+硬|コウ|かた.い|duro
+紅|コウ, ク|くれない|carmesí
+肯|コウ||asentir
+郊|コウ||afueras
+鉱|コウ||mineral
+腰|ヨウ|こし|cintura
+頃||ころ|época, momento
+佐|サ||ayudar, asistir
+裁|サイ|た.つ, さば.く|juzgar; cortar tela
+阪|ハン||cuesta (Ōsaka)
+咲||さ.く|florecer
+崎||さき|cabo, saliente
+埼||さい|cabo (Saitama)
+冊|サツ, サク||tomo, libro (contador)
+伺|シ|うかが.う|preguntar, visitar (humilde)
+氏|シ||apellido, clan
+脂|シ|あぶら|grasa
+視|シ||mirar, vista
+詞|シ||palabra, letra
+詩|シ||poesía
+滋|ジ, シ||nutritivo
+鹿||しか|ciervo
+湿|シツ|しめ.る|húmedo
+舟|シュウ||barca
+衆|シュウ, シュ||multitud
+従|ジュウ, ジュ|したが.う, したが.える|seguir, obedecer
+柔|ジュウ, ニュウ|やわ.らか, やわ.らかい|blando
+純|ジュン||puro
+召|ショウ|め.す|llamar (honorífico), tomar
+唱|ショウ|とな.える|recitar, cantar
+床|ショウ|とこ, ゆか|suelo, lecho
+昭|ショウ||luminoso (era Shōwa)
+松|ショウ|まつ|pino
+畳|ジョウ|たたみ, たた.む|tatami; plegar
+蒸|ジョウ|む.す|cocer al vapor
+拭|ショク|ぬぐ.う, ふ.く|limpiar con paño
+寝|シン|ね.かす, ね.る|dormir, acostarse
+審|シン||examinar, juzgar
+推|スイ|お.す|deducir, recomendar
+姓|セイ, ショウ||nombre de familia
+宣|セン||proclamar
+祖|ソ||antepasado
+訴|ソ|うった.える|demandar, apelar
+双|ソウ||par, gemelo
+倉|ソウ|くら|depósito, granero
+掃|ソウ|は.く|barrer
+操|ソウ|あやつ.る, みさお|manejar
+巣|ソウ|す, す.くう|nido
+燥|ソウ||reseco
+窓|ソウ|まど|ventana
+憎|ゾウ|にく.む, にく.い|odiar
+贈|ゾウ, ソウ|おく.る|regalar
+袖||そで|manga
+沢|タク|さわ|ciénaga; abundancia
+濯|タク||lavar (ropa)
+誰||だれ|quién
+暖|ダン|あたた.かい, あたた.まる|cálido
+恥|チ|はじ, は.じる|vergüenza
+畜|チク||ganado
+宙|チュウ||espacio, aire
+貯|チョ||ahorrar
+丁|チョウ, チ||manzana (de calles), exacto
+帳|チョウ||cuaderno, cortina
+庁|チョウ||oficina gubernamental
+腸|チョウ||intestino
+沈|チン|しず.む, しず.める|hundirse
+珍|チン|めずら.しい|raro, curioso
+爪||つめ|uña
+泥|デイ, デ|どろ|barro
+滴|テキ|しずく|gota
+怒|ド|おこ.る|ira
+刀|トウ|かたな|espada, sable
+盗|トウ|ぬす.む, ぬす.み|robar
+筒|トウ|つつ|cilindro, tubo
+到|トウ||llegar, alcanzar
+藤|トウ|ふじ|glicinia
+討|トウ|う.つ|atacar; debatir
+豆|トウ, ズ|まめ|legumbre
+銅|ドウ||cobre
+徳|トク||virtud
+毒|ドク||veneno
+栃||とち|castaño de Indias
+曇|ドン|くも.る|nublado
+鈍|ドン|にぶ.い, にぶ.る|romo, torpe
+奈|ナ||Nara (fonético)
+鍋||なべ|olla
+縄|ジョウ|なわ|cuerda
+軟|ナン|やわ.らか, やわ.らかい|flexible, blando
+乳|ニュウ|ちち|leche
+猫|ビョウ|ねこ|gato
+拝|ハイ|おが.む|venerar
+杯|ハイ|さかずき|copa
+梅|バイ|うめ|ciruelo
+博|ハク, バク||extenso, erudito
+箸||はし|palillos
+肌||はだ|piel
+髪|ハツ|かみ|cabello
+晩|バン||noche, tarde
+眉|ビ, ミ|まゆ|ceja
+匹|ヒツ|ひき|animal (contador)
+膝||ひざ|rodilla
+肘||ひじ|codo
+媛|エン||dama, princesa
+氷|ヒョウ|こおり|hielo
+票|ヒョウ||voto, papeleta
+貧|ヒン, ビン|まず.しい|pobre
+怖|フ|こわ.い, こわ.がる|miedo
+符|フ||ficha, signo
+膚|フ||cutis
+阜|フ||montículo
+封|フウ, ホウ||sellar
+沸|フツ|わ.く, わ.かす|hervir
+壁|ヘキ|かべ|pared
+片|ヘン|かた|una de dos partes
+弁|ベン, ヘン|わきま.える|elocuencia; pétalo
+蜂|ホウ|はち|abeja
+訪|ホウ|おとず.れる, たず.ねる|visitar
+豊|ホウ|ゆた.か|abundante
+坊|ボウ, ボッ||monje; niño
+帽|ボウ||gorro, sombrero
+忘|ボウ|わす.れる|olvidar
+忙|ボウ|いそが.しい|ocupado
+棒|ボウ||palo
+牧|ボク||pasto, pastorear
+磨|マ|みが.く|pulir, cepillar
+枕||まくら|almohada
+密|ミツ|ひそ.か|secreto, denso
+綿|メン|わた|algodón
+模|モ, ボ||modelo, imitar
+矢|シ|や|flecha
+幼|ヨウ|おさな.い|corta edad
+羊|ヨウ|ひつじ|oveja
+踊|ヨウ|おど.る|bailar
+翌|ヨク||siguiente (día)
+卵|ラン|たまご|huevo
+梨|リ|なし|pera
+里|リ|さと|aldea, tierra natal
+粒|リュウ|つぶ|grano
+涼|リョウ|すず.しい, すず.む|fresco
+零|レイ||cero
+列|レツ, レ||fila
+恋|レン|こい, こい.しい|amor (romántico)
+腕|ワン|うで|brazo
+丼||どんぶり, どん|bol grande
+@5
+亜|ア||sub-, Asia
+哀|アイ|あわ.れ, あわ.れむ|compasión, pena
+挨|アイ||acercarse (en 挨拶)
+扱||あつか.い, あつか.う|tratar, manejar
+宛||あ.てる, あ.て|destinado a
+威|イ||autoridad, imponer
+尉|イ||oficial militar
+椅|イ||silla
+為|イ||hacer, propósito
+畏|イ||venerar, temer
+維|イ||cuerda, mantener
+緯|イ||trama; latitud
+萎|イ|しお.れる, しぼ.む|marchitarse, encogerse
+壱|イチ||uno (documentos)
+逸|イツ|そ.れる, そ.らす|desviarse, escapar
+芋||いも|tubérculo
+咽|イン||garganta, tragar
+姻|イン||casamiento
+淫|イン|みだ.ら|lascivo
+陰|イン|かげ|sombra, yin
+臼|キュウ|うす|mortero
+唄||うた|canción tradicional
+浦||うら|bahía, ensenada
+餌||えさ|cebo, pienso
+詠|エイ|よ.む|componer versos
+疫|エキ||epidemia
+悦|エツ||gozo
+謁|エツ||audiencia (con un superior)
+閲|エツ||revisar, hojear
+宴|エン|うたげ|banquete
+怨|エン, オン||resentimiento
+炎|エン|ほのお|llama; inflamación
+猿|エン|さる|mono
+縁|エン|ふち|vínculo; borde
+鉛|エン|なまり|plomo
+凹|オウ|へこ.む|cóncavo
+旺|オウ||vigoroso
+殴|オウ|なぐ.る|pegar, apalear
+翁|オウ||anciano venerable
+臆|オク||timidez, conjetura
+乙|オツ||segundo; peculiar
+卸||おろ.す, おろし|vender al por mayor
+恩|オン||gratitud
+佳|カ||excelente
+嫁|カ|よめ, とつ.ぐ|novia, nuera
+寡|カ||pocos; viudo
+暇|カ|ひま|tiempo libre
+箇|カ||lugar, unidad
+苛|カ||atormentar, severo
+蚊||か|mosquito
+牙|ガ, ゲ|きば|colmillo
+餓|ガ||morir de hambre
+塊|カイ|かたまり|masa, terrón
+怪|カイ, ケ|あや.しい, あや.しむ|sospechoso, misterioso
+悔|カイ|くや.しい, く.いる|arrepentirse
+懐|カイ|なつ.かしい, なつ.かしむ|añorar; seno
+拐|カイ||raptar
+劾|ガイ||acusar (cargo público)
+崖|ガイ|がけ|precipicio
+涯|ガイ||orilla, límite
+蓋|ガイ|ふた|tapa
+該|ガイ||en cuestión, dicho
+骸|ガイ, カイ||restos, cadáver
+垣||かき|seto, cerca
+柿||かき|caqui
+嚇|カク||amedrentar
+殻|カク|から|cáscara
+獲|カク||cazar, conseguir
+郭|カク||recinto amurallado
+隔|カク|へだ.てる, へだ.たる|separar, distanciar
+岳|ガク|たけ|pico, monte alto
+顎|ガク|あご|mandíbula
+掛||か.ける, か.かる|colgar, enganchar
+喝|カツ||gritar, reñir
+括|カツ|くく.る|atar, agrupar
+渇|カツ|かわ.く|sed
+葛|カツ, カチ|くず|kudzu, enredadera
+褐|カツ||marrón
+轄|カツ||jurisdicción
+且||か.つ|además
+釜||かま|olla de hierro
+鎌||かま|hoz
+刈||か.る|segar
+冠|カン|かんむり|corona
+勘|カン||intuición
+勧|カン|すす.める|aconsejar
+喚|カン|わめ.く|convocar a voces
+憾|カン||lamentar
+敢|カン|あ.えて|osar
+棺|カン||ataúd
+款|カン||cláusula, fondos
+歓|カン||júbilo
+緩|カン|ゆる.い, ゆる.やか|flojo, aflojar
+缶|カン||lata
+肝|カン|きも|hígado; esencial
+艦|カン||buque de guerra
+貫|カン|つらぬ.く|atravesar
+還|カン||regresar, devolver
+鑑|カン||modelo; examinar
+閑|カン||ocio, calma
+玩|ガン||jugar con
+眼|ガン|まなこ, め|ojo, visión
+伎|キ||arte, destreza
+奇|キ||extraño
+幾|キ|いく, いく.つ|cuántos
+忌|キ|い.まわしい|aborrecer, luto
+揮|キ||blandir, mostrar
+既|キ|すで.に|ya
+棋|キ||ajedrez japonés, go
+棄|キ||desechar
+畿|キ||la capital y su región
+軌|キ||rodada, órbita
+輝|キ|かがや.く|brillar
+飢|キ|う.える|pasar hambre
+騎|キ||montar a caballo
+鬼|キ|おに|demonio, ogro
+亀|キ|かめ|tortuga
+宜|ギ|よろ.しい, よろ.しく|apropiado
+戯|ギ|たわむ.れる|bromear
+擬|ギ||imitar, simular
+欺|ギ|あざむ.く|engañar
+菊|キク||crisantemo
+吉|キチ, キツ||buena suerte
+却|キャク|かえ.って|retirar; al contrario
+虐|ギャク|しいた.げる|cruel, maltratar
+丘|キュウ|おか|loma
+及|キュウ|およ.び, およ.ぶ|alcanzar, extenderse
+朽|キュウ||pudrirse (madera)
+窮|キュウ||extremo, apuro
+糾|キュウ||indagar; enredar
+拒|キョ|こば.む|rechazar
+虚|キョ|むな.しい|vacío
+距|キョ||distar
+享|キョウ||gozar de
+凶|キョウ||funesto
+恭|キョウ|うやうや.しい|respetuoso
+狂|キョウ|くる.う|locura
+矯|キョウ||enderezar
+脅|キョウ|おど.かす, おびや.かす|amenazar
+驚|キョウ|おどろ.く, おどろ.かす|asombrarse
+凝|ギョウ|こ.る, こ.らす|solidificar; esmerarse
+僅|キン|わず.か|apenas
+巾|キン||paño
+錦|キン|にしき|brocado
+斤|キン||kin (600 g); hacha
+琴||こと|koto (arpa)
+緊|キン||tenso
+菌|キン||bacteria, hongo
+襟|キン|えり|cuello (de prenda)
+謹|キン|つつし.む|respetuosamente
+吟|ギン||recitar versos
+句|ク||frase, verso
+駆|ク|か.ける, か.る|galopar
+駒||こま|potro; pieza de juego
+愚|グ|おろ.か|necio
+虞||おそれ|riesgo, recelo
+遇|グウ||encontrarse; tratar
+串||くし|brocheta
+屈|クツ||doblegarse
+窟|クツ||cueva, guarida
+桑|ソウ|くわ|morera
+勲|クン||mérito
+薫|クン|かお.る|aroma, fragancia
+刑|ケイ||pena, castigo
+啓|ケイ||abrir, iluminar
+慶|ケイ||celebración, dicha
+憩|ケイ|いこ.い, いこ.う|descansar, reposo
+掲|ケイ|かか.げる|alzar, exhibir
+携|ケイ|たずさ.える, たずさ.わる|llevar consigo, participar
+稽|ケイ||considerar, ensayar
+茎|ケイ|くき|tallo
+蛍|ケイ|ほたる|luciérnaga
+詣|ケイ|もう.でる|peregrinar
+鶏|ケイ|にわとり|gallina
+鯨|ゲイ|くじら|ballena
+隙|ゲキ|すき|rendija
+桁|コウ|けた|dígito; viga
+傑|ケツ||eminente
+潔|ケツ|いさぎよ.い|inmaculado
+穴|ケツ|あな|agujero
+倹|ケン||frugal
+兼|ケン|か.ねる|combinar, a la vez
+剣|ケン|つるぎ|espada, sable de doble filo
+圏|ケン||esfera, zona
+堅|ケン|かた.い|sólido, tenaz
+嫌|ケン, ゲン|いや, きら.う|aborrecer
+懸|ケン, ケ|か.ける|colgar; empeñarse
+拳|ケン, ゲン|こぶし|puño
+絹|ケン|きぬ|seda
+謙|ケン||modesto
+遣|ケン|つか.う|enviar; usar
+顕|ケン||manifiesto
+弦|ゲン|つる|cuerda (de arco o instrumento)
+玄|ゲン||oscuro, misterioso
+舷|ゲン||borda (de barco)
+孤|コ||aislado, huérfano
+己|コ, キ|おのれ|uno mismo, ego
+弧|コ||arco (curva)
+股|コ|また|entrepierna
+虎|コ|とら|tigre
+誇|コ|ほこ.る|enorgullecerse
+顧|コ|かえり.みる|volver la vista, cliente
+鼓|コ|つづみ|tambor
+呉|ゴ||reino de Wu
+娯|ゴ||diversión
+碁|ゴ||go (juego)
+乞||こ.う|mendigar, suplicar
+侯|コウ||marqués, señor
+勾|コウ||inclinación; gancho
+后|コウ, ゴ|きさき|emperatriz
+坑|コウ||pozo, galería
+孔|コウ, ク||orificio; Confucio
+孝|コウ||piedad filial
+恒|コウ||constante, siempre
+慌|コウ|あわ.てる, あわ.ただしい|aturdirse
+抗|コウ||resistir
+拘|コウ||detener; aferrarse
+控|コウ|ひか.える, ひか.え|abstenerse; anotar
+梗|コウ||obstruir; tallo
+溝|コウ|みぞ|zanja
+甲|コウ, カン||caparazón; primero
+稿|コウ||manuscrito
+絞|コウ|しぼ.る, し.める|estrujar
+綱|コウ|つな|soga, maroma
+衡|コウ||balanza
+購|コウ||adquirir, comprar
+酵|コウ||fermento
+鋼|コウ|はがね|acero
+項|コウ||cláusula, punto
+剛|ゴウ||robusto, recio
+拷|ゴウ||torturar
+穀|コク||cereal
+獄|ゴク||prisión
+墾|コン||roturar
+恨|コン|うら.む|rencor
+懇|コン||cordial, afable
+昆|コン||descendencia; insecto
+痕|コン|あと|marca, cicatriz
+紺|コン||azul marino
+魂|コン|たましい|alma
+唆|サ|そそのか.す|insinuar, incitar
+沙|サ||arena fina
+詐|サ||fingir, engañar
+鎖|サ|くさり|cadena
+挫|ザ, サ||quebrar, desalentar
+塞|ソク, サイ|ふさ.ぐ|cerrar, tapar
+宰|サイ||gobernar
+彩|サイ|いろど.る|colorido
+栽|サイ||cultivar plantas
+采|サイ||dado; aspecto
+砕|サイ|くだ.く, くだ.ける|hacer añicos
+斎|サイ||purificación; estudio
+載|サイ|の.る|cargar; publicar
+剤|ザイ||fármaco
+削|サク|けず.る|recortar, raspar
+搾|サク|しぼ.る|exprimir, ordeñar
+柵|サク||valla
+索|サク||buscar; soga
+桜|オウ|さくら|cerezo
+拶|サツ||apretar (en 挨拶)
+撮|サツ|と.る|fotografiar
+擦|サツ|す.る, こす.る|frotar, rozar
+傘|サン|かさ|paraguas
+桟|サン||puente de tablas
+蚕|サン|かいこ|gusano de seda
+酸|サン||ácido
+暫|ザン||un momento, provisional
+嗣|シ||sucesor
+旨|シ|むね|propósito; sabroso
+祉|シ||bienestar
+紫|シ|むらさき|morado
+肢|シ||miembro, extremidad
+至|シ|いた.る|llegar hasta, sumo
+諮|シ|はか.る|consultar
+賜|シ||otorgar (superior)
+雌|シ|めす|hembra
+侍|ジ, シ|さむらい|samurái; servir
+璽|ジ||sello imperial
+磁|ジ||magnetismo; porcelana
+軸|ジク||eje; rollo
+執|シツ, シュウ|と.る|ejecutar, aferrarse
+嫉|シツ||celos
+疾|シツ||enfermedad; veloz
+舎|シャ||edificio, cabaña
+赦|シャ||perdonar, indultar
+煮|シャ|に.える, に.る|cocer, guisar
+蛇|ジャ, ダ|へび|serpiente
+邪|ジャ||maldad, siniestro
+尺|シャク||medida, shaku
+爵|シャク||título nobiliario
+酌|シャク||servir sake
+殊|シュ||especial, singular
+狩|シュ|か.り|cazar
+珠|シュ||perla
+腫|シュ|は.れる|hinchazón
+儒|ジュ||Confucio, letrado
+呪|ジュ, シュ|のろ.い, のろ.う|maldecir
+寿|ジュ, ス|ことぶき|longevidad
+樹|ジュ||árbol en pie
+囚|シュウ||preso
+臭|シュウ|くさ.い, にお.う|mal olor
+襲|シュウ|おそ.う|asaltar; heredar
+蹴|シュウ|け.る|dar patadas
+酬|シュウ, シュ||recompensar
+醜|シュウ|みにく.い|feo
+充|ジュウ|あ.てる|llenar, colmar
+渋|ジュウ, シュウ|しぶ.い, しぶ.る|áspero, amargo
+獣|ジュウ|けもの|bestia
+縦|ジュウ|たて|vertical
+銃|ジュウ||fusil, pistola
+叔|シュク||tío (menor que el padre)
+淑|シュク||refinada, virtuosa
+塾|ジュク||academia privada
+俊|シュン||talentoso, ágil
+准|ジュン||semi-, ratificar
+循|ジュン||circular, seguir
+旬|ジュン, シュン||diez días; temporada
+殉|ジュン||morir por una causa
+潤|ジュン|うるお.う, うるお.す|humedecer; lucro
+遵|ジュン||acatar
+叙|ジョ||narrar, describir
+序|ジョ||orden, prefacio
+徐|ジョ||despacio
+匠|ショウ|たくみ|artesano maestro
+升|ショウ|ます|medida (1,8 l)
+奨|ショウ||alentar, fomentar
+宵|ショウ|よい|anochecer
+尚|ショウ||todavía; respetar
+彰|ショウ||manifestar, honrar
+承|ショウ|うけたまわ.る|aceptar, recibir
+抄|ショウ||extractar
+掌|ショウ|てのひら|palma de la mano
+晶|ショウ||cristal
+沼|ショウ|ぬま|pantano
+焦|ショウ|こ.げる, こ.がす|quemarse; impacientarse
+硝|ショウ||salitre
+礁|ショウ||arrecife
+祥|ショウ||buen augurio
+称|ショウ||llamarse, alabar
+粧|ショウ||maquillarse
+肖|ショウ||semejanza
+衝|ショウ||chocar, embestir
+訟|ショウ||litigio
+詔|ショウ|みことのり|rescripto imperial
+詳|ショウ|くわ.しい|detallado
+冗|ジョウ||superfluo
+剰|ジョウ||sobrante
+壌|ジョウ||tierra fértil
+嬢|ジョウ||señorita
+浄|ジョウ||purificar, limpio
+譲|ジョウ|ゆず.る|ceder
+醸|ジョウ||elaborar (sake)
+錠|ジョウ||pastilla; cerradura
+嘱|ショク||encargar, encomendar
+辱|ジョク||humillar
+尻||しり|nalgas
+唇|シン|くちびる|labio
+娠|シン||embarazo
+紳|シン||caballero
+芯|シン||núcleo, mecha
+薪|シン|たきぎ|leña
+診|シン|み.る|examinar (médico)
+仁|ジン||benevolencia
+刃|ニン|は|filo
+尋|ジン|たず.ねる|preguntar, indagar
+甚|ジン|はなは.だ, はなは.だしい|sumamente
+尽|ジン|つ.きる, つ.くす|agotar, consumirse
+腎|ジン||riñón
+迅|ジン||veloz
+陣|ジン||campamento militar
+須|ス||imprescindible
+酢|サク|す|vinagre
+垂|スイ|た.れる, た.らす|colgar, pender
+帥|スイ||comandante supremo
+炊|スイ|た.く|cocer arroz
+睡|スイ||sueño, dormitar
+酔|スイ|よ.う, よ.い|emborracharse
+随|ズイ||seguir, a merced de
+髄|ズイ||médula
+枢|スウ||eje, pivote
+据||す.える|asentar, instalar
+杉||すぎ|cedro japonés
+瀬||せ|rápido (de río), bajío
+畝||うね|caballón
+凄|セイ||espantoso, tremendo
+征|セイ||conquistar, expedición
+聖|セイ||sagrado
+誠|セイ|まこと|sinceridad
+逝|セイ||fallecer, irse
+醒|セイ||despertar
+斉|セイ||a la par
+隻|セキ||barco (contador)
+戚|セキ||pariente
+斥|セキ||repeler
+析|セキ||dividir, analizar
+籍|セキ||registro, matrícula
+脊|セキ||columna vertebral
+拙|セツ||torpe
+摂|セツ|と.る|tomar, ingerir
+窃|セツ||hurtar
+舌|ゼツ|した|lengua
+仙|セン||ermitaño inmortal
+扇|セン|おうぎ|abanico
+栓|セン||tapón
+潜|セン|ひそ.む, くぐ.る|sumergirse, ocultarse
+煎|セン|い.る|tostar
+旋|セン||girar
+羨|セン|うらや.む|envidiar
+腺|セン||glándula
+薦|セン|すす.める|recomendar
+詮|セン||explicar; al cabo
+践|セン||llevar a la práctica
+銭|セン|ぜに|moneda antigua
+漸|ゼン||gradual
+禅|ゼン, セン||zen
+繕|ゼン|つくろ.う|remendar
+膳|ゼン||mesita de comida
+塑|ソ||modelar (arcilla)
+措|ソ||dejar, disponer
+曽|ソウ, ソ||ex, anterior
+狙|ソ|ねら.う|apuntar
+租|ソ||tributo, arriendo
+粗|ソ|あら.い|tosco
+阻|ソ|はば.む|impedir, obstruir
+遡|ソ|さかのぼ.る|remontar
+僧|ソウ||sacerdote budista
+喪|ソウ|も|luto; perder
+爽|ソウ|さわ.やか|refrescante
+挿|ソウ||insertar
+曹|ソウ, ゾウ||funcionario judicial
+槽|ソウ||cuba, tanque
+痩|ソウ|や.せる|adelgazar
+葬|ソウ|ほうむ.る|enterrar, funeral
+藻|ソウ|も|alga
+遭|ソウ|あ.う|toparse con (algo malo)
+霜|ソウ|しも|escarcha
+即|ソク||inmediato
+捉|ソク|とら.える|atrapar
+俗|ゾク||vulgar, mundano
+属|ゾク||pertenecer
+賊|ゾク||bandido
+遜|ソン||humildad
+汰|タ||cribar, seleccionar
+唾|ダ|つば|saliva
+堕|ダ||caer, degenerar
+惰|ダ||holgazán
+駄|タ, ダ||inútil; animal de carga
+堆|タイ||amontonarse
+耐|タイ|た.える|aguantar
+戴|タイ|いただ.く|recibir (en la cabeza)
+泰|タイ||calma, paz
+胎|タイ||útero
+逮|タイ||apresar
+卓|タク||mesa; sobresaliente
+択|タク||escoger
+諾|ダク||consentir
+但|タン|ただ.し|pero, salvo que
+奪|ダツ|うば.う|arrebatar
+脱|ダツ|ぬ.ぐ|quitarse; escapar
+丹|タン||rojo; elixir
+嘆|タン|なげ.く, なげ.かわしい|lamentarse
+旦|タン, ダン||amanecer
+淡|タン|あわ.い|tenue, pálido
+端|タン|はし|borde, punta
+綻|タン|ほころ.びる|descoserse, abrirse
+誕|タン||nacimiento
+鍛|タン|きた.える|forjar
+壇|タン, ダン||tarima, estrado
+痴|チ||estúpido
+稚|チ||pueril
+致|チ|いた.す|causar, hacer (humilde)
+蓄|チク|たくわ.える|almacenar, acumular
+逐|チク||perseguir; uno a uno
+秩|チツ||orden, rango
+窒|チツ||obstruir; nitrógeno
+嫡|チャク||heredero legítimo
+忠|チュウ||lealtad
+衷|チュウ||sentir íntimo; término medio
+酎|チュウ||licor destilado
+鋳|チュウ|い.る|fundir metal
+懲|チョウ|こ.りる|escarmentar, castigar
+眺|チョウ|なが.める|contemplar
+聴|チョウ|き.く|escuchar con atención
+跳|チョウ|は.ねる, と.ぶ|dar saltos
+勅|チョク||edicto imperial
+捗|チョク||avanzar (trabajo)
+朕|チン||Nos (emperador)
+鎮|チン|しず.める, しず.まる|apaciguar
+墜|ツイ||caer, desplomarse
+椎|ツイ||vértebra
+塚||つか|túmulo, montículo
+漬||つ.ける, つ.かる|encurtir, remojar
+潰|カイ|つぶ.す, つぶ.れる|aplastar
+坪||つぼ|tsubo (3,3 m²)
+釣|チョウ|つ.り, つ.る|pescar con caña
+鶴||つる|grulla
+亭|テイ||quiosco, posada
+偵|テイ||espiar
+貞|テイ||casto, fiel
+呈|テイ||presentar, ofrecer
+堤|テイ|つつみ|dique
+帝|テイ|みかど|emperador, soberano
+抵|テイ||resistir, equivaler
+締|テイ|し.める, し.め|atar, apretar
+艇|テイ||bote, lancha
+訂|テイ||corregir (texto)
+諦|テイ|あきら.める|resignarse
+逓|テイ||por turnos, gradual
+邸|テイ|やしき|mansión
+摘|テキ|つ.む|pellizcar, señalar
+敵|テキ||enemigo
+溺|デキ|おぼ.れる|ahogarse
+哲|テツ||filosofía
+徹|テツ||penetrar, llegar a fondo
+撤|テツ||retirar, revocar
+迭|テツ||alternarse
+添|テン|そ.える, そ.う|añadir, acompañar
+貼|チョウ|は.る|pegar
+吐|ト|は.く, つ.く|vomitar, exhalar
+妬|ト|ねた.む|envidia
+斗|ト||cucharón; medida
+賭|ト|か.ける|apostar
+奴|ド||siervo, tipo
+唐|トウ||dinastía Tang; súbito
+搭|トウ||subir a bordo
+桃|トウ|もも|melocotón
+棟|トウ|むね|ala de edificio; caballete
+痘|トウ||viruela
+糖|トウ||azúcar
+謄|トウ||copiar
+透|トウ||transparentar
+闘|トウ|たたか.う|combatir
+導|ドウ|みちび.く|guiar
+憧|ショウ, ドウ|あこが.れる|anhelar
+瞳|ドウ|ひとみ|pupila
+胴|ドウ||tronco (cuerpo)
+匿|トク||ocultar
+督|トク||dirigir, vigilar
+篤|トク||cordial; grave
+凸|トツ||convexo
+屯|トン||acuartelarse
+豚|トン|ぶた|cerdo
+頓|トン||de repente; ordenar
+那|ナ||qué (fonético, 旦那)
+謎||なぞ|enigma
+尼|ニ|あま|monja
+弐|ニ||dos (documentos)
+匂||にお.う, にお.い|olor
+虹||にじ|arcoíris
+如|ジョ, ニョ|ごと.し|como, igual que
+尿|ニョウ||orina
+妊|ニン||quedar encinta
+忍|ニン|しの.ぶ|soportar; sigilo
+寧|ネイ||tranquilo, cortés
+捻|ネン|ひね.る|retorcer
+粘|ネン|ねば.る|pegajoso
+納|ノウ, ナ|おさ.める, おさ.まる|pagar; guardar
+把|ハ||asir
+覇|ハ||supremacía
+婆|バ|ばば|anciana
+罵|バ|ののし.る|insultar
+俳|ハイ||actor; haiku
+排|ハイ||expulsar, excluir
+肺|ハイ||pulmón
+輩|ハイ||compañero, generación
+培|バイ|つちか.う|cultivar
+媒|バイ||mediar, intermediario
+賠|バイ||indemnizar
+陪|バイ||asistir, acompañar
+伯|ハク||conde; hermano mayor
+拍|ハク, ヒョウ||palmada, compás
+舶|ハク||navío
+迫|ハク|せま.る|apremiar, acercarse
+漠|バク||desierto; vago
+縛|バク|しば.る|amarrar
+鉢|ハチ, ハツ||cuenco, tiesto
+伐|バツ, ハツ||talar
+罰|バツ, バチ||sanción
+閥|バツ||clan, facción
+伴|ハン, バン|ともな.う|acompañar
+帆|ハン|ほ|vela (de barco)
+搬|ハン||acarrear
+斑|ハン||mota, mancha
+氾|ハン||inundar
+汎|ハン||amplio, pan-
+班|ハン||escuadra, equipo
+畔|ハン||orilla, ribera
+繁|ハン||frondoso, próspero
+藩|ハン||dominio feudal
+範|ハン||patrón, pauta
+頒|ハン||repartir, distribuir
+盤|バン||tablero, disco
+蛮|バン||bárbaro
+卑|ヒ|いや.しい|bajo, vil
+妃|ヒ||consorte real
+扉|ヒ|とびら|hoja de puerta
+泌|ヒ, ヒツ||segregar
+罷|ヒ||cesar (de un cargo)
+尾|ビ|お|cola, rabo
+微|ビ|かす.か|diminuto, sutil
+姫||ひめ|princesa
+俵|ヒョウ|たわら|saco de paja
+苗|ビョウ, ミョウ|なえ|plantón
+浜|ヒン|はま|playa
+賓|ヒン||huésped de honor
+頻|ヒン||frecuente
+敏|ビン||sensible, rápido
+瓶|ビン||botella
+扶|フ||ayudar, sostener
+敷|フ|し.く|extender (en el suelo)
+譜|フ||notación, genealogía
+賦|フ||tributo; repartir
+附|フ||adjuntar
+侮|ブ|あなど.る|despreciar
+墳|フン||túmulo funerario
+憤|フン|いきどお.る|indignación
+奮|フン|ふる.う|animarse, esforzarse
+雰|フン||atmósfera
+丙|ヘイ||tercero (orden)
+併|ヘイ||unir, juntar
+塀|ヘイ, ベイ||tapia
+幣|ヘイ||dinero, ofrenda
+弊|ヘイ||abuso, perjuicio
+柄|ヘイ|がら, え|mango; carácter
+蔽|ヘイ||cubrir, encubrir
+陛|ヘイ||trono (majestad)
+癖|ヘキ|くせ|manía
+蔑|ベツ|さげす.む|menospreciar
+遍|ヘン||por todas partes
+穂|スイ|ほ|espiga
+墓|ボ|はか|tumba
+慕|ボ|した.う|añorar, admirar
+簿|ボ||registro, libro de cuentas
+倣|ホウ|なら.う|imitar, seguir
+俸|ホウ||salario
+奉|ホウ, ブ||ofrendar, servir
+峰|ホウ|みね|cumbre
+泡|ホウ|あわ|burbuja
+砲|ホウ||cañón
+縫|ホウ|ぬ.う|coser
+胞|ホウ||célula; placenta
+芳|ホウ|かんば.しい|fragante
+褒|ホウ|ほ.める|elogiar
+邦|ホウ||país, nación
+飽|ホウ|あ.きる|saciarse
+乏|ボウ|とぼ.しい|escaso
+傍|ボウ|かたわ.ら|lado, cercanía
+剖|ボウ||diseccionar
+房|ボウ|ふさ|borla; cuarto
+某|ボウ||cierto, tal
+冒|ボウ|おか.す|arriesgar, desafiar
+紡|ボウ|つむ.ぐ|hilar
+肪|ボウ||tejido graso
+膨|ボウ|ふく.らむ, ふく.れる|hincharse, inflar
+謀|ボウ, ム|はか.る|tramar
+貌|ボウ||semblante
+僕|ボク||yo (masculino); sirviente
+墨|ボク|すみ|tinta china
+撲|ボク||golpear, abatir
+睦|ボク||armonía, amistad
+勃|ボツ, ホツ||brotar, estallar
+堀||ほり|foso
+奔|ホン||correr, huir
+翻|ホン|ひるがえ.る, ひるがえ.す|ondear; traducir
+凡|ボン|およ.そ|mediocre, ordinario
+盆|ボン||bandeja; Obon
+摩|マ|さす.る|frotar
+魔|マ||demonio, magia
+麻|マ|あさ|cáñamo
+昧|マイ||tenue, ignorante
+膜|マク||membrana
+又||また|además, otra vez
+抹|マツ||frotar, espolvorear
+繭|ケン|まゆ|capullo de seda
+慢|マン||lento; soberbia
+漫|マン||sin rumbo; cómic
+岬||みさき|promontorio
+蜜|ミツ||miel, néctar
+妙|ミョウ||extraño, exquisito
+霧|ム|きり|niebla
+婿|セイ|むこ|yerno, novio
+銘|メイ||inscripción
+免|メン|まぬが.れる|eximir
+麺|メン||fideos
+茂|モ|しげ.る|crecer frondoso
+妄|モウ||insensato, delirio
+猛|モウ||feroz
+盲|モウ||ciego
+網|モウ|あみ|red
+耗|モウ, コウ||desgastar
+餅||もち|mochi
+紋|モン||blasón, dibujo
+冶|ヤ||fundir, metalurgia
+弥||や|más y más
+厄|ヤク||desgracia
+訳|ヤク|わけ|traducción; motivo
+躍|ヤク|おど.る|saltar, brincar
+柳|リュウ|やなぎ|sauce
+癒|ユ||sanar
+諭|ユ|さと.す|amonestar, instruir
+唯|ユイ, イ||solo, únicamente
+幽|ユウ||tenue; fantasma
+悠|ユウ||sosegado, eterno
+憂|ユウ|うれ.える, うれ.い|pesar, inquietud
+湧|ユウ, ユ|わ.く|manar
+猶|ユウ, ユ||aún más; vacilar
+雄|ユウ|おす|macho; heroico
+誉|ヨ|ほま.れ|honra, fama
+妖|ヨウ|あや.しい|sobrenatural, hechizante
+庸|ヨウ||mediocre, común
+揚|ヨウ|あ.げ|izar; freír
+揺|ヨウ|ゆ.らぐ, ゆ.る|sacudir, mecer
+擁|ヨウ||abrazar, defender
+窯|ヨウ|かま|horno de cerámica
+謡|ヨウ||canto tradicional
+抑|ヨク|おさ.える|reprimir
+沃|ヨク||fértil
+翼|ヨク|つばさ|ala
+羅|ラ||gasa; red
+裸|ラ|はだか|desnudo
+雷|ライ|かみなり|trueno
+酪|ラク||lácteo
+嵐|ラン|あらし|tormenta
+欄|ラン||columna, casilla
+濫|ラン||excederse, desbordar
+藍|ラン|あい|índigo
+覧|ラン||ver, panorámica
+吏|リ||funcionario menor
+履|リ|は.く|calzar; cumplir
+璃|リ||cristal, vidrio
+痢|リ||diarrea
+硫|リュウ||azufre
+隆|リュウ||elevarse, prosperar
+竜|リュウ||dragón
+侶|リョ||compañero
+慮|リョ||considerar, ponderar
+虜|リョ||cautivo
+僚|リョウ||colega
+寮|リョウ||residencia, dormitorio
+猟|リョウ||caza (con armas)
+瞭|リョウ||evidente
+糧|リョウ, ロウ||provisiones
+陵|リョウ|みささぎ|mausoleo; loma
+倫|リン||moral
+厘|リン||milésima, ínfimo
+隣|リン|となり|vecino
+瑠|ル||lapislázuli
+塁|ルイ||base, baluarte
+累|ルイ||acumularse
+鈴|リン|すず|campanilla
+隷|レイ||esclavizar
+麗|レイ||bella, elegante
+暦|レキ|こよみ|calendario
+劣|レツ|おと.る|inferior
+烈|レツ||violento, intenso
+裂|レツ|さ.ける, さ.く|rasgar
+廉|レン||barato; íntegro
+錬|レン||templar, adiestrar
+呂|ロ||baño (en 風呂); tono
+炉|ロ||fogón, horno
+賂|ロ||cohecho
+廊|ロウ||corredor
+弄|ロウ|もてあそ.ぶ|juguetear, manipular
+朗|ロウ|ほが.らか|alegre, claro
+楼|ロウ||torre, edificio alto
+浪|ロウ||ola, vagar
+漏|ロウ|も.る, も.れる|filtrarse, gotear
+老|ロウ|お.いる, ふ.ける|vejez
+郎|ロウ||mozo, hombre joven
+賄|ワイ|まかな.う|soborno; costear
+脇||わき|costado, axila
+惑|ワク||desconcertar, extravío
+枠||わく|marco
+傲|ゴウ||arrogante
+刹|セツ||templo; instante
+哺|ホ||amamantar
+喩|ユ||comparar, metáfora
+嗅|キュウ|か.ぐ|olfatear
+嘲|チョウ|あざけ.る|burlarse
+毀|キ||dañar, destruir
+恣|シ||arbitrario, caprichoso
+惧|ク, グ||temor
+慄|リツ||temblar de miedo
+憬|ケイ||suspirar por
+拉|ラ||arrastrar
+摯|シ||serio, sincero
+曖|アイ||turbio, vago
+楷|カイ||estilo regular (caligrafía)
+鬱|ウツ||melancolía, abatimiento
+璧|ヘキ||joya perfecta
+瘍|ヨウ||llaga
+箋|セン||papel, etiqueta
+籠|ロウ|かご, こも.る|cesta; encerrarse
+緻|チ||fino, minucioso
+羞|シュウ||sentir vergüenza
+訃|フ||noticia de muerte
+諧|カイ||armonía; broma
+踪|ソウ||huella, rastro
+辣|ラツ||picante, severo
+錮|コ||encarcelar
+填|テン||rellenar
+叱|シツ|しか.る|regañar
+剥|ハク|は.がす, は.がれる|pelar, despegar
 `;
