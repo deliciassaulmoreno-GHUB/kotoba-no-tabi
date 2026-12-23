@@ -1084,7 +1084,12 @@ function openDict() {
         shown = Math.max(ROWS, Math.ceil((sel + 1) / ROWS) * ROWS);
         listEl.innerHTML = l.length ? rowsHTML(l, 0, shown) : '<div class="small">Nada todavía.</div>';
       }
-      const s = listEl.querySelector('.sel'); if (s) s.scrollIntoView({ block: 'nearest' });
+      const s = listEl.querySelector('.sel'); if (s) reveal(s);
+    }
+    // mueve solo la lista: scrollIntoView arrastraba también la pantalla entera
+    function reveal(n) {
+      const a = n.getBoundingClientRect(), b = listEl.getBoundingClientRect(), z = b.height / listEl.offsetHeight || 1;
+      if (a.top < b.top) listEl.scrollTop -= (b.top - a.top) / z + 4; else if (a.bottom > b.bottom) listEl.scrollTop += (a.bottom - b.bottom) / z + 4;
     }
     function moreRows() { const l = items(); if (isKana() || shown >= l.length) return; listEl.insertAdjacentHTML('beforeend', rowsHTML(l, shown, shown + ROWS)); shown += ROWS; }
     listEl.addEventListener('scroll', () => { if (listEl.scrollTop + listEl.clientHeight > listEl.scrollHeight - 600) moreRows(); });
@@ -1093,7 +1098,7 @@ function openDict() {
       while (!isKana() && sel >= shown && shown < items().length) moreRows();
       const old = listEl.querySelector('.sel'), now = listEl.querySelector(`[data-j="${sel}"]`);
       if (old) old.classList.remove('sel');
-      if (now) { now.classList.add('sel'); now.scrollIntoView({ block: 'nearest' }); }
+      if (now) { now.classList.add('sel'); reveal(now); }
     }
     function renderDet() {
       const e = items()[sel];
@@ -1408,8 +1413,24 @@ function fit() {
   const free = innerWidth - L - R - (side ? 280 : 0), s = Math.min(free / 728, H / 488);
   w.style.cssText = `transform:scale(${s});left:${(innerWidth + L - R - 720 * s) / 2}px;top:${T + Math.max(4 * s, (H - 480 * s) / 2)}px`;
 }
-addEventListener('orientationchange', () => setTimeout(fit, 300));
-addEventListener('resize', fit); fit();
+// En el iPhone, el teclado empuja la página hacia arriba y a veces no la devuelve: se recoloca al cerrarlo,
+// al volver al juego y al girar. Mientras se escribe no se toca nada.
+const typing = () => TOUCH && document.activeElement && document.activeElement.tagName === 'INPUT';
+function settle() {
+  if (typing()) return;
+  for (const n of [document.documentElement, document.body, $('#wrap')]) if (n.scrollTop || n.scrollLeft) n.scrollTop = n.scrollLeft = 0;
+  if (scrollX || scrollY || (window.visualViewport && visualViewport.offsetTop > 0)) scrollTo(0, 0);
+  fit();
+}
+const settleSoon = () => [0, 120, 400, 900].forEach(t => setTimeout(settle, t));
+for (const ev of ['orientationchange', 'pageshow', 'focusout']) addEventListener(ev, settleSoon);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) settleSoon(); });
+addEventListener('resize', settle); addEventListener('scroll', settle);
+$('#wrap').addEventListener('scroll', settle);
+if (window.visualViewport) visualViewport.addEventListener('resize', settleSoon);
+// tocar fuera del cuadro de texto cierra el teclado
+addEventListener('click', e => { if (typing() && e.target.tagName !== 'INPUT') { document.activeElement.blur(); settleSoon(); } }, true);
+fit();
 
 let lastT = performance.now();
 function frame(now) {
