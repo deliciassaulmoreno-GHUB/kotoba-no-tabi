@@ -123,6 +123,7 @@ async function downloadVoices() {
     for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
     packsReady = 0;
     for (const i of packsWanted()) { if (!await c.match(packURL(i))) { const r = await fetch(packURL(i)); if (!r.ok) return; await c.put(packURL(i), r); } packsReady++; }
+    await downloadMusic();
   } catch (e) { } finally { packsBusy = false; }
 }
 if (location.protocol === 'https:' && !(navigator.connection && navigator.connection.saveData)) { setTimeout(downloadVoices, 4000); addEventListener('online', downloadVoices); }
@@ -173,7 +174,7 @@ const SFX = { sel: [[880, .04]], ok: [[660, .08], [880, .08], [1320, .14]], ko: 
 function sfx(type) {
   if (S && !S.opts.sound) return;
   try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx();
     let t = AC.currentTime;
     for (const [f, d] of SFX[type] || []) {
       const o = AC.createOscillator(), g = AC.createGain();
@@ -362,7 +363,7 @@ function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } cat
 function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return null; } }
 function newSave(name) {
   return { v: 1, name, level: 0, map: 'asakusa', x: 10, y: 15, dir: 'left', hp: 6, xp: 0, rank: 0, known: {}, flags: {}, stamps: [], hist: {},
-    opts: { romaji: true, furigana: true, voice: false, sound: true }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
+    opts: { romaji: true, furigana: true, voice: false, sound: true, music: 2 }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
 }
 const isEki = id => !!STAMPS.find(s => s.id === id)?.eki;   // sellos de estación: suben la mitad
 const maxHP = () => Math.min(20, 6 + S.stamps.reduce((n, id) => n + (isEki(id) ? 1 : 2), 0)); // con tope: la energía no sustituye a saber
@@ -988,7 +989,7 @@ async function histRead(h, again) {
   for (;;) {
     const c = list.length === 1 ? 0 : await choose(list.map((t, i) => `${textOk(t) ? '✅' : '📖'} ${t.tag}${i === start ? ' · tu nivel' : ''}`), { cls: 'menu', start, prompt: { who: h.who, es: '¿Qué versión quieres leer?' } });
     if (c < 0 || c >= list.length) return false;
-    const t = list[c], hits = await doText(t);
+    const t = list[c], hits = await withMusic('templo', () => doText(t));
     if (again || hits > t.qs.length / 2) return true;
     if (await choose(['Intentarlo otra vez', 'Más tarde'], { prompt: { who: h.who, es: `Has acertado ${hits} de ${t.qs.length}; hacen falta ${Math.floor(t.qs.length / 2) + 1}. ¿Lo intentas de nuevo?` } }) !== 0) return false;
   }
@@ -1066,7 +1067,7 @@ async function trainerBattle(n, practice) {
   const won = await battle({ kind: 'master', name: n.name, jp: '', look: n.look || 'rival', hp: b.hp + (L >= 3 ? 1 : 0), region: b.region, grammar: usable });
   if (won && !practice) {
     S.flags[b.flag] = true;
-    if (b.stamp) { S.stamps.push(b.stamp); S.hp = maxHP(); await stampCeremony(b.stamp); }
+    if (b.stamp) { S.stamps.push(b.stamp); S.hp = maxHP(); await withMusic('victoria', () => stampCeremony(b.stamp)); }
     await say(asLines(n.win, n.name));
     save();
   }
@@ -1359,23 +1360,25 @@ const VOICE_CAST = ['四国めたん (Shikoku Metan)', '玄野武宏 (Kurono Tak
 async function credits() {
   const nw = packsWanted().length, st = packsReady >= nw ? 'Voces de tu nivel guardadas en este dispositivo: funcionan sin conexión.' : packsReady ? `Descargando las voces de tu nivel para jugar sin conexión: ${Math.round(packsReady / nw * 100)}%.` : '';
   await showOverlay('panel', `<h2>Créditos</h2><div class="pcard"><b>Voces</b><br>${VOICE_CAST.map(v => 'VOICEVOX:' + v).join('<br>')}</div>
+    <div class="pcard"><b>Música</b><br>Piezas originales, compuestas y sintetizadas para este juego</div>
     <div class="pcard"><b>Diccionarios de consulta</b><br>JMdict y KANJIDIC2, del EDRDG (CC BY-SA 4.0)</div><div class="small">${st}</div><button class="close">✖</button>`);
 }
 async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
-    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Sonido: ${yn(o.sound)}`, `Preguntas de escucha: ${yn(o.listen !== false)}`,
+    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`,
       `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
     else if (c === 1) o.furigana = !o.furigana;
     else if (c === 2) { o.voice = !o.voice; if (o.voice) speak('こんにちは'); }
     else if (c === 3) o.sound = !o.sound;
-    else if (c === 4) o.listen = o.listen === false;
-    else if (c === 5) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 6) { const L = await placementTest(true); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
-    else if (c === 7) await credits();
+    else if (c === 4) o.music = (o.music + 2) % 3;
+    else if (c === 5) o.listen = o.listen === false;
+    else if (c === 6) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
+    else if (c === 7) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 8) await credits();
     else { save(); return; }
   }
 }
@@ -1401,7 +1404,7 @@ async function roadToN1() {
     const c = await choose([can ? `📝 Examen de ${LEVELS[L].tag}${done ? ' (repetir)' : ''}` : `🔒 Examen de ${LEVELS[L].tag}`, '✉️ Leer la carta', 'Volver'], { cls: 'over' });
     el.remove();
     if (c === 1) await showLetter();
-    else if (c === 0) { if (can) await levelExam(L); else await say({ who: 'Sakura', es: 'Aún te falta un poco: ' + [need > have ? `subir a ★★★ ${need - have} entradas más de nivel ${LEVELS[L].tag}, con el repaso diario` : '', seals < wantS ? `conseguir ${wantS - seals} ${wantS - seals === 1 ? 'sello' : 'sellos'} más por Japón` : ''].filter(Boolean).join(' y ') + '.' }); }
+    else if (c === 0) { if (can) await withMusic('examen', () => levelExam(L)); else await say({ who: 'Sakura', es: 'Aún te falta un poco: ' + [need > have ? `subir a ★★★ ${need - have} entradas más de nivel ${LEVELS[L].tag}, con el repaso diario` : '', seals < wantS ? `conseguir ${wantS - seals} ${wantS - seals === 1 ? 'sello' : 'sellos'} más por Japón` : ''].filter(Boolean).join(' y ') + '.' }); }
     else return;
   }
 }
@@ -1530,8 +1533,8 @@ async function newGame() {
   S = newSave(name);
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
-  const L = c === 0 ? await placementTest() : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = true;
+  const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1554,7 +1557,7 @@ async function titleScreen() {
   t.classList.add('hidden');
   if (saved && c === 0) {
     S = saved;
-    S.opts = { romaji: true, furigana: true, voice: false, sound: true, ...S.opts };
+    S.opts = { romaji: true, furigana: true, voice: false, sound: true, music: S.opts && S.opts.sound === false ? 0 : 2, ...S.opts };
     migrate(); await fadeTo(1); loadMap(S.map, S.x, S.y, S.dir); await fadeTo(0);
     toast(`おかえり、${esc(S.name)}！ (¡Bienvenido/a de nuevo!)`);
     if (!S.flags.story) { S.flags.story = true; await say([...STORY, { who: 'Sakura', es: 'Lo tienes todo en Menú → Camino al N1.' }]); save(); }
@@ -1565,6 +1568,7 @@ async function titleScreen() {
     if (!S.flags.news_10mil) { S.flags.news_10mil = true; save(); await say([{ who: 'Sakura', es: '¡El temario ha dado un salto enorme! El diccionario pasa de 3.000 a <b>casi 10.000 palabras</b>, todas con su frase de ejemplo y su voz.' }, { who: 'Sakura', es: 'El porcentaje de Menú → Camino al N1 habrá vuelto a bajar, porque hay más que aprender en cada nivel. No has perdido nada: ni palabras, ni sellos, ni nivel.' }]); }
     if (!S.flags.news_lect) { S.flags.news_lect = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes practicar <b>lectura y escucha</b> como en el JLPT! Hay 80 textos y diálogos con preguntas, de N5 a N1, en Menú → Lectura y escucha.' }, { who: 'Sakura', es: 'La gente también te los ofrecerá de vez en cuando, y a partir de ahora cada examen incluye un texto y un diálogo largos.' }]); }
     if (!S.flags.news_hist) { S.flags.news_hist = true; save(); await say([{ who: 'Sakura', es: '¡Empieza la <b>historia principal</b>! Tu abuela dejó un cuaderno de viaje cuyas páginas guardan 12 cronistas, en templos, castillos y museos de todo Japón.' }, { who: 'Sakura', es: 'Para conseguir cada página tendrás que leer y entender la <b>historia real</b> de ese lugar, escrita para tu nivel. Para abrir lugares nuevos hará falta el sello y también el capítulo; lo que ya tenías abierto sigue abierto.' }, { who: 'Sakura', es: 'La primera es la cronista Kiku, junto al Sensō-ji de Asakusa. Los cronistas llevan un <b>!</b> rojo encima, y lo tienes todo en Menú → Misiones.' }]); }
+    if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     return;
   }
   if (saved) {

@@ -1,0 +1,3 @@
+'use strict';
+// Generado por herramientas/musica/generar.js: pieza → [segundos del bucle, huella del archivo]. El bucle empieza en 0.2 s.
+const MUSIC_INDEX = {"titulo":[91.42857,"51a2acbf"],"asakusa":[68.57143,"bb2ff3d4"],"ciudad":[73.84615,"c6096f5c"],"neon":[60,"f8f83af2"],"barrio":[57.6,"8075f912"],"kioto":[106.66667,"5e876946"],"templo":[64,"0ce7a0c0"],"osaka":[58.18181,"f46063e2"],"castillo":[83.47825,"3156586e"],"hiroshima":[106.66667,"df95f7fb"],"miyajima":[106.66667,"806762d9"],"sapporo":[87.27272,"8bd86b03"],"okinawa":[73.84615,"b1c1d450"],"montana":[96,"06e380e6"],"ruta":[66.20689,"7e1c3fe2"],"yokai":[50.52633,"cd8a4b1d"],"duelo":[52.60274,"8e1b026d"],"viaje":[30.96773,"515a4089"],"examen":[50.52633,"9ee8371a"],"victoria":[14.11764,"f3e45c4b"]};
