@@ -504,6 +504,8 @@ function splitEntry(line) { return line.replace(/\{([^|}]+)\|([^}]+)\}/g, '{$1\u
 (EXAMPLES_MORE.trim() + '\n' + EXAMPLES_MORE_2.trim()).split('\n').forEach(l => { const [jp, ex, exEs] = splitEntry(l), v = VOCAB.find(v => v.jp === jp); if (v && !v.ex) { v.ex = ex; v.exEs = exEs; } });
 // «^palabra»: comparte el ejemplo de esa otra entrada
 { const own = new Map(VOCAB.filter(v => v.ex && v.ex[0] !== '^').map(v => [v.jp, v])); VOCAB.forEach(v => { if (v.ex[0] !== '^') return; const o = own.get(v.ex.slice(1)); v.ex = o ? o.ex : ''; v.exEs = o ? o.exEs : ''; v.lent = !!o; }); }
+// ejemplos propios (js/ejemplos.js): mandan sobre los demás, y van después para no cambiar a quien comparte el antiguo
+EXAMPLES_OWN.trim().split('\n').forEach(l => { const [jp, ex, exEs] = splitEntry(l), v = VOCAB.find(v => v.jp === jp); v.ex = ex; v.exEs = exEs; v.lent = false; });
 // palabras sin ejemplo: se toma prestado el de otra entrada donde aparezcan
 const stemOf = v => { let a = v.jp, b = v.kana; while (a.length > 1 && a.slice(-1) === b.slice(-1)) { a = a.slice(0, -1); b = b.slice(0, -1); } return `{${a}|${b}}`; };
 VOCAB.filter(v => !v.ex).forEach(v => {

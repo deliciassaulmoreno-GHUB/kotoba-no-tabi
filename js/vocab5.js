@@ -479,7 +479,7 @@ const VOCAB_TEXT_COMUN_1 = `
 翁|おきな|anciano|{竹取|たけとり}の {翁|おきな}が {竹|たけ}を {切|き}る。|El viejo cortador de bambú corta bambú.
 清廉|せいれん|íntegro|{清廉|せいれん}な {政治家|せいじか}を {選|えら}ぶ。|Elegir a un político íntegro.
 牙|きば|colmillo|{象|ぞう}の {牙|きば}の {取引|とりひき}を {禁|きん}じる。|Prohibir el comercio de marfil de elefante.
-謹慎|きんしん|reclusión por castigo|{一週間|いっしゅうかん}の {謹慎|きんしん}を {命|めい}じられる。|Le imponen una semana de reclusión.
+謹慎|きんしん|suspensión como castigo|{一週間|いっしゅうかん}の {謹慎|きんしん}を {命|めい}じられる。|Le imponen una semana de suspensión.
 瞳|ひとみ|pupila, ojos|{澄|す}んだ {瞳|ひとみ}で {見|み}つめる。|Mirar con ojos límpidos.
 湧く|わく|manar, brotar|{山|やま}から {清水|しみず}が {湧|わ}く。|Del monte mana agua pura.
 清水|しみず|agua de manantial
@@ -585,7 +585,7 @@ const VOCAB_TEXT_COMUN_1 = `
 且つ|かつ|y además|{安全|あんぜん} {且|か}つ {迅速|じんそく}に {運|はこ}ぶ。|Transportar de forma segura y además rápida.
 僅か|わずか|escaso, apenas|{残|のこ}りは {僅|わず}かだ。|Queda muy poco.
 雑巾|ぞうきん|trapo, bayeta|{雑巾|ぞうきん}で {床|ゆか}を {拭|ふ}く。|Limpiar el suelo con un trapo.
-一斤|いっきん|una barra de pan de molde|{食|しょく}パンを {一斤|いっきん} {買|か}う。|Comprar una barra de pan de molde.
+一斤|いっきん|un pan de molde (unidad)|{食|しょく}パンを {一斤|いっきん} {買|か}う。|Comprar un pan de molde.
 虞|おそれ|riesgo (en leyes)|{公|おおやけ}の {秩序|ちつじょ}を {害|がい}する {虞|おそれ}が ある。|Existe riesgo de dañar el orden público.
 洞窟|どうくつ|cueva|{洞窟|どうくつ}の {奥|おく}に {湖|みずうみ}が ある。|En el fondo de la cueva hay un lago.
 参詣|さんけい|peregrinación a un templo|{伊勢神宮|いせじんぐう}に {参詣|さんけい}する。|Peregrinar al santuario de Ise.

@@ -13,7 +13,7 @@ const VOCAB_TEXT_COMUN_2 = `
 来月|らいげつ|el mes que viene|^実は
 先月|せんげつ|el mes pasado|^中学校
 中学校|ちゅうがっこう|escuela secundaria|{先月|せんげつ}、{中学校|ちゅうがっこう}の {先生|せんせい}に {会|あ}いました。|El mes pasado me encontré con un profesor del colegio.
-年|とし|año|^しわ
+年|とし|año, edad|^しわ
 大人|おとな|adulto|^遊園地
 名|な|nombre (en compuestos)|あなたの {名|な}を ここに {書|か}いて ください。|Escriba aquí su nombre.
 入学|にゅうがく|ingreso en la escuela|{大学|だいがく}の {入学|にゅうがく} {試験|しけん}は {大変|たいへん}です。|El examen de ingreso a la universidad es duro.
@@ -34,7 +34,7 @@ const VOCAB_TEXT_COMUN_2 = `
 金曜|きんよう|viernes (breve)|{金曜|きんよう}の {夜|よる}は {外食|がいしょく}します。|Los viernes por la noche como fuera.
 女の子|おんなのこ|niña, chica|{女の子|おんなのこ}が {二人|ふたり}、{男の子|おとこのこ}が {三人|さんにん} います。|Hay dos niñas y tres niños.
 男の子|おとこのこ|niño, chico|^女の子
-二階|にかい|segunda planta|{私|わたし}の {部屋|へや}は {二階|にかい}です。|Mi habitación está en el segundo piso.
+二階|にかい|primer piso (la planta 2 en Japón)|{私|わたし}の {部屋|へや}は {二階|にかい}です。|Mi habitación está en la planta de arriba.
 右手|みぎて|mano derecha|^左手
 両手|りょうて|ambas manos|{両手|りょうて}を きれいに {洗|あら}いなさい。|Lávate bien las dos manos.
 大好き|だいすき|encantar, gustar mucho|{少女|しょうじょ}は {草花|くさばな}が {大好|だいす}きだ。|A la niña le encantan las flores y las plantas.
@@ -454,7 +454,7 @@ const VOCAB_TEXT_COMUN_2 = `
 かなり||bastante, considerablemente|{今日|きょう}は かなり {寒|さむ}いです。|Hoy hace bastante frío.
 すべて||todo|すべての {店|みせ}が {休|やす}みです。|Todas las tiendas están cerradas.
 なかなか||bastante; no… fácilmente|バスが なかなか {来|き}ません。|El autobús no acaba de llegar.
-二十歳|はたち|veinte años (edad)|{二十歳|はたち}で {成人|せいじん}する。|A los veinte se es mayor de edad.
+二十歳|はたち|veinte años (edad)|{二十歳|はたち}から お{酒|さけ}が {飲|の}める。|A partir de los veinte años se puede beber alcohol.
 ほうれん草|ほうれんそう|espinaca|ほうれん{草|そう}は {体|からだ}に いいです。|Las espinacas son buenas para la salud.
 真っ黒|まっくろ|negro intenso|{手|て}が {真っ黒|まっくろ}ですよ。|Tienes las manos negras.
 カレーライス||arroz con curri|{夕飯|ゆうはん}は カレーライスです。|La cena es arroz con curri.
@@ -763,7 +763,7 @@ const VOCAB_TEXT_COMUN_2 = `
 くださる||darme (respetuoso)|{切符|きっぷ}を {二枚|にまい} ください。|Deme dos billetes.
 何百|なんびゃく|cientos|{何百|なんびゃく}{人|にん}も {集|あつ}まった。|Se reunieron cientos de personas.
 海辺|うみべ|orilla del mar|{海辺|うみべ}で {砂|すな}の {城|しろ}を {作|つく}る。|Hago un castillo de arena en la orilla del mar.
-外人|がいじん|extranjero (coloquial)|この {町|まち}には {外人|がいじん}が {多|おお}い。|En esta ciudad hay muchos extranjeros.
+外人|がいじん|extranjero (puede ofender; mejor 外国人)|この {町|まち}には {外人|がいじん}が {多|おお}い。|En esta ciudad hay muchos extranjeros.
 帰省|きせい|volver a casa de los padres|^連休
 曲がり角|まがりかど|esquina, recodo|{曲がり角|まがりかど}に ポストが あります。|En la esquina hay un buzón.
 くり||castaña|{秋|あき}に くりを {拾|ひろ}います。|En otoño recogemos castañas.
@@ -1119,7 +1119,7 @@ const VOCAB_TEXT_COMUN_2 = `
 もっとも||razonable; ahora bien|あなたの {怒|いか}りは もっともです。|Es natural que estés enfadado.
 よそ見|よそみ|mirar a otro lado|よそ{見|み}を しないで {運転|うんてん}する。|Conducir sin apartar la vista.
 立ち読み|たちよみ|leer en la tienda sin comprar|{本屋|ほんや}で {立ち読|たちよ}みを する。|Leo en la librería sin comprar.
-立てる|たてる|poner de pie|^プラン
+立てる|たてる|poner de pie, hacer (un plan)|^プラン
 ほこり||polvo (suciedad)|{棚|たな}に ほこりが たまる。|Se acumula polvo en el estante.
 ほうき||escoba|ほうきで {庭|にわ}を {掃|は}く。|Barro el jardín con la escoba.
 すり||carterista|{電車|でんしゃ}の {中|なか}で すりに {注意|ちゅうい}。|Cuidado con los carteristas en el tren.
@@ -2002,7 +2002,7 @@ const VOCAB_TEXT_COMUN_2 = `
 決意|けつい|determinación|^決して
 現象|げんしょう|fenómeno|{珍|めずら}しい {自然|しぜん}の {現象|げんしょう}。|Un fenómeno natural poco común.
 向上|こうじょう|mejora, progreso|{英語|えいご}の {力|ちから}が {向上|こうじょう}した。|Mejoró mi nivel de inglés.
-高齢|こうれい|edad avanzada|{高齢|こうれい}の {親子|おやこ}が {暮|く}らす。|Viven una madre anciana y su hija.
+高齢|こうれい|edad avanzada|{高齢|こうれい}の {親子|おやこ}が {暮|く}らす。|Viven juntos padres e hijos ya mayores.
 合同|ごうどう|conjunto, combinado|{二|ふた}つの クラスが {合同|ごうどう}で {練習|れんしゅう}する。|Las dos clases practican juntas.
 再開|さいかい|reanudación|{試合|しあい}が {再開|さいかい}した。|Se reanudó el partido.
 最低|さいてい|mínimo, lo peor|{今月|こんげつ}の {気温|きおん}は {最低|さいてい}だった。|La temperatura de este mes fue la más baja.
@@ -2203,7 +2203,7 @@ const VOCAB_TEXT_COMUN_2 = `
 不良|ふりょう|defectuoso, gamberro|{機械|きかい}の {調子|ちょうし}が {不良|ふりょう}だ。|La máquina funciona mal.
 付き合い|つきあい|trato, relación|{仕事|しごと}の {付き合|つきあ}いで {酒|さけ}を {飲|の}む。|Bebo por compromisos de trabajo.
 富|とみ|riqueza|{富|とみ}を {分|わ}け{合|あ}う。|Compartir la riqueza.
-複合|ふくごう|compuesto, combinado|{映画館|えいがかん}や {店|みせ}が {入|はい}った {複合|ふくごう}の {施設|しせつ}。|Un complejo con cine y tiendas.
+複合|ふくごう|compuesto, combinado|{映画館|えいがかん}や {店|みせ}が {入|はい}った {複合|ふくごう}{施設|しせつ}。|Un complejo con cine y tiendas.
 夜間|やかん|horario nocturno|{夜間|やかん}は {裏口|うらぐち}から {入|はい}る。|De noche se entra por la puerta trasera.
 離婚|りこん|divorcio|{両親|りょうしん}が {離婚|りこん}した。|Mis padres se divorciaron.
 人数|にんずう|número de personas|{人数|にんずう}を {数|かぞ}えて ください。|Cuente cuántos somos.
@@ -2238,7 +2238,7 @@ const VOCAB_TEXT_COMUN_2 = `
 進行|しんこう|avance, marcha|{会議|かいぎ}を {進行|しんこう}する。|Conduzco la reunión.
 進歩|しんぽ|progreso|^急速
 数量|すうりょう|cantidad|{数量|すうりょう}を {確|たし}かめる。|Compruebo la cantidad.
-成人|せいじん|mayor de edad|^二十歳
+成人|せいじん|mayor de edad|{今|いま}は {十八歳|じゅうはっさい}で {成人|せいじん}に なる。|Ahora se es mayor de edad a los dieciocho.
 成分|せいぶん|componente, ingrediente|{水|みず}の {成分|せいぶん}を {調|しら}べる。|Analizo los componentes del agua.
 青春|せいしゅん|juventud (etapa)|{青春|せいしゅん}の {思い出|おもいで}。|Recuerdos de juventud.
 多少|たしょう|un poco, más o menos|{多少|たしょう} {高|たか}くても {買|か}う。|Lo compro aunque sea algo más caro.
@@ -3771,7 +3771,7 @@ const VOCAB_TEXT_COMUN_2 = `
 思いがけない|おもいがけない|inesperado|^思う
 見習う|みならう|tomar ejemplo de|{先輩|せんぱい}を {見習|みなら}って {働|はたら}く。|Trabajo siguiendo el ejemplo de los mayores.
 タンパク質|タンパクしつ|proteína|{豆|まめ}には タンパク{質|しつ}が {多|おお}い。|Las legumbres tienen mucha proteína.
-明朝|みょうちょう|mañana por la mañana|{明朝|みょうちょう} {九時|くじ}に {伺|うかが}います。|Iré mañana a las nueve.
+明朝|みょうちょう|mañana por la mañana|{明朝|みょうちょう} {九時|くじ}に {伺|うかが}います。|Iré mañana a las nueve de la mañana.
 あべこべ||al revés|{靴|くつ}を {左右|さゆう} あべこべに はく。|Me pongo los zapatos al revés.
 あやふや||vago, dudoso|あやふやな {返事|へんじ}を するな。|No des respuestas dudosas.
 あら||¡anda!, oh|あら、{雨|あめ}が {降|ふ}ってきた。|¡Anda, se ha puesto a llover!

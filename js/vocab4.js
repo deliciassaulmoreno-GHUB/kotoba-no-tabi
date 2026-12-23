@@ -15,7 +15,7 @@ const VOCAB_TEXT_COMUN = `
 八百屋|やおや|verdulería|{八百屋|やおや}で {野菜|やさい}を {買|か}います。|Compro verdura en la verdulería.
 本屋|ほんや|librería|{本屋|ほんや}で {辞書|じしょ}を {買|か}いました。|Compré un diccionario en la librería.
 今晩|こんばん|esta noche|{今晩|こんばん} {電話|でんわ}します。|Te llamo esta noche.
-毎晩|まいばん|todas las noches|{毎晩|まいばん} {本|ほん}を {読|よ}みます。|Leo todas las noches.
+毎晩|まいばん|todas las noches|{毎晩|まいばん} {本|ほん}を {読|よ}みます。|Leo un libro cada noche.
 毎週|まいしゅう|todas las semanas|{毎週|まいしゅう} {日曜日|にちようび}に テニスを します。|Juego al tenis todos los domingos.
 毎月|まいつき|todos los meses|{毎月|まいつき} {母|はは}に {手紙|てがみ}を {書|か}きます。|Escribo a mi madre todos los meses.
 毎年|まいとし|todos los años|{毎年|まいとし} {夏|なつ}に {海|うみ}へ {行|い}きます。|Voy al mar todos los veranos.
@@ -470,7 +470,7 @@ const VOCAB_TEXT_COMUN = `
 鍵|かぎ|llave|{玄関|げんかん}の {鍵|かぎ}を {閉|し}める。|Echar la llave de la entrada.
 枕|まくら|almohada|{枕|まくら}が {高|たか}くて {眠|ねむ}れない。|La almohada es alta y no puedo dormir.
 天丼|てんどん|bol de arroz con tempura|{浅草|あさくさ}で {天丼|てんどん}を {食|た}べる。|Comer un tendon en Asakusa.
-眉|まゆ|ceja|{眉|まゆ}を {動|うご}かして {驚|おどろ}く。|Mover las cejas de sorpresa.
+眉|まゆ|ceja|{驚|おどろ}いて {眉|まゆ}を {上|あ}げる。|Levantar las cejas de sorpresa.
 伺う|うかがう|preguntar, visitar (humilde)|{明日|あした} {三時|さんじ}に {伺|うかが}います。|Pasaré a verle mañana a las tres.
 蜂蜜|はちみつ|miel|パンに {蜂蜜|はちみつ}を {塗|ぬ}る。|Untar miel en el pan.
 膝|ひざ|rodilla|{転|ころ}んで {膝|ひざ}を {打|う}った。|Me caí y me golpeé la rodilla.

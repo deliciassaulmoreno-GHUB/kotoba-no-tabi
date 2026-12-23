@@ -93,7 +93,7 @@ const VOCAB_TEXT = `
 来年|らいねん|el año que viene|{来年|らいねん} {日本|にほん}へ {行|い}きたいです。|Quiero ir a Japón el año que viene.
 去年|きょねん|el año pasado|{去年|きょねん} {日本|にほん}に {来|き}ました。|Vine a Japón el año pasado.
 月曜日|げつようび|lunes|{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。|Trabajo de lunes a viernes.
-火曜日|かようび|martes|{火曜日|かようび}は {休|やす}みです。|El martes es festivo.
+火曜日|かようび|martes|{火曜日|かようび}は {休|やす}みです。|El martes es mi día libre.
 水曜日|すいようび|miércoles|{水曜日|すいようび}に テストが あります。|El miércoles hay examen.
 木曜日|もくようび|jueves|{木曜日|もくようび}の {夜|よる}に {会|あ}います。|Nos vemos el jueves por la noche.
 金曜日|きんようび|viernes

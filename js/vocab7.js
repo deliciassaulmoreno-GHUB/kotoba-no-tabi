@@ -397,7 +397,7 @@ const VOCAB_TEXT_COMUN_3 = `
 折り返す|おりかえす|dar la vuelta, doblar|{紙|かみ}を {半分|はんぶん}に {折り返|おりかえ}す。|Doblo el papel por la mitad.
 飛び上がる|とびあがる|dar un salto, despegar|{驚|おどろ}いて {飛び上|とびあ}がる。|Doy un salto del susto.
 鈍感|どんかん|insensible, poco perspicaz|{彼|かれ}は {痛|いた}みに {鈍感|どんかん}だ。|Es insensible al dolor.
-日和|ひより|tiempo, buen día para|{今日|きょう}は {洗濯|せんたく} {日和|ひより}だ。|Hoy hace un día ideal para lavar.
+日和|ひより|tiempo, buen día para|{今日|きょう}は {洗濯|せんたく}{日和|びより}だ。|Hoy hace un día ideal para lavar.
 発芽|はつが|germinación|{種|たね}が {発芽|はつが}した。|Germinó la semilla.
 不潔|ふけつ|sucio, antihigiénico|{不潔|ふけつ}な {手|て}で {触|さわ}るな。|No toques con las manos sucias.
 敷金|しききん|fianza de alquiler|{敷金|しききん}と {礼金|れいきん}を {払|はら}う。|Pago la fianza y la gratificación.
@@ -1017,7 +1017,7 @@ const VOCAB_TEXT_COMUN_3 = `
 削減|さくげん|recorte, reducción|^排気ガス
 自衛隊|じえいたい|Fuerzas de Autodefensa|{自衛隊|じえいたい}が {被災地|ひさいち}へ {向|む}かう。|Las Fuerzas de Autodefensa van a la zona afectada.
 首脳|しゅのう|mandatario, líder|^協議
-証券|しょうけん|valores, título bursátil|{証券|しょうけん} {会社|かいしゃ}に {就職|しゅうしょく}する。|Entro en una casa de valores.
+証券|しょうけん|valores, título bursátil|{証券|しょうけん}{会社|がいしゃ}に {就職|しゅうしょく}する。|Entro en una casa de valores.
 情勢|じょうせい|situación (política)|{国際|こくさい} {情勢|じょうせい}が {緊迫|きんぱく}する。|La situación internacional se tensa.
 審議|しんぎ|deliberación, debate|{国会|こっかい}で {法案|ほうあん}を {審議|しんぎ}する。|El Parlamento debate el proyecto.
 勢力|せいりょく|poder, fuerza, influencia|^弱まる
@@ -1514,7 +1514,7 @@ const VOCAB_TEXT_COMUN_3 = `
 新築|しんちく|de nueva construcción|{新築|しんちく}の {家|いえ}に {移|うつ}る。|Me mudo a una casa nueva.
 親族|しんぞく|familiares|{結婚式|けっこんしき}に {親族|しんぞく}が {集|あつ}まる。|Los familiares acuden a la boda.
 人道的|じんどうてき|humanitario|{人道的|じんどうてき}な {支援|しえん}を {行|おこな}う。|Prestan ayuda humanitaria.
-製薬|せいやく|industria farmacéutica|{製薬|せいやく} {会社|かいしゃ}の {株|かぶ}を {買|か}う。|Compro acciones de una farmacéutica.
+製薬|せいやく|industria farmacéutica|{製薬|せいやく}{会社|がいしゃ}の {株|かぶ}を {買|か}う。|Compro acciones de una farmacéutica.
 誠意|せいい|buena fe, sinceridad|{誠意|せいい}を もって {話|はな}す。|Hablo con sinceridad.
 接待|せったい|agasajo, atender clientes|{客|きゃく}を {料亭|りょうてい}で {接待|せったい}する。|Agasajo al cliente en un restaurante.
 潜水艦|せんすいかん|submarino|{潜水艦|せんすいかん}が {海|うみ}に {潜|もぐ}る。|El submarino se sumerge.
@@ -1652,7 +1652,7 @@ const VOCAB_TEXT_COMUN_3 = `
 暴落|ぼうらく|desplome (de precios)|{株価|かぶか}が {暴落|ぼうらく}した。|Se desplomó la bolsa.
 膨張|ぼうちょう|expansión, dilatación|{空気|くうき}が {膨張|ぼうちょう}する。|El aire se dilata.
 末端|まったん|extremo, base (organización)|{組織|そしき}の {末端|まったん}まで {伝|つた}わる。|Llega hasta la base de la organización.
-民謡|みんよう|canción popular|{村|むら}の {民謡|みんよう}を {歌|うた}う。|Canto una canción popular del pueblo.
+民謡|みんよう|canción folclórica|{村|むら}の {民謡|みんよう}を {歌|うた}う。|Canto una canción folclórica del pueblo.
 無条件|むじょうけん|incondicional|{条件|じょうけん}を {無条件|むじょうけん}で のむ。|Acepto sin condiciones.
 明暗|めいあん|luces y sombras|その {一|いっ}{球|きゅう}が {明暗|めいあん}を {分|わ}けた。|Aquella bola decidió la suerte.
 猛烈|もうれつ|feroz, intenso|{猛烈|もうれつ}な {台風|たいふう}が {近|ちか}づく。|Se acerca un tifón violento.
