@@ -484,6 +484,74 @@ Fotógrafo del puente: {肝|きも}に{銘|めい}じます。ほかの{写真|�
 ?{昨年|さくねん}この{研修|けんしゅう}を{修了|しゅうりょう}した{人|ひと}が、{病院|びょういん}での{活動|かつどう}を{希望|きぼう}する{場合|ばあい}、どの{研修|けんしゅう}を{受|う}けなければならないか。 // {六月|ろくがつ}{七日|なのか}の{研修|けんしゅう}だけ // {五月|ごがつ}の{三日間|みっかかん}の{研修|けんしゅう}だけ // {五月|ごがつ}と{六月|ろくがつ}のすべての{研修|けんしゅう} // どの{研修|けんしゅう}も{受|う}けなくてよい // Está exento de las tres de mayo, pero la especializada es obligatoria para los centros médicos.
 ?{活動中|かつどうちゅう}にしてもよいことはどれか。 // {学校|がっこう}の{面談|めんだん}に{同|どう}{行|い}し、{話|はなし}の{内容|ないよう}を{訳|やく}す // お{礼|れい}として{渡|わた}された{菓子|かし}を{受|う}け{取|と}る // {部屋|へや}を{借|か}りる{契約書|けいやくしょ}を{翻訳|ほんやく}する // どの{病院|びょういん}がよいか{自分|じぶん}の{意見|いけん}で{勧|すす}める // Lo demás está prohibido: objetos, documentos legales y consejos.
 ?{申|もう}し{込|こ}みについて、{正|ただ}しいものはどれか。 // {窓口|まどぐち}で{申|もう}し{込|こ}むには、{先|さき}に{電話|でんわ}をする{必要|ひつよう}がある // {選考|せんこう}の{結果|けっか}は、{選|えら}ばれた{人|ひと}だけに{知|し}らされる // {申|もう}し{込|こ}みが{多|おお}い{場合|ばあい}は、{早|はや}い{者|もの}{順|じゅん}に{決|き}まる // {申|もう}し{込|こ}みは{五月|ごがつ}{二日|ふつか}まで{受|う}け{付|つ}けている // «窓口での申し込みをご希望の場合は、事前にお電話ください».
+@4
+#E // {引|ひ}っ{越|こ}しの{見積|みつ}もり // Presupuesto de mudanza
+Operadora: お{見積|みつ}もりですが、{土日|どにち}は{混|こ}み{合|あ}うため、{平日|へいじつ}より{二|に}{万|まん}{円|えん}ほど{高|たか}くなります。 // Sobre el presupuesto: los fines de semana hay mucha demanda y sale unos veinte mil yenes más caro que entre semana.
+Yumi: {平日|へいじつ}は{仕事|しごと}があるので、{休|やす}みを{取|と}らないと{難|むずか}しいですね。 // Entre semana trabajo, así que tendría que pedir fiesta.
+Operadora: でしたら、{金曜|きんよう}の{夕方|ゆうがた}からの{便|びん}はいかがでしょう。{平日|へいじつ}{料金|りょうきん}のままで、{翌朝|よくあさ}から{片|かた}づけができますよ。 // En ese caso, ¿qué le parece el viernes por la tarde? Con tarifa de diario, y a la mañana siguiente ya puede ordenar.
+Yumi: それなら{半日|はんにち}{休|やす}むだけで{済|す}みますね。そうします。{段|だん}ボール{箱|ばこ}も{料金|りょうきん}に{入|はい}っていますか。 // Así me basta con medio día libre. De acuerdo. ¿Las cajas también van incluidas?
+Operadora: {箱|はこ}は{三|さん}{十枚|じゅうまい}まで{無料|むりょう}です。ただし、{使|つか}い{終|お}わった{箱|はこ}の{回収|かいしゅう}は{別|べつ}{料金|りょうきん}になります。 // Hasta treinta cajas son gratis. Eso sí, la recogida de las cajas usadas se cobra aparte.
+?{女|おんな}の{人|ひと}は{引|ひ}っ{越|こ}しをいつするか。 // {金曜日|きんようび}の{夕方|ゆうがた} // {金曜日|きんようび}の{朝|あさ} // {土曜日|どようび}の{朝|あさ} // {日曜日|にちようび}の{夕方|ゆうがた} // Tarifa de diario y solo medio día de fiesta: el viernes por la tarde.
+?{料金|りょうきん}に{含|ふく}まれていないものは{何|なに}か。 // {使|つか}った{箱|はこ}の{回収|かいしゅう} // {三|さん}{十枚|じゅうまい}の{箱|はこ} // {夕方|ゆうがた}の{作業|さぎょう} // {荷物|にもつ}の{運送|うんそう} // «使い終わった箱の回収は別料金になります».
+#E // {検査|けんさ}の{結果|けっか} // Los resultados del análisis
+Médico: {検査|けんさ}の{結果|けっか}ですが、{血圧|けつあつ}が{去年|きょねん}より{少|すこ}し{高|たか}くなっていますね。 // Sobre los resultados: la tensión le ha subido un poco respecto al año pasado.
+Paciente: {塩分|えんぶん}は{控|ひか}えているつもりなんですが。 // Pues creo que controlo la sal.
+Médico: {食事|しょくじ}の{内容|ないよう}より、{食|た}べる{時間|じかん}が{気|き}になります。{夜|よる}{十時|じゅうじ}{過|す}ぎに{召|め}し{上|あ}がることが{多|おお}いようですね。 // Más que lo que come, me preocupa la hora. Veo que a menudo cena después de las diez.
+Paciente: {残業|ざんぎょう}が{続|つづ}くと、どうしてもそうなってしまって。 // Cuando se me juntan las horas extra, no puedo evitarlo.
+Médico: では、{夕方|ゆうがた}に{軽|かる}く{何|なに}か{食|た}べておいて、{帰宅後|きたくご}は{少|すく}なめにしてください。{薬|くすり}はまだ{必要|ひつよう}ありません。 // Entonces tome algo ligero por la tarde y cene poco al llegar a casa. Todavía no hace falta medicación.
+?{医者|いしゃ}は{何|なに}が{問題|もんだい}だと{言|い}っているか。 // {夕食|ゆうしょく}の{時間|じかん}が{遅|おそ}いこと // {塩分|えんぶん}を{取|と}りすぎること // {薬|くすり}を{飲|の}んでいないこと // {食事|しょくじ}の{量|りょう}が{足|た}りないこと // «食事の内容より、食べる時間が気になります».
+?{患者|かんじゃ}はこれからどうするか。 // {夕方|ゆうがた}に{少|すこ}し{食|た}べ、{夜|よる}の{食事|しょくじ}を{減|へ}らす // {夕食|ゆうしょく}を{全|まった}く{食|た}べない // {毎日|まいにち}、{薬|くすり}を{飲|の}む // {血圧|けつあつ}をもう{一度|いちど}{測|はか}る // Algo ligero por la tarde y poca cantidad al volver a casa.
+#E // {取引|とりひき}{先|さき}からの{伝言|でんごん} // Mensaje de una proveedora
+Proveedora: お{世話|せわ}になっております。{明日|あした}の{打|う}ち{合|あ}わせの{件|けん}でお{電話|でんわ}いたしました。 // Buenas tardes. Le llamo por la reunión de mañana.
+Proveedora: {二時|にじ}にそちらへ{伺|うかが}う{予定|よてい}でしたが、{前|まえ}の{仕事|しごと}が{長引|ながび}きそうでして、{三十分|さんじゅっぷん}{遅|おく}らせていただけないでしょうか。 // Iba a visitarles a las dos, pero parece que el trabajo anterior se alargará. ¿Podríamos retrasarla media hora?
+Proveedora: なお、{見本|みほん}は{本日|ほんじつ}お{送|おく}りしましたので、{先|さき}にご{覧|らん}いただけますと{幸|さいわ}いです。 // Por otra parte, hoy les he enviado las muestras; les agradecería que las vieran antes.
+Proveedora: {三時|さんじ}からご{予定|よてい}がある{場合|ばあい}は、{別|べつ}の{日|ひ}に{改|あらた}めますので、{今日中|きょうじゅう}にお{電話|でんわ}をください。 // Si tienen un compromiso a partir de las tres, lo dejamos para otro día: llámenme hoy mismo.
+?{女|おんな}の{人|ひと}は{何|なに}を{頼|たの}んでいるか。 // {打|う}ち{合|あ}わせを{遅|おそ}く{始|はじ}めること // {打|う}ち{合|あ}わせの{場所|ばしょ}を{変|か}えること // {見本|みほん}を{送|おく}ってもらうこと // {打|う}ち{合|あ}わせを{中止|ちゅうし}すること // «{三十分|さんじゅっぷん}遅らせていただけないでしょうか».
+?どんな{場合|ばあい}に{電話|でんわ}をしなければならないか。 // {三時|さんじ}から{予定|よてい}がある{場合|ばあい} // {見本|みほん}が{届|とど}いた{場合|ばあい} // {二時|にじ}{半|はん}に{会|あ}える{場合|ばあい} // {見本|みほん}を{気|き}に{入|い}った{場合|ばあい} // «三時からご予定がある場合は … 今日中にお電話をください».
+#E // なくなる{会議|かいぎ} // La reunión que desaparece
+Oficinista: {来月|らいげつ}から{朝|あさ}の{会議|かいぎ}がなくなるって、{本当|ほんとう}ですか。 // ¿Es verdad que a partir del mes que viene no habrá reunión por las mañanas?
+Compañera de oficina: ええ。{報告|ほうこく}だけなら、{画面|がめん}で{読|よ}めば{十分|じゅうぶん}だという{声|こえ}が{多|おお}くて。 // Sí. Mucha gente decía que, si solo es informar, basta con leerlo en pantalla.
+Oficinista: {助|たす}かります。ただ、{顔|かお}を{合|あ}わせる{機会|きかい}まで{減|へ}るのは、{少|すこ}し{心配|しんぱい}ですね。 // Es un alivio. Aunque me preocupa un poco que también nos veamos menos.
+Compañera de oficina: {私|わたし}もそう{言|い}ったの。それで、{週|しゅう}に{一度|いちど}、{昼食|ちゅうしょく}をとりながら{話|はな}す{時間|じかん}を{設|もう}けることになったのよ。 // Eso mismo dije yo. Por eso habrá un rato a la semana para charlar mientras comemos.
+Oficinista: それはいいですね。{参加|さんか}は{自由|じゆう}ですか。 // Qué bien. ¿Es voluntario?
+Compañera de oficina: もちろん。{仕事|しごと}の{話|はなし}は{抜|ぬ}きで、という{条|じょう}{件|けん}つきでね。 // Claro. Con una condición: nada de hablar de trabajo.
+?{朝|あさ}の{会議|かいぎ}がなくなるのはなぜか。 // {報告|ほうこく}は{読|よ}めば{足|た}りるから // {参加|さんか}する{人|ひと}が{少|すく}ないから // {昼食|ちゅうしょく}の{時間|じかん}と{重|かさ}なるから // {社員|しゃいん}の{数|かず}が{減|へ}ったから // «報告だけなら、画面で読めば十分だ».
+?{昼食|ちゅうしょく}の{集|あつ}まりについて、{正|ただ}しいものはどれか。 // {仕事|しごと}の{話|はなし}はしない // {全員|ぜんいん}が{必|かなら}ず{参加|さんか}する // {毎日|まいにち}{行|おこな}われる // {報告書|ほうこくしょ}を{読|よ}む // «仕事の話は抜きで», una vez a la semana y voluntario.
+@5
+#E // {講演|こうえん}「{退屈|たいくつ}のすすめ」 // Conferencia: elogio del aburrimiento
+Conferenciante: {私|わたし}たちは、すき{間|ま}の{時間|じかん}まで{何|なに}かでうめようとします。{電車|でんしゃ}を{待|ま}つ{三分|さんぷん}でさえ、{画面|がめん}を{眺|なが}めずにはいられません。 // Intentamos llenar con algo hasta los huecos. Ni en los tres minutos de espera del tren podemos dejar de mirar la pantalla.
+Conferenciante: ところが、{私|わたし}{自身|じしん}を{振|ふ}り{返|かえ}ると、よい{案|あん}はたいてい、{何|なに}もしていない{時|とき}に{浮|う}かんでいるのです。 // Sin embargo, si miro atrás, las buenas ideas casi siempre me han venido cuando no hacía nada.
+Conferenciante: {頭|あたま}は、{休|やす}んでいるように{見|み}えて、{集|あつ}めた{情報|じょうほう}をひそかに{結|むす}びつけているのでしょう。 // La cabeza parece descansar, pero seguramente está enlazando en secreto la información reunida.
+Conferenciante: ですから{私|わたし}は、{退屈|たいくつ}を{悪者|わるもの}{扱|あつか}いする{風潮|ふうちょう}に、あえて{異議|いぎ}を{唱|とな}えたいと{思|おも}います。 // Por eso quiero llevar la contraria, a propósito, a esa moda de tratar el aburrimiento como a un villano.
+?{講演者|こうえんしゃ}が{最|もっと}も{言|い}いたいことは{何|なに}か。 // {退屈|たいくつ}な{時間|じかん}にも{価値|かち}がある // すき{間|ま}の{時間|じかん}を{活用|かつよう}すべきだ // {情報|じょうほう}をもっと{集|あつ}めるべきだ // {待|ま}ち{時間|じかん}を{減|へ}らすべきだ // «退屈を悪者扱いする風潮に、あえて{異議|いぎ}を{唱|とな}えたい».
+?{何|なに}もしていない{時|とき}、{頭|あたま}はどうなっていると{考|かんが}えているか。 // {情報|じょうほう}を{結|むす}びつけている // {完全|かんぜん}に{休|やす}んでいる // {情報|じょうほう}を{忘|わす}れようとしている // {新|あたら}しい{情報|じょうほう}を{集|あつ}めている // «集めた情報をひそかに結びつけている». La información ya se había reunido antes.
+#E // {町|まち}{工場|こうじょう}の{社長|しゃちょう} // El dueño de un pequeño taller
+Reportera: {大手|おおて}からの{注文|ちゅうもん}を{断|ことわ}ったことがあるそうですね。 // Tengo entendido que una vez rechazó un pedido de una gran empresa.
+Dueño del taller: ええ。{数|かず}を{優先|ゆうせん}すれば、{品質|ひんしつ}にしわ{寄|よ}せが{来|く}る。それだけは{避|さ}けたかったんです。 // Sí. Si das prioridad a la cantidad, lo paga la calidad. Eso era lo único que quería evitar.
+Reportera: {経営|けいえい}の{面|めん}では、{痛手|いたで}だったのではありませんか。 // ¿No fue un golpe para el negocio?
+Dueño del taller: {一時|いちじ}は{火|ひ}の{車|くるま}でしたよ。ですが、{断|ことわ}ったことがかえって{評判|ひょうばん}になり、「あそこなら{任|まか}せられる」と{小|ちい}さな{注文|ちゅうもん}が{相次|あいつ}ぎましてね。 // Por un tiempo estuvimos con el agua al cuello. Pero aquel rechazo nos dio buena fama y empezaron a llegar pedidos pequeños: «De ese taller te puedes fiar».
+Reportera: {後|あと}を{継|つ}ぐ{人|ひと}には、{何|なに}を{伝|つた}えたいですか。 // ¿Qué le gustaría transmitir a quien le suceda?
+Dueño del taller: {技術|ぎじゅつ}は{見|み}て{覚|おぼ}えればいい。{伝|つた}えたいのは、{断|ことわ}る{勇気|ゆうき}のほうです。 // La técnica se aprende mirando. Lo que quiero transmitir es el valor de decir que no.
+?{社長|しゃちょう}が{大手|おおて}の{注文|ちゅうもん}を{断|ことわ}ったのはなぜか。 // {品質|ひんしつ}を{落|お}としたくなかったから // {値段|ねだん}が{安|やす}すぎたから // {評判|ひょうばん}を{上|あ}げたかったから // {小|ちい}さな{注文|ちゅうもん}が{多|おお}かったから // «品質にしわ寄せが来る。それだけは避けたかった». La buena fama vino después.
+?{後継者|こうけいしゃ}に{最|もっと}も{伝|つた}えたいことは{何|なに}か。 // {引|ひ}き{受|う}けない{勇気|ゆうき} // {細|こま}かい{技術|ぎじゅつ} // {経営|けいえい}の{知識|ちしき} // {大手|おおて}との{付|つ}き{合|あ}い{方|かた} // «伝えたいのは、断る勇気のほうです».
+#E // {発売日|はつばいび}をめぐって // La fecha de lanzamiento
+Compañera de oficina: {部長|ぶちょう}、{新商品|しんしょうひん}の{発売|はつばい}を{早|はや}めるというお{話|はなし}ですが、いささか{無理|むり}があるかと{存|ぞん}じます。 // Jefe, sobre adelantar el lanzamiento del nuevo producto: me parece algo forzado.
+Jefe: {他社|たしゃ}に{先|さき}を{越|こ}されたら、{元|もと}も{子|こ}もないだろう。 // Si la competencia se nos adelanta, no habrá servido de nada.
+Compañera de oficina: おっしゃる{通|とお}りです。ただ、{安全|あんぜん}{試験|しけん}を{省|はぶ}いて{万一|まんいち}のことがあれば、{信用|しんよう}は{取|と}り{戻|もど}せません。 // Tiene razón. Pero si nos saltamos las pruebas de seguridad y pasa algo, no recuperaremos la confianza.
+Jefe: では、どうしろと{言|い}うんだ。 // Entonces, ¿qué propones?
+Compañera de oficina: {発売日|はつばいび}はそのままで、{予約|よやく}の{受付|うけつけ}だけを{先|さき}に{始|はじ}めてはいかがでしょう。{話題|わだい}を{集|あつ}めつつ、{試験|しけん}の{時間|じかん}も{確保|かくほ}できます。 // ¿Y si mantenemos la fecha y abrimos antes solo las reservas? Generamos interés y aseguramos tiempo para las pruebas.
+Jefe: なるほど、それなら{出|で}{遅|おく}れることもないな。その{線|せん}で{進|すす}めてくれ。 // Ya veo, así tampoco nos quedamos atrás. Adelante en esa línea.
+?{女|おんな}の{人|ひと}が{心配|しんぱい}していることは{何|なに}か。 // {安全|あんぜん}の{確認|かくにん}が{不|ふ}{十分|じゅうぶん}になること // {他社|たしゃ}に{先|さき}を{越|こ}されること // {予約|よやく}が{集|あつ}まらないこと // {発売日|はつばいび}が{遅|おく}れること // Lo de la competencia le preocupa al jefe; a ella, saltarse las pruebas.
+?{結局|けっきょく}、どうすることになったか。 // {発売日|はつばいび}は{変|か}えず、{予約|よやく}だけ{早|はや}く{始|はじ}める // {発売日|はつばいび}を{早|はや}める // {安全|あんぜん}{試験|しけん}を{省|はぶ}く // {発売|はつばい}を{取|と}りやめる // «{発売日|はつばいび}はそのままで、予約の受付だけを先に始めては».
+#E // {方言|ほうげん}は{今|いま} // Los dialectos, hoy
+Presentadora: {最近|さいきん}、{若|わか}い{人|ひと}の{間|あいだ}で{方言|ほうげん}が{見直|みなお}されているそうですね。 // Parece que entre los jóvenes se están revalorizando los dialectos.
+Profesora: ええ。かつては「{直|なお}すべきもの」とされ、{都会|とかい}に{出|で}ると{隠|かく}す{人|ひと}も{少|すく}なくありませんでした。 // Sí. Antes se veían como algo que había que corregir, y no pocos los ocultaban al irse a la ciudad.
+Presentadora: それが{今|いま}や、{親|した}しみを{表|あらわ}す{手段|しゅだん}になっているわけですね。 // Y ahora se han convertido en una forma de mostrar cercanía.
+Profesora: ただ、{手放|てばな}しでは{喜|よろこ}べません。{語尾|ごび}だけをまねて{楽|たの}しむ{一方|いっぽう}で、{土地|とち}の{暮|く}らしに{根|ね}ざした{言葉|ことば}は、{話|はな}し{手|て}とともに{消|き}えつつあるのです。 // Pero no es para alegrarse sin más. Mientras se imitan por diversión las terminaciones, las palabras arraigadas en la vida del lugar van desapareciendo con sus hablantes.
+Presentadora: では、{今|いま}、{何|なに}が{必要|ひつよう}でしょうか。 // Entonces, ¿qué hace falta ahora?
+Profesora: {流行|りゅうこう}はいずれ{去|さ}ります。お{年寄|としよ}りの{話|はなし}を{録音|ろくおん}しておくことが、{何|なに}より{急|いそ}がれます。 // Las modas acaban pasando. Lo más urgente es grabar lo que cuentan los mayores.
+?{専門家|せんもんか}が{心配|しんぱい}していることは{何|なに}か。 // {暮|く}らしに{結|むす}びついた{言葉|ことば}が{消|き}えること // {若者|わかもの}が{方言|ほうげん}を{隠|かく}すこと // {方言|ほうげん}が{都会|とかい}で{流行|りゅうこう}すること // {語尾|ごび}の{使|つか}い{方|かた}が{変|か}わること // «土地の暮らしに根ざした言葉は … 消えつつある». Ocultar el dialecto era cosa de antes.
+?{今|いま}、{何|なに}をすべきだと{言|い}っているか。 // {高齢者|こうれいしゃ}の{話|はなし}を{記録|きろく}する // {学校|がっこう}で{方言|ほうげん}を{直|なお}す // {語尾|ごび}を{正|ただ}しく{教|おし}える // {方言|ほうげん}を{流行|りゅうこう}させる // «お年寄りの話を録音しておくことが、何より急がれます».
 `;
 loadTexts(NIVELES_TEXT);
 
@@ -828,6 +896,28 @@ const RESP_TEXT = `
 せっかくですが、{今回|こんかい}は{見送|みおく}らせていただきます。 // Se lo agradezco, pero esta vez declinaremos la propuesta. // そうですか。またの{機会|きかい}にお{願|ねが}いします。 // {駅|えき}まで{見送|みおく}ってくださるんですか。 // ありがとうございます。{早速|さっそく}{始|はじ}めます。 // Vaya. Otra vez será. // {見送|みおく}る: descartar por ahora, no solo «despedir».
 {彼|かれ}の{話|はなし}、どうも{腑|ふ}に{落|お}ちないんだよね。 // Lo que cuenta no me acaba de convencer. // {確|たし}かに、つじつまが{合|あ}いませんね。 // {落|お}とさないように{気|き}をつけてください。 // ええ、よく{分|わ}かる{話|はなし}でしたね。 // Es verdad, no cuadra. // {腑|ふ}に{落|お}ちない: no resultar convincente.
 {手前|てまえ}どもの{不|ふ}{手際|てぎわ}で、ご{迷惑|めいわく}をおかけいたしました。 // Le hemos causado molestias por un fallo nuestro. // {今後|こんご}は{気|き}をつけてくださいね。 // {手前|てまえ}に{置|お}いてください。 // どういたしまして、またどうぞ。 // Tengan más cuidado de ahora en adelante. // {手前|てまえ}ども: «nosotros», humilde, en boca de comerciantes.
+@4
+{会議|かいぎ}の{資料|しりょう}、{全員|ぜんいん}{分|ぶん}コピーしといてくれた？ // ¿Has hecho ya las copias de la documentación para todos? // はい、{机|つくえ}の{上|うえ}に{置|お}いてあります。 // はい、コピーしてください。 // いいえ、{全員|ぜんいん}は{来|き}ません。 // Sí, están encima de la mesa. // しといてくれた = しておいてくれた: pregunta si ya está hecho.
+{山田|やまだ}はただいま{席|せき}を{外|はず}しております。 // El señor Yamada no está en su sitio en este momento. // では、また{後|のち}ほどお{電話|でんわ}します。 // では、{席|せき}を{替|か}えてください。 // いいえ、{座|すわ}ったままで{結構|けっこう}です。 // Entonces volveré a llamar más tarde. // {席|せき}を{外|はず}す: ausentarse un momento. Fórmula típica del teléfono.
+{駅|えき}まで{送|おく}っていこうか。 // ¿Te llevo hasta la estación? // いいの？　じゃあ、お{願|ねが}い。 // うん、{荷物|にもつ}はもう{送|おく}ったよ。 // うん、{昨日|きのう}{着|つ}いたよ。 // ¿De verdad? Pues sí, por favor. // {送|おく}る no es solo «enviar»: también acompañar a alguien.
+{何|なに}もそこまで{怒|おこ}らなくてもいいのに。 // Tampoco hacía falta enfadarse tanto. // ごめん、つい{言|い}いすぎた。 // うん、もっと{怒|おこ}ってよ。 // {怒|おこ}ってくれて、ありがとう。 // Perdona, me he pasado hablando. // {何|なに}も〜なくてもいい reprocha un exceso.
+このソフト、{使|つか}い{方|かた}さえ{覚|おぼ}えれば{便利|べんり}ですよ。 // Este programa, con solo aprender a usarlo, es muy práctico. // じゃあ、{慣|な}れるまで{頑張|がんば}ってみます。 // じゃあ、{覚|おぼ}えないほうが{便利|べんり}ですね。 // {使|つか}い{方|かた}はもう{忘|わす}れてください。 // Entonces me esforzaré hasta cogerle el truco. // 〜さえ〜ば: basta con eso.
+{田中|たなか}さん、{結婚|けっこん}するんだって。 // Dicen que Tanaka se casa. // へえ、{初|はつ}{耳|みみ}だよ。 // だって、{忙|いそが}しいんだもん。 // うん、{結婚|けっこん}してくれる？ // ¿Ah, sí? Primera noticia. // 〜んだって cuenta lo que se ha oído; no es el だって de excusa.
+すみません、この{席|せき}、{空|あ}いていますか。 // Perdone, ¿está libre este asiento? // ええ、どうぞ。 // はい、お{腹|なか}が{空|あ}いています。 // ええ、{窓|まど}を{開|あ}けてください。 // Sí, adelante. // {空|す}く: quedar libre. Con お{腹|はら} es tener hambre (y se lee すく).
+{急|きゅう}に{頼|たの}んで{悪|わる}いね。 // Siento pedírtelo tan de repente. // いえ、お{互|たが}いさまですよ。 // そうですね、{悪|わる}い{人|ひと}ですね。 // はい、{急|きゅう}に{悪|わる}くなりました。 // No es nada, hoy por ti y mañana por mí. // {悪|わる}いね es aquí una disculpa entre conocidos.
+{昨日|きのう}の{試合|しあい}、{見|み}るんじゃなかったよ。 // Ojalá no hubiera visto el partido de ayer. // そんなにひどかったの？ // {見|み}ればよかったのに。 // {見|み}なくて{正解|せいかい}だったね。 // ¿Tan malo fue? // 〜んじゃなかった: arrepentirse de algo que sí se hizo.
+{明日|あした}の{集合|しゅうごう}、{八時|はちじ}でしたっけ。 // Mañana quedábamos a las ocho, ¿verdad? // ええ、{八時|はちじ}に{駅前|えきまえ}です。 // ええ、{八時間|はちじかん}かかりました。 // いいえ、{八人|はちにん}でした。 // Sí, a las ocho delante de la estación. // 〜っけ confirma algo que se recuerda a medias.
+@5
+{彼|かれ}の{態度|たいど}には、さすがに{愛想|あいそ}が{尽|つ}きたよ。 // Con su actitud, he acabado harto de él. // {怒|おこ}るのも{無理|むり}はないね。 // {愛想|あいそ}がいい{人|ひと}だからね。 // {尽|つ}きる{前|まえ}に{買|か}っておけばよかったね。 // Es normal que te enfades. // {愛想|あいそ}が{尽|つ}きる: perder toda la simpatía por alguien. {愛想|あいそ}がいい es lo contrario: ser amable.
+お{忙|いそが}しいところ{恐|おそ}れ{入|い}りますが、ご{一読|いちどく}いただけますでしょうか。 // Siento molestarle con lo ocupado que está, pero ¿podría leerlo? // {承知|しょうち}しました。{目|め}を{通|とお}しておきます。 // いえ、{怖|こわ}がることはありませんよ。 // ええ、{一度|いちど}も{読|よ}んでいません。 // Entendido. Le echaré un vistazo. // {恐|おそ}れ{入|い}ります es una disculpa cortés; no tiene que ver con el miedo.
+あの{件|けん}、うまいこと{丸|まる}め{込|こ}まれちゃったんじゃない？ // En aquel asunto, ¿no te habrán liado? // {言|い}われてみれば、そうかもしれない。 // いや、{丸|まる}より{四角|しかく}のほうがいい。 // うん、きれいな{丸|まる}になったよ。 // Ahora que lo dices, puede ser. // {丸|まる}め{込|こ}む: convencer a alguien con buenas palabras.
+この{企画|きかく}、そろそろ{潮時|しおどき}かもしれないな。 // Quizá va siendo hora de dejar este proyecto. // {残念|ざんねん}ですが、{引|ひ}き{際|ぎわ}も{大事|だいじ}ですね。 // ええ、{海|うみ}へ{行|い}くなら{今|いま}ですね。 // ええ、いよいよ{始|はじ}めましょう。 // Es una pena, pero saber retirarse también es importante. // {潮|しお}{時|とき}: el momento oportuno; muy a menudo, de dejarlo.
+{私|わたし}などが{口|くち}を{挟|はさ}むのもなんですが。 // No sé si alguien como yo debería opinar... // いえいえ、{率直|そっちょく}なご{意見|いけん}を{伺|うかが}いたいんです。 // そうですか。では、{何|なに}を{食|た}べますか。 // ええ、しっかり{挟|はさ}んでください。 // Al contrario, quiero oír su opinión sincera. // {口|くち}を{挟|はさ}む: meter baza. 〜のもなんですが suaviza lo que viene.
+{今度|こんど}の{大会|たいかい}、{彼|かれ}の{優勝|ゆうしょう}は{堅|かた}いだろうね。 // En el próximo torneo su victoria es casi segura, ¿no? // うん、{頭|あたま}{一|ひと}つ{抜|ぬ}けているからね。 // うん、{柔|やわ}らかいほうが{好|す}きだよ。 // うん、{勝|か}つ{見込|みこ}みはないからね。 // Sí, está un paso por delante del resto. // 堅い: seguro, con pocas dudas.
+{先方|せんぽう}の{返事|へんじ}、{梨|なし}のつぶてなんだよ。 // La otra parte no da señales de vida. // じゃあ、もう{一度|いちど}{催促|さいそく}してみようか。 // それはおいしそうだね。 // {早|はや}い{返事|へんじ}で{助|たす}かったね。 // Entonces, ¿probamos a insistir? // {梨|なし}のつぶて: ninguna respuesta. Juego de palabras entre {梨|なし} y {無|む}し.
+お{気持|きも}ちだけ、ありがたく{頂戴|ちょうだい}いたします。 // Se lo agradezco, pero me quedo solo con la intención. // そうおっしゃらず、お{受|う}け{取|と}りください。 // お{気|き}に{召|め}して、{何|なに}よりです。 // では、もう{一|ひと}つお{持|も}ちしますね。 // No diga eso; acéptelo, por favor. // お{気持|きも}ちだけ{頂戴|ちょうだい}する rechaza un regalo con cortesía.
+{新人|しんじん}の{教育|きょういく}、{彼女|かのじょ}に{一任|いちにん}してはどうでしょう。 // ¿Y si dejamos del todo en sus manos la formación de los nuevos? // {適任|てきにん}ですね。そうしましょう。 // {一人|ひとり}では{寂|さび}しいですね。 // ええ、もう{辞任|じにん}しました。 // Es la persona adecuada. Hagámoslo. // {一|いっ}{任|まか}: confiar algo por completo. No lo confundas con {一人|ひとり} ni {辞任|じにん}.
+そう{水臭|みずくさ}いことを{言|い}うなよ。 // No me vengas con esos cumplidos, hombre. // ごめん。じゃあ、{遠慮|えんりょ}なく{頼|たよ}らせてもらうよ。 // {本当|ほんとう}だ、{窓|まど}を{開|あ}けよう。 // ありがとう、よく{洗|あら}っておくよ。 // Perdona. Entonces contaré contigo sin reparos. // {水臭|みずくさ}い: distante con quien hay confianza. No huele a nada.
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));
