@@ -766,6 +766,7 @@ function mapPress(k) {
     const n = npcAt(x, y);
     if (n) return runScript(() => talkNPC(n));
     const t = tileAt(x, y);
+    if (ekiAt(x, y)) return runScript(ekiGet);
     if (t === 'S' && G.map.signs[key]) return runScript(() => say(G.map.signs[key]));
     if (t === 'D' && G.map.doors[key]) return runScript(() => openDoor(x, y));
     if (t === '~' && G.map.water) return runScript(() => say(G.map.water));
@@ -802,7 +803,7 @@ function drawMap() {
   const frame = playerFrame();
   const list = art.objs.filter(o => o.x - o.s.ax < cx + W && o.x - o.s.ax + o.s.w > cx && o.y + 8 > cy && o.y - o.s.h < cy + H);
   m.npcs.forEach(n => { const b = n.mv ? 16 - n.mv.p : 0, nx = n.x * 16 - (n.mv ? n.mv.dx * b : 0), ny = n.y * 16 - (n.mv ? n.mv.dy * b : 0); list.push({ s: charSprite(n.look, n.dir, n.mv ? stepFrame(n.mv.p, n.steps) : 0), x: q(nx + 8), y: q(ny + 14), key: ny + 2, who: true }); });
-  const me = { s: charSprite('player', S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: ppy + 2, me: true, who: true }; list.push(me);
+  const me = { s: charSprite(myLook(), S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: ppy + 2, me: true, who: true }; list.push(me);
   list.forEach(o => { if (o.who) drawReflection(o, m, t); });
   if (G.door && G.door.k) list.push({ door: G.door, key: G.door.y * 16 + 9 });
   const under = [[S.x, S.y]]; if (G.mv) under.push([S.x + G.mv.dx, S.y + G.mv.dy]);
@@ -819,6 +820,7 @@ function drawMap() {
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
   m.npcs.forEach(n => { const k = histMark(n.id) || questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
+  const ek = EKIS[G.mapId]; if (ek && !ekiHas(G.mapId)) drawMark(ctx, ek.at[0] * 16 + 8, ek.at[1] * 16 - 12, (S.eki || {})[G.mapId] === 0 ? '?' : '!', t);
   for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
   if (m.snow) { ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const v = .018 + (i % 5) * .006; ctx.fillRect(cx + Math.floor(((i * 53 + Math.sin(t / 900 + i) * 8 - cx) % W + W) % W), cy + Math.floor(((i * 37 + t * v - cy) % H + H) % H), i % 4 ? 1 : 2, i % 4 ? 1 : 2); } }
   if (m.lights) { // noche de neones
@@ -1010,8 +1012,8 @@ async function showHist() {
 }
 async function showMissions() {
   for (let i = 0;;) {
-    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, 'Volver'], { cls: 'menu', start: i });
-    if (i === 0) await showHist(); else if (i === 1) await showDiary(); else if (i === 2) await showQuests(); else return;
+    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
+    if (i === 0) await showHist(); else if (i === 1) await showDiary(); else if (i === 2) await showQuests(); else if (i === 3) await showEki(); else return;
   }
 }
 async function showQuests() {
@@ -1174,7 +1176,7 @@ function drawBattle() {
     else blit(ctx, charSprite(B.cfg.look, 'down', 0, 2), 182, 67 + dy);
     ctx.globalAlpha = 1;
   }
-  blit(ctx, charSprite('player', 'up', 0, 2), 60, 108);
+  blit(ctx, charSprite(myLook(), 'up', 0, 2), 60, 108);
   ctx.restore();
 }
 
@@ -1193,7 +1195,7 @@ async function mainMenu() {
     else if (c === 4) await showMissions();
     else if (c === 5) await showStamps();
     else if (c === 6) await showWorld();
-    else if (c === 7) await showPlayer();
+    else if (c === 7) { const q = await choose(['📋 Ver mi ficha', '👕 Cambiar personaje', 'Volver'], { cls: 'menu' }); if (q === 0) await showPlayer(); else if (q === 1) await pickLook(); }
     else if (c === 8) await options();
     else if (c === 9) { save(); toast('💾 Partida guardada'); }
     else return;
@@ -1532,9 +1534,11 @@ async function newGame() {
   const name = await askName();
   S = newSave(name);
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
+  await say({ who: 'Sakura', es: '¿Y cómo eres? Elige tu personaje. Podrás cambiarlo cuando quieras en el menú.' });
+  await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1570,6 +1574,7 @@ async function titleScreen() {
     if (!S.flags.news_hist) { S.flags.news_hist = true; save(); await say([{ who: 'Sakura', es: '¡Empieza la <b>historia principal</b>! Tu abuela dejó un cuaderno de viaje cuyas páginas guardan 12 cronistas, en templos, castillos y museos de todo Japón.' }, { who: 'Sakura', es: 'Para conseguir cada página tendrás que leer y entender la <b>historia real</b> de ese lugar, escrita para tu nivel. Para abrir lugares nuevos hará falta el sello y también el capítulo; lo que ya tenías abierto sigue abierto.' }, { who: 'Sakura', es: 'La primera es la cronista Kiku, junto al Sensō-ji de Asakusa. Los cronistas llevan un <b>!</b> rojo encima, y lo tienes todo en Menú → Misiones.' }]); }
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
+    if (!S.flags.news_eki) { S.flags.news_eki = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>elegir tu personaje</b>! Y en las estaciones de metro de Tokio y Osaka hay <b>sellos de estación</b> para coleccionar: pide la pista en la taquilla.' }]); await pickLook(); }
     return;
   }
   if (saved) {

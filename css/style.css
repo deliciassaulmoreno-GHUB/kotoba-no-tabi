@@ -242,3 +242,12 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 .tall .choice.texts { left: 6px; } .tall #quiz.lec .opt { padding: 5px 10px; min-height: 40px; } .tall #quiz.lec .qp { font-size: 18px; }
 #quiz.lec .fb { top: 30px; bottom: auto; left: 8px; right: 8px; line-height: 1.7; }
 .choice small { display: block; font-size: 13px; line-height: 1.2; color: #667; padding-left: 28px; }
+
+/* sellos de estación y elección de personaje */
+img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transform: rotate(-5deg); }
+.stamps.ekig { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 4px; } .ekig > div { font-size: 13px; line-height: 1.2; } .ekig .small { font-size: 11px; } .ekig .ekis { width: 88px; height: 88px; margin: 0 auto 4px; }
+.ekis.no { border: 3px dashed #ccd; border-radius: 50%; color: #ccd; font-size: 34px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.lookg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+.lookg > div { text-align: center; font-size: 13px; line-height: 1.2; padding: 6px 2px; border: 2px solid transparent; border-radius: 10px; cursor: pointer; color: #334; }
+.lookg > div.sel { border-color: #d8322c; background: #fdeeea; } .lookg > div.no { color: #99a; } .lookg canvas { width: 96px; height: 96px; image-rendering: pixelated; display: block; margin: 0 auto 2px; }
+.tall .stamps.ekig { grid-template-columns: repeat(3, 1fr); } .tall .ekig .ekis { width: 92px; height: 92px; } .tall .lookg { grid-template-columns: repeat(3, 1fr); }

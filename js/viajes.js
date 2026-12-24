@@ -66,14 +66,16 @@ const PLACE_JP = { tokio: '{東京|とうきょう}', nagoya: '{名古屋|なご
   shibuya: '{渋谷|しぶや}', shinjuku: '{新宿|しんじゅく}', harajuku: '{原宿|はらじゅく}', shiba: '{芝公園|しばこうえん}', odaiba: 'お{台場|だいば}', gotokuji: '{豪徳寺|ごうとくじ}', todoroki: '{等々力|とどろき}', kichijoji: '{吉祥寺|きちじょうじ}',
   yokohama: '{横浜|よこはま}', hakone: '{箱根湯本|はこねゆもと}', ise: '{伊勢市|いせし}', kobe: '{神戸|こうべ}', himeji: '{姫路|ひめじ}', matsuyama: '{松山|まつやま}', nagasaki: '{長崎|ながさき}', hakodate: '{函館|はこだて}' };
 // todas las frases fijas, para grabar sus voces
-const travelLines = () => [L_CLERK, L_SEAT, L_BENTO, L_MANNER, L_PLANE, L_BUS, L_FERRY, ...PLATFORMS.map(platformLine), ...Object.keys(PLACE_JP).filter(id => MAPS[id]).map(arriveLine)];
+const travelLines = () => [L_CLERK, L_SEAT, L_BENTO, L_MANNER, L_PLANE, L_BUS, L_FERRY, ...PLATFORMS.map(platformLine), ...Object.keys(PLACE_JP).filter(id => MAPS[id]).map(arriveLine), ...ekiLines()];
 
 async function trainEvent() {
+  const eki = EKIS[G.mapId] && !ekiHas(G.mapId) ? ['🔖 ¿Dónde está el sello de la estación?'] : [];
   const all = linksFrom(G.mapId), kinds = Object.keys(RIDE).filter(k => all.some(l => l.kind === k));
   let kind = kinds[0];
-  if (kinds.length > 1) { const c = await choose([...kinds.map(k => `${RIDE[k].ico} ${RIDE[k].name}`), 'Salir'], { prompt: { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Cómo quieres viajar?' } }); kind = kinds[c]; if (!kind) return; }
+  if (kinds.length > 1) { const c = await choose([...kinds.map(k => `${RIDE[k].ico} ${RIDE[k].name}`), ...eki, 'Salir'], { prompt: { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Cómo quieres viajar?' } }); kind = kinds[c]; if (eki.length && c === kinds.length) return ekiAsk(); if (!kind) return; }
   const list = all.filter(l => l.kind === kind), pr = kind === 'metro' ? { who: 'Megafonía', jp: 'どこへ {行|い}きますか？', es: '¿Adónde quieres ir?' } : L_CLERK;
-  const c = await choose([...list.map(l => `${isOpen(l.to) ? RIDE[kind].ico : '🔒'} ${jpHTML(PLACE_JP[l.to])} ${placeName(l.to).replace('Tokio · ', '')}`), 'Salir'], { prompt: pr, cls: 'wide' });
+  const c = await choose([...list.map(l => `${isOpen(l.to) ? RIDE[kind].ico : '🔒'} ${jpHTML(PLACE_JP[l.to])} ${placeName(l.to).replace('Tokio · ', '')}`), ...(kinds.length > 1 ? [] : eki), 'Salir'], { prompt: pr, cls: 'wide' });
+  if (kinds.length < 2 && eki.length && c === list.length) return ekiAsk();
   const l = list[c]; if (!l) return;
   if (!isOpen(l.to)) return say(lockMsg(l.to));
   const go = async () => { const [x, y] = cityOf(l.to); loadMap(l.to, x, y, 'down'); };
@@ -139,5 +141,5 @@ function drawTrip() {
     for (let x = 0; x < 240; x += 80) P.part().rect(x + 6, 118, 66, 42, 'blue', (a, b) => T5(b < 3 ? 4 : a < 3 ? 3 : 2)).rect(x + 22, 104, 34, 18, 'white', (a, b) => T5(b < 2 ? 4 : 3));
   });
   g.drawImage(k, 0, 0); if (T.kind === 'bus') { g.fillStyle = '#d03030'; g.fillRect(118, 60, 5, 7); }
-  blit(g, charSprite('player', 'up', 0, 2), T.seat ? 200 : 60, 156 + (Math.floor(t / 300) % 4 === 0 ? 1 : 0));
+  blit(g, charSprite(myLook(), 'up', 0, 2), T.seat ? 200 : 60, 156 + (Math.floor(t / 300) % 4 === 0 ? 1 : 0));
 }
