@@ -267,3 +267,21 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .rule h3 { font-weight: normal; font-size: 19px; margin: 12px 0 2px; color: #2a3350; }
 .cr { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 17px; } .cr .ir { color: #c8281f; }
 .tall .tile { min-height: 46px; } .tall .bgo .btn { min-height: 46px; } .tall .rt { font-size: 15px; } .tall .rt td { padding: 4px 3px; }
+
+/* ---------- Simulacro del JLPT ---------- */
+.sim { display: flex; flex-direction: column; padding: 8px 14px; } .tall .sim { overflow: hidden; }
+.shead { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #556; } .sclock { font-size: 18px; color: #2a3350; font-variant-numeric: tabular-nums; } .sclock.low { color: #d8322c; }
+.sbody { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 6px 2px; } .sbody.fixed { display: flex; flex-direction: column; } .sbody.fixed .sitem { flex: none; }
+.sitem { padding-bottom: 8px; } .sitem + .sitem { border-top: 1px solid #e0dcee; padding-top: 6px; }
+.sim .qp { font-size: 17px; color: #34456a; line-height: 1.7; } .sim .qp b { color: #1a1a2a; font-weight: normal; } .sim .qbig { font-size: 26px; line-height: 1.8; text-align: center; color: #1a1a2a; margin: 4px 0; }
+.sim u, .sbad u { text-decoration-color: #d8322c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.opts.one { grid-template-columns: minmax(0, 1fr); } .opts.one .opt { text-align: left; font-size: 18px; padding: 3px 12px; min-height: 36px; }
+.sim .czt { max-height: none; } .sfoot { display: flex; gap: 6px; padding-top: 6px; } .sfoot .btn { font-size: 16px; padding: 5px 12px; min-height: 38px; background: #ece8fb; color: #2a3350; } .sfoot .btn:last-child { margin-left: auto; background: #d8322c; color: #fff; } .sfoot .btn:disabled { opacity: .4; cursor: default; } .sfoot .btn.on { background: #ffd9a0; }
+.sgrid { z-index: 45; overflow-y: auto; } .sg { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .sg button { font: inherit; font-size: 15px; min-height: 42px; border: 2px solid #c9c3ea; border-radius: 8px; background: #fffdf7; color: #1a1a2a; cursor: pointer; padding: 2px; } .sg .ok { background: #dbe9ff; border-color: #3f6fc4; } .sg .now { border-color: #d8322c; }
+.sres { overflow-y: auto; } .shead2 { display: flex; align-items: center; gap: 18px; } .shead2 .goukaku { font-size: 38px; padding: 0 16px; } .spts { font-size: 36px; color: #2a3350; } .spts small { font-size: 18px; }
+.srow { margin: 8px 0; } .srow b { float: right; } .srow b.no, .sno { color: #c22a24; } .syes { color: #1f7d2d; } .srow .pbar { position: relative; height: 12px; } .srow .pbar em { position: absolute; top: 0; bottom: 0; width: 2px; background: #2a3350; }
+.srow2 { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; } .srow2 b { white-space: nowrap; font-weight: normal; }
+.sbad .btn { font-size: 15px; padding: 3px 12px; margin: 4px 0; }
+.sim .opt.sel { background: #f4f1ff; border-style: dashed; } .sim .opt.mine { background: #dbe9ff; border-color: #3f6fc4; } .sim .opt.mine.sel { border-color: #d8322c; }
+.sbad { border-top: 2px solid #e0dcee; padding: 8px 0; } .sfoot .btn { white-space: nowrap; } .tall .sfoot .btn { font-size: 15px; padding: 5px 9px; min-height: 44px; } .tall .shead2 .goukaku { font-size: 30px; padding: 0 10px; border-width: 4px; }
+.shead2 .goukaku { animation: none; }

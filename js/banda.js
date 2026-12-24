@@ -21,7 +21,7 @@ const musicLevel = () => { const o = (S || (BGM.saved = BGM.saved || loadSave())
 function wantedMusic() {
   if (G.scene === 'battle' && G.battle) return G.battle.gone ? 'victoria' : G.battle.cfg.kind === 'wild' ? 'yokai' : 'duelo';
   if (G.battle) return G.battle.cfg.kind === 'wild' ? 'yokai' : 'duelo';      // ya durante los destellos de entrada
-  if (G.music) return G.music;
+  if (G.music) return G.music === 'silencio' ? null : G.music;               // en los simulacros no suena nada
   if (G.scene === 'trip') return 'viaje';
   if (G.scene === 'map') return PLACE_MUSIC[G.mapId] || 'ruta';
   return 'titulo';

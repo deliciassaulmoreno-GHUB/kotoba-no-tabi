@@ -422,6 +422,7 @@ function todo() {
   const out = [], due = dueList().length, L = S.level, add = (icon, t, s, go) => out.push({ icon, t, s, go });
   const h = HISTORIA.find(x => (S.hist[x.id] === 1 || S.hist[x.id] === 2)) || HISTORIA.find(x => !histDone(x.id) && isOpen(x.map) && histReady(x));
   if (due >= 10) add('🔁', `Repasar ${Math.min(10, due)} de ${due}`, 'Están a punto de olvidarse', review);
+  const sim = simOpen(); if (sim && !sim.done) add('⏱️', `Seguir el simulacro de ${LEVELS[sim.L].tag}`, `Parte ${sim.i + 1} de ${sim.secs.length}`, simMenu);
   if (!dayDone()) add('🌅', 'Práctica del día', streak() ? `Llevas ${streak()} ${streak() === 1 ? 'día' : 'días seguidos'}` : '10 ejercicios variados', dailySet);
   if (h) add('⭐', `Historia: ${esc(h.es)}`, placeName(h.map).replace('Tokio · ', ''), () => say(S.hist[h.id] === 1 ? h.step.hint : S.hist[h.id] === 2 ? h.end.hint : `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.`));
   for (const m of arcsNow().slice(0, 1)) add(ARCS.find(a => a.lvl === m.lvl).icon, `Misión ${LEVELS[m.lvl].tag}: ${esc(m.title)}`, REGIONS[arcStep(m).map].name.replace('Tokio · ', ''), () => say(arcHint(m)));

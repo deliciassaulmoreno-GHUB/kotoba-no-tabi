@@ -1397,9 +1397,10 @@ async function roadToN1() {
       <div class="pcard">${n >= 6 ? '🏆 ¡Has aprobado el N1! La carta de tu abuela ya no guarda secretos.' : `Preparación para el examen de <b>${LEVELS[L].tag}</b>: tienes ${have} entradas y necesitas ${need} · Sellos: ${seals} de ${wantS}`}</div>
       <div class="pbar big"><i style="width:${Math.min(100, r / READY * 100)}%"></i></div>
       <div class="small">Cuentan las entradas de tu nivel con al menos ★★★: las que recuerdas pasados unos días. Repetirlas el mismo día es buena práctica, pero no da más estrellas. El examen tiene tres partes (vocabulario y kanji, gramática y lectura, y escucha): necesitas un ${PASS * 100}% en total y al menos un ${SECT * 100}% en cada una. Cada aprobado te sube de nivel y desvela un fragmento de la carta.${L ? ` Textos y diálogos de ${LEVELS[L].tag} superados: <b>${textsOf(L).filter(textOk).length} de ${textsOf(L).length}</b>.` : ''}</div>`);
-    const c = await choose([can ? `📝 Examen de ${LEVELS[L].tag}${done ? ' (repetir)' : ''}` : `🔒 Examen de ${LEVELS[L].tag}`, '✉️ Leer la carta', 'Volver'], { cls: 'over' });
+    const c = await choose([can ? `📝 Examen de ${LEVELS[L].tag}${done ? ' (repetir)' : ''}` : `🔒 Examen de ${LEVELS[L].tag}`, '⏱️ Simulacro del JLPT', '✉️ Leer la carta', 'Volver'], { cls: 'over' });
     el.remove();
-    if (c === 1) await showLetter();
+    if (c === 1) await simMenu();
+    else if (c === 2) await showLetter();
     else if (c === 0) { if (can) await withMusic('examen', () => levelExam(L)); else await say({ who: 'Sakura', es: 'Aún te falta un poco: ' + [need > have ? `subir a ★★★ ${need - have} entradas más de nivel ${LEVELS[L].tag}, con el repaso diario` : '', seals < wantS ? `conseguir ${wantS - seals} ${wantS - seals === 1 ? 'sello' : 'sellos'} más por Japón` : ''].filter(Boolean).join(' y ') + '.' }); }
     else return;
   }
@@ -1526,7 +1527,7 @@ async function newGame() {
     { who: 'Sakura', jp: 'お{名前|なまえ}は？', es: '¿Cómo te llamas?' },
   ]);
   const name = await askName();
-  S = newSave(name);
+  S = newSave(name); localStorage.removeItem(SIM_KEY);
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   await say({ who: 'Sakura', es: '¿Y cómo eres? Elige tu personaje. Podrás cambiarlo cuando quieras en el menú.' });
   await pickLook(false);
@@ -1569,6 +1570,7 @@ async function titleScreen() {
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
     if (!S.flags.news_eki) { S.flags.news_eki = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>elegir tu personaje</b>! Y en las estaciones de metro de Tokio y Osaka hay <b>sellos de estación</b> para coleccionar: pide la pista en la taquilla.' }]); await pickLook(); }
+    if (!S.flags.news_sim) { S.flags.news_sim = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Ya puedes hacer <b>simulacros completos del JLPT</b>, de N5 a N1: con tiempo, nota por secciones y un resumen de lo que conviene repasar.' }, { who: 'Sakura', es: 'Están en <b>Menú → Camino al N1</b>. Puedes parar entre una parte y otra, y seguir otro día.' }]); }
     if (!S.flags.news_nivel2) { S.flags.news_nivel2 = true; if (S.flags.news_nivel && S.level >= 4) { save(); await say({ who: 'Sakura', es: 'Ya hay <b>misiones de nivel</b> también para N2 (en Osaka) y N1 (en Nagasaki), con matices, ★ y respuestas rápidas de tu nivel en <b>Practicar</b>.' }); } }
     if (!S.flags.news_nivel) { S.flags.news_nivel = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Hay <b>misiones de nivel</b>: historias con escuchas y lecturas largas, como las del examen. Busca a quien tenga un <b>!</b> azul encima o míralas en <b>Menú → Misiones</b>.' }, { who: 'Sakura', es: 'Y en <b>Practicar</b> tienes <b>matices</b>, <b>la estrella</b> y <b>respuesta rápida</b>.' }]); }
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
