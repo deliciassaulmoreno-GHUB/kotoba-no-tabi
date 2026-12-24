@@ -7,7 +7,8 @@
 const PLACE_MUSIC = { asakusa: 'asakusa', tokaido: 'ruta', kyoto: 'kioto', arashiyama: 'kioto', kanazawa: 'kioto', osaka: 'osaka', fukuoka: 'osaka',
   hiroshima: 'hiroshima', miyajima: 'miyajima', akihabara: 'neon', shibuya: 'neon', shinjuku: 'neon', tokio: 'ciudad', harajuku: 'ciudad', odaiba: 'ciudad', shiba: 'ciudad',
   ueno: 'barrio', kichijoji: 'barrio', gotokuji: 'templo', kinkaku: 'templo', nara: 'templo', nikko: 'templo', kamakura: 'templo',
-  nagoya: 'castillo', sendai: 'castillo', osakajo: 'castillo', todoroki: 'montana', takayama: 'montana', sapporo: 'sapporo', shirakawa: 'sapporo', naha: 'okinawa' };
+  nagoya: 'castillo', sendai: 'castillo', osakajo: 'castillo', todoroki: 'montana', takayama: 'montana', sapporo: 'sapporo', shirakawa: 'sapporo', naha: 'okinawa',
+  yokohama: 'puerto', kobe: 'puerto', nagasaki: 'puerto', hakodate: 'puerto', hakone: 'onsen', matsuyama: 'onsen', himeji: 'castillo', ise: 'templo' };
 const MUSIC_VOL = [0, .13, .28], MUSIC_NAMES = ['No', 'Suave', 'Normal'], MUSIC_CACHE = 'kotoba-musica', LOOP0 = .2;
 const musicURL = k => `musica/${k}.mp3?h=${MUSIC_INDEX[k][1]}`;
 const BGM = { out: null, cur: null, want: null, bufs: new Map(), pos: {}, busy: '', fail: 0, voiceT: -9999 };

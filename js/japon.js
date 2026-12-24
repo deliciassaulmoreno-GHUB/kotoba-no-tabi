@@ -11,7 +11,7 @@ function lugar(id, o) {
   REGIONS_JAPON[id] = { name: o.name, jp: o.jp, pref: o.pref, order: o.order, ...(o.city ? { city: o.city } : {}) };
   STAMPS_JAPON.push({ id, kanji: o.sello[0], name: o.sello[1], place: o.sello[2], ...(o.eki ? { eki: true } : {}) });
   const m = MAPS_JAPON[id] = { region: id, water: o.water, yokai: o.yokai || [], exits: [], signs: { cartel: o.cartel }, doors: { metro: { train: true }, ryokan: { heal: true, place: o.posada, who: 'Okami' } }, npcs: [] };
-  for (const [d, name, jp, es, dato, teach] of o.tiendas || []) m.doors[d] = { id: d, name, lines: L(name, jp, es, dato), teach: teach.split(' ') };
+  for (const [d, name, jp, es, dato, teach] of o.tiendas || []) m.doors[d] = { id: d, name, lines: L(name, jp, es, dato), teach: teach ? teach.split(' ') : [] };
   const r = o.maestro; m.doors.maestro = { name: r.name, look: r.look, needs: o.pide, battle: { flag: 'stamp_' + id, stamp: id, hp: r.hp, region: id }, lines: r.lines, win: r.win };
   m.npcs = o.gente.map(([nid, name, look, jp, es, dato, teach]) => ({ id: nid, name, look, lines: L(name, jp, es, dato), teach: teach ? teach.split(' ') : [] }));
 }

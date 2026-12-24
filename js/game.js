@@ -1336,7 +1336,7 @@ async function showWorld() {
     if (!w.small || cur) labels += `<div class="wlab ${open(w) ? '' : 'off'}" style="left:${w.x * 1.75}px;top:${(w.y + w.dy) * 1.75}px">${w.jp}${cur ? ' ◀' : ''}</div>`;
   });
   const list = WORLD.map(w => `<div class="${open(w) ? '' : 'off'}">${seen(w) ? '🔴' : open(w) ? '🟡' : '🔒'} ${w.jp} ${w.name}</div>`).join('');
-  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div class="wmap">${labels}</div><div class="wlist">${list}<div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 te falta un sello o un capítulo</div></div></div><button class="close">✖</button>`);
+  const el = overlay('panel', `<h2>🗾 Mapa de Japón</h2><div class="world"><div><div class="wmap">${labels}</div><div class="small" style="margin-top:8px">Estás en: <b>${REGIONS[G.map.region].name}</b><br>🔴 visitado · 🟡 abierto · 🔒 te falta un sello o un capítulo</div></div><div class="wlist">${list}</div></div><button class="close">✖</button>`);
   el.querySelector('.wmap').prepend(c);
   el.addEventListener('click', () => press('a'));
   await waitKey(); el.remove();
@@ -1534,7 +1534,7 @@ async function newGame() {
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1569,6 +1569,7 @@ async function titleScreen() {
     if (!S.flags.news_lect) { S.flags.news_lect = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes practicar <b>lectura y escucha</b> como en el JLPT! Hay 80 textos y diálogos con preguntas, de N5 a N1, en Menú → Lectura y escucha.' }, { who: 'Sakura', es: 'La gente también te los ofrecerá de vez en cuando, y a partir de ahora cada examen incluye un texto y un diálogo largos.' }]); }
     if (!S.flags.news_hist) { S.flags.news_hist = true; save(); await say([{ who: 'Sakura', es: '¡Empieza la <b>historia principal</b>! Tu abuela dejó un cuaderno de viaje cuyas páginas guardan 12 cronistas, en templos, castillos y museos de todo Japón.' }, { who: 'Sakura', es: 'Para conseguir cada página tendrás que leer y entender la <b>historia real</b> de ese lugar, escrita para tu nivel. Para abrir lugares nuevos hará falta el sello y también el capítulo; lo que ya tenías abierto sigue abierto.' }, { who: 'Sakura', es: 'La primera es la cronista Kiku, junto al Sensō-ji de Asakusa. Los cronistas llevan un <b>!</b> rojo encima, y lo tienes todo en Menú → Misiones.' }]); }
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
+    if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
     return;
   }
   if (saved) {

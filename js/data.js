@@ -46,12 +46,15 @@ const REGIONS = {
 
 Object.assign(REGIONS, REGIONS_JAPON);
 
+const N_A_S = 'sapporo hakodate sendai nikko asakusa yokohama kamakura hakone tokaido kanazawa shirakawa takayama nagoya ise kyoto nara osaka kobe himeji hiroshima miyajima matsuyama fukuoka nagasaki naha'.split(' '); // de norte a sur
 // Puntos del mapa de Japón (small: sin rótulo, para que no se pisen)
 const WORLD = [
   ['sapporo', 'Sapporo', '札幌', 190, 22], ['sendai', 'Sendai', '仙台', 178, 72], ['nikko', 'Nikkō', '日光', 165, 86, 1], ['asakusa', 'Tokio (12 barrios)', '東京', 166, 96], ['kamakura', 'Kamakura', '鎌倉', 163, 103, 1],
   ['tokaido', 'Tōkaidō · Fuji', '東海道', 152, 102, 1], ['kanazawa', 'Kanazawa', '金沢', 135, 92], ['shirakawa', 'Shirakawa-gō', '白川郷', 139, 97, 1], ['takayama', 'Takayama', '高山', 145, 95, 1], ['nagoya', 'Nagoya', '名古屋', 139, 104],
   ['kyoto', 'Kioto (3 zonas)', '京都', 126, 106, 0, 9], ['nara', 'Nara', '奈良', 126, 113, 1], ['osaka', 'Osaka (2 zonas)', '大阪', 119, 112, 1], ['hiroshima', 'Hiroshima', '広島', 98, 112], ['miyajima', 'Miyajima', '宮島', 92, 118, 1], ['fukuoka', 'Fukuoka', '福岡', 70, 124], ['naha', 'Okinawa', '沖縄', 30, 150],
-].map(([id, name, jp, x, y, small, dy = 0]) => ({ id, name, jp, x, y, small, dy }));
+  ['yokohama', 'Yokohama', '横浜', 168, 101, 1], ['hakone', 'Hakone', '箱根', 158, 104, 1], ['ise', 'Ise', '伊勢', 134, 112, 1], ['kobe', 'Kobe', '神戸', 113, 113, 1], ['himeji', 'Himeji', '姫路', 107, 111, 1], ['matsuyama', 'Matsuyama', '松山', 107, 126, 1], ['nagasaki', 'Nagasaki', '長崎', 63, 133], ['hakodate', 'Hakodate', '函館', 178, 34],
+].map(([id, name, jp, x, y, small, dy = 0]) => ({ id, name, jp, x, y, small, dy }))
+  .sort((a, b) => N_A_S.indexOf(a.id) - N_A_S.indexOf(b.id));
 
 const STAMPS = [
   { id: 'ueno', kanji: '上野', name: 'Estación de Ueno', place: 'Ueno, Tokio', eki: true },
@@ -491,7 +494,7 @@ const NEAR_PLACES = ['tokio', 'harajuku', 'shiba', 'odaiba', 'gotokuji', 'todoro
 const placeTurn = [0, 0, 0, 0, 0, 0], placeOf = l => { const a = l === 1 ? NEAR_PLACES : l === 2 ? MID_PLACES : Object.keys(REGIONS); return a[placeTurn[l]++ % a.length]; };
 const ENTRY = {};
 const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], jp: r[1], kana: r[2], romaji: r[3], es: r[4], lvl: r[5], region: r[6], ex: r[7], exEs: r[8], cat: 'word' }));
-(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim() + '\n' + VOCAB_TEXT_COMUN.trim() + '\n' + VOCAB_TEXT_COMUN_1.trim() + '\n' + VOCAB_TEXT_COMUN_2.trim() + '\n' + VOCAB_TEXT_COMUN_3.trim()).split('\n').reduce((at, line) => {
+(VOCAB_TEXT.trim() + '\n' + VOCAB_TEXT_3.trim() + '\n' + VOCAB_TEXT_2.trim() + '\n' + VOCAB_TEXT_1.trim() + '\n' + VOCAB_TEXT_TOKIO.trim() + '\n' + VOCAB_TEXT_JAPON.trim() + '\n' + VOCAB_TEXT_JAPON2.trim() + '\n' + VOCAB_TEXT_COMUN.trim() + '\n' + VOCAB_TEXT_COMUN_1.trim() + '\n' + VOCAB_TEXT_COMUN_2.trim() + '\n' + VOCAB_TEXT_COMUN_3.trim()).split('\n').reduce((at, line) => {
   if (line[0] === '@') { const [region, l] = line.slice(1).split(' '); return { region, lvl: +l }; }
   const [jp, kana, es, ex = '', exEs = ''] = splitEntry(line), v = { id: 'v_' + jp, jp, kana: kana || jp, romaji: '', es, ...at, ex, exEs, cat: 'word' };
   if (v.region === '*') v.region = placeOf(v.lvl);
