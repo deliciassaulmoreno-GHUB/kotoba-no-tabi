@@ -142,7 +142,6 @@ const PAIRS = `
 値段|ねだん|{上|あ}がります|{上|あ}げます|El precio sube|Subo el precio
 値段|ねだん|{下|さ}がります|{下|さ}げます|El precio baja|Bajo el precio
 `.trim().split('\n').map(l => { const [k, r, i, t, ei, et] = l.split('|').length === 6 ? l.split('|') : splitPair(l); const n = r ? `{${k}|${r}}` : k; return { n, i, t, ei, et }; });
-function splitPair(l) { const out = ['']; let d = 0; for (const c of l) { if (c === '{') d++; if (c === '}') d--; if (c === '|' && !d) out.push(''); else out[out.length - 1] += c; } return out; }
 
 // ---------- Todo lo que hay que grabar ----------
 function pracLines() {
@@ -151,6 +150,7 @@ function pracLines() {
   for (const v of ADJS) for (const [end] of AFORMS) out.push([adjJp(v, end), v.e.lvl]);
   for (const c of COUNTERS) for (let n = 1; n <= 10; n++) out.push([countJp(c, n), c.lvl]);
   for (const p of PAIRS) out.push([`${p.n}が ${p.i}。`, 2], [`${p.n}を ${p.t}。`, 2]);
+  out.push(...nivelLines());
   return out;
 }
 
@@ -327,6 +327,9 @@ const DRILLS = [
   ['conj', '🔧', 'Conjugar', conjQ],
   ['count', '🔢', 'Contar', countQ],
   ['pair', '🔀', 'Parejas de verbos', pairQ],
+  ['matiz', '🎭', 'Matices', () => matizQ()],
+  ['star', '⭐', 'La estrella ★', () => starQ()],
+  ['resp', '💬', 'Respuesta rápida', () => respQ()],
   ['dict', '👂', 'Dictado', dictQ],
 ];
 const drillOpen = id => (id === 'pair' ? S.level >= 2 : id === 'dict' || S.level >= 1);
@@ -391,6 +394,9 @@ function ruleHTML(id) {
     <div class="pcard">⚖️ <b>に o で</b>: ${jpHTML('{公園|こうえん}<b>に</b> います')} (estoy, sin más) · ${jpHTML('{公園|こうえん}<b>で</b> {遊|あそ}びます')} (allí hago algo).</div>`;
   if (id === 'pair') return `<h2>🔀 Parejas de verbos</h2><div class="small">Muchos verbos van de dos en dos: uno para lo que <b>pasa solo</b> (con が) y otro para lo que <b>alguien hace</b> (con を).</div>${tbl(['Pasa solo · が', 'Alguien lo hace · を'], PAIRS.map(p => [`${jpHTML(p.n + 'が ' + p.i)}<br><small>${p.ei}</small>`, `${jpHTML(p.n + 'を ' + p.t)}<br><small>${p.et}</small>`]))}`;
   if (id === 'order') return `<h2>🧩 El orden de la frase</h2><div class="pcard">1. <b>El verbo va al final</b>. Es la regla que nunca falla.</div><div class="pcard">2. Lo que describe va <b>delante</b> de lo descrito: ${jpHTML('{赤|あか}い {花|はな}')}, ${jpHTML('{昨日|きのう} {買|か}った {本|ほん}')}.</div><div class="pcard">3. La partícula va <b>pegada detrás</b> de su palabra.</div><div class="pcard">4. El orden más habitual: <b>tema は · cuándo · dónde · a quién に · qué を · verbo</b>. Los complementos pueden cambiar de sitio; si tu frase también es correcta, el juego te la da por buena.</div>`;
+  if (id === 'matiz') return `<h2>🎭 Matices</h2><div class="small">Formas y palabras que en español se parecen mucho. Lee primero la traducción: es la que decide.</div>${MATICES.filter(x => x.lvl === Math.max(1, Math.min(3, S.level))).map(x => `<div class="pcard">${jpHTML(x.q.replace('＿', '<b>' + x.o[0] + '</b>'))}<div class="small">${esc(x.es)}<br>${jpHTML(x.why)}</div></div>`).join('')}`;
+  if (id === 'star') return `<h2>⭐ La estrella ★</h2><div class="pcard">Es un ejercicio del examen: hay cuatro huecos y cuatro trozos. Ordena la frase en la cabeza y di cuál cae en la <b>★</b>.</div><div class="pcard">1. Mira el <b>final</b>: ¿qué forma pide lo que viene detrás del último hueco?</div><div class="pcard">2. Une las <b>parejas fijas</b>: raíz + ながら, verbo + ことが, nombre + より…</div><div class="pcard">3. Lo que <b>describe</b> va justo delante de lo descrito: ${jpHTML('{昨日|きのう} {買|か}った → {靴|くつ}')}.</div>`;
+  if (id === 'resp') return `<h2>💬 Respuesta rápida</h2><div class="pcard">Oyes una frase y eliges la contestación natural. En el examen no se puede repetir; aquí sí, las veces que quieras.</div><div class="pcard"><b>Cuidado con las palabras repetidas</b>: la respuesta que copia la palabra que acabas de oír suele ser la trampa.</div><div class="pcard"><b>¿Quién lo hace?</b> Si te piden ${jpHTML('{手伝|てつだ}って もらえない？')}, ayudas tú: ${jpHTML('いいよ。{何時|なんじ}に {行|い}けば いい？')}</div><div class="pcard"><b>¿Qué quiere de verdad?</b> ${jpHTML('{窓|まど}、{開|あ}いて いますよ。')} no informa: avisa de que hay que cerrarla.</div>`;
   return `<h2>👂 Dictado</h2><div class="pcard"><b>Vocales largas</b>: duran el doble y cambian el significado. おばさん (tía) / おばあさん (abuela). La «o» larga se escribe casi siempre おう, y la «e» larga, えい.</div><div class="pcard"><b>っ pequeña</b>: una pausa corta. きて (ven) / きって (sello).</div><div class="pcard"><b>Con o sin ゛</b>: か / が, た / だ. ${jpHTML('{柿|かき}')} (caqui) / ${jpHTML('{鍵|かぎ}')} (llave).</div><div class="pcard"><b>ん</b> cuenta como una sílaba entera: ほん son dos.</div><div class="small">Puedes repetir el audio con 🔊 todas las veces que quieras.</div>`;
 }
 async function drillMenu(d) {
@@ -418,6 +424,7 @@ function todo() {
   if (due >= 10) add('🔁', `Repasar ${Math.min(10, due)} de ${due}`, 'Están a punto de olvidarse', review);
   if (!dayDone()) add('🌅', 'Práctica del día', streak() ? `Llevas ${streak()} ${streak() === 1 ? 'día' : 'días seguidos'}` : '10 ejercicios variados', dailySet);
   if (h) add('⭐', `Historia: ${esc(h.es)}`, placeName(h.map).replace('Tokio · ', ''), () => say(S.hist[h.id] === 1 ? h.step.hint : S.hist[h.id] === 2 ? h.end.hint : `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.`));
+  for (const m of arcsNow().slice(0, 1)) add(ARCS.find(a => a.lvl === m.lvl).icon, `Misión ${LEVELS[m.lvl].tag}: ${esc(m.title)}`, REGIONS[arcStep(m).map].name.replace('Tokio · ', ''), () => say(arcHint(m)));
   for (const q of openQuests().slice(0, 2)) add('📜', esc(q.title), REGIONS[q.map].name.replace('Tokio · ', ''), () => say(q.steps[questState(q.id)].hint));
   if (cert() < 6) { const r = readiness(L), n = S.stamps.length, w = STAMPS_FOR[L]; if (cert() <= L) add('🎓', r >= READY && n >= w ? `¡Ya puedes hacer el examen de ${LEVELS[L].tag}!` : `Examen de ${LEVELS[L].tag}`, r >= READY && n >= w ? 'Preséntate cuando quieras' : `${Math.min(100, Math.round(r / READY * 100))}% de preparación · ${Math.min(n, w)} de ${w} sellos`, roadToN1); }
   if (due && due < 10) add('🔁', `Repasar ${due}`, 'Repaso corto', review);

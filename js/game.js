@@ -819,9 +819,9 @@ function drawMap() {
   if (!under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
-  m.npcs.forEach(n => { const k = histMark(n.id) || questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
+  m.npcs.forEach(n => { const k = histMark(n.id) || arcMark(n.id) || questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
   const ek = EKIS[G.mapId]; if (ek && !ekiHas(G.mapId)) drawMark(ctx, ek.at[0] * 16 + 8, ek.at[1] * 16 - 12, (S.eki || {})[G.mapId] === 0 ? '?' : '!', t);
-  for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
+  for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || arcMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
   if (m.snow) { ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const v = .018 + (i % 5) * .006; ctx.fillRect(cx + Math.floor(((i * 53 + Math.sin(t / 900 + i) * 8 - cx) % W + W) % W), cy + Math.floor(((i * 37 + t * v - cy) % H + H) % H), i % 4 ? 1 : 2, i % 4 ? 1 : 2); } }
   if (m.lights) { // noche de neones
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#8c84d0'; ctx.fillRect(cx, cy, W, H); ctx.globalCompositeOperation = 'lighter';
@@ -850,7 +850,7 @@ const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { 
 async function talkNPC(n) {
   while (n.mv) await sleep(16);                            // termina el paso antes de atenderte
   if (n.x !== undefined) n.dir = OPP[S.dir];
-  if (await histTalk(n) || await questTalk(n)) return;
+  if (await histTalk(n) || await arcTalk(n) || await questTalk(n)) return;
   if (n.battle) return trainerEvent(n);
   let lines = n.lines;
   if (n.flagLines) for (const f in n.flagLines) if (S.flags[f]) lines = n.flagLines[f];
@@ -928,10 +928,10 @@ async function questTalk(n) {
   return true;
 }
 function drawMark(g, x, y, k, t) {
-  const main = k[1] === 'M'; k = k[0];   // historia principal: en rojo
+  const main = k[1] === 'M', lv = k[1] === 'N'; k = k[0];   // historia principal: en rojo; misiones de nivel: en azul
   const b = Math.round(Math.sin(t / 260) * 1.5), X = Math.round(x) - 5, Y = Math.round(y) - 13 + b;
   g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 9, 12); g.fillRect(X, Y + 1, 11, 10); g.fillRect(X + 4, Y + 12, 3, 2);
-  g.fillStyle = main ? '#d8322c' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main ? '#fff' : '#c83028';
+  g.fillStyle = main ? '#d8322c' : lv ? '#2f6fd0' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main || lv ? '#fff' : '#c83028';
   if (k === '!') { g.fillRect(X + 4, Y + 2, 3, 5); g.fillRect(X + 4, Y + 8, 3, 2); }
   else { g.fillRect(X + 3, Y + 2, 5, 1); g.fillRect(X + 7, Y + 3, 1, 2); g.fillRect(X + 5, Y + 5, 2, 1); g.fillRect(X + 5, Y + 6, 1, 1); g.fillRect(X + 5, Y + 8, 1, 2); }
 }
@@ -1012,8 +1012,8 @@ async function showHist() {
 }
 async function showMissions() {
   for (let i = 0;;) {
-    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
-    if (i === 0) await showHist(); else if (i === 1) await showDiary(); else if (i === 2) await showQuests(); else if (i === 3) await showEki(); else return;
+    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, `🏮 Misiones de nivel (${arcDone()}/${arcAll()})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
+    if (i === 0) await showHist(); else if (i === 1) await showArcs(); else if (i === 2) await showDiary(); else if (i === 3) await showQuests(); else if (i === 4) await showEki(); else return;
   }
 }
 async function showQuests() {
@@ -1532,7 +1532,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1569,6 +1569,7 @@ async function titleScreen() {
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
     if (!S.flags.news_eki) { S.flags.news_eki = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>elegir tu personaje</b>! Y en las estaciones de metro de Tokio y Osaka hay <b>sellos de estación</b> para coleccionar: pide la pista en la taquilla.' }]); await pickLook(); }
+    if (!S.flags.news_nivel) { S.flags.news_nivel = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Hay <b>misiones de nivel</b>: historias con escuchas y lecturas largas, como las del examen. Busca a quien tenga un <b>!</b> azul encima o míralas en <b>Menú → Misiones</b>.' }, { who: 'Sakura', es: 'Y en <b>Practicar</b> tienes <b>matices</b>, <b>la estrella</b> y <b>respuesta rápida</b>.' }]); }
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
     return;
   }

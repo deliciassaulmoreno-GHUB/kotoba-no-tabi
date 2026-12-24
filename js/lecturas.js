@@ -630,7 +630,7 @@ Yumi: なるほどね。{移住|いじゅう}を{考|かんが}えている{友�
 ?{田舎|いなか}の{人|ひと}{付|づ}き{合|あ}いをどう{感|かん}じているか。 // {面倒|めんどう}だがありがたい // {煩|わずら}わしいだけだ // {期待|きたい}したほど{親|した}しくない // {都会|とかい}と{変|か}わらない // «煩わしくもあり、ありがたくもある»: las dos cosas a la vez.
 `;
 const LECTURAS = [];
-LECTURAS_TEXT.trim().split('\n').reduce((lvl, line) => {
+const loadTexts = src => src.trim().split('\n').reduce((lvl, line) => {
   if (line[0] === '@') return +line.slice(1);
   const p = line.replace(/^[#?]/, '').split(' // '), t = LECTURAS[LECTURAS.length - 1];
   if (line[0] === '#') LECTURAS.push({ id: p[0] + lvl + '_' + (LECTURAS.filter(o => o.k === p[0] && o.lvl === lvl).length + 1), k: p[0], lvl, title: p[1], es: p[2], ls: [], qs: [], cat: 'texto' });
@@ -638,3 +638,4 @@ LECTURAS_TEXT.trim().split('\n').reduce((lvl, line) => {
   else { const m = p[0].match(/^([^:{]+): (.*)$/); t.ls.push({ who: m ? m[1] : null, jp: m ? m[2] : p[0], es: p[1] }); }
   return lvl;
 }, 1);
+loadTexts(LECTURAS_TEXT);
