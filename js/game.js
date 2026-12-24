@@ -232,8 +232,8 @@ if (TOUCH) document.addEventListener('touchend', () => {
 document.addEventListener('click', e => { const t = e.target.closest('[data-text]'); if (t) { e.stopPropagation(); playText(textById(t.dataset.text)); } }, true);
 document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say, s.dataset.who); } }, true);
 
-function waitKey(keys = ['a', 'b']) {
-  return new Promise(res => { const m = { key(k) { if (keys.includes(k)) { popModal(m); res(k); } } }; pushModal(m); });
+function waitKey(keys = ['a', 'b'], el) {        // con el: ↑↓ desplazan ese panel (mando, teclado)
+  return new Promise(res => { const m = { key(k) { if (keys.includes(k)) { popModal(m); res(k); } else if (el && (k === 'up' || k === 'down')) el.scrollTop += k === 'up' ? -90 : 90; } }; pushModal(m); });
 }
 
 // ============================================================
@@ -301,7 +301,7 @@ function overlay(cls, html) {
 async function showOverlay(cls, html, keys) {
   const el = overlay(cls, html);
   el.addEventListener('click', e => { if (!e.target.closest('.spk')) press('a'); });
-  await waitKey(keys); el.remove();
+  await waitKey(keys, el); el.remove();
 }
 
 // ---------- Representación de entradas ----------
@@ -418,7 +418,7 @@ function checkRank() { const r = rank(); if (r > (S.rank || 0)) { S.rank = r; sf
 // ============================================================
 //  PREGUNTAS
 // ============================================================
-function finalizeQ(q) { const idx = shuffle(q.opts.map((_, i) => i)); q.ans = idx.indexOf(0); q.opts = idx.map(i => q.opts[i]); return q; }
+function finalizeQ(q) { const idx = shuffle(q.opts.map((_, i) => i)); q.ans = idx.indexOf(0); q.opts = idx.map(i => q.opts[i]); if (q.src) q.src = idx.map(i => q.src[i]); return q; }
 function weightedPick(list, wf) {
   const ws = list.map(wf); let r = Math.random() * ws.reduce((a, b) => a + b, 0);
   for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list[i]; }
@@ -455,12 +455,12 @@ function wordQ(e) {
   const type = pick(types); let q;
   const ro = o => S.opts.romaji ? `<small>${esc(o.romaji)}</small>` : '';
   if (type === 'meaning') {
-    q = { prompt: '¿Qué significa?', big: wordHTML(e), sub: S.opts.romaji ? e.romaji : '', speak: sayOf(e), opts: [e, ...distractors(e, 3, o => o.es)].map(o => esc(o.es)) };
+    q = { prompt: '¿Qué significa?', big: wordHTML(e), sub: S.opts.romaji ? e.romaji : '', speak: sayOf(e), src: [e, ...distractors(e, 3, o => o.es)] }; q.opts = q.src.map(o => esc(o.es));
   } else if (type === 'reverse') {
-    q = { prompt: `¿Cómo se dice «<b>${esc(e.es)}</b>» en japonés?`, big: '', opts: [e, ...distractors(e, 3, o => o.kana)].map(o => wordHTML(o) + ro(o)) };
+    q = { prompt: `¿Cómo se dice «<b>${esc(e.es)}</b>» en japonés?`, big: '', src: [e, ...distractors(e, 3, o => o.kana)] }; q.opts = q.src.map(o => wordHTML(o) + ro(o));
   } else {
     const ds = distractors(e, 12, o => o.kana).sort((a, b) => Math.abs(a.kana.length - e.kana.length) - Math.abs(b.kana.length - e.kana.length)).slice(0, 3);
-    q = { prompt: '¿Cómo se lee este kanji?', big: e.jp, opts: [e, ...ds].map(o => o.kana) };
+    q = { prompt: '¿Cómo se lee este kanji?', big: e.jp, src: [e, ...ds], opts: [e, ...ds].map(o => o.kana) };
   }
   q.entry = e; q.speakAfter = sayOf(e);
   q.explain = `${wordHTML(e)} <span class="ro">(${esc(e.romaji)})</span> = ${esc(e.es)}`;
@@ -490,7 +490,7 @@ function kanjiQ(e) {
   if (type === 'meaning') q = { prompt: '¿Qué significa este kanji?', big: `<span style="font-size:48px">${e.jp}</span>`, opts: [e, ...three].map(o => esc(o.es)) };
   else if (type === 'reverse') q = { prompt: `¿Qué kanji significa «<b>${esc(e.es)}</b>»?`, big: '', opts: kopts };
   else q = { prompt: `¿Qué kanji falta en <b>${w.kana}</b> («${esc(w.es)}»)?`, big: w.jp.replace(e.jp, '<span class="gap">＿</span>'), sub: S.opts.romaji ? w.romaji : '', opts: kopts };
-  q.entry = e; q.speakAfter = sayOf(type === 'fill' ? w : e);
+  q.src = [e, ...three]; q.entry = e; q.speakAfter = sayOf(type === 'fill' ? w : e);
   q.explain = `${e.jp} = ${esc(e.es)}${w ? ` · <ruby>${w.jp}<rt>${w.kana}</rt></ruby> ${esc(w.es)}` : ''}`;
   return finalizeQ(q);
 }
@@ -554,7 +554,7 @@ function askQuestion(q, o = {}) {
       if (S.opts.voice && q.speakAfter) speak(q.speakAfter);
       const fb = document.createElement('div');
       fb.className = 'fb ' + (ok ? 'ok' : 'ko');
-      fb.innerHTML = (ok ? '<b>¡Correcto! ○</b> ' : '<b>¡Casi! ×</b> La respuesta era: ') + q.explain + (q.speakAfter ? ' ' + spkBtn(q.speakAfter) : '') + '<span class="next">▼</span>';
+      fb.innerHTML = (ok ? '<b>¡Correcto! ○</b> ' : '<b>¡Casi! ×</b> La respuesta era: ') + q.explain + (!ok && q.src && q.src[j] ? `<div class="small">Has elegido ${q.src[j].cat === 'kanji' ? q.src[j].jp : wordHTML(q.src[j])} = ${esc(q.src[j].es)}</div>` : '') + (q.speakAfter ? ' ' + spkBtn(q.speakAfter) : '') + '<span class="next">▼</span>';
       el.appendChild(fb);
       await waitKey();
       el.classList.add('hidden');
@@ -1186,11 +1186,11 @@ function drawBattle() {
 async function mainMenu() {
   let i = 0;
   for (;;) {
-    const c = await choose(['📖 Diccionario', `🔁 Repasar (${dueList().length})`, '📚 Lectura y escucha', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
+    const c = await choose(['🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
     if (c >= 0) i = c;
-    if (c === 0) await openDict();
-    else if (c === 1) await review();
-    else if (c === 2) await showTexts();
+    if (c === 0) await whatNow();
+    else if (c === 1) await practice();
+    else if (c === 2) await openDict();
     else if (c === 3) await roadToN1();
     else if (c === 4) await showMissions();
     else if (c === 5) await showStamps();
@@ -1206,13 +1206,7 @@ async function mainMenu() {
 async function review() {
   const due = shuffle(dueList()).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.known[a.id].due || 0) - (S.known[b.id].due || 0)).slice(0, 10);
   if (!due.length) return say(Object.keys(S.known).length ? '¡Todo repasado! Vuelve más tarde: cada palabra reaparece cuando estás a punto de olvidarla.' : 'Todavía no has aprendido nada que repasar. ¡Habla con la gente!');
-  let hit = 0;
-  for (let i = 0; i < due.length; i++) {
-    const header = `<div class="prog">Repaso · ${i + 1} de ${due.length}<div class="pbar"><i style="width:${i / due.length * 100}%"></i></div></div>`;
-    const { ok } = await askQuestion(makeQuestion(due[i]), { feedback: true, header });
-    record(due[i], ok); if (ok) hit++;
-  }
-  save(); checkRank();
+  const { hit } = await runSet('Repaso', due.map(e => ({ e, q: () => reviewQ(e) })));
   const left = dueList().length, c = left ? await choose(['Otra tanda', 'Terminar'], { prompt: { es: `Repaso terminado: <b>${hit} de ${due.length}</b>. Quedan ${left} pendientes.` } }) : 1;
   if (c === 0) return review();
   if (!left) await say(`Repaso terminado: <b>${hit} de ${due.length}</b>. ¡No queda nada pendiente!`);
@@ -1538,7 +1532,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1575,6 +1569,7 @@ async function titleScreen() {
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
     if (!S.flags.news_eki) { S.flags.news_eki = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>elegir tu personaje</b>! Y en las estaciones de metro de Tokio y Osaka hay <b>sellos de estación</b> para coleccionar: pide la pista en la taquilla.' }]); await pickLook(); }
+    if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
     return;
   }
   if (saved) {
