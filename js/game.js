@@ -1532,7 +1532,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1569,6 +1569,7 @@ async function titleScreen() {
     if (!S.flags.news_music) { S.flags.news_music = true; save(); await say([{ who: 'Sakura', es: '¡Ahora el viaje tiene <b>música</b>! Cada lugar suena a su manera, y también los combates, los viajes y los exámenes. Puedes bajarla o quitarla en Menú → Opciones.' }]); }
     if (!S.flags.news_zonas) { S.flags.news_zonas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>ocho lugares nuevos</b> con sus misiones! Yokohama, Hakone, Ise, Kobe, Himeji, Matsuyama, Nagasaki y Hakodate. Mira los trenes de cada estación… ¡y el ferry de Hiroshima!' }]); }
     if (!S.flags.news_eki) { S.flags.news_eki = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>elegir tu personaje</b>! Y en las estaciones de metro de Tokio y Osaka hay <b>sellos de estación</b> para coleccionar: pide la pista en la taquilla.' }]); await pickLook(); }
+    if (!S.flags.news_nivel2) { S.flags.news_nivel2 = true; if (S.flags.news_nivel && S.level >= 4) { save(); await say({ who: 'Sakura', es: 'Ya hay <b>misiones de nivel</b> también para N2 (en Osaka) y N1 (en Nagasaki), con matices, ★ y respuestas rápidas de tu nivel en <b>Practicar</b>.' }); } }
     if (!S.flags.news_nivel) { S.flags.news_nivel = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Hay <b>misiones de nivel</b>: historias con escuchas y lecturas largas, como las del examen. Busca a quien tenga un <b>!</b> azul encima o míralas en <b>Menú → Misiones</b>.' }, { who: 'Sakura', es: 'Y en <b>Practicar</b> tienes <b>matices</b>, <b>la estrella</b> y <b>respuesta rápida</b>.' }]); }
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
     return;
