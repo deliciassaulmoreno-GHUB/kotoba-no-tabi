@@ -285,3 +285,5 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .sim .opt.sel { background: #f4f1ff; border-style: dashed; } .sim .opt.mine { background: #dbe9ff; border-color: #3f6fc4; } .sim .opt.mine.sel { border-color: #d8322c; }
 .sbad { border-top: 2px solid #e0dcee; padding: 8px 0; } .sfoot .btn { white-space: nowrap; } .tall .sfoot .btn { font-size: 15px; padding: 5px 9px; min-height: 44px; } .tall .shead2 .goukaku { font-size: 30px; padding: 0 10px; border-width: 4px; }
 .shead2 .goukaku { animation: none; }
+.choice.menu { max-height: calc(100% - 20px); overflow-y: auto; }
+#quiz.low .fb { top: auto; bottom: 8px; }

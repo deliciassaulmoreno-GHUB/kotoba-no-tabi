@@ -330,9 +330,22 @@ const DRILLS = [
   ['matiz', '🎭', 'Matices', () => matizQ()],
   ['star', '⭐', 'La estrella ★', () => starQ()],
   ['resp', '💬', 'Respuesta rápida', () => respQ()],
+  ['para', '♻️', 'Decirlo de otra manera', () => paraQ()],
+  ['uso', '🎯', 'Uso de palabras', () => usoQ()],
+  ['pieza', '🧱', 'Formar palabras', () => piezaQ()],
+  ['cloze', '📄', 'Texto con huecos', () => clozeQ()],
   ['dict', '👂', 'Dictado', dictQ],
 ];
-const drillOpen = id => (id === 'pair' ? S.level >= 2 : id === 'dict' || S.level >= 1);
+// los que solo existen en el examen van juntos, en su propio menú
+const EXAM_DRILLS = ['para', 'uso', 'pieza', 'cloze'];
+const drillLabel = d => { const p = drillPct(d[0]); return `${drillOpen(d[0]) ? d[1] : '🔒'} ${d[2]}${p === null ? '' : ` · ${p}%`}`; };
+const tryDrill = async d => (drillOpen(d[0]) ? drillMenu(d) : say({ who: 'Sakura', es: `Este ejercicio se abre al llegar a <b>${LEVELS[drillMin(d[0])].tag}</b>.` }));
+async function examDrills() {
+  const l = DRILLS.filter(d => EXAM_DRILLS.includes(d[0]));
+  for (let i = 0;;) { i = await choose([...l.map(drillLabel), 'Volver'], { cls: 'menu', start: i }); if (!l[i]) return; await tryDrill(l[i]); }
+}
+const DRILL_MIN = { pair: 2, uso: 2, pieza: 4, dict: 0 }, drillMin = id => DRILL_MIN[id] ?? 1;
+const drillOpen = id => S.level >= drillMin(id);
 const drillPct = id => { const r = ((S.prac || {})[id] || {}).r || []; return r.length ? Math.round(r.filter(Boolean).length / r.length * 100) : null; };
 function noteDrill(id, ok) {
   const all = S.prac = S.prac || {}, p = all[id] || (all[id] = { n: 0, ok: 0, r: [] });
@@ -397,6 +410,10 @@ function ruleHTML(id) {
   if (id === 'matiz') return `<h2>🎭 Matices</h2><div class="small">Formas y palabras que en español se parecen mucho. Lee primero la traducción: es la que decide.</div>${MATICES.filter(x => x.lvl === drillLvl()).map(x => `<div class="pcard">${jpHTML(x.q.replace('＿', '<b>' + x.o[0] + '</b>'))}<div class="small">${esc(x.es)}<br>${jpHTML(x.why)}</div></div>`).join('')}`;
   if (id === 'star') return `<h2>⭐ La estrella ★</h2><div class="pcard">Es un ejercicio del examen: hay cuatro huecos y cuatro trozos. Ordena la frase en la cabeza y di cuál cae en la <b>★</b>.</div><div class="pcard">1. Mira el <b>final</b>: ¿qué forma pide lo que viene detrás del último hueco?</div><div class="pcard">2. Une las <b>parejas fijas</b>: raíz + ながら, verbo + ことが, nombre + より…</div><div class="pcard">3. Lo que <b>describe</b> va justo delante de lo descrito: ${jpHTML('{昨日|きのう} {買|か}った → {靴|くつ}')}.</div>`;
   if (id === 'resp') return `<h2>💬 Respuesta rápida</h2><div class="pcard">Oyes una frase y eliges la contestación natural. En el examen no se puede repetir; aquí sí, las veces que quieras.</div><div class="pcard"><b>Cuidado con las palabras repetidas</b>: la respuesta que copia la palabra que acabas de oír suele ser la trampa.</div><div class="pcard"><b>¿Quién lo hace?</b> Si te piden ${jpHTML('{手伝|てつだ}って もらえない？')}, ayudas tú: ${jpHTML('いいよ。{何時|なんじ}に {行|い}けば いい？')}</div><div class="pcard"><b>¿Qué quiere de verdad?</b> ${jpHTML('{窓|まど}、{開|あ}いて いますよ。')} no informa: avisa de que hay que cerrarla.</div>`;
+  if (id === 'para') return `<h2>♻️ Decirlo de otra manera</h2><div class="pcard">Busca la opción que se puede poner en lugar de lo subrayado <b>sin cambiar la frase</b>.</div><div class="pcard">Cuidado con las que encajan bien en la frase, pero dicen otra cosa.</div><div class="pcard">Al aprender una palabra, apunta también su pareja: ${jpHTML('{危険|きけん} = {危|あぶ}ない')}, ${jpHTML('いきなり = {突然|とつぜん}')}.</div>`;
+  if (id === 'uso') return `<h2>🎯 Uso de palabras</h2><div class="pcard">Saber la traducción no basta: hay que saber <b>con qué se usa</b>. Las frases falsas suelen salir de traducir del español palabra por palabra.</div><div class="pcard">Pregúntate: ¿va con personas o con cosas?, ¿con qué partícula?, ¿es algo bueno o malo?</div>`;
+  if (id === 'pieza') return `<h2>🧱 Formar palabras</h2>${tbl(['Pieza', 'Idea', 'Ejemplo'], [['不', 'no es', '不十分'], ['未', 'todavía no', '未完成'], ['無', 'no tiene', '無責任'], ['非', 'fuera de', '非公式'], ['諸', 'varios', '諸問題'], ['副', 'segundo', '副校長'], ['〜的', 'adjetivo', '現実的'], ['〜費', 'gasto', '交通費'], ['〜込み', 'incluido', '税込み'], ['〜沿い', 'a lo largo de', '線路沿い'], ['〜連れ', 'acompañado de', '家族連れ'], ['〜向け', 'pensado para', '子ども向け']])}`;
+  if (id === 'cloze') return `<h2>📄 Texto con huecos</h2><div class="pcard">Lee el texto <b>entero</b> antes de contestar: la pista suele estar en la frase de después.</div><div class="pcard"><b>Conectores</b>: ¿lo que sigue continúa, contradice o explica lo anterior?</div><div class="pcard"><b>Final de frase</b>: ¿es pasado, plan, suposición o petición?</div>`;
   return `<h2>👂 Dictado</h2><div class="pcard"><b>Vocales largas</b>: duran el doble y cambian el significado. おばさん (tía) / おばあさん (abuela). La «o» larga se escribe casi siempre おう, y la «e» larga, えい.</div><div class="pcard"><b>っ pequeña</b>: una pausa corta. きて (ven) / きって (sello).</div><div class="pcard"><b>Con o sin ゛</b>: か / が, た / だ. ${jpHTML('{柿|かき}')} (caqui) / ${jpHTML('{鍵|かぎ}')} (llave).</div><div class="pcard"><b>ん</b> cuenta como una sílaba entera: ほん son dos.</div><div class="small">Puedes repetir el audio con 🔊 todas las veces que quieras.</div>`;
 }
 async function drillMenu(d) {
@@ -408,12 +425,14 @@ async function drillMenu(d) {
   }
 }
 async function practice() {
+  const l = DRILLS.filter(d => !EXAM_DRILLS.includes(d[0]));
   for (let i = 0;;) {
-    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, ...DRILLS.map(d => { const p = drillPct(d[0]); return `${drillOpen(d[0]) ? d[1] : '🔒'} ${d[2]}${p === null ? '' : ` · ${p}%`}`; }), '📚 Lectura y escucha', 'Volver'], { cls: 'menu', start: i });
+    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', 'Volver'], { cls: 'menu', start: i }), k = c - 2;
     if (c >= 0) i = c;
     if (c === 0) await review(); else if (c === 1) await dailySet();
-    else if (c >= 2 && c < 2 + DRILLS.length) { const d = DRILLS[c - 2]; if (drillOpen(d[0])) await drillMenu(d); else await say({ who: 'Sakura', es: `Este ejercicio se abre al llegar a <b>${d[0] === 'pair' ? 'N4' : 'N5'}</b>.` }); }
-    else if (c === 2 + DRILLS.length) await showTexts(); else return;
+    else if (l[k]) await tryDrill(l[k]);
+    else if (k === l.length) await examDrills();
+    else if (k === l.length + 1) await showTexts(); else return;
   }
 }
 

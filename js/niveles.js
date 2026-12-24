@@ -912,7 +912,7 @@ const MISSIONS = [
 // una baraja por ejercicio: no se repite nada hasta haberlo visto todo
 const decks = {};
 function fromDeck(id, list) {
-  const L = Math.max(1, Math.min(5, S.level)), lv = L > 1 && Math.random() < .25 ? L - 1 : L, k = id + lv;
+  const L = Math.max(1, Math.min(5, S.level)), low = L > 1 && Math.random() < .25 ? L - 1 : L, lv = list.some(x => x.lvl === low) ? low : list.some(x => x.lvl === L) ? L : list.at(-1).lvl, k = id + lv;
   if (!(decks[k] || []).length) decks[k] = shuffle(list.filter(x => x.lvl === lv));
   return decks[k].pop();
 }

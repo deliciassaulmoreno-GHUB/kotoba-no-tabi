@@ -273,7 +273,7 @@ function choose(opts, { prompt = null, cancel = true, cls = '', start = 0 } = {}
     el.className = 'box choice ' + cls;
     $('#layer').appendChild(el);
     let i = start; const n = opts.length;
-    const render = () => { el.innerHTML = opts.map((o, j) => `<div class="${j === i ? 'sel' : ''}" data-i="${j}">${o}</div>`).join(''); };
+    const render = () => { el.innerHTML = opts.map((o, j) => `<div class="${j === i ? 'sel' : ''}" data-i="${j}">${o}</div>`).join(''); const s = el.children[i]; if (s && el.scrollHeight > el.clientHeight) s.scrollIntoView({ block: 'nearest' }); };
     const done = v => { popModal(m); el.remove(); if (prompt) box.classList.add('hidden'); sfx('sel'); res(v); };
     const m = { key(k) {
       if (k === 'up') { i = (i + n - 1) % n; render(); sfx('sel'); }
@@ -518,7 +518,7 @@ const makeQuestion = e => mastery(e.id) >= 3 && e.ex && e.exEs && !e.lent && Mat
 function askQuestion(q, o = {}) {
   return new Promise(res => {
     const el = $('#quiz');
-    el.className = 'box' + (o.full ? ' full' : '') + (q.body ? ' lec' : '');
+    el.className = 'box' + (o.full ? ' full' : '') + (q.body ? ' lec' : '') + (q.low ? ' low' : '');
     const n = q.opts.length, total = n + (o.dontKnow ? 1 : 0);
     let i = 0, answered = false;
     const render = () => {

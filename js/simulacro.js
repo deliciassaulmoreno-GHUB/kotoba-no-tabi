@@ -92,6 +92,34 @@ const USO_TEXT = `
 もっぱら // casi exclusivamente // {休日|きゅうじつ}はもっぱら{庭|にわ}の{手入|てい}れをして{過|す}ごす。 // {彼|かれ}はもっぱら{昨日|きのう}、{日本|にほん}に{着|つ}いた。 // もっぱらお{時間|じかん}があれば、お{立|た}ち{寄|よ}りください。 // この{絵|え}はもっぱら{本物|ほんもの}のように{見|み}える。 // Dedicarse solo a una cosa. Las otras piden ちょうど, もし y まるで.
 {見合|みあ}わせる // aplazar, suspender // {台風|たいふう}の{接近|せっきん}に{伴|ともな}い、{出発|しゅっぱつ}を{見合|みあ}わせた。 // {鏡|かがみ}を{見合|みあ}わせながら{髪|かみ}を{整|ととの}えた。 // {窓|まど}から{美|うつく}しい{山|やま}が{見合|みあ}わせる{部屋|へや}に{泊|と}まった。 // {落|お}とした{財布|さいふ}を{草|くさ}の{中|なか}でやっと{見合|みあ}わせた。 // Muy de megafonía: 運転を見合わせております. También 顔を見合わせる, mirarse el uno al otro.
 {心当|こころあ}たり // idea, indicio // この{傘|かさ}の{持|も}ち{主|ぬし}に{心当|こころあ}たりがあれば、お{知|し}らせください。 // {彼|かれ}の{親切|しんせつ}な{心当|こころあ}たりに{感謝|かんしゃ}している。 // {旅行|りょこう}の{心当|こころあ}たりを{早|はや}めに{整|ととの}えた。 // {試験|しけん}に{備|そな}えて、{毎日|まいにち}{心当|こころあ}たりを{続|つづ}けている。 // 心当たりがある: tener una idea de quién o qué puede ser.
+@2
+{間|ま}に{合|あ}う // llegar a tiempo // {走|はし}ったので、{電車|でんしゃ}に {間|ま}に{合|あ}いました。 // この {帽子|ぼうし}は あなたに よく {間|ま}に{合|あ}います。 // {兄|あに}と {私|わたし}は {顔|かお}が {間|ま}に{合|あ}って います。 // この {箱|はこ}は {大|おお}きさが {間|ま}に{合|あ}いません。 // Las otras piden 似合う, 似て いる y 合う.
+{残|のこ}る // quedar, sobrar // {料理|りょうり}が たくさん {残|のこ}って しまいました。 // {図書館|としょかん}で {本|ほん}を {二週間|にしゅうかん} {残|のこ}りました。 // ここに {名前|なまえ}を {残|のこ}って ください。 // {電車|でんしゃ}の {中|なか}に かばんを {残|のこ}りました。 // 残る no lleva を. Las otras piden 借りる, 書く y 忘れる.
+{思|おも}い{出|だ}す // recordar, venir a la memoria // {写真|しゃしん}を {見|み}て、{子|こ}どもの ころを {思|おも}い{出|だ}しました。 // {来年|らいねん}は {留学|りゅうがく}しようと {思|おも}い{出|だ}して います。 // かぎを {思|おも}い{出|だ}して、{家|いえ}に {入|い}れませんでした。 // この {映画|えいが}は とても {面白|おもしろ}いと {思|おも}い{出|だ}します。 // Las otras piden 思う y 忘れる.
+{丁寧|ていねい} // cuidadoso, cortés // {先生|せんせい}は {丁寧|ていねい}に {教|おし}えて くれました。 // {今日|きょう}は {丁寧|ていねい}な {天気|てんき}ですね。 // この スープは {丁寧|ていねい}で おいしいです。 // {雨|あめ}が {丁寧|ていねい}に {降|ふ}って います。 // Se dice de personas, palabras y trabajos bien hechos.
+{招待|しょうたい} // invitación // {友達|ともだち}の {結婚式|けっこんしき}に {招待|しょうたい}されました。 // {先生|せんせい}に {辞書|じしょ}の {使|つか}い{方|かた}を {招待|しょうたい}しました。 // {店|みせ}で {新|あたら}しい {靴|くつ}を {招待|しょうたい}しました。 // {電話|でんわ}で ホテルの {部屋|へや}を {招待|しょうたい}しました。 // Las otras piden 質問する, 買う y 予約する.
+はっきり // con claridad // {眼鏡|めがね}を かけると、{字|じ}が はっきり {見|み}えます。 // {薬|くすり}を {飲|の}んで、{朝|あさ}まで はっきり {寝|ね}ました。 // {時間|じかん}が あるから、はっきり {歩|ある}きましょう。 // お{腹|なか}が すいたので、はっきり {食|た}べました。 // Las otras piden ぐっすり, ゆっくり y たくさん.
+@3
+うっかり // por despiste // うっかり{宿題|しゅくだい}を{家|いえ}に{忘|わす}れてきた。 // {毎日|まいにち}うっかり{練習|れんしゅう}したので、{上手|じょうず}になった。 // {山|やま}の{上|うえ}から{町|まち}がうっかり{見|み}えた。 // {休|やす}みの{日|ひ}は{家|いえ}でうっかり{休|やす}みたい。 // Las otras piden しっかり, はっきり y ゆっくり.
+{慌|あわ}てる // apurarse, ponerse nervioso // {寝坊|ねぼう}して、{慌|あわ}てて{家|いえ}を{出|で}た。 // コーヒーが{慌|あわ}てて{冷|さ}めてしまった。 // {川|かわ}の{水|みず}が{慌|あわ}てて{流|なが}れている。 // {時間|じかん}はあるから、{慌|あわ}ててゆっくり{食|た}べよう。 // Solo se apuran las personas y los animales.
+{通|とお}り{過|す}ぎる // pasar de largo // {本|ほん}を{読|よ}んでいて、{家|いえ}の{前|まえ}を{通|とお}り{過|す}ぎてしまった。 // {値段|ねだん}が{一万円|いちまんえん}を{通|とお}り{過|す}ぎた。 // {大学|だいがく}の{試験|しけん}に{通|とお}り{過|す}ぎて、うれしい。 // {熱|ねつ}が{三|さん}{十九|じゅうきゅう}{度|ど}を{通|とお}り{過|す}ぎた。 // Pasar físicamente por un sitio. Las otras piden 超える y 受かる.
+{解決|かいけつ} // solución // よく{話|はな}し{合|あ}って、{問題|もんだい}を{解決|かいけつ}した。 // {壊|こわ}れた{時計|とけい}を{店|みせ}で{解決|かいけつ}した。 // {汚|よご}れたシャツを{解決|かいけつ}した。 // {友達|ともだち}との{約束|やくそく}を{解決|かいけつ}して、{家|いえ}にいた。 // Se resuelven problemas y casos. Las otras piden 修理する, 洗う y 断る.
+わざわざ // expresamente, tomándose la molestia // {遠|とお}いところをわざわざ{来|き}てくださって、ありがとうございます。 // わざわざ{地震|じしん}が{起|お}きて、{驚|おどろ}いた。 // {駅|えき}でわざわざ{昔|むかし}の{先生|せんせい}を{見|み}かけた。 // このりんごは{一|ひと}つわざわざ{百円|ひゃくえん}だ。 // Las otras piden 突然, 偶然 y たった.
+{交換|こうかん} // cambio, intercambio // {大|おお}きさが{合|あ}わないので、{店|みせ}で{交換|こうかん}してもらった。 // {次|つぎ}の{駅|えき}で{電車|でんしゃ}を{交換|こうかん}して、{空港|くうこう}へ{行|い}く。 // {午後|ごご}から{天気|てんき}が{交換|こうかん}した。 // {引|ひ}っ{越|こ}したので、{住所|じゅうしょ}が{交換|こうかん}した。 // Dar una cosa y recibir otra. Las otras piden 乗り換える y 変わる.
+@4
+{一斉|いっせい}に // todos a la vez // {合図|あいず}とともに、{選手|せんしゅ}たちは{一斉|いっせい}に{走|はし}り{出|だ}した。 // {一人|ひとり}で{一斉|いっせい}に{昼|ひる}ご{飯|はん}を{食|た}べた。 // {駅|えき}に{着|つ}いたら、{一斉|いっせい}に{電話|でんわ}をください。 // {彼|かれ}は{一斉|いっせい}に{約束|やくそく}を{守|まも}らない。 // Hacen falta muchos que actúen al mismo tiempo.
+{乏|とぼ}しい // escaso, pobre en // この{国|くに}は{地下|ちか}{資源|しげん}に{乏|とぼ}しい。 // {駅|えき}までの{距離|きょり}が{乏|とぼ}しいので、{歩|ある}いて{行|い}ける。 // この{荷物|にもつ}は{乏|とぼ}しいから、{片手|かたて}で{持|も}てる。 // この{部屋|へや}は{天井|てんじょう}が{乏|とぼ}しくて、{頭|あたま}をぶつける。 // 〜に乏しい: recursos, experiencia, variedad. Las otras piden 短い, 軽い y 低い.
+{取|と}り{組|く}む // abordar, dedicarse a // {町|まち}{全体|ぜんたい}でごみ{問題|もんだい}に{取|と}り{組|く}んでいる。 // {説明書|せつめいしょ}を{見|み}ながら{棚|たな}を{取|と}り{組|く}んだ。 // {二人|ふたり}は{腕|うで}を{取|と}り{組|く}んで{歩|ある}いた。 // ひもをきつく{取|と}り{組|く}んで{箱|はこ}を{閉|と}じた。 // 〜に取り組む: un problema, un reto, un trabajo. Las otras piden 組み立てる, 組む y 結ぶ.
+かえって // al contrario de lo esperado // {近道|ちかみち}をしたら、かえって{時間|じかん}がかかった。 // {雨|あめ}が{降|ふ}ったので、かえって{試合|しあい}は{中止|ちゅうし}になった。 // {毎日|まいにち}{練習|れんしゅう}したから、かえって{上手|じょうず}になった。 // {彼|かれ}は{医者|いしゃ}で、かえって{作家|さっか}でもある。 // El resultado es el opuesto al que se buscaba.
+{心強|こころづよ}い // tranquilizador, que da confianza // {経験|けいけん}のある{先輩|せんぱい}がいてくれて{心強|こころづよ}い。 // この{机|つくえ}は{心強|こころづよ}くて、{長|なが}く{使|つか}える。 // {昨日|きのう}から{心強|こころづよ}い{風|かぜ}が{吹|ふ}いている。 // このコーヒーは{心強|こころづよ}くて{苦|にが}い。 // Alguien o algo que te da seguridad. Las otras piden 丈夫, 強い y 濃い.
+{見逃|みのが}す // perderse algo, pasar por alto // {忙|いそが}しくて、{楽|たの}しみにしていた{番組|ばんぐみ}を{見逃|みのが}した。 // {空港|くうこう}まで{友人|ゆうじん}を{見逃|みのが}しに{行|い}った。 // {町|まち}{全体|ぜんたい}が{見逃|みのが}せる{丘|おか}に{登|のぼ}った。 // {書|か}いた{文章|ぶんしょう}をもう{一度|いちど}{見逃|みのが}して、{誤|あやま}りを{直|なお}した。 // Las otras piden 見送る, 見渡す y 見直す.
+@5
+{裏|うら}{腹|はら} // lo contrario de lo que aparenta // {強気|つよき}な{言葉|ことば}とは{裏|うら}{腹|はら}に、{声|こえ}は{震|ふる}えていた。 // {紙|かみ}の{裏|うら}{腹|はら}に{名前|なまえ}を{書|か}いてください。 // シャツを{裏|うら}{腹|はら}に{着|き}て{笑|わら}われた。 // {駅|えき}の{裏|うら}{腹|はら}に{古|ふる}い{喫茶店|きっさてん}がある。 // Aとは裏腹に: en contradicción con A. Las otras piden 裏 y 裏返し.
+{目覚|めざ}ましい // espectacular, notable // この{町|まち}はここ{数|すう}{年|ねん}で{目覚|めざ}ましい{発展|はってん}を{遂|と}げた。 // {工事|こうじ}の{目覚|めざ}ましい{音|おと}に{悩|なや}まされている。 // {太陽|たいよう}が{目覚|めざ}ましくて、{目|め}を{開|あ}けられない。 // {濃|こ}いコーヒーを{飲|の}んだら{目覚|めざ}ましくなった。 // Progresos, éxitos y actividad. No tiene que ver con hacer ruido ni con despertarse.
+かさばる // abultar // この{荷物|にもつ}は{軽|かる}いが、かさばるので{運|はこ}びにくい。 // {借金|しゃっきん}がかさばって、{返|かえ}せなくなった。 // {夜|よる}の{間|あいだ}に{雪|ゆき}が{屋根|やね}にかさばった。 // {同|おな}じ{日|ひ}に{予定|よてい}が{二|ふた}つかさばった。 // Ocupar mucho sitio. Las otras piden かさむ, 積もる y 重なる.
+いたわる // cuidar con cariño // {長|なが}い{旅|たび}で{疲|つか}れた{両親|りょうしん}をいたわった。 // {交通|こうつう}{規則|きそく}をいたわって{運転|うんてん}する。 // {仲間|なかま}の{成功|せいこう}をいたわって{乾杯|かんぱい}した。 // {庭|にわ}の{雑草|ざっそう}をいたわって{抜|ぬ}いた。 // Tratar con consideración a quien está débil o cansado. Las otras piden 守る e 祝う.
+ひとまず // por el momento // {熱|ねつ}が{下|さ}がったので、ひとまず{安心|あんしん}だ。 // ひとまず{昔|むかし}、ここに{城|しろ}があった。 // {彼|かれ}はひとまず{最|もっと}も{優秀|ゆうしゅう}な{学生|がくせい}だ。 // {会場|かいじょう}にはひとまず{一人|ひとり}も{来|こ}なかった。 // De momento, aunque no sea definitivo.
+{食|く}い{違|ちが}う // discrepar, no cuadrar // {二人|ふたり}の{証言|しょうげん}は{大|おお}きく{食|く}い{違|ちが}っている。 // {今朝|けさ}、{駅|えき}で{兄|あに}と{食|く}い{違|ちが}った。 // {道|みち}を{食|く}い{違|ちが}って、{約束|やくそく}に{遅|おく}れた。 // {仲|なか}のよい{友人|ゆうじん}と{食|く}い{違|ちが}って{泣|な}いた。 // Versiones, datos u opiniones que no coinciden. Las otras piden すれ違う, 間違える y けんかする.
 `;
 // ---------- 文章の文法: #título // español; el texto, con ①②③④; y cuatro ?opciones (primero la correcta) // explicación ----------
 const HUECOS_TEXT = `
@@ -190,10 +218,77 @@ const HUECOS_TEXT = `
 ?{即|そく}した // {反|はん}した // {先立|さきだ}つ // かこつけた // 〜に即した: acorde con.
 ?いられない // やまない // ならない // すまない // 〜てばかりはいられない: uno no puede limitarse a.
 ?なくなってしまう // るようになる // ば{幸|さいわ}いだ // てしかるべきだ // Por miedo a cambiar se acaba perdiendo también lo que se podía salvar.
+@1
+#{日曜日|にちようび} // El domingo
+{日曜日|にちようび}の {朝|あさ}は ゆっくり {起|お}きます。{十時|じゅうじ}ごろ {起|お}きて、① パンを {食|た}べます。
+{午後|ごご}は {友達|ともだち}② {会|あ}って、{一緒|いっしょ}に {映画|えいが}を {見|み}ます。
+{先週|せんしゅう}の {映画|えいが}は とても③。
+{映画|えいが}が {終|お}わった④、{喫茶店|きっさてん}で {話|はな}します。
+?それから // でも // だから // どうして // Una acción detrás de otra: «y después».
+?と // を // で // へ // 友達と 会う: quedar con un amigo.
+?{面白|おもしろ}かったです // {面白|おもしろ}いでした // {面白|おもしろ}くでした // {面白|おもしろ}いだった // El pasado de 面白い es 面白かった.
+?{後|あと}で // {前|まえ}に // ながら // まで // Verbo en た + 後で: «después de».
+@2
+#{引|ひ}っ{越|こ}し // La mudanza
+{来月|らいげつ}、{大学|だいがく}の {近|ちか}くに {引|ひ}っ{越|こ}す① しました。
+{今|いま}の アパートは {静|しず}かですが、{学校|がっこう}まで {一時間|いちじかん}②。
+{新|あたら}しい {部屋|へや}は {狭|せま}い③、{窓|まど}が {大|おお}きくて {明|あか}るいです。
+{友達|ともだち}が {手伝|てつだ}って④ので、{一日|いちにち}で {終|お}わると {思|おも}います。
+?ことに // ものに // ために // ところに // 〜ことに する: decidir.
+?かかります // かけます // います // {止|と}まります // El tiempo que lleva algo: 時間が かかる.
+?けれど // なら // ために // と // Contraste: pequeña, pero luminosa.
+?くれる // あげる // もらう // やる // Un amigo me hace el favor: 友達が … くれる.
+@3
+#{忘|わす}れ{物|もの} // Un objeto perdido
+{電車|でんしゃ}にかばんを{忘|わす}れてしまった。{駅員|えきいん}に{話|はな}す①、すぐに{調|しら}べてくれた。
+かばんは{終点|しゅうてん}の{駅|えき}に{届|とど}いている②。
+{急|いそ}いで{取|と}りに{行|い}ったら、{中|なか}の{物|もの}は{全部|ぜんぶ}③だった。
+{届|とど}けてくれた{人|ひと}に④、{名前|なまえ}を{残|のこ}していなかった。
+?と // なら // ても // のに // Verbo + と, y lo que pasó entonces.
+?ということだった // ことにした // つもりだった // ばかりだった // 〜ということだ transmite lo que te han dicho.
+?そのまま // それほど // そのうえ // そのうち // そのまま: tal como estaba.
+?お{礼|れい}を{言|い}いたかったが // お{礼|れい}を{言|い}ったので // お{礼|れい}を{言|い}うために // お{礼|れい}を{言|い}わないと // Quería darle las gracias, pero no dejó su nombre.
+@4
+#{多数決|たすうけつ} // La mayoría
+{多数決|たすうけつ}は、{公平|こうへい}な{方法|ほうほう}だと{思|おも}われ①。
+②、{少数|しょうすう}の{意見|いけん}が{切|き}り{捨|す}てられる{恐|おそ}れもある。
+{時間|じかん}の{許|ゆる}す③、{全員|ぜんいん}の{話|はなし}を{聞|き}いてから{決|き}めたい。
+{結論|けつろん}を{急|いそ}いだ④、{後|あと}で{不満|ふまん}が{出|で}るのでは{意味|いみ}がない。
+?がちだ // かねる // ようがない // きれない // Raíz + がちだ: tender a.
+?しかし // したがって // {要|よう}するに // ちなみに // Señala el inconveniente de lo que acaba de decir.
+?かぎり // ばかり // とたん // あまり // 時間の許すかぎり: mientras el tiempo lo permita.
+?ばかりに // おかげで // {以来|いらい} // うえで // 〜たばかりに: solo por eso, con mal resultado.
+@5
+#{失敗|しっぱい}の{記録|きろく} // El registro de los fallos
+ある{会社|かいしゃ}では、{成功|せいこう}{例|れい}①、{失敗|しっぱい}{例|れい}こそ{詳|くわ}しく{記録|きろく}するという。
+{担当者|たんとうしゃ}を{責|せ}めるため②、{同|おな}じ{誤|あやま}りを{繰|く}り{返|かえ}さないためだ。
+{失敗|しっぱい}を{隠|かく}したくなるのは{人情|にんじょう}だ。③、{隠|かく}せば{隠|かく}すほど{損失|そんしつ}は{膨|ふく}らむ。
+「{報告|ほうこく}してくれて{助|たす}かった」と{言|い}える{上司|じょうし}がいて④、この{仕組|しく}みは{生|い}きる。
+?もさることながら // とあって // にかこつけて // を{皮切|かわき}りに // A もさることながら, B: A importa, pero B aún más.
+?ではなく // ともなく // はおろか // といえども // No es para culpar a nadie, sino para no repetirlo.
+?とはいえ // ゆえに // もしくは // ならびに // Admite lo anterior y le pone un «pero».
+?はじめて // ばかり // ならでは // すら // 〜てはじめて: solo cuando.
+`;
+// ---------- 語形成 (solo N2): frase con ＿ // pieza correcta // tres falsas // explicación ----------
+const PIEZAS_TEXT = `
+@4
+この{作品|さくひん}はまだ＿{完成|かんせい}だ。 // {未|み} // {非|ひ} // {無|む} // {不|ふ} // 未: todavía no. 未完成, 未経験, 未解決.
+{説明|せつめい}が＿{十分|じゅうぶん}で、よく{分|わ}からなかった。 // {不|ふ} // {未|み} // {非|ひ} // {無|む} // 不 niega una cualidad: 不十分, 不自由, 不公平.
+これは＿{公式|こうしき}の{記録|きろく}なので、{発表|はっぴょう}されない。 // {非|ひ} // {不|ふ} // {未|み} // {無|む} // 非: que queda fuera de la categoría. 非公式, 非常識.
+{約束|やくそく}を{忘|わす}れるとは、＿{責任|せきにん}な{人|ひと}だ。 // {無|む} // {不|ふ} // {非|ひ} // {未|み} // 無: que carece de. 無責任, 無関心, 無意味.
+{会社|かいしゃ}が{交通|こうつう}＿を{払|はら}ってくれる。 // {費|ひ} // {代|だい} // {金|きん} // {額|がく} // 費: gasto por un concepto. 交通費, 生活費, 会費.
+これは{子|こ}ども＿に{書|か}かれた{本|ほん}だ。 // {向|む}け // {込|こ}み // {沿|そ}い // {連|つ}れ // 向け: pensado para ese público.
+この{値段|ねだん}は{消費|しょうひ}{税|ぜい}＿です。 // {込|こ}み // {沿|そ}い // {連|つ}れ // {向|む}け // 込み: incluido en el precio.
+{線路|せんろ}＿の{細|ほそ}い{道|みち}を{歩|ある}いた。 // {沿|そ}い // {込|こ}み // {向|む}け // {付|つ}き // 沿い: a lo largo de. 川沿い, 海沿い.
+{日曜日|にちようび}の{動物園|どうぶつえん}は{家族|かぞく}＿でにぎわう。 // {連|つ}れ // {込|こ}み // {沿|そ}い // {付|つ}き // 連れ: acompañado de. 子ども連れ, 犬連れ.
+{校長|こうちょう}が{留守|るす}なので、＿{校長|こうちょう}が{挨拶|あいさつ}した。 // {副|ふく} // {次|じ} // {準|じゅん} // {半|はん} // 副: segundo en el cargo. 副社長, 副作用.
+もっと{現実|げんじつ}＿な{計画|けいかく}を{立|た}てよう。 // {的|てき} // {状|じょう} // {式|しき} // {流|りゅう} // 的 convierte el nombre en adjetivo: 現実的, 具体的.
+{環境|かんきょう}に{関|かん}する＿{問題|もんだい}について{話|はな}し{合|あ}った。 // {諸|しょ} // {複|ふく} // {衆|しゅう} // {集|しゅう} // 諸: varios. 諸問題, 諸外国.
 `;
 const simLoad = (src, f) => { const out = []; let lvl = 1; for (const l of src.trim().split('\n')) { if (l[0] === '@') lvl = +l.slice(1); else f(out, l.split(' // '), lvl, l); } return out; };
 const PARAS = simLoad(PARA_TEXT, (o, p, lvl) => o.push({ lvl, q: p[0], o: p.slice(1, 5), why: p[5] }));
 const USOS = simLoad(USO_TEXT, (o, p, lvl) => o.push({ lvl, w: p[0], es: p[1], o: p.slice(2, 6), why: p[6] }));
+const PIEZAS = simLoad(PIEZAS_TEXT, (o, p, lvl) => o.push({ lvl, q: p[0], o: p.slice(1, 5), why: p[5] }));
 const HUECOS = simLoad(HUECOS_TEXT, (o, p, lvl, l) => {
   if (l[0] === '#') o.push({ lvl, title: p[0].slice(1), es: p[1], ls: [], qs: [] });
   else if (l[0] === '?') o.at(-1).qs.push({ o: [p[0].slice(1), ...p.slice(1, 4)], why: p[4] });
@@ -207,19 +302,20 @@ const SIMS = {
   1: { pass: 80, parts: [[V_, 20, 20, [['read', 7], ['orto', 5], ['ctx', 6], ['para', 3]]], [G_, 40, 40, [['form', 9], ['star', 4], ['cloze', 1], ['L', 2, 1]]], [E_, 0, 30, [['E', 5, 2], ['resp', 7]]]] },
   2: { pass: 90, parts: [[V_, 25, 25, [['read', 7], ['orto', 5], ['ctx', 8], ['para', 4], ['uso', 4]]], [G_, 55, 55, [['form', 13], ['star', 4], ['cloze', 1], ['L', 3, 1]]], [E_, 0, 35, [['E', 5, 2], ['resp', 8]]]] },
   3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 60, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 40, [['E', 5, 2], ['resp', 9]]]] },
-  4: { pass: 90, parts: [[T_, 80, 105, [['read', 5], ['orto', 5], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 50, [['E', 6, 2], ['resp', 11]]]] },
+  4: { pass: 90, parts: [[T_, 80, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 50, [['E', 6, 2], ['resp', 11]]]] },
   5: { pass: 100, parts: [[T_, 80, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 5, 2]]], [E_, 0, 55, [['E', 6, 2], ['resp', 11]]]] },
 };
 // ejercicio: [nombre, enunciado, bloque de la nota, qué practicar]
 const SIMT = {
   read: ['漢字読み · Leer kanji', '¿Cómo se lee lo subrayado?', 'len', 'Practicar → Repasar, y la pestaña de kanji del Diccionario'],
   orto: ['表記 · Escribir en kanji', '¿Cómo se escribe lo subrayado?', 'len', 'la pestaña de kanji del Diccionario'],
+  pieza: ['語形成 · Formar palabras', '¿Qué pieza completa la palabra?', 'len', 'Practicar → Más ejercicios del JLPT → Formar palabras'],
   ctx: ['文脈規定 · Vocabulario en contexto', '¿Qué palabra va en el hueco?', 'len', 'Practicar → Repasar'],
-  para: ['言い換え類義 · Decirlo de otra manera', '¿Qué opción significa casi lo mismo?', 'len', 'Practicar → Repasar'],
-  uso: ['用法 · Uso de palabras', '¿En qué frase está bien usada?', 'len', 'Practicar → Matices'],
+  para: ['言い換え類義 · Decirlo de otra manera', '¿Qué opción significa casi lo mismo?', 'len', 'Practicar → Más ejercicios del JLPT → Decirlo de otra manera'],
+  uso: ['用法 · Uso de palabras', '¿En qué frase está bien usada?', 'len', 'Practicar → Más ejercicios del JLPT → Uso de palabras'],
   form: ['文法形式 · Gramática', '¿Qué va en el hueco?', 'len', 'Practicar → Matices, y la gramática del Diccionario'],
   star: ['文の組み立て · La estrella ★', '¿Qué va en la ★?', 'len', 'Practicar → La estrella ★ y Ordenar frases'],
-  cloze: ['文章の文法 · Texto con huecos', '¿Qué va en cada hueco?', 'len', 'Practicar → Matices'],
+  cloze: ['文章の文法 · Texto con huecos', '¿Qué va en cada hueco?', 'len', 'Practicar → Más ejercicios del JLPT → Texto con huecos'],
   L: ['読解 · Lectura', '', 'lec', 'Practicar → Lectura y escucha'],
   E: ['聴解 · Diálogos', '', 'esc', 'Practicar → Lectura y escucha'],
   resp: ['即時応答 · Respuesta rápida', '¿Qué contestas?', 'esc', 'Practicar → Respuesta rápida'],
@@ -307,6 +403,7 @@ function ctxItem(e) {
 }
 const formItem = g => { const it = pick(g.qs); return simItem('', esc(it.q).replace('＿', '<span class="gap">＿</span>'), it.o.map(esc), `${esc(it.q).replace('＿', uline(esc(it.o[0])))}<br><b>${g.title}</b>: ${g.explain}`, g.id); };
 const paraItem = x => simItem('', x.q.replace(/\[(.*?)\]/, (_, t) => uline(t)), x.o, `${x.q.replace(/\[(.*?)\]/, (_, t) => uline(t))}<br>≈ ${x.o[0]}<br>${esc(x.why)}`);
+const piezaItem = x => { const f = x.q.replace('＿', uline(x.o[0])); return simItem('', x.q.replace('＿', '<span class="gap">＿</span>'), x.o, `${f}<br>${esc(x.why)}`); };
 const usoItem = x => simItem('', x.w, x.o, `${x.w}: ${esc(x.es)}<br>${esc(x.why)}`);
 function starItem(x) {
   const n = 1 + rnd(2), sp = x.lvl < 3 ? ' ' : '';
@@ -328,6 +425,7 @@ function simPages(L, [t, n, long], used) {
   if (t === 'ctx') return words(ctxItem);
   if (t === 'para') return from(PARAS, paraItem);
   if (t === 'uso') return from(USOS, usoItem);
+  if (t === 'pieza') return from(PIEZAS, piezaItem);
   if (t === 'star') return from(STARS, starItem);
   if (t === 'form') return shuffle(pool.filter(e => e.cat === 'grammar' && e.qs && e.qs.length)).slice(0, n).map(g => one(formItem(g)));
   if (t === 'resp') return fresh(t, ofLvl(RESPS, L), n).map(({ x, key }) => { used.push(key); return one(simItem('', '', x.o, `<i>${esc(x.es)}</i><br>→ ${x.o[0]} <i>${esc(x.oEs)}</i><br>${x.why}`), { say: x.jp }); });
@@ -343,6 +441,15 @@ function simBuild(L) {
   const secs = SIMS[L].parts.map(([name, min, off, l]) => ({ name, hear: !min, left: min * 60, min, off, ans: {}, flag: {}, cur: 0, pages: l.flatMap(x => simPages(L, x, used)) }));
   return { v: 1, L, who: S.name, t0: Date.now(), i: 0, used: [...used], secs };
 }
+
+// ---------- Los mismos ejercicios, sueltos y con corrección al momento (js/practica.js) ----------
+const uH = t => jpHTML(t.replace(/\[(.*?)\]/, (_, x) => uline(x)));
+const paraQ = (x = fromDeck('p', PARAS)) => finalizeQ({ prompt: SIMT.para[1], big: uH(x.q), opts: x.o.map(jpHTML), entry: null, explain: `≈ ${jpHTML(x.o[0])}<br>${jpHTML(esc(x.why))}` });
+const usoQ = (x = fromDeck('u', USOS)) => x && finalizeQ({ prompt: `¿Qué frase usa bien <b>${jpHTML(x.w)}</b> (${esc(x.es)})?`, big: '', body: ' ', low: true, opts: x.o.map(jpHTML), entry: null, explain: `${jpHTML(x.o[0])}<br>${esc(x.why)}` });
+const piezaQ = (x = fromDeck('z', PIEZAS)) => x && finalizeQ({ prompt: SIMT.pieza[1], big: gapHTML(x.q), opts: x.o.map(jpHTML), entry: null, explain: `${jpHTML(x.q.replace('＿', x.o[0]))}<br>${esc(x.why)}` });
+const GAPS = HUECOS.flatMap(h => h.qs.map((q, i) => ({ lvl: h.lvl, h, q, i })));
+const cloze1 = (h, i) => `<div class="lect">${h.ls.map(l => `<p>${jpHTML(l).replace(/[①②③④]/g, m => (m === '①②③④'[i] ? `<b class="gap">［${m}］</b>` : `<u>${jpHTML(h.qs['①②③④'.indexOf(m)].o[0])}</u>`))}</p>`).join('')}</div>`;
+const clozeQ = (g = fromDeck('g', GAPS)) => finalizeQ({ prompt: `¿Qué va en ${'①②③④'[g.i]}?`, big: '', body: cloze1(g.h, g.i), opts: g.q.o.map(jpHTML), entry: null, explain: `${jpHTML(g.q.o[0])}<br>${esc(g.q.why)}` });
 
 // ---------- Pantalla ----------
 const clock = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
