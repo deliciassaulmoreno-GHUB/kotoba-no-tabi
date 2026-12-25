@@ -61,6 +61,10 @@ const PARA_TEXT = `
 {事|じ}{件|けん}の{真相|しんそう}は[うやむやに]なった。 // あいまいに // {明|あき}らかに // {複雑|ふくざつ}に // {話題|わだい}に // うやむや: sin aclarar, en el aire.
 {彼|かれ}は[しぶしぶ]{引|ひ}き{受|う}けた。 // いやいや // {喜|よろこ}んで // すぐに // {無断|むだん}で // しぶしぶ = いやいや: de mala gana.
 {彼|かれ}の{主張|しゅちょう}は[{筋|すじ}が{通|とお}っている]。 // {論理的|ろんりてき}だ // {感情的|かんじょうてき}だ // {一方的|いっぽうてき}だ // {時代|じだい}{遅|おく}れだ // 筋が{通|とお}る: ser coherente, tener lógica.
+{計画|けいかく}は[{頓挫|とんざ}した]。 // {途中|とちゅう}でだめになった // {予定|よてい}より{早|はや}く{進|すす}んだ // {大|おお}きく{変更|へんこう}された // {正式|せいしき}に{認|みと}められた // 頓挫: quedarse a medias, frustrarse.
+その{説明|せつめい}は[{腑|ふ}に{落|お}ちない]。 // {納得|なっとく}できない // {覚|おぼ}えられない // {聞|き}き{取|と}れない // {信用|しんよう}できる // 腑に落ちる: convencer, encajar; en negativo, no convence.
+{彼女|かのじょ}は[もっぱら]{聞|き}き{役|やく}だった。 // ほとんどいつも // ときどき // {仕方|しかた}なく // {初|はじ}めだけ // もっぱら: casi exclusivamente.
+{両社|りょうしゃ}は[しのぎを{削|けず}っている]。 // {激|はげ}しく{競争|きょうそう}している // {協力|きょうりょく}し{合|あ}っている // {費用|ひよう}を{減|へ}らしている // {合併|がっぺい}を{考|かんが}えている // しのぎを削る: competir encarnizadamente.
 `;
 // ---------- 用法: palabra // español // frase correcta // tres mal usadas // explicación ----------
 const USO_TEXT = `
@@ -296,14 +300,14 @@ const HUECOS = simLoad(HUECOS_TEXT, (o, p, lvl, l) => {
 });
 
 // ---------- El examen de cada nivel ----------
-// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, textos largos]; en C: [con una pregunta, con dos]
+// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, medianos y (js/largas.js) largos]; en C: [con una pregunta, con dos]
 const V_ = '文字・語彙 Vocabulario y kanji', G_ = '文法・読解 Gramática y lectura', T_ = '言語知識・読解 Vocabulario, gramática y lectura', E_ = '聴解 Escucha';
 const SIMS = {
   1: { pass: 80, parts: [[V_, 20, 20, [['read', 7], ['orto', 5], ['ctx', 6], ['para', 3]]], [G_, 40, 40, [['form', 9], ['star', 4], ['cloze', 1], ['L', 2, 1]]], [E_, 0, 30, [['E', 5, 2], ['sit', 5], ['resp', 7]]]] },
   2: { pass: 90, parts: [[V_, 25, 25, [['read', 7], ['orto', 5], ['ctx', 8], ['para', 4], ['uso', 4]]], [G_, 55, 55, [['form', 13], ['star', 4], ['cloze', 1], ['L', 3, 1]]], [E_, 0, 35, [['E', 5, 2], ['sit', 5], ['resp', 8]]]] },
-  3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 60, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 40, [['E', 5, 2], ['G', 3], ['sit', 4], ['resp', 9]]]] },
-  4: { pass: 90, parts: [[T_, 80, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 50, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
-  5: { pass: 100, parts: [[T_, 80, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 5, 2]]], [E_, 0, 55, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
+  3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 70, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 40, [['E', 5, 2], ['G', 3], ['sit', 4], ['resp', 9]]]] },
+  4: { pass: 90, parts: [[T_, 92, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 50, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
+  5: { pass: 100, parts: [[T_, 92, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 55, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
 };
 // ejercicio: [nombre, enunciado, bloque de la nota, qué practicar]
 const SIMT = {
@@ -419,7 +423,7 @@ function fresh(kind, list, n) {
   return shuffle(list).sort((a, b) => (use[key(a)] || 0) - (use[key(b)] || 0)).slice(0, n).map(x => ({ x, key: key(x) }));
 }
 const ofLvl = (all, L) => { const l = all.filter(x => x.lvl === L); l.all = all; return l; };
-function simPages(L, [t, n, long], used) {
+function simPages(L, [t, n, long, xl = 0], used) {
   const pool = levelPool(L), one = (it, extra) => ({ t, items: [it], ...extra });
   const from = (all, f) => fresh(t, ofLvl(all, L), n).map(({ x, key }) => { used.push(key); return one(f(x)); });
   const words = f => { const out = []; for (const e of shuffle(pool.filter(e => e.cat === 'word'))) { if (out.length === n) break; if (used.words.has(e.id)) continue; const it = f(e, L); if (it) { used.words.add(e.id); out.push(one(it)); } } return out; };
@@ -430,12 +434,12 @@ function simPages(L, [t, n, long], used) {
   if (t === 'uso') return from(USOS, usoItem);
   if (t === 'pieza') return from(PIEZAS, piezaItem);
   if (t === 'star') return from(STARS, starItem);
-  if (t === 'form') return shuffle(pool.filter(e => e.cat === 'grammar' && e.qs && e.qs.length)).slice(0, n).map(g => one(formItem(g)));
+  if (t === 'form') return fresh(t, pool.filter(e => e.cat === 'grammar' && e.qs && e.qs.length), n).map(({ x, key }) => { used.push(key); return one(formItem(x)); });
   if (t === 'resp') return fresh(t, ofLvl(RESPS, L), n).map(({ x, key }) => { used.push(key); return one(simItem('', '', x.o, `<i>${esc(x.es)}</i><br>→ ${x.o[0]} <i>${esc(x.oEs)}</i><br>${x.why}`), { say: x.jp }); });
   if (t === 'sit') return fresh(t, ofLvl(SITS, L), n).map(({ x, key }) => { used.push(key); return one(simItem(x.q, '', x.o, `<i>${esc(x.es)}</i><br>→ <i>${esc(x.oEs)}</i><br>${x.why}`), { sit: SITS.indexOf(x), mute: 1, hid: 1 }); });
   if (t === 'cloze') return fresh(t, ofLvl(HUECOS, L), n).map(({ x, key }) => { used.push(key); return { t, cz: HUECOS.indexOf(x), items: x.qs.map((q, i) => simItem('①②③④'[i], '', q.o, `${uline(q.o[0])}<br>${esc(q.why)}`)) }; });
-  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = t === 'G' ? [[n, () => true]] : t === 'C' ? [[n, muteText], [long, x => !muteText(x)]] : [[n, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
-  const texts = sel.flatMap(([k, f]) => fresh(t, all.filter(f), k));
+  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = t === 'G' ? [[n, () => true]] : t === 'C' ? [[n, muteText], [long, x => !muteText(x)]] : [[xl, x => x.xl], [n, x => !x.xl && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => !x.xl && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
+  const texts = sel.flatMap(([k, f]) => fresh(t, all.filter(f), k)).sort((a, b) => (a.x.xl || 0) - (b.x.xl || 0));   // el largo, al final
   return texts.flatMap(({ x, key }) => { used.push(key); const its = x.qs.map(q => simItem(q.q, '', q.o, `${q.o[0]}<br>${esc(q.why)}`)); return t === 'L' ? its.map(it => one(it, { x: x.id })) : [{ t, x: x.id, items: its, ...(t === 'E' ? {} : { hid: 1, mute: muteText(x) ? 1 : 0 }) }]; });
 }
 const SIM_HEAR = { 1: 12, 2: 13, 3: 17, 4: 22, 5: 25 };      // lo que dura la escucha, medido con las grabaciones
@@ -476,7 +480,7 @@ function simSection(st) {
     const render = () => {
       const p = page(), a = first[cur] + 1, b = first[cur] + p.items.length, T = SIMT[p.t];
       el.innerHTML = `<div class="shead"><span>${LEVELS[st.L].tag} · ${sec.name.split(' ')[0]} · ${a === b ? a : `${a}–${b}`} de ${total}</span><b class="sclock"></b></div><div class="pbar"><i style="width:${b / total * 100}%"></i></div>
-        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${p.hid ? (p.items.length > 1 ? `<b>質問${i + 1}</b>` : T[1]) : q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || p.mute || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${p.mute ? j + 1 : simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
+        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}${p.t === 'L' && textById(p.x).xl ? ' <button class="btn wbtn" data-a="wide">⤢ Ver el texto grande</button>' : ''}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${p.hid ? (p.items.length > 1 ? `<b>質問${i + 1}</b>` : T[1]) : q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || p.mute || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${p.mute ? j + 1 : simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
         <div class="sfoot">${sec.hear ? '' : `<button class="btn" data-a="prev"${cur ? '' : ' disabled'}>◀</button><button class="btn${sec.flag[cur] ? ' on' : ''}" data-a="flag" aria-label="Marcar para luego">🚩</button><button class="btn" data-a="grid">▦ Preguntas</button>`}<button class="btn" data-a="pause">⏸</button><button class="btn" data-a="next">${cur === sec.pages.length - 1 ? 'Entregar' : 'Siguiente'} ▶</button></div>`;
       sel = [0, sec.ans[key(0)] ?? 0]; mark(); head();
     };
@@ -513,7 +517,7 @@ function simSection(st) {
       }));
       if (i >= 0) go(i);
     }
-    const act = a => { if (sub || ended) return; if (a === 'pause') { if (sec.hear) { turn++; hush(); phase = null; } return pause(); } if (sec.hear && a !== 'next') return; if (a === 'prev') { if (cur) go(cur - 1); } else if (a === 'grid') grid(); else if (a === 'flag') { if (sec.flag[cur]) delete sec.flag[cur]; else sec.flag[cur] = 1; keep(); render(); } else if (a === 'next') { if (sec.hear) { if (phase && phase.k === 'post') { phase.go(); } } else next(); } };
+    const act = a => { if (sub || ended) return; if (a === 'pause') { if (sec.hear) { turn++; hush(); phase = null; } return pause(); } if (sec.hear && a !== 'next') return; if (a === 'prev') { if (cur) go(cur - 1); } else if (a === 'wide') { const on = el.querySelector('.sbody').classList.toggle('wide'); el.querySelector('.wbtn').textContent = on ? '⤡ Volver a la pregunta' : '⤢ Ver el texto grande'; } else if (a === 'grid') grid(); else if (a === 'flag') { if (sec.flag[cur]) delete sec.flag[cur]; else sec.flag[cur] = 1; keep(); render(); } else if (a === 'next') { if (sec.hear) { if (phase && phase.k === 'post') { phase.go(); } } else next(); } };
     const choice = (i, j) => { sel = [i, j]; if (sec.ans[key(i)] === j) delete sec.ans[key(i)]; else sec.ans[key(i)] = j; sfx('sel'); mark(); keep(); };
     const m = { key(k) {
       if (k === 'left') return act('prev'); if (k === 'right') return act('next'); if (k === 'b' || k === 'start') return act('pause');
@@ -608,7 +612,7 @@ const simMenu = () => withMusic('silencio', async () => {
 });
 async function simStart(L, st) {
   const X = SIMS[L], a = X.parts.map(([n, min, off]) => `<div class="srow2"><span>${n}</span><b>${min ? `${min} min${min < off ? ` <small>(oficial: ${off})</small>` : ''}` : `≈ ${SIM_HEAR[L]} min <small>(oficial: ${off})</small>`}</b></div>`).join('');
-  const c = await choose(['Empezar', 'Ahora no'], { prompt: { es: `<b>Simulacro ${LEVELS[L].tag}</b>${a}<div class="small">Sin pistas ni correcciones hasta el final. Para aprobar: ${X.pass} de 180 y el mínimo en cada sección. No cambia tu nivel ni sustituye al examen de Sakura.${L > 2 ? ' Los textos y los audios son más cortos que los oficiales; por eso hay menos minutos.' : ' Los audios son más cortos que los oficiales.'}${st && !st.done ? ` <b>Se borrará el simulacro de ${LEVELS[st.L].tag} que tienes a medias.</b>` : ''}</div>` } });
+  const c = await choose(['Empezar', 'Ahora no'], { prompt: { es: `<b>Simulacro ${LEVELS[L].tag}</b>${a}<div class="small">Sin pistas ni correcciones hasta el final. Para aprobar: ${X.pass} de 180 y el mínimo en cada sección. No cambia tu nivel ni sustituye al examen de Sakura.${L > 3 ? ' Los textos y los audios son más cortos que los oficiales; por eso hay menos minutos.' : ' Los audios son más cortos que los oficiales.'}${st && !st.done ? ` <b>Se borrará el simulacro de ${LEVELS[st.L].tag} que tienes a medias.</b>` : ''}</div>` } });
   if (c !== 0) return;
   const n = simBuild(L); simPut(n); await simRun(n);
 }

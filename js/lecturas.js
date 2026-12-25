@@ -376,7 +376,7 @@ Vecina: そうですね。せめて{昼|ひる}の{一時間|いちじかん}だ
 ?{主人|しゅじん}が{予約|よやく}を{受|う}けてから{作|つく}るのはなぜか。 // {待|ま}つ{時間|じかん}も{楽|たの}しんでほしいから // {材料|ざいりょう}が{手|て}に{入|はい}りにくいから // {作|つく}る{人|ひと}が{足|た}りないから // {値段|ねだん}を{高|たか}くしたいから // «その時間も菓子の一部なんです»: la espera forma parte del dulce.
 ?{筆者|ひっしゃ}の{考|かんが}えに{最|もっと}も{近|ちか}いものはどれか。 // {効率|こうりつ}だけを{追|お}うと{失|うしな}うものもある // {品物|しなもの}は{早|はや}く{届|とど}くほどよい // {老舗|しにせ}も{効率|こうりつ}を{上|あ}げるべきだ // {予約|よやく}の{制度|せいど}は{不便|ふべん}だ // «効率を求めるあまり、…楽しみまで省いてしまった»: la prisa también nos quita algo.
 ?「{無駄|むだ}」と{見|み}なされるようになったものは{何|なに}か。 // {待|ま}つこと // {注文|ちゅうもん}すること // {想像|そうぞう}すること // {予約|よやく}すること // «待つことは、…「無駄」と見なされるようになった».
-#L // {敬語|けいご}は{壁|かべ}か{橋|きょう}か // El lenguaje honorífico: ¿muro o puente?
+#L // {敬語|けいご}は{壁|かべ}か{橋|はし}か // El lenguaje honorífico: ¿muro o puente?
 {敬語|けいご}は{難|むずか}しいばかりで、{人|ひと}との{間|あいだ}に{距離|きょり}を{作|つく}るだけだという{意見|いけん}がある。 // Hay quien opina que el lenguaje honorífico solo es difícil y no hace más que crear distancia entre las personas.
 {確|たし}かに、{親|した}しい{友人|ゆうじん}に{急|きゅう}に{敬語|けいご}を{使|つか}われたら、{怒|おこ}っているのかと{不安|ふあん}になるだろう。 // Es cierto que, si un amigo íntimo nos hablara de pronto con honoríficos, nos preguntaríamos con inquietud si está enfadado.
 しかし、{初|しょ}{対|たい}{面|めん}の{相手|あいて}や{意見|いけん}の{合|あ}わない{相手|あいて}と{話|はな}すとき、{敬語|けいご}があるからこそ{冷静|れいせい}に{話し合|はなしあ}える{場合|ばあい}も{多|おお}い。 // Pero al hablar con alguien a quien acabamos de conocer, o con quien no coincidimos, muchas veces podemos dialogar con calma precisamente gracias a él.
