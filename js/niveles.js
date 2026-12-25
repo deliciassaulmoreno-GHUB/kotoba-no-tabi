@@ -552,6 +552,104 @@ Presentadora: では、{今|いま}、{何|なに}が{必要|ひつよう}でし
 Profesora: {流行|りゅうこう}はいずれ{去|さ}ります。お{年寄|としよ}りの{話|はなし}を{録音|ろくおん}しておくことが、{何|なに}より{急|いそ}がれます。 // Las modas acaban pasando. Lo más urgente es grabar lo que cuentan los mayores.
 ?{専門家|せんもんか}が{心配|しんぱい}していることは{何|なに}か。 // {暮|く}らしに{結|むす}びついた{言葉|ことば}が{消|き}えること // {若者|わかもの}が{方言|ほうげん}を{隠|かく}すこと // {方言|ほうげん}が{都会|とかい}で{流行|りゅうこう}すること // {語尾|ごび}の{使|つか}い{方|かた}が{変|か}わること // «土地の暮らしに根ざした言葉は … 消えつつある». Ocultar el dialecto era cosa de antes.
 ?{今|いま}、{何|なに}をすべきだと{言|い}っているか。 // {高齢者|こうれいしゃ}の{話|はなし}を{記録|きろく}する // {学校|がっこう}で{方言|ほうげん}を{直|なお}す // {語尾|ごび}を{正|ただ}しく{教|おし}える // {方言|ほうげん}を{流行|りゅうこう}させる // «お年寄りの話を録音しておくことが、何より急がれます».
+@1
+#E // {図書館|としょかん}で // En la biblioteca
+Ken: すみません。この {本|ほん}は {何日|なんにち} {借|か}りる ことが できますか。 // Perdone. ¿Cuántos días puedo llevarme este libro?
+Librera: {二週間|にしゅうかん}です。{一人|ひとり} {五|ご}{冊|さつ}まで {借|か}りる ことが できますよ。 // Dos semanas. Cada persona puede llevarse hasta cinco.
+Ken: じゃあ、この {三|さん}{冊|さつ}を お{願|ねが}いします。あの、{日曜日|にちようび}も {開|あ}いて いますか。 // Entonces, estos tres, por favor. Esto... ¿abren también los domingos?
+Librera: はい、{日曜日|にちようび}は {五時|ごじ}までです。{休|やす}みは {月曜日|げつようび}です。 // Sí, los domingos hasta las cinco. Cerramos los lunes.
+?{男|おとこ}の {人|ひと}は {本|ほん}を {何冊|なんさつ} {借|か}りますか。 // {三|さん}{冊|さつ} // {五|ご}{冊|さつ} // {二|に}{冊|さつ} // {一|いっ}{冊|さつ} // Se puede hasta cinco, pero dice «この 三冊を お願いします».
+?{図書館|としょかん}の {休|やす}みは いつですか。 // {月曜日|げつようび} // {日曜日|にちようび} // {土曜日|どようび} // {水曜日|すいようび} // «休みは 月曜日です». El domingo cierra a las cinco, pero abre.
+#E // {朝|あさ}ご{飯|はん} // El desayuno
+Aya: ケンさんは {毎朝|まいあさ} {何|なに}を {食|た}べますか。 // Ken, ¿qué desayunas cada mañana?
+Ken: いつも パンと {卵|たまご}です。でも、{今日|きょう}は {時間|じかん}が ありませんでしたから、バナナだけ {食|た}べました。 // Siempre pan y huevos. Pero hoy no tenía tiempo, así que solo he comido un plátano.
+Aya: {私|わたし}は ご{飯|はん}と {魚|さかな}です。{母|はは}が {作|つく}ります。 // Yo, arroz y pescado. Lo hace mi madre.
+Ken: いいですね。{私|わたし}も {日本|にほん}の {朝|あさ}ご{飯|はん}が {食|た}べたいです。 // Qué bien. Yo también quiero comer un desayuno japonés.
+Aya: じゃあ、{日曜日|にちようび}の {朝|あさ}、うちへ {来|き}て ください。 // Pues ven a casa el domingo por la mañana.
+?{男|おとこ}の {人|ひと}は {今日|きょう} {何|なに}を {食|た}べましたか。 // バナナ // パンと {卵|たまご} // ご{飯|はん}と {魚|さかな} // {何|なに}も {食|た}べませんでした // «今日は … バナナだけ 食べました». Lo del pan es lo de siempre.
+?{男|おとこ}の {人|ひと}は {日曜日|にちようび}に どう しますか。 // {女|おんな}の {人|ひと}の うちへ {行|い}きます // {店|みせ}で {魚|さかな}を {買|か}います // {母|はは}と {料理|りょうり}を します // {一人|ひとり}で パンを {食|た}べます // Le invitan a desayunar: «日曜日の 朝、うちへ 来て ください».
+#E // {新|あたら}しい {部屋|へや} // La habitación nueva
+Yumi: {新|あたら}しい {部屋|へや}は どうですか。 // ¿Qué tal la habitación nueva?
+Ken: {前|まえ}の {部屋|へや}より {広|ひろ}いです。でも、{駅|えき}から ちょっと {遠|とお}いです。 // Es más grande que la de antes. Pero está un poco lejos de la estación.
+Yumi: {歩|ある}いて {何分|なんぷん}ですか。 // ¿Cuánto se tarda andando?
+Ken: {二十分|にじゅっぷん}です。ですから、{昨日|きのう} {自転車|じてんしゃ}を {買|か}いました。 // Veinte minutos. Por eso ayer me compré una bicicleta.
+Yumi: それは {便利|べんり}ですね。{近|ちか}くに {店|みせ}は ありますか。 // Qué práctico. ¿Hay tiendas cerca?
+Ken: はい、{隣|となり}が パン{屋|や}です。{毎朝|まいあさ} いい においが します。 // Sí, al lado hay una panadería. Todas las mañanas huele muy bien.
+?{新|あたら}しい {部屋|へや}は どんな {部屋|へや}ですか。 // {広|ひろ}いですが、{駅|えき}から {遠|とお}いです // {駅|えき}から {近|ちか}いですが、{狭|せま}いです // {狭|せま}いですが、{静|しず}かです // {広|ひろ}くて、{駅|えき}から {近|ちか}いです // «前の 部屋より 広いです。でも、駅から ちょっと 遠いです».
+?{男|おとこ}の {人|ひと}は {昨日|きのう} {何|なに}を {買|か}いましたか。 // {自転車|じてんしゃ} // パン // かばん // {靴|くつ} // «昨日 自転車を 買いました».
+#E // {先生|せんせい}の {話|はなし} // Lo que dice la profesora
+Profesora: {皆|みな}さん、{明日|あした}は {動物園|どうぶつえん}へ {行|い}きます。{朝|あさ} {九時|くじ}に {学校|がっこう}の {門|もん}の {前|まえ}に {来|き}て ください。 // Escuchad: mañana vamos al zoo. Venid a las nueve delante de la puerta del colegio.
+Profesora: お{弁当|べんとう}と {飲|の}み{物|もの}を {持|も}って きて ください。お{菓子|かし}は {持|も}って こないで ください。 // Traed la comida y algo de beber. No traigáis dulces.
+Profesora: {雨|あめ}の {日|ひ}は {動物園|どうぶつえん}へ {行|い}きません。{学校|がっこう}で {映画|えいが}を {見|み}ます。 // Si llueve, no iremos al zoo. Veremos una película en el colegio.
+?{明日|あした}、{何|なに}を {持|も}って きますか。 // お{弁当|べんとう}と {飲|の}み{物|もの} // お{弁当|べんとう}と お{菓子|かし} // {飲|の}み{物|もの}と お{菓子|かし} // {傘|かさ}と お{菓子|かし} // Los dulces, no: «お菓子は 持って こないで ください».
+?{雨|あめ}の {日|ひ}は {何|なに}を しますか。 // {学校|がっこう}で {映画|えいが}を {見|み}ます // {動物園|どうぶつえん}へ {行|い}きます // うちで {休|やす}みます // {門|もん}の {前|まえ}で {待|ま}ちます // «学校で 映画を 見ます».
+@2
+#E // {忘|わす}れ{物|もの} // Un objeto perdido
+Yumi: すみません、{昨日|きのう} この {電車|でんしゃ}に {傘|かさ}を {忘|わす}れて しまったんですが。 // Perdone, ayer me dejé el paraguas en este tren.
+Jefe de estación: どんな {傘|かさ}ですか。 // ¿Cómo es?
+Yumi: {青|あお}くて、{小|ちい}さい {花|はな}の {絵|え}が ついて います。{長|なが}い {傘|かさ}です。 // Azul, con dibujos de florecitas. Es un paraguas largo.
+Jefe de estación: {少々|しょうしょう} お{待|ま}ち ください。……{青|あお}い {傘|かさ}は {二本|にほん} ありますが、{花|はな}の {絵|え}の ものは ないようです。{終点|しゅうてん}の {駅|えき}に {届|とど}いて いるかもしれません。 // Un momento... Hay dos paraguas azules, pero parece que ninguno con flores. Quizá lo hayan llevado a la estación final.
+Yumi: そうですか。では、{終点|しゅうてん}まで {行|い}って みます。 // Ya veo. Entonces me acercaré a la estación final.
+Jefe de estación: {遠|とお}いですから、{先|さき}に {電話|でんわ}で {聞|き}いて あげましょう。 // Está lejos. Antes se lo pregunto yo por teléfono.
+?{女|おんな}の {人|ひと}の {傘|かさ}は どんな {傘|かさ}ですか。 // {青|あお}くて {長|なが}い {花|はな}の {傘|かさ} // {青|あお}くて {短|みじか}い {傘|かさ} // {白|しろ}くて {長|なが}い {傘|かさ} // {白|しろ}い {花|はな}の {小|ちい}さい {傘|かさ} // Azul, largo y con flores. Lo pequeño son las flores.
+?{駅|えき}の {人|ひと}は これから {何|なに}を しますか。 // {終点|しゅうてん}の {駅|えき}に {電話|でんわ}する // {終点|しゅうてん}の {駅|えき}まで {行|い}く // {新|あたら}しい {傘|かさ}を {貸|か}す // {電車|でんしゃ}の {中|なか}を {探|さが}す // «先に 電話で 聞いて あげましょう».
+#E // {料理|りょうり}を {習|なら}う // Aprender a cocinar
+Oficinista: {最近|さいきん}、{料理|りょうり}を {習|なら}い{始|はじ}めたんです。 // Hace poco he empezado a aprender a cocinar.
+Compañera de oficina: へえ、どうしてですか。 // ¿Ah, sí? ¿Y eso?
+Oficinista: {外|そと}で {食|た}べて ばかりいたら、{五|ご}キロも {太|ふと}って しまって。{医者|いしゃ}に {注意|ちゅうい}されたんです。 // Como siempre comía fuera, engordé cinco kilos y el médico me llamó la atención.
+Compañera de oficina: それは {大変|たいへん}でしたね。もう {何|なに}か {作|つく}れるように なりましたか。 // Vaya. ¿Y ya sabes hacer algo?
+Oficinista: {簡単|かんたん}な {魚|さかな}の {料理|りょうり}なら。{今度|こんど}の {週末|しゅうまつ}、{両親|りょうしん}に {食|た}べて もらう つもりです。 // Platos sencillos de pescado. Este fin de semana quiero que los prueben mis padres.
+?{男|おとこ}の {人|ひと}は どうして {料理|りょうり}を {始|はじ}めましたか。 // {太|ふと}って、{医者|いしゃ}に {注意|ちゅうい}されたから // {両親|りょうしん}に {頼|たの}まれたから // {外|そと}の {料理|りょうり}が {高|たか}いから // {料理|りょうり}の {仕事|しごと}が したいから // «五キロも 太って しまって。医者に 注意されたんです».
+?{週末|しゅうまつ}に {何|なに}を しますか。 // {両親|りょうしん}に {料理|りょうり}を {作|つく}る // {両親|りょうしん}と {店|みせ}で {食|た}べる // {病院|びょういん}へ {行|い}く // {料理|りょうり}を {習|なら}いに {行|い}く // «両親に 食べて もらう つもりです»: cocinará él.
+#E // {美術館|びじゅつかん}の {案内|あんない} // Información del museo
+Audioguía: {本日|ほんじつ}は {美術館|びじゅつかん}に お{越|こ}し いただき、ありがとう ございます。 // Gracias por visitar hoy el museo.
+Audioguía: {写真|しゃしん}は {一階|いっかい}だけ {撮|と}る ことが できます。{二階|にかい}と {三階|さんがい}では {撮|と}らないで ください。 // Solo se pueden hacer fotos en la primera planta. En la segunda y la tercera, no, por favor.
+Audioguía: {大|おお}きい {荷物|にもつ}は、{入口|いりぐち}の {横|よこ}の ロッカーに {入|い}れて ください。{百円|ひゃくえん} {必要|ひつよう}ですが、{後|あと}で {戻|もど}ります。 // Dejen los bultos grandes en las taquillas junto a la entrada. Hacen falta cien yenes, pero después se devuelven.
+Audioguía: {三時|さんじ}から {二階|にかい}で、{絵|え}の {説明|せつめい}{会|かい}が あります。{予約|よやく}は いりません。 // A las tres, en la segunda planta, se explicarán los cuadros. No hace falta reserva.
+?{写真|しゃしん}を {撮|と}っても いいのは {何|なん}{階|かい}ですか。 // {一階|いっかい} // {二階|にかい} // {三階|さんがい} // {全部|ぜんぶ}の {階|かい} // «写真は 一階だけ 撮る ことが できます».
+?ロッカーに ついて、{正|ただ}しいのは どれですか。 // お{金|かね}は {後|あと}で {戻|もど}る // お{金|かね}は いらない // {予約|よやく}が {必要|ひつよう}だ // {二階|にかい}に ある // «百円 必要ですが、後で 戻ります».
+#E // {旅行|りょこう}の お{土産|みやげ} // Recuerdos de viaje
+Aya: {北海道|ほっかいどう}の お{土産|みやげ}です。どうぞ。 // Un recuerdo de Hokkaidō. Toma.
+Ken: ありがとう。{旅行|りょこう}は どうだった？ // Gracias. ¿Qué tal el viaje?
+Aya: {雪|ゆき}で {飛行機|ひこうき}が {飛|と}ばなくて、{帰|かえ}りが {一日|いちにち} {遅|おく}れたの。 // Por la nieve no salían aviones y volví un día más tarde.
+Ken: それは {困|こま}ったね。 // Vaya faena.
+Aya: でも、そのおかげで {町|まち}の {小|ちい}さい お{祭|まつ}りが {見|み}られたの。{旅行|りょこう}の {中|なか}で {一番|いちばん} {楽|たの}しかったよ。 // Pero gracias a eso pude ver una pequeña fiesta del pueblo. Fue lo más divertido del viaje.
+Ken: {悪|わる}い ことばかりじゃ なかったんだね。 // O sea, que no todo fue malo.
+?{帰|かえ}りが {遅|おく}れたのは どうしてですか。 // {雪|ゆき}で {飛行機|ひこうき}が {飛|と}ばなかったから // お{祭|まつ}りを {見|み}たかったから // お{土産|みやげ}を {買|か}って いたから // {飛行機|ひこうき}の {時間|じかん}を {間違|まちが}えたから // La fiesta fue la consecuencia, no el motivo.
+?{女|おんな}の {人|ひと}は {何|なに}が {一番|いちばん} {楽|たの}しかったと {言|い}って いますか。 // お{祭|まつ}り // {雪|ゆき}の {景色|けしき} // {飛行機|ひこうき} // {買|か}い{物|もの} // «町の 小さい お祭りが 見られたの … 一番 楽しかったよ».
+@3
+#E // {朝|あさ}の{散歩|さんぽ} // El paseo de la mañana
+Vecina: {毎朝|まいあさ}、{早|はや}いですね。{犬|いぬ}の{散歩|さんぽ}ですか。 // Qué madrugador todas las mañanas. ¿Pasea al perro?
+Jubilado: ええ。{退職|たいしょく}してから{体|からだ}を{動|うご}かさなくなったので、{娘|むすめ}に{勧|すす}められて{飼|か}い{始|はじ}めたんです。 // Sí. Desde que me jubilé no me movía, y mi hija me animó a tener uno.
+Vecina: じゃあ、お{元気|げんき}になったでしょう。 // Entonces ahora estará más en forma.
+Jubilado: {体|からだ}よりも、{人|ひと}と{話|はな}すようになったことが{大|おお}きいですね。{犬|いぬ}がいると、{知|し}らない{人|ひと}でも{声|こえ}をかけてくれるんです。 // Más que lo físico, lo importante es que ahora hablo con la gente. Con el perro, hasta los desconocidos te saludan.
+Vecina: {確|たし}かに、{私|わたし}もそうでした。 // Es verdad, así fue también conmigo.
+?{男|おとこ}の{人|ひと}が{犬|いぬ}を{飼|か}い{始|はじ}めたきっかけは{何|なに}か。 // {娘|むすめ}に{勧|すす}められた // {医者|いしゃ}に{言|い}われた // {近所|きんじょ}の{人|ひと}にもらった // {子|こ}どものころからの{夢|ゆめ}だった // «娘に勧められて飼い始めたんです».
+?{男|おとこ}の{人|ひと}にとって、{一番|いちばん}よかったことは{何|なに}か。 // {人|ひと}と{話|はな}す{機会|きかい}が{増|ふ}えたこと // {体重|たいじゅう}が{減|へ}ったこと // {早|はや}く{起|お}きられること // {娘|むすめ}が{会|あ}いに{来|く}ること // «体よりも、人と話すようになったことが大きい».
+#E // レポートの{相談|そうだん} // Hablando del trabajo de clase
+Estudiante de Historia: {先生|せんせい}、レポートのテーマですが、「{日本|にほん}の{祭|まつ}り」にしようと{思|おも}っています。 // Profesora, como tema del trabajo pensaba elegir «Las fiestas de Japón».
+Profesora: {面白|おもしろ}いけれど、ちょっと{広|ひろ}すぎますね。{一|ひと}つの{祭|まつ}りにしぼったらどうですか。 // Es interesante, pero demasiado amplio. ¿Y si se centra en una sola fiesta?
+Estudiante de Historia: それなら、{地元|じもと}の{祭|まつ}りについて{調|しら}べます。{祖父|そふ}が{係|かかり}をしていたので、{話|はなし}が{聞|き}けるんです。 // Entonces investigaré la de mi pueblo. Mi abuelo la organizaba, así que puedo preguntarle.
+Profesora: それはいいですね。ただ、{一人|ひとり}の{話|はなし}だけでなく、{町|まち}の{記録|きろく}も{必|かなら}ず{確認|かくにん}してください。 // Muy bien. Pero no se quede con lo que cuente una sola persona: consulte también los archivos del pueblo.
+Estudiante de Historia: はい。{図書館|としょかん}で{探|さが}してみます。 // Sí. Los buscaré en la biblioteca.
+?{先生|せんせい}は{最初|さいしょ}のテーマについて{何|なん}と{言|い}っているか。 // {範囲|はんい}が{広|ひろ}すぎる // {面白|おもしろ}くない // {資料|しりょう}が{少|すく}なすぎる // ほかの{学生|がくせい}と{同|おな}じだ // «面白いけれど、ちょっと広すぎますね».
+?{学生|がくせい}はこのあと、まず{何|なに}を{調|しら}べると{言|い}っているか。 // {地元|じもと}の{祭|まつ}り // {日本|にほん}{中|じゅう}の{祭|まつ}り // {祖父|そふ}の{仕事|しごと} // {図書館|としょかん}の{歴史|れきし} // «{地元|じもと}の祭りについて調べます».
+#E // {電車|でんしゃ}の{車内|しゃない}{放送|ほうそう} // Aviso en el tren
+Megafonía: お{急|いそ}ぎのところ、{電車|でんしゃ}が{遅|おく}れまして{申|もう}し{訳|わけ}ございません。 // Lamentamos el retraso del tren.
+Megafonía: {先|さき}ほど、{次|つぎ}の{駅|えき}で{具合|ぐあい}の{悪|わる}くなったお{客|きゃく}{様|さま}がいらっしゃいました。そのため、この{電車|でんしゃ}は{現在|げんざい}、{駅|えき}の{手前|てまえ}で{止|と}まっております。 // Hace un momento, un pasajero se ha sentido mal en la próxima estación. Por ese motivo, este tren está detenido antes de llegar.
+Megafonía: あと{五分|ごふん}ほどで{動|うご}く{予定|よてい}です。 // Está previsto que reanude la marcha en unos cinco minutos.
+Megafonía: {地下鉄|ちかてつ}にお{乗|の}り{換|か}えのお{客|きゃく}{様|さま}は、{次|つぎ}の{駅|えき}ではなく、その{次|つぎ}の{中央|ちゅうおう}{駅|えき}が{便利|べんり}です。 // A quienes vayan a hacer transbordo al metro les conviene bajar no en la próxima estación, sino en la siguiente, la estación central.
+?{電車|でんしゃ}が{止|と}まっている{理由|りゆう}は{何|なに}か。 // {具合|ぐあい}の{悪|わる}い{人|ひと}が{出|で}たから // {電車|でんしゃ}が{故障|こしょう}したから // {天気|てんき}が{悪|わる}いから // {乗客|じょうきゃく}が{多|おお}すぎるから // «次の駅で具合の悪くなったお客様がいらっしゃいました».
+?{地下鉄|ちかてつ}に{乗|の}り{換|か}える{人|ひと}はどうすればいいか。 // {中央|ちゅうおう}{駅|えき}まで{乗|の}る // {次|つぎ}の{駅|えき}で{降|お}りる // ここで{降|お}りる // バスに{乗|の}る // «次の駅ではなく、その次の中央駅が便利です».
+#E // {店長|てんちょう}の{悩|なや}み // Las preocupaciones del encargado
+Dependienta: {店長|てんちょう}、{新|あたら}しいメニュー、{評判|ひょうばん}がいいですね。 // Jefe, el nuevo menú está gustando mucho.
+Dependiente: それはうれしいんだけど、{作|つく}るのに{時間|じかん}がかかって、お{客|きゃく}さんを{待|ま}たせてしまうんだ。 // Me alegro, pero tarda mucho en prepararse y hacemos esperar a los clientes.
+Dependienta: {数|かず}を{決|き}めて、{一日|いちにち}{二十食|にじゅっしょく}だけにしたらどうですか。 // ¿Y si ponemos un número fijo, solo veinte al día?
+Dependiente: それも{考|かんが}えたんだけど、{遠|とお}くから{来|き}た{人|ひと}ががっかりするだろう。 // También lo pensé, pero quien venga de lejos se llevará un chasco.
+Dependienta: じゃあ、{電話|でんわ}で{予約|よやく}できるようにしましょう。それなら{先|さき}に{準備|じゅんび}もできますし。 // Entonces, que se pueda reservar por teléfono. Así además podremos prepararlo antes.
+Dependiente: いいね。{来週|らいしゅう}から{始|はじ}めよう。 // Buena idea. Empecemos la semana que viene.
+?{新|あたら}しいメニューの{問題|もんだい}は{何|なに}か。 // {作|つく}るのに{時間|じかん}がかかること // {値段|ねだん}が{高|たか}いこと // {人気|にんき}がないこと // {材料|ざいりょう}が{足|た}りないこと // «作るのに時間がかかって、お客さんを待たせてしまうんだ».
+?{店|みせ}はどうすることにしたか。 // {予約|よやく}を{受|う}ける // {一日|いちにち}の{数|かず}を{決|き}める // {新|あたら}しいメニューをやめる // {店員|てんいん}を{増|ふ}やす // Lo de los veinte al día se descarta: «電話で予約できるようにしましょう».
 `;
 loadTexts(NIVELES_TEXT);
 
@@ -817,6 +915,11 @@ const STAR_TEXT = `
 {専門家|せんもんか}で|すら|{解|と}けない|{問題|もんだい}を|{十歳|じゅっさい}の{子|こ}が|{解|と}いてしまった。 // Un niño de diez años resolvió un problema que ni los expertos sabían resolver. // N + ですら: «ni siquiera».
 {彼|かれ}の{話|はなし}は|うそとは|{言|い}わない|までも|かなり|{大|おお}げさだ。 // Lo que cuenta, si no llega a ser mentira, es bastante exagerado. // 〜ないまでも: sin llegar a tanto, al menos.
 {結果|けっか}が|どうで|あれ|{全力|ぜんりょく}を|{尽|つ}くした|ことに{意味|いみ}がある。 // Sea cual sea el resultado, lo que cuenta es haberlo dado todo. // どうであれ: sea como sea.
+@3
+{家|いえ}を|{出|で}た|とたんに|{雨|あめ}が|{降|ふ}って|きた。 // Justo al salir de casa se puso a llover. // 〜た とたんに: en el mismo instante en que.
+この{仕事|しごと}は|{経験|けいけん}の|ない|{人|ひと}|にとって|{難|むずか}しすぎる。 // Este trabajo es demasiado difícil para alguien sin experiencia. // 経験の ない describe a 人; にとって: desde el punto de vista de.
+{日本語|にほんご}は|{勉強|べんきょう}すれば|する|ほど|おもしろく|なる。 // Cuanto más estudias japonés, más interesante se vuelve. // 〜ば 〜ほど: cuanto más… más….
+いくら|{説明|せつめい}しても|わかって|もらえない|ので|、{絵|え}をかいた。 // Como no me entendían por mucho que lo explicara, hice un dibujo. // いくら 〜ても: por mucho que. 〜て もらえない: no conseguir que lo hagan.
 `;
 // ---------- RESPUESTA RÁPIDA (即時応答): se oye una frase y se elige la contestación natural ----------
 // frase // español // respuesta natural // mala // mala // español de la respuesta // por qué
@@ -918,6 +1021,39 @@ const RESP_TEXT = `
 お{気持|きも}ちだけ、ありがたく{頂戴|ちょうだい}いたします。 // Se lo agradezco, pero me quedo solo con la intención. // そうおっしゃらず、お{受|う}け{取|と}りください。 // お{気|き}に{召|め}して、{何|なに}よりです。 // では、もう{一|ひと}つお{持|も}ちしますね。 // No diga eso; acéptelo, por favor. // お{気持|きも}ちだけ{頂戴|ちょうだい}する rechaza un regalo con cortesía.
 {新人|しんじん}の{教育|きょういく}、{彼女|かのじょ}に{一任|いちにん}してはどうでしょう。 // ¿Y si dejamos del todo en sus manos la formación de los nuevos? // {適任|てきにん}ですね。そうしましょう。 // {一人|ひとり}では{寂|さび}しいですね。 // ええ、もう{辞任|じにん}しました。 // Es la persona adecuada. Hagámoslo. // {一|いっ}{任|まか}: confiar algo por completo. No lo confundas con {一人|ひとり} ni {辞任|じにん}.
 そう{水臭|みずくさ}いことを{言|い}うなよ。 // No me vengas con esos cumplidos, hombre. // ごめん。じゃあ、{遠慮|えんりょ}なく{頼|たよ}らせてもらうよ。 // {本当|ほんとう}だ、{窓|まど}を{開|あ}けよう。 // ありがとう、よく{洗|あら}っておくよ。 // Perdona. Entonces contaré contigo sin reparos. // {水臭|みずくさ}い: distante con quien hay confianza. No huele a nada.
+@1
+ただいま。 // Ya estoy en casa. // お{帰|かえ}りなさい。 // {行|い}ってきます。 // おやすみなさい。 // Bienvenido a casa. // ただいま y お{帰|かえ}りなさい van siempre en pareja.
+お{国|くに}は どちらですか。 // ¿De qué país es usted? // スペインです。 // あちらです。 // {飛行機|ひこうき}です。 // De España. // どちら pregunta aquí por el país; no por una dirección.
+この {電車|でんしゃ}は {上野|うえの}へ {行|い}きますか。 // ¿Este tren va a Ueno? // いいえ、{行|い}きません。あちらの {電車|でんしゃ}です。 // はい、{電車|でんしゃ}で {行|い}きました。 // はい、{上野|うえの}から {来|き}ました。 // No, no va. Es aquel otro tren. // La pregunta es adónde va el tren, no cómo vas tú.
+{宿題|しゅくだい}は もう {終|お}わりましたか。 // ¿Has terminado ya los deberes? // いいえ、まだです。 // はい、まだです。 // いいえ、もうです。 // No, todavía no. // まだ va con いいえ: «todavía no».
+{何|なに}か {飲|の}みますか。 // ¿Quieres beber algo? // ええ、お{茶|ちゃ}を お{願|ねが}いします。 // ええ、パンを {食|た}べます。 // いいえ、{何|なに}か {飲|の}みます。 // Sí, un té, por favor. // {何|なに}か es «algo»: es un ofrecimiento.
+お{誕生日|たんじょうび} おめでとう ございます。 // ¡Feliz cumpleaños! // ありがとう ございます。 // どういたしまして。 // ごめんなさい。 // Muchas gracias. // どういたしまして contesta a un «gracias», no a una felicitación.
+トイレは どこですか。 // ¿Dónde está el baño? // {階段|かいだん}の {隣|となり}です。 // {三|みっ}つです。 // とても きれいです。 // Al lado de la escalera. // どこ pide un lugar.
+{今日|きょう}は {暑|あつ}いですね。 // Qué calor hace hoy, ¿verdad? // ええ、{本当|ほんとう}に {暑|あつ}いですね。 // いいえ、{冬|ふゆ}です。 // ええ、{寒|さむ}かったです。 // Sí, hace muchísimo calor. // ですね busca que el otro esté de acuerdo.
+もう {少|すこ}し ゆっくり {話|はな}して ください。 // Hable un poco más despacio, por favor. // はい、わかりました。 // はい、ゆっくり {話|はな}しました。 // いいえ、{話|はなし}が {好|す}きです。 // Sí, de acuerdo. // 〜て ください es una petición: se acepta con わかりました.
+{兄弟|きょうだい}は {何人|なんにん} いますか。 // ¿Cuántos hermanos tienes? // {妹|いもうと}が {一人|ひとり} います。 // {妹|いもうと}は {六歳|ろくさい}です。 // {妹|いもうと}が {一|ひと}つ あります。 // Tengo una hermana pequeña. // Personas: {一人|ひとり} y います. Con cosas: {一|ひと}つ y あります.
+@2
+この ケーキ、{食|た}べても いいですか。 // ¿Puedo comerme esta tarta? // すみません、それは {妹|いもうと}のなんです。 // はい、{食|た}べなければ なりません。 // いいえ、{食|た}べた ことが あります。 // Lo siento, es de mi hermana. // Se niega un permiso con una disculpa y el motivo.
+{彼|かれ}は {来|く}るでしょうか。 // ¿Vendrá? // さあ、{来|こ}ないかもしれませんね。 // ええ、もう {来|き}なさい。 // はい、{来|き}た ほうが いいです。 // Pues no sé, puede que no. // さあ: «pues no sé».
+どう したんですか。{元気|げんき}が ありませんね。 // ¿Qué te pasa? Te veo sin ánimos. // {昨日|きのう} あまり {寝|ね}られなかったんです。 // はい、{元気|げんき}に して ください。 // バスで {来|き}たんです。 // Es que anoche casi no pude dormir. // どう したんですか pide un motivo: se contesta con 〜んです.
+すみません、ここで {写真|しゃしん}を {撮|と}らないで ください。 // Perdone, no haga fotos aquí. // あ、すみません。{気|き}が つきませんでした。 // はい、{撮|と}って ください。 // いいえ、{写真|しゃしん}は きれいです。 // Ah, perdón, no me había dado cuenta. // 〜ないで ください: pedir que no se haga.
+{電気|でんき}を {消|け}して おきましょうか。 // ¿Apago la luz? // まだ {使|つか}うので、そのままに して ください。 // はい、もう ついて います。 // ええ、{電気|でんき}{屋|や}で {買|か}いました。 // Aún la necesito, déjela así. // そのままに する: dejar algo como está.
+その {時計|とけい}、すてきですね。 // Qué bonito ese reloj. // {父|ちち}が {買|か}って くれたんです。 // {今|いま}、{二時|にじ}{半|はん}です。 // {父|ちち}に {買|か}って あげます。 // Me lo compró mi padre. // Es un elogio, no te preguntan la hora.
+{何時|なんじ}の {新幹線|しんかんせん}に {乗|の}れば いいですか。 // ¿Qué Shinkansen debería coger? // {九時|くじ}のに {乗|の}れば {間|ま}に{合|あ}いますよ。 // {九時間|くじかん} {乗|の}りました。 // {新幹線|しんかんせん}の ほうが {速|はや}いです。 // Si coges el de las nueve, llegas a tiempo. // 〜ば いいですか pide consejo.
+ちょっと {寒|さむ}くないですか。 // ¿No hace un poco de frío? // じゃあ、{暖房|だんぼう}を つけましょう。 // じゃあ、{窓|まど}を {開|あ}けましょう。 // はい、{寒|さむ}くないです。{冷房|れいぼう}を つけて ください。 // Entonces pongamos la calefacción. // {寒|さむ}くないですか no niega nada: insinúa que hace frío.
+{昨日|きのう} {先生|せんせい}に {叱|しか}られちゃった。 // Ayer me regañó el profesor. // え、{何|なに}を したの？ // よかったね。おめでとう。 // {先生|せんせい}を {叱|しか}っちゃ だめだよ。 // ¿Y eso? ¿Qué hiciste? // 〜ちゃった = 〜て しまった. En la pasiva, quien regaña lleva に.
+この {漢字|かんじ}の {読|よ}み{方|かた}を {教|おし}えて もらえますか。 // ¿Me enseñas cómo se lee este kanji? // ええと、{私|わたし}も わかりません。 // はい、{教|おし}えて もらいました。 // いいえ、{教|おし}えて くれません。 // Pues... yo tampoco lo sé. // 〜て もらえますか es una petición.
+@3
+すみません、ちょっと {通|とお}して いただけますか。 // Perdone, ¿me deja pasar? // あ、どうぞ。{失礼|しつれい}しました。 // ええ、いつも {通|かよ}って います。 // はい、{電話|でんわ}を {通|つう}じて {聞|き}きました。 // Ah, pase. Disculpe. // {通|とお}す: dejar pasar. {通|かよ}う es ir con regularidad.
+この {店|みせ}、{昔|むかし}は {行列|ぎょうれつ}が できるほどだったのにね。 // Y pensar que antes esta tienda tenía hasta colas... // {今|いま}は すっかり {静|しず}かに なったね。 // じゃあ、{早|はや}く {並|なら}ばないと。 // うん、{前|まえ}より {混|こ}んで いるね。 // Ahora se ha quedado muy tranquila. // {昔|むかし}は〜のに: antes sí, ahora ya no.
+あれ、{田中|たなか}さんは {帰|かえ}ったんですか。 // Anda, ¿Tanaka se ha ido? // かばんが あるから、まだ いるはずですよ。 // ええ、もうすぐ {帰|かえ}って きたんです。 // はい、{帰|かえ}っては いけません。 // Está su bolso, así que debe de seguir aquí. // はずだ: conclusión a partir de una pista.
+{私|わたし}が {代|か}わりに {行|い}きましょうか。 // ¿Voy yo en tu lugar? // いいんですか。そうして もらえると {助|たす}かります。 // ええ、{代|か}わりに {行|い}って あげます。 // いいえ、お{代|か}わりは {結構|けっこう}です。 // ¿De verdad? Me harías un gran favor. // {代|か}わりに: en lugar de otro. お{代|か}わり es repetir comida.
+テレビの {音|おと}、もう {少|すこ}し {小|ちい}さく して もらえない？ // ¿Puedes bajar un poco la tele? // ごめん、うるさかった？ // うん、{小|ちい}さい テレビだね。 // いいよ、もっと {大|おお}きく するね。 // Perdona, ¿estaba muy alta? // Es una petición, aunque tenga forma negativa.
+{彼|かれ}の {話|はなし}、どこまで {本当|ほんとう}なんだろう。 // ¿Hasta qué punto será verdad lo que cuenta? // {半分|はんぶん}くらいは {冗談|じょうだん}だと {思|おも}うよ。 // {駅|えき}までだと {思|おも}うよ。 // うん、{本当|ほんとう}に {話|はな}したよ。 // Creo que la mitad es broma. // どこまで: aquí «hasta qué punto», no un lugar.
+もっと {早|はや}く {言|い}って くれれば よかったのに。 // Ojalá me lo hubieras dicho antes. // ごめん、{言|い}いにくくて。 // うん、{早|はや}く {言|い}って よかったね。 // じゃあ、{早|はや}く {言|い}いなさい。 // Perdona, me costaba decirlo. // 〜ば よかったのに: un reproche suave.
+この {仕事|しごと}、{今日中|きょうじゅう}に {終|お}わりそう？ // ¿Crees que terminarás hoy este trabajo? // {誰|だれ}かが {手伝|てつだ}って くれれば、{何|なん}とか。 // はい、{昨日|きのう} {終|お}わりそうでした。 // いいえ、{今日|きょう}は {始|はじ}まりません。 // Si alguien me ayuda, me las arreglo. // {何|なん}とか (なる): salir adelante a duras penas.
+{駅前|えきまえ}に {新|あたら}しい {店|みせ}が できたらしいね。 // Dicen que han abierto una tienda nueva frente a la estación. // うん、{昨日|きのう} {前|まえ}を {通|とお}ったよ。 // うん、{上手|じょうず}に できたね。 // いいえ、{店|みせ}では できません。 // Sí, ayer pasé por delante. // できる: aquí, abrirse o construirse.
+そろそろ {失礼|しつれい}しなければ なりません。 // Tengo que irme ya. // もう お{帰|かえ}りですか。また いらして ください。 // いいえ、{少|すこ}しも {失礼|しつれい}では ありません。 // そうですね。{謝|あやま}った ほうが いいですよ。 // ¿Ya se marcha? Vuelva cuando quiera. // {失礼|しつれい}する: marcharse, dicho con cortesía.
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));
