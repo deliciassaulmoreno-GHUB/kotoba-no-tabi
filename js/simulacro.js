@@ -65,6 +65,27 @@ const PARA_TEXT = `
 その{説明|せつめい}は[{腑|ふ}に{落|お}ちない]。 // {納得|なっとく}できない // {覚|おぼ}えられない // {聞|き}き{取|と}れない // {信用|しんよう}できる // 腑に落ちる: convencer, encajar; en negativo, no convence.
 {彼女|かのじょ}は[もっぱら]{聞|き}き{役|やく}だった。 // ほとんどいつも // ときどき // {仕方|しかた}なく // {初|はじ}めだけ // もっぱら: casi exclusivamente.
 {両社|りょうしゃ}は[しのぎを{削|けず}っている]。 // {激|はげ}しく{競争|きょうそう}している // {協力|きょうりょく}し{合|あ}っている // {費用|ひよう}を{減|へ}らしている // {合併|がっぺい}を{考|かんが}えている // しのぎを削る: competir encarnizadamente.
+@4
+{彼|かれ}はいつも[{大|おお}げさに]{話|はな}す。 // {実際|じっさい}より{大|おお}きく // とても{静|しず}かに // かなり{早口|はやくち}で // {楽|たの}しそうに // 大げさ: exagerado.
+この{仕事|しごと}には[{根気|こんき}]が{要|い}る。 // {続|つづ}ける{力|ちから} // {体|からだ}の{強|つよ}さ // {新|あたら}しい{考|かんが}え // {多|おお}くの{人|ひと} // 根気: constancia, perseverancia.
+その{噂|うわさ}は[でたらめだった]。 // {本当|ほんとう}ではなかった // とても{有名|ゆうめい}だった // すぐに{広|ひろ}がった // もう{古|ふる}かった // でたらめ: sin fundamento, inventado.
+この{荷物|にもつ}は[かさばる]。 // {場所|ばしょ}を{取|と}る // すぐに{壊|こわ}れる // {重|おも}すぎる // {値段|ねだん}が{高|たか}い // かさばる: abultar. No dice nada del peso.
+{妹|いもうと}は[そそっかしい]。 // {不注意|ふちゅうい}だ // {親切|しんせつ}だ // おとなしい // {気|き}が{強|つよ}い // そそっかしい: atolondrado, que se equivoca por no fijarse.
+{会議|かいぎ}は[とっくに]{終|お}わっています。 // ずっと{前|まえ}に // たった{今|いま} // {予定|よてい}どおり // ようやく // とっくに: hace ya mucho.
+この{道具|どうぐ}は[{重宝|ちょうほう}している]。 // {便利|べんり}で{役|やく}に{立|た}っている // {高|たか}い{値段|ねだん}で{売|う}れている // {大切|たいせつ}にしまってある // {珍|めずら}しがられている // 重宝する: resultar muy útil. No es «guardar como un tesoro».
+{二人|ふたり}の{実力|じつりょく}は[{互角|ごかく}だ]。 // {同|おな}じくらいだ // {大|おお}きく{違|ちが}う // {十分|じゅうぶん}にある // {落|お}ちてきた // 互角: igualados.
+{子|こ}どもを[{甘|あま}やかす]のはよくない。 // わがままにさせる // {厳|きび}しく{叱|しか}る // {一人|ひとり}で{遊|あそ}ばせる // {何度|なんど}も{急|いそ}がせる // 甘やかす: mimar, consentir.
+{彼|かれ}はその{話|はなし}を{聞|き}いて[むっとした]。 // {怒|おこ}ったような{顔|かお}をした // {安心|あんしん}した{顔|かお}をした // {悲|かな}しそうに{泣|な}いた // {大|おお}きな{声|こえ}で{笑|わら}った // むっとする: molestarse sin decirlo.
+[{当分|とうぶん}]、{店|みせ}を{休|やす}みます。 // しばらくの{間|あいだ} // {今日|きょう}だけ // これからずっと // {週末|しゅうまつ}だけ // 当分: por ahora, durante un tiempo.
+{計画|けいかく}を[{練|ね}り{直|なお}す]{必要|ひつよう}がある。 // もう{一度|いちど}よく{考|かんが}える // もっと{早|はや}く{進|すす}める // {全部|ぜんぶ}あきらめる // みんなに{知|し}らせる // 練る es amasar: pulir una idea. 〜直す: rehacer.
+[あいにく]、{部長|ぶちょう}は{外出|がいしゅつ}しております。 // {残念|ざんねん}ですが // {偶然|ぐうぜん}ですが // いつものように // おそらく // あいにく: por desgracia, en mal momento.
+{彼|かれ}の{話|はなし}は[つじつまが{合|あ}わない]。 // {前|まえ}と{後|あと}で{違|ちが}っている // {話題|わだい}が{古|ふる}い // {長|なが}くて{退屈|たいくつ}だ // {専門的|せんもんてき}で{難|むずか}しい // つじつまが合う: cuadrar, ser coherente.
+{会社|かいしゃ}は{予算|よさん}を[{大幅|おおはば}に]{減|へ}らした。 // {大|おお}きく // {少|すこ}しだけ // {急|いそ}いで // {毎年|まいとし} // 大幅: en gran medida.
+{電車|でんしゃ}は[{間|ま}もなく]{到着|とうちゃく}します。 // もうすぐ // いつもより{早|はや}く // {少|すこ}し{遅|おく}れて // {順番|じゅんばん}に // 間もなく: dentro de un momento.
+{出席者|しゅっせきしゃ}は[おのおの]{意見|いけん}を{述|の}べた。 // {一人一人|ひとりひとり} // {代表|だいひょう}して // {思|おも}い{切|き}って // {順番|じゅんばん}を{決|き}めて // おのおの: cada uno.
+{彼女|かのじょ}は[{思|おも}いがけない]{結果|けっか}に{驚|おどろ}いた。 // {予想|よそう}していなかった // {望|のぞ}んでいた // {最|もっと}も{悪|わる}い // はっきりしない // 思いがけない: inesperado, para bien o para mal.
+{仕事|しごと}を[{片|かた}づけて]から{帰|かえ}ります。 // {終|お}わらせて // {始|はじ}めて // {頼|たの}んで // {断|ことわ}って // 片づける: ordenar y también terminar algo pendiente.
+その{案|あん}は[{見送|みおく}られた]。 // {行|おこな}わないことになった // {高|たか}く{評価|ひょうか}された // {全員|ぜんいん}に{配|くば}られた // すぐに{実行|じっこう}された // 見送る: despedir a alguien y también dejar pasar, no llevar a cabo.
 `;
 // ---------- 用法: palabra // español // frase correcta // tres mal usadas // explicación ----------
 const USO_TEXT = `
@@ -124,6 +145,27 @@ const USO_TEXT = `
 いたわる // cuidar con cariño // {長|なが}い{旅|たび}で{疲|つか}れた{両親|りょうしん}をいたわった。 // {交通|こうつう}{規則|きそく}をいたわって{運転|うんてん}する。 // {仲間|なかま}の{成功|せいこう}をいたわって{乾杯|かんぱい}した。 // {庭|にわ}の{雑草|ざっそう}をいたわって{抜|ぬ}いた。 // Tratar con consideración a quien está débil o cansado. Las otras piden 守る e 祝う.
 ひとまず // por el momento // {熱|ねつ}が{下|さ}がったので、ひとまず{安心|あんしん}だ。 // ひとまず{昔|むかし}、ここに{城|しろ}があった。 // {彼|かれ}はひとまず{最|もっと}も{優秀|ゆうしゅう}な{学生|がくせい}だ。 // {会場|かいじょう}にはひとまず{一人|ひとり}も{来|こ}なかった。 // De momento, aunque no sea definitivo.
 {食|く}い{違|ちが}う // discrepar, no cuadrar // {二人|ふたり}の{証言|しょうげん}は{大|おお}きく{食|く}い{違|ちが}っている。 // {今朝|けさ}、{駅|えき}で{兄|あに}と{食|く}い{違|ちが}った。 // {道|みち}を{食|く}い{違|ちが}って、{約束|やくそく}に{遅|おく}れた。 // {仲|なか}のよい{友人|ゆうじん}と{食|く}い{違|ちが}って{泣|な}いた。 // Versiones, datos u opiniones que no coinciden. Las otras piden すれ違う, 間違える y けんかする.
+@4
+{発揮|はっき} // desplegar una capacidad // {本番|ほんばん}で{実力|じつりょく}を{発揮|はっき}することができた。 // {冷蔵庫|れいぞうこ}が{冷|つめ}たい{空気|くうき}を{発揮|はっき}している。 // {新|あたら}しい{製品|せいひん}を{来月|らいげつ}{発揮|はっき}する{予定|よてい}だ。 // {彼|かれ}は{会議|かいぎ}で{反対|はんたい}の{意見|いけん}を{発揮|はっき}した。 // Va con 実力, 能力, 才能.
+{延長|えんちょう} // prolongar // {話|はなし}が{長引|ながび}いたので、{会議室|かいぎしつ}の{予約|よやく}を{一時間|いちじかん}{延長|えんちょう}した。 // {人手|ひとで}が{足|た}りないので、{社員|しゃいん}を{三人|さんにん}{延長|えんちょう}した。 // {弟|おとうと}の{身長|しんちょう}は{去年|きょねん}より{五|ご}センチ{延長|えんちょう}した。 // {部屋|へや}の{温度|おんど}を{二度|にど}{延長|えんちょう}した。 // Se alarga un tiempo o una línea: 時間, 期限, 路線.
+かなう // cumplirse un deseo // {長年|ながねん}の{夢|ゆめ}がかなって、{自分|じぶん}の{店|みせ}を{持|も}つことができた。 // {約束|やくそく}がかなったので、{友人|ゆうじん}と{駅|えき}で{会|あ}った。 // {宿題|しゅくだい}がやっとかなったので、{遊|あそ}びに{行|い}った。 // {天気予報|てんきよほう}がかなって、{朝|あさ}から{雨|あめ}が{降|ふ}った。 // Se cumplen 夢, 願い, 希望.
+{心強|こころづよ}い // que da seguridad // {経験|けいけん}のある{先輩|せんぱい}が{一緒|いっしょ}なら{心強|こころづよ}い。 // {彼|かれ}は{心強|こころづよ}くて、{絶対|ぜったい}に{謝|あやま}らない。 // {心強|こころづよ}い{風|かぜ}が{吹|ふ}いて、{木|き}が{倒|たお}れた。 // この{薬|くすり}は{心強|こころづよ}いので、{一日|いちにち}{一回|いっかい}だけ{飲|の}む。 // Uno se siente respaldado: no es «fuerte» ni «terco».
+めくる // pasar una hoja // {彼|かれ}は{静|しず}かに{本|ほん}のページをめくった。 // {暑|あつ}いので、{上着|うわぎ}をめくって{椅子|いす}に{掛|か}けた。 // りんごの{皮|かわ}をめくってから、{小|ちい}さく{切|き}った。 // {傘|かさ}をめくって、{雨|あめ}の{中|なか}を{歩|ある}いた。 // Se levanta algo fino que tapa otra cosa: ページ, カード.
+ふさわしい // adecuado, a la altura // {結婚式|けっこんしき}にふさわしい{服|ふく}を{選|えら}んだ。 // この{靴|くつ}は{足|あし}にふさわしくて、{歩|ある}いても{痛|いた}くない。 // {砂糖|さとう}を{入|い}れたら、ふさわしい{味|あじ}になった。 // {二|ふた}つの{荷物|にもつ}はふさわしい{重|おも}さだった。 // Que está a la altura de la ocasión o del cargo.
+{分解|ぶんかい} // desmontar // {時計|とけい}を{分解|ぶんかい}して、{中|なか}の{部品|ぶひん}を{掃除|そうじ}した。 // ケーキを{六|むっ}つに{分解|ぶんかい}して、みんなに{配|くば}った。 // クラスを{二|ふた}つの{組|くみ}に{分解|ぶんかい}して、{試合|しあい}をした。 // この{道|みち}は、{駅|えき}の{前|まえ}で{二|ふた}つに{分解|ぶんかい}している。 // Separar en sus piezas. Repartir es 分ける; el camino 分かれる.
+{催促|さいそく} // reclamar que se cumpla algo // {返事|へんじ}が{来|こ}ないので、もう{一度|いちど}{催促|さいそく}のメールを{送|おく}った。 // {車|くるま}の{速度|そくど}を{催促|さいそく}して、{前|まえ}の{車|くるま}を{追|お}い{越|こ}した。 // {友達|ともだち}を{映画|えいが}に{催促|さいそく}したら、{喜|よろこ}んで{来|き}てくれた。 // {春|はる}になって、{暖|あたた}かい{風|かぜ}が{桜|さくら}を{催促|さいそく}している。 // Se mete prisa a alguien por algo pendiente.
+くれぐれも // encarecidamente // くれぐれもお{体|からだ}を{大切|たいせつ}になさってください。 // くれぐれも{練習|れんしゅう}したのに、{試合|しあい}に{負|ま}けてしまった。 // {会場|かいじょう}には、くれぐれも{人|ひと}が{集|あつ}まっていた。 // くれぐれも{見|み}た{映画|えいが}だが、また{泣|な}いてしまった。 // Solo acompaña a ruegos y advertencias.
+{一斉|いっせい}に // todos a la vez // {合図|あいず}と{同時|どうじ}に、{選手|せんしゅ}たちが{一斉|いっせい}に{走|はし}り{出|だ}した。 // {彼|かれ}は{一人|ひとり}で、{一斉|いっせい}に{仕事|しごと}を{引|ひ}き{受|う}けた。 // {一斉|いっせい}に{調|しら}べれば、{原因|げんいん}が{分|わ}かるはずだ。 // {四月|しがつ}に{入|はい}って、{一斉|いっせい}に{暖|あたた}かくなった。 // Hacen falta muchos que actúen al mismo tiempo.
+{妥当|だとう} // razonable, apropiado // {品質|ひんしつ}から{考|かんが}えると、この{値段|ねだん}は{妥当|だとう}だと{思|おも}う。 // くじに{妥当|だとう}して、{旅行|りょこう}に{行|い}けることになった。 // {鍵|かぎ}が{妥当|だとう}して、ドアが{開|ひら}いた。 // {予想|よそう}が{妥当|だとう}して、{朝|あさ}から{雨|あめ}になった。 // Es un juicio: 妥当な判断. Para lo demás, 当たる o 合う.
+{保|たも}つ // mantener // この{機械|きかい}は{部屋|へや}の{温度|おんど}を{一定|いってい}に{保|たも}ってくれる。 // {駅|えき}の{前|まえ}に{自転車|じてんしゃ}を{保|たも}ってはいけない。 // {子|こ}どもの{写真|しゃしん}をアルバムに{保|たも}っている。 // {出|で}かける{間|あいだ}、{隣|となり}の{人|ひと}に{犬|いぬ}を{保|たも}ってもらった。 // Mantener un estado: 温度, 健康, 若さ. Guardar algo es しまう o 預かる.
+{生|しょう}じる // surgir // {二人|ふたり}の{間|あいだ}に{誤解|ごかい}が{生|しょう}じてしまった。 // {彼|かれ}は{大阪|おおさか}で{生|しょう}じて、{東京|とうきょう}で{育|そだ}った。 // {駅|えき}の{前|まえ}に{新|あたら}しいビルが{生|しょう}じた。 // さっき、{友達|ともだち}から{電話|でんわ}が{生|しょう}じた。 // Surgen 問題, 誤解, 変化.
+{頑固|がんこ} // terco // {父|ちち}は{頑固|がんこ}で、{一度|いちど}{決|き}めたら{考|かんが}えを{変|か}えない。 // {頑固|がんこ}なひもで、{荷物|にもつ}をしっかり{縛|しば}った。 // {地震|じしん}に{備|そな}えて、{頑固|がんこ}な{家|いえ}を{建|た}てた。 // {彼|かれ}は{毎日|まいにち}{頑固|がんこ}に{働|はたら}いて、{家|いえ}を{買|か}った。 // Del carácter; para lo resistente, 丈夫.
+{交渉|こうしょう} // negociar // {値段|ねだん}を{下|さ}げてもらえないか、{店|みせ}の{人|ひと}と{交渉|こうしょう}した。 // {昨日|きのう}{見|み}た{番組|ばんぐみ}について、{家族|かぞく}と{楽|たの}しく{交渉|こうしょう}した。 // {外国|がいこく}の{友達|ともだち}と、{毎月|まいつき}{手紙|てがみ}を{交渉|こうしょう}している。 // {知|し}らない{言葉|ことば}の{意味|いみ}を、{辞書|じしょ}で{交渉|こうしょう}した。 // Tratar de llegar a un acuerdo sobre condiciones.
+{余計|よけい} // de más, que sobra // {余計|よけい}なことを{言|い}って、{彼|かれ}を{怒|おこ}らせてしまった。 // {時間|じかん}に{余計|よけい}があれば、{旅行|りょこう}に{行|い}きたい。 // {毎月|まいつき}、{給料|きゅうりょう}の{余計|よけい}を{貯金|ちょきん}している。 // {彼|かれ}は{余計|よけい}で{親切|しんせつ}なので、みんなに{好|す}かれている。 // Lo que no hacía falta. El margen es 余裕.
+とっさに // en un acto reflejo // ボールが{飛|と}んできたので、とっさによけた。 // {来年|らいねん}の{旅行|りょこう}に{備|そな}えて、とっさに{貯金|ちょきん}している。 // この{駅|えき}には、{一時間|いちじかん}ごとにとっさに{電車|でんしゃ}が{来|く}る。 // {彼|かれ}は{子|こ}どものころからとっさに{本|ほん}が{好|す}きだった。 // En un instante, sin tiempo de pensar.
+{見当|けんとう} // idea aproximada // {誰|だれ}がやったのか、まったく{見当|けんとう}がつかない。 // この{窓|まど}からは、{海|うみ}の{見当|けんとう}がよく{見|み}える。 // {熱|ねつ}があるなら、{医者|いしゃ}に{見当|けんとう}してもらったほうがいい。 // {新|あたら}しい{案|あん}をよく{見当|けんとう}してから、{返事|へんじ}をします。 // 見当がつく: hacerse una idea. «Estudiar una propuesta» es 検討.
+さびる // oxidarse // {雨|あめ}の{中|なか}に{置|お}いていた{自転車|じてんしゃ}がさびてしまった。 // {牛乳|ぎゅうにゅう}がさびて、{変|へん}なにおいがする。 // {日|ひ}に{当|あ}たって、カーテンの{色|いろ}がさびてしまった。 // {冷蔵庫|れいぞうこ}の{野菜|やさい}がさびて、{食|た}べられなくなった。 // Solo los metales. La comida 腐る.
+たくましい // fuerte, robusto // {少年|しょうねん}は{山|やま}の{暮|く}らしの{中|なか}で、たくましく{育|そだ}った。 // {昨日|きのう}は{一晩中|ひとばんじゅう}、たくましい{雨|あめ}が{降|ふ}っていた。 // この{問題|もんだい}はたくましくて、{誰|だれ}にも{解|と}けない。 // この{店|みせ}のカレーは、たくましくて{口|くち}が{痛|いた}くなる。 // Se dice de personas y de su vitalidad.
 `;
 // ---------- 文章の文法: #título // español; el texto, con ①②③④; y cuatro ?opciones (primero la correcta) // explicación ----------
 const HUECOS_TEXT = `
@@ -272,6 +314,52 @@ const HUECOS_TEXT = `
 ?ではなく // ともなく // はおろか // といえども // No es para culpar a nadie, sino para no repetirlo.
 ?とはいえ // ゆえに // もしくは // ならびに // Admite lo anterior y le pone un «pero».
 ?はじめて // ばかり // ならでは // すら // 〜てはじめて: solo cuando.
+@4
+#{自転車|じてんしゃ}で{通|かよ}う // Al trabajo en bici
+{三|さん}か{月|げつ}{前|まえ}から、{健康|けんこう}のために{自転車|じてんしゃ}で{会社|かいしゃ}に{通|かよ}っている。
+{最初|さいしょ}の{一週間|いっしゅうかん}は、{坂|さか}を{上|のぼ}る①{息|いき}が{切|き}れ、{何度|なんど}もやめようと{思|おも}った。
+しかし、{続|つづ}けている②、{周|まわ}りの{景色|けしき}を{楽|たの}しむ{余裕|よゆう}が{出|で}てきた。
+{通勤|つうきん}は、ただ{移動|いどう}する③{時間|じかん}ではなくなった。{雨|あめ}の{日|ひ}は{電車|でんしゃ}に{乗|の}る④、{今|いま}では{自転車|じてんしゃ}が{生活|せいかつ}の{一部|いちぶ}になっている。
+?たびに // ついでに // あげく // {一方|いっぽう}で // 〜たびに: cada vez que.
+?うちに // かぎりは // {上|うえ}で // とたんに // 〜ているうちに: mientras se hace algo, va cambiando otra cosa.
+?だけの // ばかりか // ほどの // くらいなら // Verbo + だけの + nombre: un tiempo que solo servía para eso.
+?ものの // ものなら // ものだから // ものか // 〜ものの: aunque. Los días de lluvia son la excepción.
+#{塩|しお}を{少々|しょうしょう} // Una pizca de sal
+{料理|りょうり}の{本|ほん}に「{塩|しお}を{少々|しょうしょう}」と{書|か}いてあると、{昔|むかし}の{私|わたし}はよく{困|こま}った①。
+{少々|しょうしょう}とは、{何|なん}グラムのことなのか。{母|はは}に{聞|き}いても、「{味|あじ}を{見|み}て{決|き}めなさい」と{言|い}う②だった。
+ところが、{何年|なんねん}も{作|つく}り{続|つづ}けてきた{今|いま}、{母|はは}の{言葉|ことば}の{意味|いみ}が{分|わ}かる③。
+「ちょうどいい」は、{本|ほん}の{中|なか}に④、{自分|じぶん}の{舌|した}の{上|うえ}にあるのだ。
+?ものだ // ことだ // はずだ // ところだ // 〜たものだ: recuerdo de algo que se repetía.
+?ばかり // ほど // まで // ところ // 〜ばかりだった: no hacía más que decir lo mismo.
+?ようになった // ことにした // ようにした // ところだった // 〜ようになる: cambio que llega poco a poco.
+?ではなく // だけでなく // かぎらず // どころか // A ではなく B: no en A, sino en B.
+#いすのない{会議|かいぎ} // Una reunión sin sillas
+ある{会社|かいしゃ}が{会議室|かいぎしつ}からいすをなくした①、{会議|かいぎ}の{時間|じかん}が{半分|はんぶん}になったそうだ。
+{立|た}ったままだと{疲|つか}れる②、{誰|だれ}も{無駄|むだ}な{話|はなし}をしなくなったのだという。
+もちろん、{中|なか}には{時間|じかん}をかけて{考|かんが}える③{問題|もんだい}もある。
+{大切|たいせつ}なのは、いすをなくすことではなく、{何|なに}のために{集|あつ}まるのかを{考|かんが}え{直|なお}すこと④。
+?ところ // ところで // ところを // ところに // 〜たところ: al hacerlo, resultó que.
+?ため // わりに // くせに // ものの // 〜ため: por esa causa.
+?べき // まい // つもり // はず // Verbo + べき + nombre: que se debe.
+?なのではないだろうか // なわけがない // なものか // なはずがない // Opinión suavizada: «¿no será que…?».
+#{図書館|としょかん}からのお{知|し}らせ // Aviso de la biblioteca
+いつも{中央|ちゅうおう}{図書館|としょかん}をご{利用|りよう}①、ありがとうございます。
+このたび、{工事|こうじ}②、{来月|らいげつ}{一日|ついたち}から{十日|とおか}まで{休館|きゅうかん}いたします。
+{休館|きゅうかん}{中|ちゅう}も、{本|ほん}の{返却|へんきゃく}は{入|い}り{口|ぐち}の{箱|はこ}で{受|う}け{付|つ}けて③。
+ご{不便|ふべん}をおかけいたしますが、ご{理解|りかい}④お{願|ねが}い{申|もう}し{上|あ}げます。
+?いただき // なさり // さしあげ // いたし // ご〜いただき: agradece lo que hace el usuario.
+?につき // にとって // によれば // にしては // Nombre + につき: con motivo de. Propio de avisos.
+?おります // いらっしゃいます // ございます // なさいます // 〜ております: humilde, lo que hace la propia biblioteca.
+?のほど // のまま // のかぎり // のとおり // ご理解のほど: fórmula fija que suaviza la petición.
+#{祖母|そぼ}の{手帳|てちょう} // La agenda de la abuela
+{祖母|そぼ}が{亡|な}くなって{一年|いちねん}が{過|す}ぎた①、{部屋|へや}を{片|かた}づけていて、{古|ふる}い{手帳|てちょう}を{見|み}つけた。
+そこには、{買|か}い{物|もの}の{記録|きろく}②、{知|し}り{合|あ}いの{誕生日|たんじょうび}や{孫|まご}の{好|す}きな{食|た}べ{物|もの}まで、{細|こま}かい{字|じ}で{書|か}いてあった。
+{読|よ}み{進|すす}める③、{私|わたし}の{名前|なまえ}が{何度|なんど}も{出|で}てくることに{気|き}づいた。
+{忘|わす}れないように{書|か}き{続|つづ}けた{祖母|そぼ}は、それだけ{家族|かぞく}を{大切|たいせつ}に{思|おも}っていた④。
+?ころ // たび // きり // ほど // 〜たころ: por la época en que.
+?ばかりか // にしては // とはいえ // かわりに // A ばかりか B まで: no solo A, incluso B.
+?うちに // ついでに // かわりに // ところに // 〜うちに: a medida que leía.
+?に{違|ちが}いない // わけがない // はずがない // にすぎない // Convicción de quien habla: seguro que.
 `;
 // ---------- 語形成 (solo N2): frase con ＿ // pieza correcta // tres falsas // explicación ----------
 const PIEZAS_TEXT = `
@@ -288,6 +376,29 @@ const PIEZAS_TEXT = `
 {校長|こうちょう}が{留守|るす}なので、＿{校長|こうちょう}が{挨拶|あいさつ}した。 // {副|ふく} // {次|じ} // {準|じゅん} // {半|はん} // 副: segundo en el cargo. 副社長, 副作用.
 もっと{現実|げんじつ}＿な{計画|けいかく}を{立|た}てよう。 // {的|てき} // {状|じょう} // {式|しき} // {流|りゅう} // 的 convierte el nombre en adjetivo: 現実的, 具体的.
 {環境|かんきょう}に{関|かん}する＿{問題|もんだい}について{話|はな}し{合|あ}った。 // {諸|しょ} // {複|ふく} // {衆|しゅう} // {集|しゅう} // 諸: varios. 諸問題, 諸外国.
+@4
+{駅前|えきまえ}の＿{開発|かいはつ}が{始|はじ}まった。 // {再|さい} // {最|さい} // {来|らい} // {現|げん} // 再: volver a. 再開発, 再利用, 再出発.
+＿{学歴|がくれき}の{人|ひと}ばかりが{集|あつ}まる{会社|かいしゃ}だ。 // {高|こう} // {大|だい} // {上|じょう} // {長|ちょう} // 高: 高学歴, 高収入, 高性能.
+まだ＿{使用|しよう}なので、とてもきれいだ。 // {未|み} // {不|ふ} // {非|ひ} // {無|む} // 未: todavía no. 未使用: sin estrenar.
+{結婚式|けっこんしき}の{招待|しょうたい}＿が{届|とど}いた。 // {状|じょう} // {帳|ちょう} // {紙|し} // {証|しょう} // 状: escrito que se envía. 招待状, 年賀状.
+{彼女|かのじょ}は{世界的|せかいてき}な{音楽|おんがく}＿だ。 // {家|か} // {者|しゃ} // {員|いん} // {手|しゅ} // 家: quien se dedica a un arte o una materia. 音楽家, 画家, 政治家.
+{参加|さんか}＿は{一人|ひとり}{千円|せんえん}です。 // {費|ひ} // {代|だい} // {賃|ちん} // {税|ぜい} // 費: 参加費, 会費. 賃 es para alquiler, sueldo y transporte.
+この{辺|あた}りは{静|しず}かな{住宅|じゅうたく}＿だ。 // {街|がい} // {村|そん} // {市|し} // {場|じょう} // 街: zona de. 住宅街, 商店街.
+この{薬|くすり}は＿{作用|さよう}が{少|すく}ない。 // {副|ふく} // {準|じゅん} // {半|はん} // {真|ま} // 副作用: efecto secundario.
+{決勝|けっしょう}で{負|ま}けて、＿{優勝|ゆうしょう}に{終|お}わった。 // {準|じゅん} // {副|ふく} // {次|じ} // {半|はん} // 準: inmediatamente por debajo. 準優勝, 準決勝.
+{留学生|りゅうがくせい}が{多|おお}く、{国際|こくさい}＿{豊|ゆた}かな{大学|だいがく}だ。 // {色|しょく} // {状|じょう} // {式|しき} // {型|がた} // 色: ambiente, matiz. 国際色, 地方色.
+この{計画|けいかく}は{実現|じつげん}＿が{低|ひく}い。 // {性|せい} // {化|か} // {的|てき} // {状|じょう} // 性: cualidad o grado de. 実現性, 安全性, 可能性.
+この{村|むら}では{高齢|こうれい}＿が{進|すす}んでいる。 // {化|か} // {性|せい} // {的|てき} // {式|しき} // 化: proceso de cambio. 高齢化, 機械化.
+ここは{会員|かいいん}＿のレストランです。 // {制|せい} // {型|がた} // {法|ほう} // {化|か} // 制: sistema. 会員制, 予約制.
+{会社員|かいしゃいん}＿の{男|おとこ}の{人|ひと}に{道|みち}を{聞|き}かれた。 // {風|ふう} // {流|りゅう} // {式|しき} // {化|か} // 風: con aspecto de.
+＿{期間|きかん}で{日本語|にほんご}が{上手|じょうず}になった。 // {短|たん} // {小|しょう} // {少|しょう} // {低|てい} // 短: 短期間, 短時間.
+{試験|しけん}{前|まえ}は{勉強|べんきょう}＿の{毎日|まいにち}だった。 // {漬|づ}け // {込|こ}み // {付|つ}き // {沿|ぞ}い // 漬け: «en remojo», metido hasta el cuello. 勉強漬け.
+{三階|さんがい}＿の{家|いえ}に{住|す}んでいる。 // {建|だ}て // {付|つ}き // {込|こ}み // {向|む}け // 建て: con tantas plantas. 二階建て.
+{家具|かぐ}＿の{部屋|へや}を{借|か}りた。 // {付|つ}き // {建|だ}て // {沿|ぞ}い // {連|づ}れ // 付き: que lo trae. 家具付き, 朝食付き.
+＿{段階|だんかい}では、まだ{何|なに}も{決|き}まっていない。 // {現|げん} // {今|こん} // {当|とう} // {本|ほん} // 現: actual. 現段階, 現時点.
+{彼|かれ}は＿{条|じょう}{件|けん}で{引|ひ}き{受|う}けてくれた。 // {無|む} // {不|ふ} // {非|ひ} // {未|み} // 無条件: sin condiciones.
+あの{店|みせ}の{店員|てんいん}は＿{親切|しんせつ}だ。 // {不|ふ} // {非|ひ} // {無|む} // {未|み} // 不 niega una cualidad: 不親切.
+こんな{時間|じかん}に{電話|でんわ}するなんて＿{常識|じょうしき}だ。 // {非|ひ} // {不|ふ} // {無|む} // {未|み} // 非常識: falto de sentido común.
 `;
 const simLoad = (src, f) => { const out = []; let lvl = 1; for (const l of src.trim().split('\n')) { if (l[0] === '@') lvl = +l.slice(1); else f(out, l.split(' // '), lvl, l); } return out; };
 const PARAS = simLoad(PARA_TEXT, (o, p, lvl) => o.push({ lvl, q: p[0], o: p.slice(1, 5), why: p[5] }));
@@ -300,13 +411,13 @@ const HUECOS = simLoad(HUECOS_TEXT, (o, p, lvl, l) => {
 });
 
 // ---------- El examen de cada nivel ----------
-// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, medianos y (js/largas.js) largos]; en C: [con una pregunta, con dos]
+// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, medianos, (js/largas.js) largos y (js/n2.js) comparar opiniones y buscar datos]; en C: [con una pregunta, con dos]
 const V_ = '文字・語彙 Vocabulario y kanji', G_ = '文法・読解 Gramática y lectura', T_ = '言語知識・読解 Vocabulario, gramática y lectura', E_ = '聴解 Escucha';
 const SIMS = {
   1: { pass: 80, parts: [[V_, 20, 20, [['read', 7], ['orto', 5], ['ctx', 6], ['para', 3]]], [G_, 40, 40, [['form', 9], ['star', 4], ['cloze', 1], ['L', 2, 1]]], [E_, 0, 30, [['E', 5, 2], ['sit', 5], ['resp', 7]]]] },
   2: { pass: 90, parts: [[V_, 25, 25, [['read', 7], ['orto', 5], ['ctx', 8], ['para', 4], ['uso', 4]]], [G_, 55, 55, [['form', 13], ['star', 4], ['cloze', 1], ['L', 3, 1]]], [E_, 0, 35, [['E', 5, 2], ['sit', 5], ['resp', 8]]]] },
   3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 70, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 40, [['E', 5, 2], ['G', 3], ['sit', 4], ['resp', 9]]]] },
-  4: { pass: 90, parts: [[T_, 92, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 50, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
+  4: { pass: 90, parts: [[T_, 105, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 3, 2, 1, 1, 1]]], [E_, 0, 50, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
   5: { pass: 100, parts: [[T_, 92, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 4, 2, 1]]], [E_, 0, 55, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
 };
 // ejercicio: [nombre, enunciado, bloque de la nota, qué practicar]
@@ -423,7 +534,7 @@ function fresh(kind, list, n) {
   return shuffle(list).sort((a, b) => (use[key(a)] || 0) - (use[key(b)] || 0)).slice(0, n).map(x => ({ x, key: key(x) }));
 }
 const ofLvl = (all, L) => { const l = all.filter(x => x.lvl === L); l.all = all; return l; };
-function simPages(L, [t, n, long, xl = 0], used) {
+function simPages(L, [t, n, long, xl = 0, ab = 0, info = 0], used) {
   const pool = levelPool(L), one = (it, extra) => ({ t, items: [it], ...extra });
   const from = (all, f) => fresh(t, ofLvl(all, L), n).map(({ x, key }) => { used.push(key); return one(f(x)); });
   const words = f => { const out = []; for (const e of shuffle(pool.filter(e => e.cat === 'word'))) { if (out.length === n) break; if (used.words.has(e.id)) continue; const it = f(e, L); if (it) { used.words.add(e.id); out.push(one(it)); } } return out; };
@@ -435,14 +546,15 @@ function simPages(L, [t, n, long, xl = 0], used) {
   if (t === 'pieza') return from(PIEZAS, piezaItem);
   if (t === 'star') return from(STARS, starItem);
   if (t === 'form') return fresh(t, pool.filter(e => e.cat === 'grammar' && e.qs && e.qs.length), n).map(({ x, key }) => { used.push(key); return one(formItem(x)); });
-  if (t === 'resp') return fresh(t, ofLvl(RESPS, L), n).map(({ x, key }) => { used.push(key); return one(simItem('', '', x.o, `<i>${esc(x.es)}</i><br>→ ${x.o[0]} <i>${esc(x.oEs)}</i><br>${x.why}`), { say: x.jp }); });
+  if (t === 'resp') return fresh(t, ofLvl(RESPS, L), n).map(({ x, key }) => { used.push(key); return one(simItem('', '', x.o, `<i>${esc(x.es)}</i><br>→ ${x.o[0]} <i>${esc(x.oEs)}</i><br>${x.why}`), { say: x.jp, ...(L === 4 ? { rs: RESPS.indexOf(x), mute: 1, hid: 1 } : {}) }); });      // en N2 las respuestas solo se oyen, como en el examen
   if (t === 'sit') return fresh(t, ofLvl(SITS, L), n).map(({ x, key }) => { used.push(key); return one(simItem(x.q, '', x.o, `<i>${esc(x.es)}</i><br>→ <i>${esc(x.oEs)}</i><br>${x.why}`), { sit: SITS.indexOf(x), mute: 1, hid: 1 }); });
   if (t === 'cloze') return fresh(t, ofLvl(HUECOS, L), n).map(({ x, key }) => { used.push(key); return { t, cz: HUECOS.indexOf(x), items: x.qs.map((q, i) => simItem('①②③④'[i], '', q.o, `${uline(q.o[0])}<br>${esc(q.why)}`)) }; });
-  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = t === 'G' ? [[n, () => true]] : t === 'C' ? [[n, muteText], [long, x => !muteText(x)]] : [[xl, x => x.xl], [n, x => !x.xl && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => !x.xl && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
-  const texts = sel.flatMap(([k, f]) => fresh(t, all.filter(f), k)).sort((a, b) => (a.x.xl || 0) - (b.x.xl || 0));   // el largo, al final
+  const own = x => x.xl || (ab && x.sub), last = x => x.xl ? 2 : !ab ? 0 : x.sub === 'ab' ? 1 : x.sub ? 3 : 0;      // los que tienen sitio propio, y en qué orden van
+  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = t === 'G' ? [[n, () => true]] : t === 'C' ? [[n, muteText], [long, x => !muteText(x)]] : [[ab, x => ab && x.sub === 'ab'], [xl, x => x.xl], [info, x => info && x.sub === 'info'], [n, x => !own(x) && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => !own(x) && x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
+  const texts = sel.flatMap(([k, f]) => fresh(t, all.filter(f), k)).sort((a, b) => last(a.x) - last(b.x));
   return texts.flatMap(({ x, key }) => { used.push(key); const its = x.qs.map(q => simItem(q.q, '', q.o, `${q.o[0]}<br>${esc(q.why)}`)); return t === 'L' ? its.map(it => one(it, { x: x.id })) : [{ t, x: x.id, items: its, ...(t === 'E' ? {} : { hid: 1, mute: muteText(x) ? 1 : 0 }) }]; });
 }
-const SIM_HEAR = { 1: 12, 2: 13, 3: 17, 4: 22, 5: 25 };      // lo que dura la escucha, medido con las grabaciones
+const SIM_HEAR = { 1: 12, 2: 13, 3: 17, 4: 24, 5: 25 };      // lo que dura la escucha, medido con las grabaciones
 const SIM_LONG = { 1: 260, 2: 330, 3: 330, 4: 370, 5: 420 };
 function simBuild(L) {
   const used = []; used.words = new Set();
@@ -468,7 +580,7 @@ function simBody(p, furi) {
   return '';
 }
 // lo que suena en cada página de la escucha
-const simSeq = p => p.say ? [{ jp: p.say }] : p.sit !== undefined ? sitSeq(SITS[p.sit], p.items[0].o) : p.hid ? textSeq(textById(p.x), p.items.map(q => [q.p, q.o])) : textById(p.x).ls;
+const simSeq = p => p.rs !== undefined ? [{ jp: p.say }, ...readOpts(p.items[0].o, respWho(RESPS[p.rs]))] : p.say ? [{ jp: p.say }] : p.sit !== undefined ? sitSeq(SITS[p.sit], p.items[0].o) : p.hid ? textSeq(textById(p.x), p.items.map(q => [q.p, q.o])) : textById(p.x).ls;
 // Una parte del examen. Devuelve true si se ha entregado (o se acabó el tiempo) y false si se deja para luego
 function simSection(st) {
   return new Promise(res => {
@@ -480,7 +592,7 @@ function simSection(st) {
     const render = () => {
       const p = page(), a = first[cur] + 1, b = first[cur] + p.items.length, T = SIMT[p.t];
       el.innerHTML = `<div class="shead"><span>${LEVELS[st.L].tag} · ${sec.name.split(' ')[0]} · ${a === b ? a : `${a}–${b}`} de ${total}</span><b class="sclock"></b></div><div class="pbar"><i style="width:${b / total * 100}%"></i></div>
-        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}${p.t === 'L' && textById(p.x).xl ? ' <button class="btn wbtn" data-a="wide">⤢ Ver el texto grande</button>' : ''}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${p.hid ? (p.items.length > 1 ? `<b>質問${i + 1}</b>` : T[1]) : q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || p.mute || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${p.mute ? j + 1 : simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
+        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}${p.t === 'L' && (textById(p.x).xl || textById(p.x).sub) ? ' <button class="btn wbtn" data-a="wide">⤢ Ver el texto grande</button>' : ''}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${p.hid ? (p.items.length > 1 ? `<b>質問${i + 1}</b>` : T[1]) : q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || p.mute || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${p.mute ? j + 1 : simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
         <div class="sfoot">${sec.hear ? '' : `<button class="btn" data-a="prev"${cur ? '' : ' disabled'}>◀</button><button class="btn${sec.flag[cur] ? ' on' : ''}" data-a="flag" aria-label="Marcar para luego">🚩</button><button class="btn" data-a="grid">▦ Preguntas</button>`}<button class="btn" data-a="pause">⏸</button><button class="btn" data-a="next">${cur === sec.pages.length - 1 ? 'Entregar' : 'Siguiente'} ▶</button></div>`;
       sel = [0, sec.ans[key(0)] ?? 0]; mark(); head();
     };
@@ -612,7 +724,7 @@ const simMenu = () => withMusic('silencio', async () => {
 });
 async function simStart(L, st) {
   const X = SIMS[L], a = X.parts.map(([n, min, off]) => `<div class="srow2"><span>${n}</span><b>${min ? `${min} min${min < off ? ` <small>(oficial: ${off})</small>` : ''}` : `≈ ${SIM_HEAR[L]} min <small>(oficial: ${off})</small>`}</b></div>`).join('');
-  const c = await choose(['Empezar', 'Ahora no'], { prompt: { es: `<b>Simulacro ${LEVELS[L].tag}</b>${a}<div class="small">Sin pistas ni correcciones hasta el final. Para aprobar: ${X.pass} de 180 y el mínimo en cada sección. No cambia tu nivel ni sustituye al examen de Sakura.${L > 3 ? ' Los textos y los audios son más cortos que los oficiales; por eso hay menos minutos.' : ' Los audios son más cortos que los oficiales.'}${st && !st.done ? ` <b>Se borrará el simulacro de ${LEVELS[st.L].tag} que tienes a medias.</b>` : ''}</div>` } });
+  const c = await choose(['Empezar', 'Ahora no'], { prompt: { es: `<b>Simulacro ${LEVELS[L].tag}</b>${a}<div class="small">Sin pistas ni correcciones hasta el final. Para aprobar: ${X.pass} de 180 y el mínimo en cada sección. No cambia tu nivel ni sustituye al examen de Sakura.${L > 4 ? ' Los textos y los audios son más cortos que los oficiales; por eso hay menos minutos.' : ' Los audios son más cortos que los oficiales.'}${st && !st.done ? ` <b>Se borrará el simulacro de ${LEVELS[st.L].tag} que tienes a medias.</b>` : ''}</div>` } });
   if (c !== 0) return;
   const n = simBuild(L); simPut(n); await simRun(n);
 }

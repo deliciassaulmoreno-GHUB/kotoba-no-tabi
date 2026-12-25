@@ -920,6 +920,27 @@ const STAR_TEXT = `
 この{仕事|しごと}は|{経験|けいけん}の|ない|{人|ひと}|にとって|{難|むずか}しすぎる。 // Este trabajo es demasiado difícil para alguien sin experiencia. // 経験の ない describe a 人; にとって: desde el punto de vista de.
 {日本語|にほんご}は|{勉強|べんきょう}すれば|する|ほど|おもしろく|なる。 // Cuanto más estudias japonés, más interesante se vuelve. // 〜ば 〜ほど: cuanto más… más….
 いくら|{説明|せつめい}しても|わかって|もらえない|ので|、{絵|え}をかいた。 // Como no me entendían por mucho que lo explicara, hice un dibujo. // いくら 〜ても: por mucho que. 〜て もらえない: no conseguir que lo hagan.
+@4
+この{問題|もんだい}は|{専門家|せんもんか}|でさえ|{解|と}けない|ほど|{難|むずか}しい。 // Este problema es tan difícil que no lo resuelve ni un especialista. // 〜でさえ: ni siquiera. 〜ほど mide la dificultad.
+{彼|かれ}は|お{金|かね}がない|と{言|い}い|ながら|{高|たか}い{服|ふく}|ばかり{買|か}っている。 // Dice que no tiene dinero, pero no hace más que comprar ropa cara. // Raíz + ながら: aunque, a la vez que.
+{空|そら}が|{暗|くら}くなった|かと|{思|おも}うと|{激|はげ}しい|{雨|あめ}が{降|ふ}り{出|だ}した。 // En cuanto el cielo se oscureció, empezó a llover con fuerza. // 〜たかと{思|おも}うと: apenas.
+{一度|いちど}|{引|ひ}き{受|う}けた|から|には|やめる|わけにはいかない。 // Una vez aceptado, no puedo dejarlo. // 〜からには: puesto que. Verbo + わけにはいかない.
+{医者|いしゃ}に|{言|い}われた|とおりに|{一日|いちにち}|{三回|さんかい}|{薬|くすり}を{飲|の}んでいる。 // Tomo la medicina tres veces al día, tal como me dijo el médico. // 〜たとおりに: tal como.
+{彼女|かのじょ}に|{会|あ}って|{初|はじ}めて|{人|ひと}を|{信|しん}じる|{大切|たいせつ}さを{知|し}った。 // Solo al conocerla aprendí lo importante que es confiar en los demás. // 〜て{初|はじ}めて: solo después de.
+この{町|まち}は|{海|うみ}が|{近|ちか}い|ばかり|でなく|{山|やま}にも{囲|かこ}まれている。 // Esta ciudad no solo está cerca del mar, sino que además la rodean montañas. // 〜ばかりでなく 〜も: no solo…, sino también.
+{激|はげ}しい{雨|あめ}|にも|かかわらず|{会場|かいじょう}には|{大勢|おおぜい}の|{人|ひと}が{集|あつ}まった。 // A pesar de la fuerte lluvia, se reunió mucha gente. // Nombre + にもかかわらず: a pesar de.
+{母|はは}は|{私|わたし}の|{顔|かお}を|{見|み}た|とたん|{泣|な}き{出|だ}した。 // Nada más verme la cara, mi madre rompió a llorar. // 〜たとたん: en cuanto.
+{失敗|しっぱい}を|{恐|おそ}れて|いては|{何|なに}も|{始|はじ}め|られない。 // Si tienes miedo a fallar, no puedes empezar nada. // 〜ていては: si se sigue así, el resultado es malo.
+{調査|ちょうさ}の|{結果|けっか}|に|{基|もと}づいて|{新|あたら}しい|{計画|けいかく}を{立|た}てる。 // Se hará un plan nuevo a partir de los resultados del estudio. // Nombre + に{基|もと}づいて: sobre la base de.
+{田中|たなか}さんの|ことだ|から|{時間|じかん}|どおりに|{来|く}るに{違|ちが}いない。 // Tratándose de Tanaka, seguro que llega puntual. // 〜のことだから: conociendo a esa persona.
+この{薬|くすり}は|{飲|の}み|すぎる|と|かえって|{体|からだ}に{悪|わる}い。 // Si se toma demasiado, este medicamento es incluso perjudicial. // Raíz + すぎる: en exceso. かえって: al contrario.
+{成功|せいこう}する|か|どうかは|{本人|ほんにん}の|{努力|どりょく}|{次第|しだい}だ。 // Tener éxito o no depende del esfuerzo de cada uno. // 〜かどうかは 〜{次第|しだい}だ: que sea así o no depende de.
+{子|こ}どもが|{大|おお}きく|なる|に|つれて|{手|て}がかからなくなった。 // A medida que el niño crecía, daba menos trabajo. // Verbo + につれて: a medida que.
+{約束|やくそく}の{時間|じかん}を|{一時間|いちじかん}|も|{過|す}ぎた|のに|、{誰|だれ}も{来|こ}ない。 // Ha pasado ya una hora de lo acordado y no viene nadie. // Cantidad + も: nada menos que.
+{何|なに}を|する|に|しても|{健康|けんこう}が|{第一|だいいち}だ。 // Se haga lo que se haga, la salud es lo primero. // 〜にしても: aun en ese caso.
+ここに|{書|か}いて|ある|{以外|いがい}の|ことは|{何|なに}も{知|し}りません。 // No sé nada más que lo que está escrito aquí. // 〜てある {以外|いがい}のこと: lo que no sea eso.
+わざわざ|{遠|とお}くから|{来|き}て|くれた|{人|ひと}に|お{礼|れい}を{言|い}った。 // Di las gracias a quien se molestó en venir desde lejos. // Toda la frase con くれた describe a {人|ひと}.
+{彼|かれ}の{話|はなし}は|どこ|までが|{本当|ほんとう}|なのか|{分|わ}からない。 // No se sabe hasta qué punto es verdad lo que cuenta. // Pregunta incrustada: どこまでが 〜なのか.
 `;
 // ---------- RESPUESTA RÁPIDA (即時応答): se oye una frase y se elige la contestación natural ----------
 // frase // español // respuesta natural // mala // mala // español de la respuesta // por qué
@@ -1054,6 +1075,27 @@ const RESP_TEXT = `
 この {仕事|しごと}、{今日中|きょうじゅう}に {終|お}わりそう？ // ¿Crees que terminarás hoy este trabajo? // {誰|だれ}かが {手伝|てつだ}って くれれば、{何|なん}とか。 // はい、{昨日|きのう} {終|お}わりそうでした。 // いいえ、{今日|きょう}は {始|はじ}まりません。 // Si alguien me ayuda, me las arreglo. // {何|なん}とか (なる): salir adelante a duras penas.
 {駅前|えきまえ}に {新|あたら}しい {店|みせ}が できたらしいね。 // Dicen que han abierto una tienda nueva frente a la estación. // うん、{昨日|きのう} {前|まえ}を {通|とお}ったよ。 // うん、{上手|じょうず}に できたね。 // いいえ、{店|みせ}では できません。 // Sí, ayer pasé por delante. // できる: aquí, abrirse o construirse.
 そろそろ {失礼|しつれい}しなければ なりません。 // Tengo que irme ya. // もう お{帰|かえ}りですか。また いらして ください。 // いいえ、{少|すこ}しも {失礼|しつれい}では ありません。 // そうですね。{謝|あやま}った ほうが いいですよ。 // ¿Ya se marcha? Vuelva cuando quiera. // {失礼|しつれい}する: marcharse, dicho con cortesía.
+@4
+このコピー{機|き}、また{調子|ちょうし}が{悪|わる}いみたいなんですが。 // Esta fotocopiadora parece que vuelve a fallar... // じゃあ、{修理|しゅうり}の{人|ひと}を{呼|よ}びましょう。 // ええ、とても{元気|げんき}ですよ。 // いいえ、まだコピーしていません。 // Pues llamemos al técnico. // {調子|ちょうし} vale también para las máquinas: «funcionar bien o mal».
+この{書類|しょるい}、{急|いそ}ぎじゃないから、{手|て}が{空|あ}いたときでいいよ。 // Este documento no corre prisa: cuando tengas un rato. // {分|わ}かりました。{今週中|こんしゅうちゅう}にやっておきます。 // はい、{手|て}はもう{洗|あら}いました。 // すみません、すぐに{終|お}わらせます。 // De acuerdo. Lo dejaré hecho esta semana. // {手|て}が{空|す}く: quedarse libre de trabajo.
+では、{今日|きょう}はこのへんで{失礼|しつれい}します。 // Bueno, por hoy me retiro. // もうこんな{時間|じかん}ですね。お{気|き}をつけて。 // いいえ、{失礼|しつれい}ではありませんよ。 // このへんに{来|く}るのは{初|はじ}めてですか。 // Sí que es tarde ya. Vaya con cuidado. // このへんで: «dejémoslo aquí». {失礼|しつれい}します: me marcho.
+あれ、{森|もり}さん、まだいたの？ // Anda, Mori, ¿todavía aquí? // うん、もう{少|すこ}しで{終|お}わるところ。 // うん、もう{帰|かえ}ったよ。 // いや、{森|もり}さんは{来|き}てないよ。 // Sí, estoy a punto de acabar. // Se sorprende de que no se haya ido a casa.
+{課長|かちょう}、{例|れい}の{件|けん}、{先方|せんぽう}から{返事|へんじ}が{来|き}ました。 // Jefe, han contestado sobre aquel asunto. // そうか。で、{何|なん}だって？ // そうか。まだ{来|こ}ないのか。 // じゃあ、{例|れい}を{挙|あ}げてくれないか。 // ¿Ah, sí? ¿Y qué dicen? // {例|れい}の{件|けん}: el asunto que ya sabemos. で、{何|なん}だって？ pide el contenido.
+せっかく{作|つく}ったんだから、{冷|さ}めないうちに{食|た}べてよ。 // Con lo que me ha costado, cómetelo antes de que se enfríe. // ごめん、{今|いま}すぐ{行|い}く。 // うん、{冷|つめ}たいほうがいいよね。 // じゃあ、{冷|さ}めてから{作|つく}ろう。 // Perdona, voy ahora mismo. // 〜ないうちに: antes de que.
+こんなに{安|やす}くて、いいんですか。 // ¿Seguro que puede ser tan barato? // ええ、{今日|きょう}だけの{特別|とくべつ}{価格|かかく}なんです。 // ええ、もっと{安|やす}く{買|か}いたいですね。 // いいえ、{高|たか}くて{買|か}えません。 // Sí, es un precio especial solo por hoy. // Un cliente sorprendido habla con el dependiente.
+{部長|ぶちょう}に{何|なん}て{言|い}われた？ // ¿Qué te ha dicho el jefe? // もう{一度|いちど}やり{直|なお}せって。 // {部長|ぶちょう}なら、{会議室|かいぎしつ}だよ。 // {何|なに}も{言|い}わないつもりだよ。 // Que lo vuelva a hacer. // 〜って recoge las palabras del otro.
+{恐|おそ}れ{入|い}りますが、こちらにお{名前|なまえ}をご{記入|きにゅう}いただけますか。 // Disculpe, ¿podría escribir aquí su nombre? // はい。ペンをお{借|か}りできますか。 // はい、お{名前|なまえ}は{伺|うかが}いました。 // いいえ、よくご{存|ぞん}じですね。 // Sí. ¿Me deja un bolígrafo? // ご〜いただけますか: petición muy cortés.
+あの{映画|えいが}、{見|み}て{損|そん}はないよ。 // Esa película no te vas a arrepentir de verla. // へえ、じゃあ{今度|こんど}{見|み}てみる。 // そんなにつまらなかったんだ。 // チケット、なくしちゃったの？ // Anda, pues la veré. // 〜て{損|そん}はない: merece la pena.
+{君|きみ}の{企画|きかく}、{悪|わる}くはないんだけど、もう{一|ひと}つだなあ。 // Tu proyecto no está mal, pero le falta algo. // どこを{直|なお}せばいいでしょうか。 // はい、もう{一|ひと}つ{作|つく}ってあります。 // ありがとうございます。{安心|あんしん}しました。 // ¿Qué debería corregir? // もう{一|ひと}つだ: no acaba de convencer.
+{傘|かさ}、{持|も}ってないの？よかったら、{一緒|いっしょ}に{入|はい}っていく？ // ¿No llevas paraguas? Si quieres, ven bajo el mío. // {助|たす}かる。じゃあ、{駅|えき}までお{願|ねが}い。 // うん、もう{家|いえ}に{入|はい}っていったよ。 // いや、お{風呂|ふろ}はもう{入|はい}ったよ。 // Me salvas. Pues hasta la estación. // {傘|かさ}に{入|はい}る: meterse bajo el paraguas de otro.
+{来週|らいしゅう}の{引|ひ}っ{越|こ}し、{手伝|てつだ}いに{行|い}けそうにないんだ。 // No creo que pueda ir a ayudarte con la mudanza. // いいよ、{気|き}にしないで。 // {本当|ほんとう}？{助|たす}かるよ。 // じゃあ、{九時|くじ}に{来|き}てね。 // Tranquilo, no te preocupes. // 〜そうにない: no parece que pueda.
+お{会計|かいけい}はご{一緒|いっしょ}でよろしいですか。 // ¿Les cobro todo junto? // {別々|べつべつ}にお{願|ねが}いします。 // はい、{一緒|いっしょ}に{行|い}きましょう。 // いいえ、{計算|けいさん}は{苦手|にがて}です。 // Por separado, por favor. // Pregunta del restaurante al pagar.
+さっきから、ため{息|いき}ばかりついてるね。 // Llevas un rato que no haces más que suspirar. // ちょっと{仕事|しごと}で{失敗|しっぱい}しちゃって。 // うん、もう{駅|えき}に{着|つ}いたよ。 // いや、たばこは{吸|す}わないよ。 // Es que he metido la pata en el trabajo. // ため{息|いき}をつく: suspirar. Pregunta sin preguntar qué pasa.
+この{仕事|しごと}、{新人|しんじん}に{任|まか}せて{大丈夫|だいじょうぶ}かな。 // ¿Será buena idea dejarle esto al nuevo? // {私|わたし}がそばで{見|み}ていますから。 // {新人|しんじん}はまだ{来|き}ていませんか。 // {任|まか}せてくれて、ありがとう。 // Yo estaré al lado, vigilando. // Responde a la preocupación ofreciéndose a supervisar.
+もっと{早|はや}く{言|い}ってくれればよかったのに。 // ¡Haberlo dicho antes! // ごめん、{言|い}いにくくて。 // うん、{早|はや}く{言|い}ってよかったね。 // じゃあ、もっと{早口|はやくち}で{言|い}うね。 // Perdona, me costaba decirlo. // 〜ばよかったのに: reproche por algo que no se hizo.
+ご{注文|ちゅうもん}は{以上|いじょう}でよろしいでしょうか。 // ¿Eso es todo? // あ、コーヒーも{追加|ついか}してください。 // はい、{三|みっ}つ{以上|いじょう}ください。 // いいえ、{注文|ちゅうもん}はよろしくないです。 // Ah, añada también un café. // {以上|いじょう}で: con eso termina el pedido.
+{雨|あめ}、やみそうにないね。 // No parece que vaya a parar de llover. // しかたない、タクシーで{帰|かえ}ろう。 // よかった。{傘|かさ}はいらないね。 // うん、もうすぐやみそうだね。 // Qué se le va a hacer, volvamos en taxi. // 〜そうにない: no hay señales de que ocurra.
+{彼|かれ}、{口|くち}は{悪|わる}いけど、{根|ね}は{優|やさ}しいんだよ。 // Habla mal, pero en el fondo es buena persona. // そうなんだ。{誤解|ごかい}してたよ。 // {早|はや}く{歯医者|はいしゃ}に{行|い}ったほうがいいね。 // うん、{話|はな}し{方|かた}が{優|やさ}しいからね。 // ¿Ah, sí? Lo había juzgado mal. // {口|くち}が{悪|わる}い: deslenguado. {根|ね}は: en el fondo.
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));

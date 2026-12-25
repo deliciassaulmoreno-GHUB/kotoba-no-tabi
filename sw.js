@@ -2,7 +2,7 @@
 // Modo sin conexión: guarda el juego entero la primera vez y lo sirve desde el dispositivo.
 // La versión llega en la dirección (sw.js?v=N); al subirla se descarga todo de nuevo.
 const V = new URL(self.location).searchParams.get('v') || '0', CACHE = 'kotoba-' + V, FONTS = 'kotoba-fuentes', VOICES = 'kotoba-voces', MUSIC = 'kotoba-musica';
-const JS = ['pixel', 'vocab', 'vocab3', 'vocab2', 'vocab1', 'vocab4', 'vocab5', 'vocab6', 'vocab7', 'ejemplos', 'sinonimos', 'kanji', 'grammar', 'grammar2', 'tokio', 'japon', 'japon2', 'data', 'lecturas', 'niveles', 'escuchas', 'largas', 'historia', 'maps', 'voces', 'planos', 'planos2', 'layouts', 'scenery', 'monumentos', 'monumentos2', 'sprites', 'musica', 'viajes', 'estaciones', 'practica', 'simulacro', 'banda', 'game'];
+const JS = ['pixel', 'vocab', 'vocab3', 'vocab2', 'vocab1', 'vocab4', 'vocab5', 'vocab6', 'vocab7', 'ejemplos', 'sinonimos', 'kanji', 'grammar', 'grammar2', 'tokio', 'japon', 'japon2', 'data', 'lecturas', 'niveles', 'escuchas', 'largas', 'n2', 'historia', 'maps', 'voces', 'planos', 'planos2', 'layouts', 'scenery', 'monumentos', 'monumentos2', 'sprites', 'musica', 'viajes', 'estaciones', 'practica', 'simulacro', 'banda', 'game'];
 const FILES = ['./', 'css/style.css?v=' + V, ...JS.map(f => `js/${f}.js?v=${V}`), 'manifest.webmanifest', 'img/icono-180.png', 'img/icono-540.png'];
 
 self.addEventListener('install', e => e.waitUntil(

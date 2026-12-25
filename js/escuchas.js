@@ -294,11 +294,13 @@ loadTexts(ESCUCHAS_TEXT);
 const NARR = 'Locutora', NUM_JP = ['いち。', 'に。', 'さん。', 'よん。'], SAY_WHAT = '{何|なん}と {言|い}いますか。', ASK_N = ['{質問|しつもん}、いち。', '{質問|しつもん}、に。'];
 const muteText = t => t.k === 'G' || (t.k === 'C' && t.qs.length === 1);       // ni la pregunta ni las opciones están escritas: solo se oyen
 const sitWho = x => ['Yumi', 'Ken'][SITS.filter(o => o.lvl === x.lvl).indexOf(x) % 2];
+const respWho = x => ['Ken', 'Yumi'][RESPS.filter(o => o.lvl === x.lvl).indexOf(x) % 2];
 const readOpts = (o, who) => o.flatMap((jp, i) => [{ jp: NUM_JP[i], who: NARR }, { jp, who }]);
 const sitSeq = (x, o) => [{ jp: x.q, who: NARR }, { jp: SAY_WHAT, who: NARR }, ...readOpts(o, sitWho(x))];
 // qs: [[pregunta, opciones en el orden en que salen]…]
 const textSeq = (t, qs) => [...t.ls, ...qs.flatMap(([q, o], i) => [...(qs.length > 1 ? [{ jp: ASK_N[i], who: NARR }] : []), { jp: q, who: NARR }, ...(muteText(t) ? readOpts(o, NARR) : [])])];
 const heardLines = () => [...[...NUM_JP, SAY_WHAT].map(t => [t, 1, NARR]), ...ASK_N.map(t => [t, 4, NARR]), ...SITS.flatMap(x => [[x.q, x.lvl, NARR], ...x.o.map(o => [o, x.lvl, sitWho(x)])]),
+  ...RESPS.filter(x => x.lvl === 4).flatMap(x => x.o.map(o => [o, 4, respWho(x)])),
   ...LECTURAS.filter(t => t.k === 'G' || t.k === 'C').flatMap(t => t.qs.flatMap(q => [[q.q, t.lvl, NARR], ...(muteText(t) ? q.o.map(o => [o, t.lvl, NARR]) : [])]))];
 
 // Pregunta suelta en la que se elige un número. Sin sonido, las opciones se ven escritas.
