@@ -296,14 +296,14 @@ const HUECOS = simLoad(HUECOS_TEXT, (o, p, lvl, l) => {
 });
 
 // ---------- El examen de cada nivel ----------
-// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, textos largos]
+// partes: [nombre, minutos aquí, minutos oficiales, [[ejercicio, cuántos]…]]; en L y E: [textos cortos, textos largos]; en C: [con una pregunta, con dos]
 const V_ = '文字・語彙 Vocabulario y kanji', G_ = '文法・読解 Gramática y lectura', T_ = '言語知識・読解 Vocabulario, gramática y lectura', E_ = '聴解 Escucha';
 const SIMS = {
-  1: { pass: 80, parts: [[V_, 20, 20, [['read', 7], ['orto', 5], ['ctx', 6], ['para', 3]]], [G_, 40, 40, [['form', 9], ['star', 4], ['cloze', 1], ['L', 2, 1]]], [E_, 0, 30, [['E', 5, 2], ['resp', 7]]]] },
-  2: { pass: 90, parts: [[V_, 25, 25, [['read', 7], ['orto', 5], ['ctx', 8], ['para', 4], ['uso', 4]]], [G_, 55, 55, [['form', 13], ['star', 4], ['cloze', 1], ['L', 3, 1]]], [E_, 0, 35, [['E', 5, 2], ['resp', 8]]]] },
-  3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 60, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 40, [['E', 5, 2], ['resp', 9]]]] },
-  4: { pass: 90, parts: [[T_, 80, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 50, [['E', 6, 2], ['resp', 11]]]] },
-  5: { pass: 100, parts: [[T_, 80, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 5, 2]]], [E_, 0, 55, [['E', 6, 2], ['resp', 11]]]] },
+  1: { pass: 80, parts: [[V_, 20, 20, [['read', 7], ['orto', 5], ['ctx', 6], ['para', 3]]], [G_, 40, 40, [['form', 9], ['star', 4], ['cloze', 1], ['L', 2, 1]]], [E_, 0, 30, [['E', 5, 2], ['sit', 5], ['resp', 7]]]] },
+  2: { pass: 90, parts: [[V_, 25, 25, [['read', 7], ['orto', 5], ['ctx', 8], ['para', 4], ['uso', 4]]], [G_, 55, 55, [['form', 13], ['star', 4], ['cloze', 1], ['L', 3, 1]]], [E_, 0, 35, [['E', 5, 2], ['sit', 5], ['resp', 8]]]] },
+  3: { pass: 95, parts: [[V_, 30, 30, [['read', 8], ['orto', 6], ['ctx', 11], ['para', 5], ['uso', 5]]], [G_, 60, 70, [['form', 13], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 40, [['E', 5, 2], ['G', 3], ['sit', 4], ['resp', 9]]]] },
+  4: { pass: 90, parts: [[T_, 80, 105, [['read', 5], ['orto', 5], ['pieza', 4], ['ctx', 7], ['para', 5], ['uso', 5], ['form', 12], ['star', 5], ['cloze', 1], ['L', 4, 2]]], [E_, 0, 50, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
+  5: { pass: 100, parts: [[T_, 80, 110, [['read', 6], ['ctx', 7], ['para', 6], ['uso', 6], ['form', 10], ['star', 5], ['cloze', 1], ['L', 5, 2]]], [E_, 0, 55, [['E', 6, 2], ['G', 4], ['resp', 11], ['C', 1, 1]]]] },
 };
 // ejercicio: [nombre, enunciado, bloque de la nota, qué practicar]
 const SIMT = {
@@ -318,6 +318,9 @@ const SIMT = {
   cloze: ['文章の文法 · Texto con huecos', '¿Qué va en cada hueco?', 'len', 'Practicar → Más ejercicios del JLPT → Texto con huecos'],
   L: ['読解 · Lectura', '', 'lec', 'Practicar → Lectura y escucha'],
   E: ['聴解 · Diálogos', '', 'esc', 'Practicar → Lectura y escucha'],
+  G: ['概要理解 · Idea general', 'Escucha la pregunta y las opciones', 'esc', 'Practicar → Lectura y escucha → Idea general'],
+  sit: ['発話表現 · Qué decir', '¿Qué dices en esta situación?', 'esc', 'Practicar → Más ejercicios del JLPT → Qué decir'],
+  C: ['統合理解 · Comparar', 'Escucha la pregunta y las opciones', 'esc', 'Practicar → Lectura y escucha → Comparar'],
   resp: ['即時応答 · Respuesta rápida', '¿Qué contestas?', 'esc', 'Practicar → Respuesta rápida'],
 };
 const SIM_KEY = 'kotoba-sim';
@@ -429,12 +432,13 @@ function simPages(L, [t, n, long], used) {
   if (t === 'star') return from(STARS, starItem);
   if (t === 'form') return shuffle(pool.filter(e => e.cat === 'grammar' && e.qs && e.qs.length)).slice(0, n).map(g => one(formItem(g)));
   if (t === 'resp') return fresh(t, ofLvl(RESPS, L), n).map(({ x, key }) => { used.push(key); return one(simItem('', '', x.o, `<i>${esc(x.es)}</i><br>→ ${x.o[0]} <i>${esc(x.oEs)}</i><br>${x.why}`), { say: x.jp }); });
+  if (t === 'sit') return fresh(t, ofLvl(SITS, L), n).map(({ x, key }) => { used.push(key); return one(simItem(x.q, '', x.o, `<i>${esc(x.es)}</i><br>→ <i>${esc(x.oEs)}</i><br>${x.why}`), { sit: SITS.indexOf(x), mute: 1, hid: 1 }); });
   if (t === 'cloze') return fresh(t, ofLvl(HUECOS, L), n).map(({ x, key }) => { used.push(key); return { t, cz: HUECOS.indexOf(x), items: x.qs.map((q, i) => simItem('①②③④'[i], '', q.o, `${uline(q.o[0])}<br>${esc(q.why)}`)) }; });
-  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = [[n, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
+  const all = ofLvl(LECTURAS, L).filter(x => x.k === t), sel = t === 'G' ? [[n, () => true]] : t === 'C' ? [[n, muteText], [long, x => !muteText(x)]] : [[n, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) < SIM_LONG[L]], [long, x => x.ls.reduce((a, l) => a + reading(l.jp).length, 0) >= SIM_LONG[L]]];
   const texts = sel.flatMap(([k, f]) => fresh(t, all.filter(f), k));
-  return texts.flatMap(({ x, key }) => { used.push(key); const its = x.qs.map(q => simItem(q.q, '', q.o, `${q.o[0]}<br>${esc(q.why)}`)); return t === 'L' ? its.map(it => one(it, { x: x.id })) : [{ t, x: x.id, items: its }]; });
+  return texts.flatMap(({ x, key }) => { used.push(key); const its = x.qs.map(q => simItem(q.q, '', q.o, `${q.o[0]}<br>${esc(q.why)}`)); return t === 'L' ? its.map(it => one(it, { x: x.id })) : [{ t, x: x.id, items: its, ...(t === 'E' ? {} : { hid: 1, mute: muteText(x) ? 1 : 0 }) }]; });
 }
-const SIM_HEAR = { 1: 10, 2: 11, 3: 12, 4: 15, 5: 17 };      // lo que dura la escucha, medido con las grabaciones
+const SIM_HEAR = { 1: 12, 2: 13, 3: 17, 4: 22, 5: 25 };      // lo que dura la escucha, medido con las grabaciones
 const SIM_LONG = { 1: 260, 2: 330, 3: 330, 4: 370, 5: 420 };
 function simBuild(L) {
   const used = []; used.words = new Set();
@@ -454,10 +458,13 @@ const clozeQ = (g = fromDeck('g', GAPS)) => finalizeQ({ prompt: `¿Qué va en ${
 // ---------- Pantalla ----------
 const clock = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function simBody(p, furi) {
+  if (p.sit !== undefined) return `<div class="spic">${SITS[p.sit].pic}</div>`;
   if (p.cz !== undefined) return `<div class="lect czt">${HUECOS[p.cz].ls.map(l => `<p>${simJP(l, furi).replace(/[①②③④]/g, m => `<b class="gap">［${m}］</b>`)}</p>`).join('')}</div>`;
   if (p.t === 'L') return `<div class="lect">${textById(p.x).ls.map(l => `<p>${simJP(l.jp, furi)}</p>`).join('')}</div>`;
   return '';
 }
+// lo que suena en cada página de la escucha
+const simSeq = p => p.say ? [{ jp: p.say }] : p.sit !== undefined ? sitSeq(SITS[p.sit], p.items[0].o) : p.hid ? textSeq(textById(p.x), p.items.map(q => [q.p, q.o])) : textById(p.x).ls;
 // Una parte del examen. Devuelve true si se ha entregado (o se acabó el tiempo) y false si se deja para luego
 function simSection(st) {
   return new Promise(res => {
@@ -465,11 +472,11 @@ function simSection(st) {
     let cur = sec.cur, sel = [0, 0], sub = false, ended = false, last = performance.now(), saved = last, phase = null, turn = 0;
     const page = () => sec.pages[cur], key = i => cur + '.' + i, answered = p => sec.pages[p].items.every((_, i) => sec.ans[p + '.' + i] !== undefined);
     const mark = () => el.querySelectorAll('[data-o]').forEach(d => { const [i, j] = d.dataset.o.split('.').map(Number); d.classList.toggle('mine', sec.ans[key(i)] === j); d.classList.toggle('sel', !TOUCH && sel[0] === i && sel[1] === j); });
-    const head = () => { const t = el.querySelector('.sclock'); if (!t) return; if (sec.hear) t.textContent = !phase ? '' : phase.k === 'play' ? '🔊 Escuchando…' : phase.k === 'pre' ? `Lee las preguntas · ${Math.ceil(phase.s)}` : `Responde · ${Math.ceil(phase.s)}`; else { t.textContent = '⏱ ' + clock(sec.left); t.classList.toggle('low', sec.left < 300); } const n = el.querySelector('[data-a=next]'); if (sec.hear && n) n.disabled = !(phase && phase.k === 'post'); };
+    const head = () => { const t = el.querySelector('.sclock'); if (!t) return; if (sec.hear) t.textContent = !phase ? '' : phase.k === 'play' ? '🔊 Escuchando…' : phase.k === 'pre' ? `${page().mute || page().say ? 'Prepárate' : page().hid ? 'Lee las opciones' : 'Lee las preguntas'} · ${Math.ceil(phase.s)}` : `Responde · ${Math.ceil(phase.s)}`; else { t.textContent = '⏱ ' + clock(sec.left); t.classList.toggle('low', sec.left < 300); } const n = el.querySelector('[data-a=next]'); if (sec.hear && n) n.disabled = !(phase && phase.k === 'post'); };
     const render = () => {
       const p = page(), a = first[cur] + 1, b = first[cur] + p.items.length, T = SIMT[p.t];
       el.innerHTML = `<div class="shead"><span>${LEVELS[st.L].tag} · ${sec.name.split(' ')[0]} · ${a === b ? a : `${a}–${b}`} de ${total}</span><b class="sclock"></b></div><div class="pbar"><i style="width:${b / total * 100}%"></i></div>
-        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
+        <div class="sbody${p.t === 'L' ? ' fixed' : ''}"><div class="small">${T[0]}</div>${simBody(p, furi)}${p.items.map((q, i) => `<div class="sitem"><div class="qp">${p.hid ? (p.items.length > 1 ? `<b>質問${i + 1}</b>` : T[1]) : q.p ? `<b>${simJP(q.p, furi)}</b>` : T[1]}</div>${q.b ? `<div class="qbig">${simJP(q.b, furi)}</div>` : ''}<div class="opts${p.t === 'cloze' || p.mute || q.o.every(o => simJP(o).length < 13) ? '' : ' one'}">${q.o.map((o, j) => `<div class="opt" data-o="${i}.${j}">${p.mute ? j + 1 : simJP(o, furi && p.t !== 'orto')}</div>`).join('')}</div></div>`).join('')}</div>
         <div class="sfoot">${sec.hear ? '' : `<button class="btn" data-a="prev"${cur ? '' : ' disabled'}>◀</button><button class="btn${sec.flag[cur] ? ' on' : ''}" data-a="flag" aria-label="Marcar para luego">🚩</button><button class="btn" data-a="grid">▦ Preguntas</button>`}<button class="btn" data-a="pause">⏸</button><button class="btn" data-a="next">${cur === sec.pages.length - 1 ? 'Entregar' : 'Siguiente'} ▶</button></div>`;
       sel = [0, sec.ans[key(0)] ?? 0]; mark(); head();
     };
@@ -478,10 +485,10 @@ function simSection(st) {
     const go = i => { cur = i; keep(); render(); if (sec.hear) play(); };
     async function play() {                                      // unos segundos para leer, el audio una sola vez y tiempo para contestar
       const n = ++turn, p = page(), k = p.items.length;
-      phase = { k: 'pre', s: p.say ? 2 : 4 + 4 * k }; head();
+      phase = { k: 'pre', s: p.say || p.mute ? 2 : 4 + 4 * k }; head();
       await new Promise(ok => { phase.go = ok; }); if (n !== turn) return;
-      phase = { k: 'play', s: 0 }; head(); await playText(p.say ? { ls: [{ jp: p.say }] } : textById(p.x)); if (n !== turn) return;
-      phase = { k: 'post', s: p.say ? 10 : 12 * k }; head();
+      phase = { k: 'play', s: 0 }; head(); await playText({ ls: simSeq(p) }); if (n !== turn) return;
+      phase = { k: 'post', s: p.say || p.mute ? 10 : 12 * k }; head();
       await new Promise(ok => { phase.go = ok; }); if (n !== turn) return;
       next();
     }
@@ -551,7 +558,7 @@ function simReview(st, bad) {
   const J = t => simJP(t, true), rows = bad.map(({ p, q, mine }) => {
     const T = SIMT[p.t], txt = p.x && textById(p.x);
     return `<div class="pcard sbad"><div class="small">${T[0]}</div>${txt ? `<button class="btn" data-open="${p.x}">${p.t === 'L' ? '📖' : '🎧'} ${J(txt.title)}</button>` : ''}${q.p && p.t !== 'cloze' ? `<div>${J(q.p)}</div>` : ''}${p.t === 'cloze' ? `<div>${q.p} ${J(HUECOS[p.cz].ls.find(l => l.includes(q.p)))}</div>` : ''}${q.b ? `<div>${J(q.b)}</div>` : ''}${p.say ? `<div>${J(p.say)} ${spkBtn(p.say)}</div>` : ''}
-      <div class="sno">✗ ${mine === undefined ? 'Sin contestar' : J(q.o[mine])}</div><div class="syes">✓ ${J(q.o[q.a])}</div><div class="small">${J(q.ex)}</div></div>`;
+      <div class="sno">✗ ${mine === undefined ? 'Sin contestar' : J(q.o[mine])}</div><div class="syes">✓ ${J(q.o[q.a])}${p.sit !== undefined ? ' ' + spkBtn(q.o[q.a], sitWho(SITS[p.sit])) : ''}</div><div class="small">${J(q.ex)}</div></div>`;
   }).join('');
   return simPanel('panel lread', `<h2>📝 Fallos: ${bad.length}</h2><div class="small">Toca un texto o un diálogo para verlo entero, con voz y traducción.</div>${rows}`, e => { const b = e.target.closest('[data-open]'); if (b) textPanel(textById(b.dataset.open), true); });
 }

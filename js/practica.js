@@ -334,10 +334,11 @@ const DRILLS = [
   ['uso', '🎯', 'Uso de palabras', () => usoQ()],
   ['pieza', '🧱', 'Formar palabras', () => piezaQ()],
   ['cloze', '📄', 'Texto con huecos', () => clozeQ()],
+  ['sit', '🙋', 'Qué decir', () => sitQ()],
   ['dict', '👂', 'Dictado', dictQ],
 ];
 // los que solo existen en el examen van juntos, en su propio menú
-const EXAM_DRILLS = ['para', 'uso', 'pieza', 'cloze'];
+const EXAM_DRILLS = ['para', 'uso', 'pieza', 'cloze', 'sit'];
 const drillLabel = d => { const p = drillPct(d[0]); return `${drillOpen(d[0]) ? d[1] : '🔒'} ${d[2]}${p === null ? '' : ` · ${p}%`}`; };
 const tryDrill = async d => (drillOpen(d[0]) ? drillMenu(d) : say({ who: 'Sakura', es: `Este ejercicio se abre al llegar a <b>${LEVELS[drillMin(d[0])].tag}</b>.` }));
 async function examDrills() {
@@ -414,6 +415,7 @@ function ruleHTML(id) {
   if (id === 'uso') return `<h2>🎯 Uso de palabras</h2><div class="pcard">Saber la traducción no basta: hay que saber <b>con qué se usa</b>. Las frases falsas suelen salir de traducir del español palabra por palabra.</div><div class="pcard">Pregúntate: ¿va con personas o con cosas?, ¿con qué partícula?, ¿es algo bueno o malo?</div>`;
   if (id === 'pieza') return `<h2>🧱 Formar palabras</h2>${tbl(['Pieza', 'Idea', 'Ejemplo'], [['不', 'no es', '不十分'], ['未', 'todavía no', '未完成'], ['無', 'no tiene', '無責任'], ['非', 'fuera de', '非公式'], ['諸', 'varios', '諸問題'], ['副', 'segundo', '副校長'], ['〜的', 'adjetivo', '現実的'], ['〜費', 'gasto', '交通費'], ['〜込み', 'incluido', '税込み'], ['〜沿い', 'a lo largo de', '線路沿い'], ['〜連れ', 'acompañado de', '家族連れ'], ['〜向け', 'pensado para', '子ども向け']])}`;
   if (id === 'cloze') return `<h2>📄 Texto con huecos</h2><div class="pcard">Lee el texto <b>entero</b> antes de contestar: la pista suele estar en la frase de después.</div><div class="pcard"><b>Conectores</b>: ¿lo que sigue continúa, contradice o explica lo anterior?</div><div class="pcard"><b>Final de frase</b>: ¿es pasado, plan, suposición o petición?</div>`;
+  if (id === 'sit') return `<h2>🙋 Qué decir</h2><div class="pcard">Oyes una situación y tres frases, y eliges la que dirías <b>tú</b>. En el examen solo tienes un dibujo: las frases no están escritas. Sale en N5, N4 y N3.</div><div class="pcard"><b>¿Quién lo hace?</b> Es la trampa de siempre: ${jpHTML('{撮|と}って ください')} (hazme la foto) · ${jpHTML('{撮|と}りましょうか')} (¿te la hago yo?).</div><div class="pcard"><b>¿Pides permiso o pides un favor?</b> ${jpHTML('{開|あ}けても いいですか')} (¿puedo abrir?) · ${jpHTML('{開|あ}けて いただけますか')} (¿me abre?).</div><div class="pcard"><b>Dar y recibir</b>: ${jpHTML('{借|か}りる')} (tomar prestado) / ${jpHTML('{貸|か}す')} (prestar); ${jpHTML('{預|あず}かる')} (quedarse algo para cuidarlo) / ${jpHTML('{預|あず}ける')} (dejarlo a otro).</div>`;
   return `<h2>👂 Dictado</h2><div class="pcard"><b>Vocales largas</b>: duran el doble y cambian el significado. おばさん (tía) / おばあさん (abuela). La «o» larga se escribe casi siempre おう, y la «e» larga, えい.</div><div class="pcard"><b>っ pequeña</b>: una pausa corta. きて (ven) / きって (sello).</div><div class="pcard"><b>Con o sin ゛</b>: か / が, た / だ. ${jpHTML('{柿|かき}')} (caqui) / ${jpHTML('{鍵|かぎ}')} (llave).</div><div class="pcard"><b>ん</b> cuenta como una sílaba entera: ほん son dos.</div><div class="small">Puedes repetir el audio con 🔊 todas las veces que quieras.</div>`;
 }
 async function drillMenu(d) {

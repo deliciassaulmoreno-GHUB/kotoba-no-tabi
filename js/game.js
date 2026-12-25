@@ -229,7 +229,7 @@ if (TOUCH) document.addEventListener('touchend', () => {
   if (VOX.paused && !VOX.src) { VOX.src = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=='; VOX.play().catch(() => { }); }
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
 }, { passive: true });
-document.addEventListener('click', e => { const t = e.target.closest('[data-text]'); if (t) { e.stopPropagation(); playText(textById(t.dataset.text)); } }, true);
+document.addEventListener('click', e => { const t = e.target.closest('[data-text]'); if (t) { e.stopPropagation(); playText(t.dataset.text === 'seq' ? G.heard : textById(t.dataset.text)); } }, true);
 document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say, s.dataset.who); } }, true);
 
 function waitKey(keys = ['a', 'b'], el) {        // con el: ↑↓ desplazan ese panel (mando, teclado)
@@ -565,7 +565,7 @@ function askQuestion(q, o = {}) {
       const d = e.target.closest('[data-i]');
       if (!answered && d) answer(+d.dataset.i); else if (answered) press('a');
     };
-    render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak); if (q.play) playText(q.play);
+    render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak); if (q.play) playText(G.heard = q.play);
     if (q.body) { const t = el.querySelector('.lect'); if (t) t.scrollTop = 0; }
   });
 }
@@ -579,8 +579,9 @@ const textById = id => LECTURAS.find(o => o.id === id) || HISTORIA.flatMap(h => 
 const textOk = t => ((S.reads || {})[t.id] || 0) >= t.qs.length;
 const textBtn = t => `<button class="spk" data-text="${t.id}">🔊 Escuchar ${t.k === 'L' ? 'entero' : 'otra vez'}</button>`;
 function textQ(t, i, auto) {
+  if (muteText(t)) return muteQ(t);
   const { q, o, why } = t.qs[i];
-  return finalizeQ({ prompt: jpHTML(q), opts: o.map(jpHTML), explain: `${jpHTML(o[0])}<br>${esc(why)}`, play: auto && t.k === 'E' ? t : null,
+  return finalizeQ({ prompt: jpHTML(q), opts: o.map(jpHTML), explain: `${jpHTML(o[0])}<br>${esc(why)}`, play: auto && t.k !== 'L' ? t : null,
     body: t.k === 'L' ? `<div class="lect">${t.ls.map(l => `<p>${jpHTML(l.jp)}</p>`).join('')}</div>` : `<div class="lhear">🎧 ${textBtn(t)}</div>` });
 }
 // El texto a pantalla completa: solo para leerlo (antes) o con traducción y voz (después)
@@ -599,7 +600,7 @@ function textPanel(t, after, title) {
 }
 async function doText(t) {
   if (t.k === 'L') await textPanel(t, false);
-  else await say(`🎧 <b>${jpHTML(t.title)}</b><br>Escucha el diálogo y responde. Puedes oírlo las veces que quieras.`);
+  else await say(`🎧 <b>${jpHTML(t.title)}</b><br>${muteText(t) && canHear() ? 'Quédate con la <b>idea general</b>. Como en el examen, la pregunta y las opciones no están escritas: suenan después.' : t.k === 'C' ? 'Fíjate en qué quiere <b>cada persona</b> y compáralo con lo que se ofrece.' : 'Escucha el diálogo y responde.'} Puedes oírlo las veces que quieras.`);
   let hits = 0;
   for (let i = 0; i < t.qs.length; i++) {
     const header = `<div class="prog">${t.tag || LEVELS[t.lvl].tag} · pregunta ${i + 1} de ${t.qs.length}</div>`;
@@ -615,15 +616,16 @@ async function showTexts(L = S.level) {
   if (S.level < 1) return say({ who: 'Sakura', es: 'Primero aprende el hiragana y el katakana. Al llegar a <b>N5</b> podrás leer textos y escuchar diálogos.' });
   for (;;) {
     const n = k => { const l = textsOf(L, k); return `(${l.filter(textOk).length}/${l.length})`; };
-    const c = await choose([`📖 Lectura ${LEVELS[L].tag} ${n('L')}`, `🎧 Escucha ${LEVELS[L].tag} ${n('E')}`, ...(S.level > 1 ? ['Cambiar de nivel'] : []), 'Volver'], { cls: 'menu' });
-    if (c === 0 || c === 1) {
-      const list = textsOf(L, 'LE'[c]);
+    const ks = [['L', '📖 Lectura'], ['E', '🎧 Escucha'], ['G', '💡 Idea general'], ['C', '⚖️ Comparar']].filter(([k]) => textsOf(L, k).length);
+    const c = await choose([...ks.map(([k, s]) => `${s} ${LEVELS[L].tag} ${n(k)}`), ...(S.level > 1 ? ['Cambiar de nivel'] : []), 'Volver'], { cls: 'menu' });
+    if (ks[c]) {
+      const list = textsOf(L, ks[c][0]);
       for (let i = Math.max(0, list.findIndex(t => !textOk(t)));;) {
         i = await choose([...list.map(t => `${textOk(t) ? '✅' : '▫️'} ${jpHTML(t.title)}`), 'Volver'], { cls: 'menu texts', start: i });
         if (i < 0 || i >= list.length) break;
         await doText(list[i]);
       }
-    } else if (c === 2 && S.level > 1) {
+    } else if (c === ks.length && S.level > 1) {
       const ls = LEVELS.map((l, i) => i).slice(1, Math.min(5, S.level) + 1), i = await choose(ls.map(i => LEVELS[i].tag), { cls: 'menu', start: ls.indexOf(L) });
       if (i >= 0) L = ls[i];
     } else return;
