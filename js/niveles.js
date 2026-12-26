@@ -941,6 +941,25 @@ const STAR_TEXT = `
 ここに|{書|か}いて|ある|{以外|いがい}の|ことは|{何|なに}も{知|し}りません。 // No sé nada más que lo que está escrito aquí. // 〜てある {以外|いがい}のこと: lo que no sea eso.
 わざわざ|{遠|とお}くから|{来|き}て|くれた|{人|ひと}に|お{礼|れい}を{言|い}った。 // Di las gracias a quien se molestó en venir desde lejos. // Toda la frase con くれた describe a {人|ひと}.
 {彼|かれ}の{話|はなし}は|どこ|までが|{本当|ほんとう}|なのか|{分|わ}からない。 // No se sabe hasta qué punto es verdad lo que cuenta. // Pregunta incrustada: どこまでが 〜なのか.
+@3
+この{町|まち}は|{駅|えき}が|できて|から|{人|ひと}が|{増|ふ}えた。 // Esta ciudad tiene más gente desde que se hizo la estación. // 〜てから: desde que.
+{日本語|にほんご}は|{話|はな}せば|{話|はな}す|ほど|{上手|じょうず}に|なりますよ。 // Cuanto más hable japonés, mejor lo hablará. // 〜ば〜ほど: cuanto más… más.
+{母|はは}が|{作|つく}って|くれた|{弁当|べんとう}を|{電車|でんしゃ}に|{忘|わす}れてしまった。 // Me dejé en el tren el almuerzo que me había hecho mi madre. // {母|はは}が{作|つく}ってくれた describe a {弁当|べんとう}.
+{私|わたし}に|とって|{一番|いちばん}|{大切|たいせつ}な|ものは|{家族|かぞく}です。 // Lo más importante para mí es la familia. // 〜にとって: para mí. {一番|いちばん}{大切|たいせつ}な va delante de もの.
+{昨日|きのう}|{買|か}った|ばかりの|かさを|もう|なくしてしまった。 // Ya he perdido el paraguas que compré ayer mismo. // 〜たばかりの + nombre: recién comprado.
+{子|こ}どもが|{寝|ね}て|いる|うちに|{部屋|へや}を|{片|かた}づけよう。 // Voy a recoger la habitación mientras duerme el niño. // 〜ているうちに: aprovechando que.
+この{本|ほん}は|{子|こ}ども|だけ|でなく|{大人|おとな}にも|{人気|にんき}がある。 // Este libro gusta no solo a los niños, sino también a los adultos. // 〜だけでなく…にも: no solo… también.
+{説明書|せつめいしょ}に|{書|か}いて|ある|とおりに|{作|つく}ったのに|{動|うご}かない。 // Lo he montado tal como pone en las instrucciones, pero no funciona. // 〜てあるとおりに: tal como está escrito.
+{彼|かれ}が|そんな|ことを|{言|い}う|はずが|ない。 // Es imposible que él diga algo así. // 〜はずがない: no puede ser que.
+{薬|くすり}を|{飲|の}んだ|おかげで|{熱|ねつ}が|{下|さ}がって|{楽|らく}になった。 // Gracias a la medicina me ha bajado la fiebre y estoy mejor. // 〜たおかげで: gracias a.
+{田中|たなか}さんに|{会|あ}う|たびに|{旅行|りょこう}の|{話|はなし}を|{聞|き}かされる。 // Cada vez que veo a Tanaka me toca oír las historias de sus viajes. // 〜るたびに: cada vez que.
+{父|ちち}は|{大阪|おおさか}に|{着|つ}いた|という|{連絡|れんらく}を|くれた。 // Mi padre me avisó de que había llegado a Osaka. // 〜という + nombre: el contenido del aviso.
+{部屋|へや}が|{暑|あつ}すぎて|{寝|ね}よう|と|しても|{寝|ね}られなかった。 // Hacía tanto calor en la habitación que, aunque lo intentaba, no podía dormir. // 〜ようとしても: aunque se intente.
+この{店|みせ}は|{値段|ねだん}が|{安|やす}い|わりに|{量|りょう}が|{多|おお}い。 // Este sitio, para lo barato que es, pone mucha cantidad. // 〜わりに: para lo que es.
+{来週|らいしゅう}の|{会議|かいぎ}で|{何|なに}を|{話|はな}せば|いいか|わかりません。 // No sé de qué debería hablar en la reunión de la semana que viene. // Interrogativo + 〜ばいいか: qué debería hacer.
+{窓|まど}を|{開|あ}けた|とたん|{強|つよ}い|{風|かぜ}が|{入|はい}ってきた。 // Nada más abrir la ventana entró un viento fuerte. // 〜たとたん: en el instante en que.
+{約束|やくそく}を|{守|まも}らない|{人|ひと}とは|もう|{二度|にど}と|{会|あ}いたくない。 // No quiero volver a ver nunca más a quien no cumple lo que promete. // {約束|やくそく}を{守|まも}らない describe a {人|ひと}. {二度|にど}と pide negación.
+{先生|せんせい}が|{教|おし}えて|くださった|{方法|ほうほう}で|もう{一度|いちど}|やってみます。 // Voy a intentarlo otra vez con el método que me enseñó el profesor. // {先生|せんせい}が{教|おし}えてくださった describe a {方法|ほうほう}.
 `;
 // ---------- RESPUESTA RÁPIDA (即時応答): se oye una frase y se elige la contestación natural ----------
 // frase // español // respuesta natural // mala // mala // español de la respuesta // por qué
@@ -1096,6 +1115,27 @@ const RESP_TEXT = `
 ご{注文|ちゅうもん}は{以上|いじょう}でよろしいでしょうか。 // ¿Eso es todo? // あ、コーヒーも{追加|ついか}してください。 // はい、{三|みっ}つ{以上|いじょう}ください。 // いいえ、{注文|ちゅうもん}はよろしくないです。 // Ah, añada también un café. // {以上|いじょう}で: con eso termina el pedido.
 {雨|あめ}、やみそうにないね。 // No parece que vaya a parar de llover. // しかたない、タクシーで{帰|かえ}ろう。 // よかった。{傘|かさ}はいらないね。 // うん、もうすぐやみそうだね。 // Qué se le va a hacer, volvamos en taxi. // 〜そうにない: no hay señales de que ocurra.
 {彼|かれ}、{口|くち}は{悪|わる}いけど、{根|ね}は{優|やさ}しいんだよ。 // Habla mal, pero en el fondo es buena persona. // そうなんだ。{誤解|ごかい}してたよ。 // {早|はや}く{歯医者|はいしゃ}に{行|い}ったほうがいいね。 // うん、{話|はな}し{方|かた}が{優|やさ}しいからね。 // ¿Ah, sí? Lo había juzgado mal. // {口|くち}が{悪|わる}い: deslenguado. {根|ね}は: en el fondo.
+@3
+この {荷物|にもつ}、どこに {置|お}けば いいですか。 // ¿Dónde dejo este paquete? // その {棚|たな}の {上|うえ}に お{願|ねが}いします。 // はい、とても {重|おも}いです。 // {昨日|きのう} {届|とど}きました。 // Encima de esa estantería, por favor. // 〜ば いいですか pide una indicación: contesta con el sitio.
+エアコン、つけっぱなしだったよ。 // Te habías dejado el aire puesto. // あ、ごめん。{消|け}すのを {忘|わす}れてた。 // うん、{今日|きょう}は {涼|すず}しいね。 // じゃあ、つけて おくね。 // Ay, perdona. Se me olvidó apagarlo. // 〜っぱなし es un reproche suave: toca disculparse.
+{田中|たなか}さん、{入院|にゅういん}したんだって。 // Dicen que Tanaka está en el hospital. // えっ、どこか {悪|わる}いの？ // それは おめでとう。 // うん、{入院|にゅういん}して ください。 // ¡Anda! ¿Qué le pasa? // 〜んだって: «dicen que». Es una noticia, no una petición.
+{傘|かさ}、{持|も}って いった ほうが いいんじゃない？ // ¿No sería mejor que te llevaras el paraguas? // そうだね。{降|ふ}りそうだしね。 // うん、{傘|かさ}は {持|も}って いないよ。 // いや、それは {私|わたし}の じゃない。 // Es verdad, parece que va a llover. // 〜んじゃない？ aconseja; no pregunta si tienes paraguas.
+{今度|こんど}の {日曜|にちよう}、{空|あ}いてる？ // ¿Tienes libre este domingo? // {午前中|ごぜんちゅう}なら {大丈夫|だいじょうぶ}だよ。 // うん、お{店|みせ}は {開|ひら}いてるよ。 // いや、まだ おなかは すいて ないよ。 // Por la mañana, sí. // {空|す}く aquí es «estar libre». Suena igual que «estar abierto».
+すみません、この {席|せき}、よろしいですか。 // Disculpe, ¿puedo sentarme aquí? // ええ、どうぞ。 // はい、とても いい {席|せき}でした。 // いいえ、よく ありません。 // Sí, adelante. // よろしいですか pide permiso para sentarse.
+{会議|かいぎ}、{十分|じゅっぷん}ほど {遅|おく}れるそうです。 // Dicen que la reunión empezará unos diez minutos tarde. // じゃあ、その {間|あいだ}に コピーして きます。 // {遅|おく}れて しまって、すみませんでした。 // ええ、{十分|じゅうぶん} {間|ま}に {合|あ}いました。 // Pues mientras tanto voy a hacer unas copias. // El retraso no es tuyo: no hay que disculparse, sino aprovechar el rato.
+こんなに たくさん、いただいて しまって いいんですか。 // ¿De verdad puedo quedarme con tanto? // どうぞ、どうぞ。うちでは {食|た}べきれないので。 // はい、たくさん いただきました。 // いいえ、もう けっこうです。 // Claro que sí. En casa no podemos acabarlo. // Quien lo dice recibe un regalo; tú eres quien lo da.
+この {漢字|かんじ}、{何|なん}て {読|よ}むんだっけ。 // ¿Cómo se leía este kanji? // ああ、それは「いなか」だよ。 // うん、{昨日|きのう} {読|よ}んだよ。 // いや、{漢字|かんじ}は {書|か}かないよ。 // Ah, ese es «inaka». // 〜っけ: intentas recordar algo que sabías.
+お{客|きゃく}{様|さま}、{店内|てんない}での お{食事|しょくじ}は ご{遠慮|えんりょ}いただいて おります。 // Señor cliente, no está permitido comer dentro de la tienda. // あ、すみません。{外|そと}で {食|た}べます。 // じゃあ、{遠慮|えんりょ}なく いただきます。 // いえ、もう おなかが いっぱいです。 // Ah, perdón. Comeré fuera. // ご{遠慮|えんりょ}いただく es una prohibición amable, no una invitación.
+{彼|かれ}、{怒|おこ}ってる わけじゃ ないと {思|おも}うよ。 // No creo que esté enfadado. // そうかな。ずっと {黙|だま}ってるけど。 // うん、{怒|おこ}らないで ほしいね。 // だから、{怒|おこ}ってるんだね。 // ¿Tú crees? No ha dicho nada en todo el rato. // 〜わけじゃ ない: «no es que…».
+この {仕事|しごと}、{一人|ひとり}で やらせて もらえませんか。 // ¿Me dejaría hacer este trabajo solo? // いいですよ。{困|こま}ったら {言|い}って くださいね。 // はい、{私|わたし}が {一人|ひとり}で やります。 // だれも {手伝|てつだ}って くれなかったんですね。 // De acuerdo. Si tiene algún problema, dígamelo. // やらせて もらえませんか: pide que le dejen hacerlo.
+{駅|えき}まで {迎|むか}えに {行|い}こうか。 // ¿Voy a buscarte a la estación? // ううん、{近|ちか}いから {歩|ある}いて {行|い}くよ。 // うん、{駅|えき}で {待|ま}ってて。 // じゃあ、{駅|えき}まで {送|おく}るね。 // No, está cerca. Voy andando. // 〜(よ)うか ofrece ayuda. Quien espera en la estación eres tú, no la otra persona.
+ずいぶん {日本語|にほんご}が {上手|じょうず}に なりましたね。 // Ha mejorado mucho su japonés. // いえ、まだまだです。 // はい、{上手|じょうず}に して ください。 // ええ、{日本語|にほんご}は {難|むずか}しいですか。 // Qué va, todavía me queda mucho. // Ante un elogio, lo habitual es quitarle importancia.
+{明日|あした}の {飲|の}み{会|かい}、{行|い}かない ことに したよ。 // He decidido no ir a la cena de mañana. // そう、{残念|ざんねん}だな。また {今度|こんど}ね。 // うん、{一緒|いっしょ}に {行|い}こう。 // どうして {行|い}かなかったの？ // Vaya, qué pena. Otra vez será. // Lo ha decidido, pero la cena es mañana: {行|い}かなかった no encaja.
+エレベーター、{点検中|てんけんちゅう}で {使|つか}えないんだって。 // Dicen que el ascensor no funciona, que lo están revisando. // えー、{五階|ごかい}まで {階段|かいだん}か。 // じゃあ、エレベーターで {行|い}こう。 // よかった、すぐ {来|き}たね。 // Uf, cinco pisos por la escalera. // {点検中|てんけんちゅう}: en revisión.
+すみません、{今|いま} ちょっと {手|て}が {離|はな}せなくて。 // Perdona, ahora mismo no puedo dejar lo que estoy haciendo. // じゃあ、また {後|あと}で {来|き}ます。 // {手|て}を けがしたんですか。 // はい、{離|はな}して ください。 // Entonces vuelvo más tarde. // {手|て}が {離|はな}せない: estar ocupado y no poder parar.
+あの {映画|えいが}、{見|み}なきゃ よかった。 // Ojalá no hubiera visto esa película. // そんなに つまらなかったの？ // じゃあ、{見|み}に {行|い}こうよ。 // うん、{見|み}ないと だめだね。 // ¿Tan mala era? // 〜なきゃ よかった = 〜なければ よかった: te arrepientes de haberla visto.
+この レポート、もう {少|すこ}し {短|みじか}く できませんか。 // ¿No podría acortar un poco este informe? // では、{後半|こうはん}を {書|か}き{直|なお}して みます。 // ええ、{短|みじか}くて よかったです。 // いいえ、もう {少|すこ}し {長|なが}く なります。 // Entonces probaré a reescribir la segunda parte. // 〜できませんか es una petición, no una pregunta.
+{部長|ぶちょう}、お{先|さき}に {帰|かえ}られましたか。 // ¿El director ya se ha marchado? // いえ、まだ {会議室|かいぎしつ}に いらっしゃいますよ。 // はい、お{先|さき}に {失礼|しつれい}します。 // ええ、{早|はや}く {帰|かえ}って ください。 // No, todavía está en la sala de reuniones. // {帰|かえ}られる aquí es respeto, no pasiva.
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));

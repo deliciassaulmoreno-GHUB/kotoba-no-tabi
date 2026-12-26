@@ -44,6 +44,19 @@ const SIT_TEXT = `
 👗🔁 // {買|か}った {服|ふく}が {小|ちい}さかったので、{大|おお}きいのに {換|か}えて ほしいです。 // La ropa que compraste te queda pequeña y quieres cambiarla por una talla más. // {一|ひと}つ {上|うえ}の サイズに {換|か}えて いただけますか。 // {一|ひと}つ {上|うえ}の サイズに お{換|か}えしましょうか。 // {一|ひと}つ {上|うえ}の サイズを お{持|も}ちしました。 // ¿Me la cambia por una talla más? // お{換|か}えしましょうか y お{持|も}ちしました son frases del dependiente.
 📦🚪 // {荷物|にもつ}が {多|おお}くて、ドアを {開|あ}けられません。{近|ちか}くに {人|ひと}が います。 // Vas cargado, no puedes abrir la puerta y hay alguien cerca. // すみません、{開|あ}けて いただけますか。 // すみません、{開|あ}けさせて いただけますか。 // すみません、{開|あ}けて おきましたよ。 // Perdone, ¿me abre la puerta? // {開|あ}けさせて いただく: abrirías tú.
 🖼️📵 // {美術館|びじゅつかん}で {働|はたら}いて います。{写真|しゃしん}を {撮|と}って いる {客|きゃく}に {注意|ちゅうい}します。 // Trabajas en un museo y avisas a un visitante que está haciendo fotos. // {恐|おそ}れ{入|い}りますが、{撮影|さつえい}は ご{遠慮|えんりょ}ください。 // {恐|おそ}れ{入|い}りますが、{撮影|さつえい}して いただけますか。 // {恐|おそ}れ{入|い}りますが、{撮影|さつえい}しても よろしいですか。 // Disculpe, no se permite hacer fotos. // ご{遠慮|えんりょ}ください: prohibición dicha con cortesía.
+@3
+📱🔇 // {電車|でんしゃ}で、{隣|となり}の {人|ひと}の {電話|でんわ}の {声|こえ}が {大|おお}きくて {困|こま}って います。 // En el tren, la persona de al lado habla muy alto por teléfono. // すみません、もう {少|すこ}し {小|ちい}さい {声|こえ}で お{願|ねが}いできますか。 // すみません、もう {少|すこ}し {大|おお}きい {声|こえ}で {話|はな}しましょうか。 // すみません、{電話|でんわ}を {貸|か}して いただけますか。 // Perdone, ¿podría hablar un poco más bajo? // Se pide con お{願|ねが}いできますか. La segunda ofrece hablar más alto.
+🏨🧳 // ホテルを {出|で}ましたが、{夕方|ゆうがた}まで {荷物|にもつ}を {置|お}いて おきたいです。 // Dejas el hotel, pero quieres que te guarden el equipaje hasta la tarde. // {夕方|ゆうがた}まで {荷物|にもつ}を {預|あず}かって いただけますか。 // {夕方|ゆうがた}まで {荷物|にもつ}を {預|あず}けて いただけますか。 // {夕方|ゆうがた}まで {荷物|にもつ}を お{預|あず}かりします。 // ¿Me pueden guardar el equipaje hasta la tarde? // {預|あず}かる: guardar algo de otro. {預|あず}ける lo haces tú.
+🍜🥚 // {店|みせ}で {注文|ちゅうもん}した {料理|りょうり}と {違|ちが}う {料理|りょうり}が {来|き}ました。 // En un restaurante te traen un plato que no has pedido. // すみません、これは {頼|たの}んで いないんですが。 // すみません、これを {頼|たの}みたいんですが。 // すみません、まだ {決|き}まって いないんですが。 // Perdone, esto no lo he pedido. // {頼|たの}んで いない: no lo he pedido. 〜んですが deja que la otra persona reaccione.
+🎓🌸 // {先輩|せんぱい}が {大学|だいがく}を {卒業|そつぎょう}しました。 // Un compañero mayor se ha graduado. // ご{卒業|そつぎょう}、おめでとう ございます。 // ご{卒業|そつぎょう}、お{疲|つか}れ{様|さま}でした。 // ご{卒業|そつぎょう}、よろしく お{願|ねが}いします。 // Enhorabuena por la graduación. // お{疲|つか}れ{様|さま}でした es para el final de un trabajo.
+🚉❓ // {電車|でんしゃ}が {急|きゅう}に {止|と}まりました。{駅員|えきいん}に {理由|りゆう}を {聞|き}きます。 // El tren se ha parado de repente y le preguntas el motivo al empleado. // {何|なに}か あったんですか。 // {何|なに}か ありますか。 // {何|なに}が いいですか。 // ¿Ha pasado algo? // 〜んですか pide una explicación de lo que estás viendo.
+🧑‍💻📞 // {会社|かいしゃ}に {電話|でんわ}が ありました。{相手|あいて}が {話|はな}したい {課長|かちょう}は {今|いま} いません。 // Llaman a la empresa y preguntan por el jefe de sección, que ha salido. // {申|もう}し{訳|わけ} ございません。{課長|かちょう}は ただ{今|いま} {席|せき}を {外|はず}して おります。 // {申|もう}し{訳|わけ} ございません。{課長|かちょう}は ただ{今|いま} {席|せき}に いらっしゃいます。 // {申|もう}し{訳|わけ} ございません。{課長|かちょう}は もう お{帰|かえ}りに なって ください。 // Lo siento mucho. El jefe no está en su sitio en este momento. // De alguien de tu empresa hablas con modestia ante los de fuera: おります.
+📚🗓️ // {図書館|としょかん}で {借|か}りた {本|ほん}を まだ {読|よ}み{終|お}わって いません。もう {一週間|いっしゅうかん} {借|か}りたいです。 // No has terminado el libro de la biblioteca y quieres quedártelo una semana más. // もう {一週間|いっしゅうかん} {延|の}ばす ことは できますか。 // もう {一週間|いっしゅうかん} {遅|おく}れても いいですか。 // もう {一週間|いっしゅうかん} {貸|か}しても いいですか。 // ¿Puedo ampliarlo una semana más? // {延|の}ばす: alargar un plazo. Quien presta ({貸|か}す) es la biblioteca.
+👵🚌 // バスで {座|すわ}って います。{前|まえ}に お{年寄|としよ}りが {立|た}って います。 // Vas sentado en el autobús y hay una persona mayor de pie. // よろしければ、どうぞ。 // すみません、{座|すわ}っても いいですか。 // {気|き}を つけて {立|た}って ください。 // Siéntese, si quiere. // よろしければ、どうぞ basta para ceder el sitio.
+🤧🏢 // {朝|あさ}、{起|お}きたら {熱|ねつ}が ありました。{会社|かいしゃ}に {電話|でんわ}を かけます。 // Te levantas con fiebre y llamas a la empresa. // {熱|ねつ}が あるので、{今日|きょう}は {休|やす}ませて いただけませんか。 // {熱|ねつ}が あるので、{今日|きょう}は {休|やす}んで いただけませんか。 // {熱|ねつ}が あるので、{今日|きょう}は {休|やす}みましょうか。 // Tengo fiebre. ¿Podría tomarme el día libre? // {休|やす}ませて いただく: que me dejen descansar a mí. {休|やす}んで いただく: que descanse la otra persona.
+🎁🍪 // {旅行|りょこう}の お{土産|みやげ}を {近所|きんじょ}の {人|ひと}に {渡|わた}します。 // Le das a un vecino un recuerdo de tu viaje. // {大|たい}した {物|もの}では ありませんが、どうぞ。 // {大切|たいせつ}な {物|もの}ですから、{返|かえ}して ください。 // すばらしい {物|もの}ですから、{使|つか}って ください。 // No es gran cosa, pero acéptelo, por favor. // Al regalar algo se le quita importancia.
+🗣️💨 // {先生|せんせい}の {話|はなし}が {速|はや}くて、{最後|さいご}の {部分|ぶぶん}が {聞|き}き{取|と}れませんでした。 // El profesor habla muy deprisa y no has entendido la última parte. // すみません、{最後|さいご}の ところを もう {一度|いちど} お{願|ねが}いします。 // すみません、{最後|さいご}まで もう {一度|いちど} {話|はな}しましょう。 // すみません、{最後|さいご}に もう {一度|いちど} {聞|き}いて ください。 // Perdone, ¿puede repetir la última parte? // もう {一度|いちど} お{願|ねが}いします sirve para pedir que repitan.
+🚶‍♂️🧤 // {前|まえ}を {歩|ある}いて いる {人|ひと}が {手袋|てぶくろ}を {落|お}としました。 // A la persona que camina delante se le cae un guante. // あの、{手袋|てぶくろ}、{落|お}としましたよ。 // あの、{手袋|てぶくろ}、{落|お}ちて ください。 // あの、{手袋|てぶくろ}、{拾|ひろ}いましたか。 // Oiga, se le ha caído un guante. // よ da una información que la otra persona no sabe.
 `;
 // Mismo formato que js/lecturas.js. G = idea general (N3 a N1); C = comparar (N2 y N1: con una pregunta, todo se oye; con dos, las opciones están escritas)
 const ESCUCHAS_TEXT = `
@@ -294,13 +307,14 @@ loadTexts(ESCUCHAS_TEXT);
 const NARR = 'Locutora', NUM_JP = ['いち。', 'に。', 'さん。', 'よん。'], SAY_WHAT = '{何|なん}と {言|い}いますか。', ASK_N = ['{質問|しつもん}、いち。', '{質問|しつもん}、に。'];
 const muteText = t => t.k === 'G' || (t.k === 'C' && t.qs.length === 1);       // ni la pregunta ni las opciones están escritas: solo se oyen
 const sitWho = x => ['Yumi', 'Ken'][SITS.filter(o => o.lvl === x.lvl).indexOf(x) % 2];
+const RESP_HEARD = [3, 4];                                                     // niveles en los que las respuestas rápidas del simulacro solo se oyen, como en el examen
 const respWho = x => ['Ken', 'Yumi'][RESPS.filter(o => o.lvl === x.lvl).indexOf(x) % 2];
 const readOpts = (o, who) => o.flatMap((jp, i) => [{ jp: NUM_JP[i], who: NARR }, { jp, who }]);
 const sitSeq = (x, o) => [{ jp: x.q, who: NARR }, { jp: SAY_WHAT, who: NARR }, ...readOpts(o, sitWho(x))];
 // qs: [[pregunta, opciones en el orden en que salen]…]
 const textSeq = (t, qs) => [...t.ls, ...qs.flatMap(([q, o], i) => [...(qs.length > 1 ? [{ jp: ASK_N[i], who: NARR }] : []), { jp: q, who: NARR }, ...(muteText(t) ? readOpts(o, NARR) : [])])];
 const heardLines = () => [...[...NUM_JP, SAY_WHAT].map(t => [t, 1, NARR]), ...ASK_N.map(t => [t, 4, NARR]), ...SITS.flatMap(x => [[x.q, x.lvl, NARR], ...x.o.map(o => [o, x.lvl, sitWho(x)])]),
-  ...RESPS.filter(x => x.lvl === 4).flatMap(x => x.o.map(o => [o, 4, respWho(x)])),
+  ...RESPS.filter(x => RESP_HEARD.includes(x.lvl)).flatMap(x => x.o.map(o => [o, x.lvl, respWho(x)])),
   ...LECTURAS.filter(t => t.k === 'G' || t.k === 'C').flatMap(t => t.qs.flatMap(q => [[q.q, t.lvl, NARR], ...(muteText(t) ? q.o.map(o => [o, t.lvl, NARR]) : [])]))];
 
 // Pregunta suelta en la que se elige un número. Sin sonido, las opciones se ven escritas.
