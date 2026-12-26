@@ -702,7 +702,7 @@ const SIMT = {
 };
 const SIM_KEY = 'kotoba-sim';
 const simGet = () => { try { return JSON.parse(localStorage.getItem(SIM_KEY)); } catch (e) { return null; } };
-const simPut = st => { try { localStorage.setItem(SIM_KEY, JSON.stringify(st)); } catch (e) { } };
+const simPut = st => { if (!away) try { localStorage.setItem(SIM_KEY, JSON.stringify(st)); } catch (e) { } };
 // las ayudas de lectura son las del examen, no las de Opciones: furigana solo en N5 y N4
 const simJP = (t, furi) => String(t).replace(RUBY_RE, furi ? '<ruby>$1<rt>$2</rt></ruby>' : '$1');
 const uline = t => `<u>${t}</u>`;
@@ -901,6 +901,7 @@ function simSection(st) {
     } };
     el.addEventListener('click', e => { const o = e.target.closest('[data-o]'), b = e.target.closest('[data-a]'); if (o) choice(...o.dataset.o.split('.').map(Number)); else if (b && !b.disabled) act(b.dataset.a); });
     const tm = setInterval(() => {
+      if (!el.isConnected) return clearInterval(tm);          // la escena se cerró por un fallo
       const now = performance.now(), dt = document.hidden ? 0 : Math.min(1.5, (now - last) / 1000); last = now;
       if (sec.hear) { if (phase && phase.go && !sub) { phase.s -= dt; if (phase.s <= 0) { const f = phase.go; phase.go = null; f(); } } }
       else { sec.left -= dt; if (sec.left <= 0 && !sub) { end(true); toast('⏱ ¡Se acabó el tiempo!'); return; } if (now - saved > 8000) { saved = now; keep(); } }

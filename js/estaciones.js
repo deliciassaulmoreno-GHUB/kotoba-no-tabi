@@ -125,7 +125,7 @@ function pickLook(cancel = true) {
     const cells = [...el.querySelectorAll('[data-l]')]; const t0 = performance.now(); let i = Math.max(0, MY_LOOKS.findIndex(l => l[0] === myLook())), f = 0;
     const draw = (j, fr) => { const g = cells[j].querySelector('canvas').getContext('2d'), s = charSprite(MY_LOOKS[j][0], 'down', fr, 2); g.clearRect(0, 0, 64, 64); g.drawImage(s.c, 0, 0, 64, 64); if (!lookOpen(MY_LOOKS[j][0])) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#3a4058'; g.fillRect(0, 0, 64, 64); g.globalCompositeOperation = 'source-over'; } };
     const mark = () => { cells.forEach((c, j) => { c.classList.toggle('sel', j === i); draw(j, 0); }); cells[i].scrollIntoView({ block: 'nearest' }); };
-    const T = setInterval(() => { f = (f + 1) % 4; draw(i, [1, 0, 2, 0][f]); }, 200);
+    const T = setInterval(() => { if (!el.isConnected) return clearInterval(T); f = (f + 1) % 4; draw(i, [1, 0, 2, 0][f]); }, 200);
     const cols = () => getComputedStyle(el.querySelector('.lookg')).gridTemplateColumns.split(' ').length;
     const end = ok => { clearInterval(T); popModal(m); el.remove(); if (ok) { S.look = MY_LOOKS[i][0]; save(); } sfx('sel'); res(ok); };
     const m = { key(k) {

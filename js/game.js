@@ -93,22 +93,30 @@ const ONE_RUBY = /^\{([^|}]+)\|([^}]+)\}$/;
 
 // ---------- Voces grabadas (VOICEVOX) ----------
 // js/voces.js: por cada paquete de audio/ una línea «#nombre nivel» y, debajo, «clave<tab>bytes» de cada audio, en orden.
-const VOICES = new Map(), PACKS = [], PACK_LVL = [], VOICE_CACHE = 'kotoba-voces', packs = {};
+const VOICES = new Map(), PACKS = [], PACK_LVL = [], PACK_SIZE = [], PACKS_MEM = 12, VOICE_CACHE = 'kotoba-voces', packs = {};
 if (typeof VOICE_INDEX === 'string') {
   let off = 0;
   for (const l of VOICE_INDEX.trim().split('\n')) {
-    if (l[0] === '#') { const [name, l1] = l.slice(1).split(' '); PACKS.push(name); PACK_LVL.push(+l1 || 0); off = 0; continue; }
+    if (l[0] === '#') { const [name, l1] = l.slice(1).split(' '); PACKS.push(name); PACK_LVL.push(+l1 || 0); PACK_SIZE.push(0); off = 0; continue; }
     const [k, n] = l.split('\t'), same = n[0] === '=';      // «=clave»: el mismo audio que otra
-    if (same) VOICES.set(k, VOICES.get(n.slice(1))); else { VOICES.set(k, [PACKS.length - 1, off, +n]); off += +n; }
+    if (same) VOICES.set(k, VOICES.get(n.slice(1))); else { VOICES.set(k, [PACKS.length - 1, off, +n]); off += +n; PACK_SIZE[PACKS.length - 1] = off; }
   }
 }
 const packURL = i => `audio/${PACKS[i]}.bin`;
+// Un paquete solo vale entero: si llega cortado o es otra cosa, ni se usa ni se guarda
+async function fetchPack(i, c) {
+  const r = await fetch(packURL(i)); if (!r.ok) throw new Error('voces ' + r.status);
+  const b = await r.arrayBuffer(); if (b.byteLength !== PACK_SIZE[i]) throw new Error('voces incompletas');
+  if (c) await c.put(packURL(i), new Response(b.slice(0))).catch(() => { });
+  return b;
+}
+let packUse = [];                                             // en memoria, solo los últimos usados
 function getPack(i) {
+  packUse = [...packUse.filter(x => x !== i), i]; while (packUse.length > PACKS_MEM) delete packs[packUse.shift()];
   return packs[i] = packs[i] || (async () => {
-    const c = window.caches ? await caches.open(VOICE_CACHE).catch(() => null) : null;
-    let r = c && await c.match(packURL(i));
-    if (!r) { r = await fetch(packURL(i)); if (!r.ok) throw new Error('voces ' + r.status); if (c) await c.put(packURL(i), r.clone()).catch(() => { }); }
-    return r.arrayBuffer();
+    const c = window.caches ? await caches.open(VOICE_CACHE).catch(() => null) : null, r = c && await c.match(packURL(i));
+    if (r) { const b = await r.arrayBuffer(); if (b.byteLength === PACK_SIZE[i]) return b; await c.delete(packURL(i)); }
+    return fetchPack(i, c);
   })().catch(e => { delete packs[i]; throw e; });
 }
 // Se descargan de fondo, poco a poco, para poder jugar sin conexión: solo las que hacen falta en el nivel de la partida
@@ -122,7 +130,7 @@ async function downloadVoices() {
     const c = await caches.open(VOICE_CACHE), want = new Set(PACKS.map((_, i) => new URL(packURL(i), location.href).href));
     for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
     packsReady = 0;
-    for (const i of packsWanted()) { if (!await c.match(packURL(i))) { const r = await fetch(packURL(i)); if (!r.ok) return; await c.put(packURL(i), r); } packsReady++; }
+    for (const i of packsWanted()) { if (!await c.match(packURL(i))) await fetchPack(i, c); packsReady++; }
     await downloadMusic();
   } catch (e) { } finally { packsBusy = false; }
 }
@@ -287,9 +295,9 @@ function choose(opts, { prompt = null, cancel = true, cls = '', start = 0 } = {}
 }
 
 let toastT;
-function toast(html) {
+function toast(html, ms = 2400) {
   const t = $('#toast'); t.innerHTML = html; t.classList.remove('hidden');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2400);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), ms);
 }
 
 function overlay(cls, html) {
@@ -358,9 +366,7 @@ async function kanaCard(list) {
 // ============================================================
 //  PARTIDA: guardar / cargar / nivel
 // ============================================================
-const SAVE_KEY = 'kotoba-no-tabi-v1';
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } }
-function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return null; } }
+// save, loadSave y repairSave están en js/blindaje.js
 function newSave(name) {
   return { v: 1, name, level: 0, map: 'asakusa', x: 10, y: 15, dir: 'left', hp: 6, xp: 0, rank: 0, known: {}, flags: {}, stamps: [], hist: {},
     opts: { romaji: true, furigana: true, voice: false, sound: true, music: 2 }, ryokan: { ...HOME }, mapv: MAPV, stats: { ok: 0, ko: 0, battles: 0 } };
@@ -678,7 +684,7 @@ function showBanner() {
 async function runScript(fn) {
   if (G.busy) return;
   G.busy = true;
-  try { await fn(); } catch (e) { console.error(e); }
+  try { await fn(); } catch (e) { rescue(e); }
   finally { G.busy = false; G.lock = true; }
 }
 
@@ -1199,7 +1205,7 @@ async function mainMenu() {
     else if (c === 6) await showWorld();
     else if (c === 7) { const q = await choose(['📋 Ver mi ficha', '👕 Cambiar personaje', 'Volver'], { cls: 'menu' }); if (q === 0) await showPlayer(); else if (q === 1) await pickLook(); }
     else if (c === 8) await options();
-    else if (c === 9) { save(); toast('💾 Partida guardada'); }
+    else if (c === 9) { if (save()) toast('💾 Partida guardada'); }
     else return;
   }
 }
@@ -1529,7 +1535,7 @@ async function newGame() {
     { who: 'Sakura', jp: 'お{名前|なまえ}は？', es: '¿Cómo te llamas?' },
   ]);
   const name = await askName();
-  S = newSave(name); localStorage.removeItem(SIM_KEY);
+  S = newSave(name); takeTurn(); try { localStorage.removeItem(SIM_KEY); } catch (e) { }
   await say({ who: 'Sakura', jp: `${name}さん、よろしく おねがいします！`, say: 'よろしく おねがいします！', es: `¡Encantada, ${name}!` });
   await say({ who: 'Sakura', es: '¿Y cómo eres? Elige tu personaje. Podrás cambiarlo cuando quieras en el menú.' });
   await pickLook(false);
@@ -1552,15 +1558,16 @@ async function titleScreen() {
   t.onclick = () => press('a');
   await waitKey(['a']);
   t.onclick = null;
-  const saved = loadSave();
+  const saved = loadSave(), rescued = saveRescued;
+  if (!saved && saveBroken()) await say('⚠️ La partida guardada en este dispositivo está dañada y no se puede abrir. No se borra: queda apartada por si se puede arreglar.');
   const opts = saved ? ['Continuar', 'Nueva partida'] : ['Nueva partida'];
   const c = await choose(opts, { cancel: false, cls: 'titlemenu' });
   t.classList.add('hidden');
   if (saved && c === 0) {
-    S = saved;
+    S = repairSave(saved); takeTurn();
     S.opts = { romaji: true, furigana: true, voice: false, sound: true, music: S.opts && S.opts.sound === false ? 0 : 2, ...S.opts };
     migrate(); await fadeTo(1); loadMap(S.map, S.x, S.y, S.dir); await fadeTo(0);
-    toast(`おかえり、${esc(S.name)}！ (¡Bienvenido/a de nuevo!)`);
+    toast(`おかえり、${esc(S.name)}！ (¡Bienvenido/a de nuevo!)${rescued ? '<br>La partida estaba dañada: se ha recuperado la última copia buena.' : ''}`, rescued ? 6000 : 2400);
     if (!S.flags.story) { S.flags.story = true; await say([...STORY, { who: 'Sakura', es: 'Lo tienes todo en Menú → Camino al N1.' }]); save(); }
     if (!S.flags.news_japon) { S.flags.news_japon = S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Muchas novedades! Ahora puedes ir <b>andando</b> de un barrio de Tokio a otro, viajar en <b>Shinkansen</b> desde las grandes estaciones y visitar ciudades y pueblos de todo Japón.' }, { who: 'Sakura', es: 'Y una cosa importante: para subir de estrella una palabra tendrás que recordarla <b>otro día</b>. Los exámenes tienen ahora parte de lectura y de escucha, como el JLPT de verdad. ¡Repasa un poquito cada día!' }]); }
     else if (!S.flags.news_tokio) { S.flags.news_tokio = true; save(); await say([{ who: 'Sakura', es: '¡Novedades! Tokio ha crecido: ahora puedes visitar <b>Ueno, Akihabara, Shibuya y Shinjuku</b> en metro. La estación está en Asakusa, al oeste de la avenida.' }, { who: 'Sakura', es: 'Allí la gente te encargará <b>misiones</b> en japonés. Las llevas apuntadas en Menú → Misiones.' }]); }
@@ -1624,7 +1631,12 @@ fit();
 
 let lastT = performance.now();
 function frame(now) {
+  requestAnimationFrame(frame);
   const dt = Math.min(50, now - lastT); lastT = now; G.t += dt;
+  guardFrame(() => drawScene(dt));
+  octx.drawImage(cv, 0, 0, W * K, H * K);
+}
+function drawScene(dt) {
   if (G.scene === 'map' && G.map) { updateMap(dt); drawMap(); }
   else if (G.scene === 'battle' && G.battle) drawBattle();
   else if (G.scene === 'trip' && G.trip) drawTrip();
@@ -1633,12 +1645,12 @@ function frame(now) {
   if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
   if (G.wipe > 0) { ctx.fillStyle = '#000'; const w = Math.round(W * G.wipe); for (let y = 0, i = 0; y < H; y += 8, i++) ctx.fillRect(i & 1 ? W - w : 0, y, w, 8); }
   if (G.fade > 0) { ctx.fillStyle = `rgba(0,0,0,${G.fade})`; ctx.fillRect(0, 0, W, H); }
-  octx.drawImage(cv, 0, 0, W * K, H * K);
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 // los rótulos de los mapas usan la fuente web: se repintan cuando llega
-if (document.fonts) document.fonts.load(`16px ${PX_FONT}`, '雷門小舟志宿茶酒').then(() => { clearArt(); for (const k in bgCache) delete bgCache[k]; }).catch(() => { });
+const fontArt = () => document.fonts && document.fonts.load(`16px ${PX_FONT}`, '雷門小舟志宿茶酒').then(() => { clearArt(); for (const k in bgCache) delete bgCache[k]; }).catch(() => { });
+fontArt(); addEventListener('fuentes', fontArt);
 
-(async () => { G.busy = true; await titleScreen(); G.busy = false; })();
+(async () => { G.busy = true; try { await titleScreen(); } catch (e) { rescue(e); } G.busy = false; })();
+window.kotobaOK = true;   // el arranque ha llegado al final (lo comprueba index.html)
