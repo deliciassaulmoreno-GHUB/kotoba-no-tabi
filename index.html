@@ -14,7 +14,7 @@
   <title>言葉の旅 · Kotoba no Tabi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all';dispatchEvent(new Event('fuentes'))">
-  <link rel="stylesheet" href="css/style.css?v=62">
+  <link rel="stylesheet" href="css/style.css?v=63">
   <script>
     // Si falta algún archivo, se dice y se ofrece arreglarlo, en vez de dejar la pantalla en negro
     function failBox(title, text, btn, fn) {
@@ -42,6 +42,7 @@
   <div id="wrap">
     <canvas id="screen" width="960" height="640"></canvas>
     <canvas id="screen3" class="hidden"></canvas>
+    <button class="giro gl" data-g="-1" aria-label="Girar la cámara a la izquierda" title="Girar la cámara (Q)">⟲</button><button class="giro gr" data-g="1" aria-label="Girar la cámara a la derecha" title="Girar la cámara (E)">⟳</button>
 
     <div id="title" class="hidden">
       <div class="tjp">言葉の旅</div>
@@ -75,57 +76,58 @@
     </div>
   </div>
 
-  <script src="js/pixel.js?v=62"></script>
-  <script src="js/vocab.js?v=62"></script>
-  <script src="js/vocab3.js?v=62"></script>
-  <script src="js/vocab2.js?v=62"></script>
-  <script src="js/vocab1.js?v=62"></script>
-  <script src="js/vocab4.js?v=62"></script>
-  <script src="js/vocab5.js?v=62"></script>
-  <script src="js/vocab6.js?v=62"></script>
-  <script src="js/vocab7.js?v=62"></script>
-  <script src="js/ejemplos.js?v=62"></script>
-  <script src="js/sinonimos.js?v=62"></script>
-  <script src="js/kanji.js?v=62"></script>
-  <script src="js/grammar.js?v=62"></script>
-  <script src="js/grammar2.js?v=62"></script>
-  <script src="js/tokio.js?v=62"></script>
-  <script src="js/japon.js?v=62"></script>
-  <script src="js/japon2.js?v=62"></script>
-  <script src="js/data.js?v=62"></script>
-  <script src="js/lecturas.js?v=62"></script>
-  <script src="js/niveles.js?v=62"></script>
-  <script src="js/escuchas.js?v=62"></script>
-  <script src="js/largas.js?v=62"></script>
-  <script src="js/n2.js?v=62"></script>
-  <script src="js/n3.js?v=62"></script>
-  <script src="js/n1.js?v=62"></script>
-  <script src="js/n54.js?v=62"></script>
-  <script src="js/historia.js?v=62"></script>
-  <script src="js/maps.js?v=62"></script>
-  <script src="js/voces.js?v=62"></script>
-  <script src="js/planos.js?v=62"></script>
-  <script src="js/planos2.js?v=62"></script>
-  <script src="js/layouts.js?v=62"></script>
-  <script src="js/scenery.js?v=62"></script>
-  <script src="js/monumentos.js?v=62"></script>
-  <script src="js/monumentos2.js?v=62"></script>
-  <script src="js/sprites.js?v=62"></script>
-  <script src="js/musica.js?v=62"></script>
-  <script src="js/viajes.js?v=62"></script>
-  <script src="js/estaciones.js?v=62"></script>
-  <script src="js/practica.js?v=62"></script>
-  <script src="js/simulacro.js?v=62"></script>
-  <script src="js/banda.js?v=62"></script>
-  <script src="js/modelos.js?v=62"></script>
-  <script src="js/tres.js?v=62"></script>
-  <script src="js/blindaje.js?v=62"></script>
-  <script src="js/game.js?v=62"></script>
+  <script src="js/pixel.js?v=63"></script>
+  <script src="js/vocab.js?v=63"></script>
+  <script src="js/vocab3.js?v=63"></script>
+  <script src="js/vocab2.js?v=63"></script>
+  <script src="js/vocab1.js?v=63"></script>
+  <script src="js/vocab4.js?v=63"></script>
+  <script src="js/vocab5.js?v=63"></script>
+  <script src="js/vocab6.js?v=63"></script>
+  <script src="js/vocab7.js?v=63"></script>
+  <script src="js/ejemplos.js?v=63"></script>
+  <script src="js/sinonimos.js?v=63"></script>
+  <script src="js/kanji.js?v=63"></script>
+  <script src="js/grammar.js?v=63"></script>
+  <script src="js/grammar2.js?v=63"></script>
+  <script src="js/tokio.js?v=63"></script>
+  <script src="js/japon.js?v=63"></script>
+  <script src="js/japon2.js?v=63"></script>
+  <script src="js/data.js?v=63"></script>
+  <script src="js/lecturas.js?v=63"></script>
+  <script src="js/niveles.js?v=63"></script>
+  <script src="js/escuchas.js?v=63"></script>
+  <script src="js/largas.js?v=63"></script>
+  <script src="js/n2.js?v=63"></script>
+  <script src="js/n3.js?v=63"></script>
+  <script src="js/n1.js?v=63"></script>
+  <script src="js/n54.js?v=63"></script>
+  <script src="js/historia.js?v=63"></script>
+  <script src="js/maps.js?v=63"></script>
+  <script src="js/voces.js?v=63"></script>
+  <script src="js/planos.js?v=63"></script>
+  <script src="js/planos2.js?v=63"></script>
+  <script src="js/layouts.js?v=63"></script>
+  <script src="js/scenery.js?v=63"></script>
+  <script src="js/monumentos.js?v=63"></script>
+  <script src="js/monumentos2.js?v=63"></script>
+  <script src="js/sprites.js?v=63"></script>
+  <script src="js/musica.js?v=63"></script>
+  <script src="js/viajes.js?v=63"></script>
+  <script src="js/estaciones.js?v=63"></script>
+  <script src="js/practica.js?v=63"></script>
+  <script src="js/simulacro.js?v=63"></script>
+  <script src="js/banda.js?v=63"></script>
+  <script src="js/modelos.js?v=63"></script>
+  <script src="js/escenas.js?v=63"></script>
+  <script src="js/tres.js?v=63"></script>
+  <script src="js/blindaje.js?v=63"></script>
+  <script src="js/game.js?v=63"></script>
   <script>
     if (missing || !window.kotobaOK) failBox();
     // sin conexión: solo en la versión publicada (o con ?sw para probarlo)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) {
-      navigator.serviceWorker.register('sw.js?v=62').catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=63').catch(() => {});
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     }
   </script>

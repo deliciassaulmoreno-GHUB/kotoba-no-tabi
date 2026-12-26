@@ -962,7 +962,8 @@ async function simFinish(st) {
   S.xp += 40; save(); sfx(r.ok ? 'stamp' : 'learn');
   await simResult(st); checkRank(); save();
 }
-async function simRun(st) {
+async function simRun(st) { G.voiceL = st.L; try { return await simRunAll(st); } finally { G.voiceL = null; } }   // en el simulacro, la voz va a la velocidad de su nivel
+async function simRunAll(st) {
   while (st.i < st.secs.length) {
     const sec = st.secs[st.i];
     if (sec.hear && !sec.cur && !Object.keys(sec.ans).length) await say({ who: 'Sakura', es: 'Ahora, la <b>escucha</b>. Cada audio suena <b>una sola vez</b> y las preguntas avanzan solas, como en el examen. Sube el volumen y continúa cuando estés en un sitio tranquilo.' });

@@ -297,3 +297,10 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 #fail > div { max-width: 420px; padding: 24px; border-radius: 14px; background: #fffdf6; color: #2a2438; text-align: center; font: 500 17px/1.5 system-ui, sans-serif; }
 #fail b { font-size: 20px; } #fail p { margin: 12px 0 18px; }
 #fail button { min-height: 48px; padding: 10px 22px; border: 0; border-radius: 10px; background: #2a3350; color: #fff; font: inherit; font-weight: 700; }
+
+/* vista 3D: girar la cámara (botones, teclas Q y E, o arrastrar el dedo sobre el mapa) */
+#screen3 { touch-action: none; }
+.giro { display: none; position: absolute; bottom: 12px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #ffffff88; background: #1e1c2a99; color: #fff; font-size: 24px; line-height: 1; padding: 0; z-index: 5; touch-action: none; }
+.giro:active { background: #4a4860; } .gl { left: 12px; } .gr { right: 12px; }
+.v3d .giro { display: block; } .tall .giro { bottom: auto; top: calc(var(--ch) - 54px); }
+.b3d #bMe { top: 10px; } .tall.b3d #bMe { top: 4px; } /* combate en 3D: las dos barras arriba, para no tapar al rival */

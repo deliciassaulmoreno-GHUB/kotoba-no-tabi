@@ -101,12 +101,14 @@ async function ride(kind, to, go) {
     }
   }
   if (kind === 'shin' || kind === 'tren') { // hay que oír el andén en la megafonía
-    const p = pick(PLATFORMS), ln = platformLine(p);
+    const p = pick(PLATFORMS), ln = platformLine(p); let st = null;
+    if (TRES.on()) { await fadeTo(1); G.stage = st = { k: 'anden', kind, t0: G.t, arr: 0 }; await fadeTo(0); }
     for (let shown = lvl() < 1 || !canHear(); ; shown = true) {
       if (shown) await say(ln); else speak(ln.jp, ln.who);
       const { ok } = await askQuestion(finalizeQ({ prompt: '🔊 Escucha la megafonía. ¿Por qué vía llega tu tren?', big: shown ? jpHTML(p[0]) : '🔊', speak: ln.jp, opts: [p, ...shuffle(PLATFORMS.filter(x => x !== p))].map(x => `Vía ${x[1]}`), explain: jpHTML(ln.jp) }), { feedback: true });
       S.stats[ok ? 'ok' : 'ko']++; if (ok) { S.xp += 5; break; }
     }
+    if (st && G.stage === st) { st.arr = G.t; await sleep(3300); }   // llega el tren y se sube
   }
   await fadeTo(1);
   G.trip = { kind, t0: G.t, seat, to }; G.scene = 'trip'; await fadeTo(0);

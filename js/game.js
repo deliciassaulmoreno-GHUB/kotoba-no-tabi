@@ -137,12 +137,17 @@ async function downloadVoices() {
 if (location.protocol === 'https:' && !(navigator.connection && navigator.connection.saveData)) { setTimeout(downloadVoices, 4000); addEventListener('online', downloadVoices); }
 
 const VOX = new Audio(); let voxURL = '', sayN = 0;
+// Velocidad de la voz: a quien empieza se le habla más despacio (N5, y algo menos en N4). El tono no cambia.
+const VSPEEDS = ['según tu nivel', 'lenta', 'normal'], voiceSlow = () => { const o = (S && S.opts.vspeed) || 0; return o === 1 ? .8 : o === 2 || !S ? 1 : [.82, .82, .9][G.voiceL ?? S.level] || 1; };
+VOX.preservesPitch = VOX.webkitPreservesPitch = VOX.mozPreservesPitch = true;
+// las sílabas sueltas ya están grabadas despacio
+const rateOf = t => { const r = voiceSlow(), one = String(t).match(ONE_RUBY); return (one ? one[2] : spoken(t)).length < 3 ? Math.max(r, .92) : r; };
 function deviceVoice(t) {
   try {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel(); loadVoices();
     const one = String(t).match(ONE_RUBY), text = one ? one[2] : spoken(t), u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = text.length > 8 ? .95 : .85;
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = (text.length > 8 ? .95 : .85) * rateOf(t);
     speechSynthesis.speak(u);
   } catch (e) { }
 }
@@ -160,6 +165,7 @@ async function speak(t, who) {
     if (n !== sayN) return;
     if (voxURL) URL.revokeObjectURL(voxURL);
     VOX.src = voxURL = URL.createObjectURL(new Blob([buf.slice(v[1], v[1] + v[2])], { type: 'audio/mpeg' }));
+    VOX.defaultPlaybackRate = VOX.playbackRate = rateOf(t);
     await VOX.play();
   } catch (e) { if (n === sayN && e.name !== 'AbortError') deviceVoice(t); }
 }
@@ -171,7 +177,7 @@ async function playText(t) {
     const p = speak(l.jp, l.who), n = sayN; await p;
     do await sleep(120); while (n === sayN && (!VOX.paused && !VOX.ended || (window.speechSynthesis && speechSynthesis.speaking)));
     if (n !== sayN) return;
-    await sleep(250); if (n !== sayN) return;
+    await sleep(250 / voiceSlow() ** 4); if (n !== sayN) return;
   }
 }
 
@@ -213,12 +219,14 @@ function press(k) {
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === 'Shift') held.run = true;
+  if ((e.code === 'KeyQ' || e.code === 'KeyE') && !e.repeat && !modals.length) TRES.turn(e.code === 'KeyQ' ? -1 : 1);   // girar la cámara (vista 3D)
   const k = KEYMAP[e.code]; if (!k) return;
   e.preventDefault(); held[k] = held[k] || performance.now();
   if (e.repeat && !DIRK.includes(k)) return;
   press(k);
 });
 document.addEventListener('keyup', e => { if (e.key === 'Shift') held.run = false; const k = KEYMAP[e.code]; if (k) held[k] = false; });
+document.querySelectorAll('.giro').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (!modals.length) TRES.turn(+b.dataset.g); }));
 document.querySelectorAll('#pad button').forEach(b => {
   const k = b.dataset.k;
   b.addEventListener('pointerdown', e => {
@@ -666,7 +674,7 @@ function loadMap(id, x, y, dir) {
   G.mapId = id; G.map = MAPS[id];
   S.map = id; S.x = x; S.y = y; if (dir) S.dir = dir;
   S.flags['visit_' + G.map.region] = true;
-  G.mv = null; G.fx = []; G.door = null; G.going = false; G.turn = 0; G.bump = 0; G.scene = 'map';
+  G.mv = null; G.fx = []; G.door = null; G.stage = null; G.going = false; G.turn = 0; G.bump = 0; G.scene = 'map';
   showBanner(); save();
 }
 const tileAt = (x, y) => { const r = G.map.tiles[y]; return r ? r[x] : undefined; };
@@ -730,7 +738,7 @@ function updateMap(dt) {
   }
   if (G.busy || modals.length) { G.going = false; G.bump = 0; return; }
   // manda la última dirección pulsada
-  const d = DIRK.filter(k => held[k]).sort((a, b) => held[b] - held[a])[0];
+  const d = TRES.dir(DIRK.filter(k => held[k]).sort((a, b) => held[b] - held[a])[0]);
   if (G.lock) { if (!d) G.lock = false; G.going = false; return; }
   if (!d) { G.going = false; G.bump = 0; G.turn = Math.max(0, G.turn - dt); return; }
   // parado, un toque corto solo gira; si se mantiene, echa a andar
@@ -756,7 +764,12 @@ function playerFrame() {
 }
 async function openDoor(x, y) {
   G.door = { x, y, k: 0, open: true }; sfx('door'); await sleep(230);
-  try { await doorEvent(G.map.doors[x + ',' + y]); } finally { if (G.door) G.door.open = false; }
+  const d = G.map.doors[x + ',' + y], room = TRES.on() && ESCENAS.inside(d, x, y);     // en 3D se entra en el edificio
+  if (room) { await fadeTo(1, 180); room.t0 = G.t; G.stage = room; await fadeTo(0, 180); }
+  try { await doorEvent(d); } finally {
+    if (room && G.stage) { await fadeTo(1, 180); G.stage = null; await fadeTo(0, 180); }
+    if (G.door) G.door.open = false;
+  }
 }
 
 function onStep() {
@@ -1372,7 +1385,7 @@ async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
-    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`,
+    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`, `Velocidad de la voz: ${VSPEEDS[o.vspeed || 0]}`,
       `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
@@ -1381,9 +1394,10 @@ async function options() {
     else if (c === 3) o.sound = !o.sound;
     else if (c === 4) o.music = (o.music + 2) % 3;
     else if (c === 5) o.listen = o.listen === false;
-    else if (c === 6) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 7) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
-    else if (c === 8) await credits();
+    else if (c === 6) { o.vspeed = ((o.vspeed || 0) + 1) % 3; speak('{日本語|にほんご}を {勉強|べんきょう}しています。'); }
+    else if (c === 7) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
+    else if (c === 8) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 9) await credits();
     else { save(); return; }
   }
 }
@@ -1509,7 +1523,7 @@ async function placementStage(L) {
 async function placementTest(again) {
   await say([{ who: 'Sakura', es: 'Responde solo lo que sepas. Si dudas, elige «No lo sé»: si aciertas por suerte, el juego te resultará demasiado difícil.' }, { who: 'Sakura', es: 'Iremos nivel a nivel, y pararemos en cuanto encontremos el tuyo.' }]);
   let L = 0;
-  while (L < 5 && await placementStage(L)) L++;
+  try { while (L < 5) { G.voiceL = L; if (!await placementStage(L)) break; L++; } } finally { G.voiceL = null; }
   const name = l => `${LEVELS[l].tag} · ${LEVELS[l].name}`, opts = [`Empezar en ${LEVELS[L].tag}`], vals = [L];
   if (L > 0) { opts.push(`Mejor un nivel más fácil (${LEVELS[L - 1].tag})`); vals.push(L - 1); }
   if (again) { opts.push('Dejarlo como estaba'); vals.push(-1); }
@@ -1638,10 +1652,10 @@ function frame(now) {
   octx.drawImage(cv, 0, 0, W * K, H * K);
 }
 function drawScene(dt) {
-  if (G.scene !== 'map') TRES.hide();
+  if (!['map', 'battle', 'trip'].includes(G.scene)) TRES.hide();
   if (G.scene === 'map' && G.map) { updateMap(dt); if (TRES.map3D()) return; drawMap(); }
-  else if (G.scene === 'battle' && G.battle) drawBattle();
-  else if (G.scene === 'trip' && G.trip) drawTrip();
+  else if (G.scene === 'battle' && G.battle) { if (TRES.battle3D()) return; drawBattle(); }
+  else if (G.scene === 'trip' && G.trip) { if (TRES.trip3D()) return; drawTrip(); }
   else if (G.scene === 'title') drawTitle();
   else if (G.scene === 'intro') drawIntro();
   if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
