@@ -960,6 +960,27 @@ const STAR_TEXT = `
 {窓|まど}を|{開|あ}けた|とたん|{強|つよ}い|{風|かぜ}が|{入|はい}ってきた。 // Nada más abrir la ventana entró un viento fuerte. // 〜たとたん: en el instante en que.
 {約束|やくそく}を|{守|まも}らない|{人|ひと}とは|もう|{二度|にど}と|{会|あ}いたくない。 // No quiero volver a ver nunca más a quien no cumple lo que promete. // {約束|やくそく}を{守|まも}らない describe a {人|ひと}. {二度|にど}と pide negación.
 {先生|せんせい}が|{教|おし}えて|くださった|{方法|ほうほう}で|もう{一度|いちど}|やってみます。 // Voy a intentarlo otra vez con el método que me enseñó el profesor. // {先生|せんせい}が{教|おし}えてくださった describe a {方法|ほうほう}.
+@5
+{努力|どりょく}の|かいも|なく|{彼|かれ}は|{合格|ごうかく}|できなかった。 // Pese a sus esfuerzos no consiguió aprobar. // 〜のかいもなく: en vano.
+あの{政治家|せいじか}は|{平気|へいき}で|うそをつく|から|{信用|しんよう}|するに{足|た}りない。 // Ese político miente con descaro, así que no es digno de confianza. // 〜に{足|た}りない: no merecer.
+この{絵|え}は|{専門家|せんもんか}が|{見|み}れば|{偽物|にせもの}だと|{見|み}{抜|ぬ}く|はずだ。 // Si un experto mira este cuadro, descubrirá que es falso. // 〜と{見|み}{抜|ぬ}く: darse cuenta de que.
+{彼|かれ}は|{社長|しゃちょう}の|{息子|むすこ}である|ことを|{鼻|はな}に|かけている。 // Presume de ser hijo del presidente. // {鼻|はな}にかける: presumir de.
+せっかくの|{休日|きゅうじつ}なのに|{朝|あさ}から|{晩|ばん}まで|{働|はたら}かされて|くたくただ。 // Era mi día libre y me han tenido trabajando de la mañana a la noche: estoy rendido. // {朝|あさ}から{晩|ばん}まで va junto. {働|はたら}かされる: verse obligado a trabajar.
+{言葉|ことば}を|{選|えら}んで|{話|はな}さない|ことには|{相手|あいて}を|{怒|おこ}らせかねない。 // Si no se eligen las palabras, se puede enfadar al otro. // 〜ないことには: si no.
+その{俳優|はいゆう}は|{舞台|ぶたい}に|{立|た}つ|や{否|いな}や|{大|おお}きな|{拍手|はくしゅ}を{浴|あ}びた。 // En cuanto pisó el escenario, el actor recibió un gran aplauso. // 〜や{否|いな}や: en cuanto.
+{彼女|かのじょ}ほど|{仕事|しごと}の|できる|{人|ひと}は|どこを|{探|さが}してもいない。 // No encontrarás en ningún sitio a nadie tan competente como ella. // {仕事|しごと}のできる describe a {人|ひと}.
+{今|いま}さら|{後悔|こうかい}した|ところで|{失|うしな}った|{信用|しんよう}は|{戻|もど}ってこない。 // Por mucho que te arrepientas ahora, la confianza perdida no vuelve. // 〜たところで: por mucho que.
+{彼|かれ}の|{成功|せいこう}は|{家族|かぞく}の|{支|ささ}えが|あっての|ことだ。 // Su éxito se debe al apoyo de su familia. // 〜あってのこと: gracias a que existe.
+{田中|たなか}さんに|{頼|たの}まれた|{以上|いじょう}|いいかげんな|{仕事|しごと}は|できない。 // Ya que me lo ha pedido Tanaka, no puedo hacer un trabajo cualquiera. // 〜{以上|いじょう}: ya que.
+この{本|ほん}は|{読|よ}めば|{読|よ}む|ほど|{新|あたら}しい|{発見|はっけん}がある。 // Cuanto más se lee este libro, más cosas nuevas se descubren. // 〜ば〜ほど: cuanto más.
+{彼|かれ}が|{犯人|はんにん}だ|という|{証拠|しょうこ}は|どこにも|{見|み}{当|あ}たらない。 // No aparece por ningún lado una prueba de que él sea el culpable. // 〜という{証拠|しょうこ}: la prueba de que.
+{事故|じこ}の|{原因|げんいん}が|{明|あき}らかに|ならない|{限|かぎ}り|{運転|うんてん}は{再開|さいかい}できない。 // Mientras no se aclare la causa del accidente, no se puede reanudar el servicio. // 〜ない{限|かぎ}り: mientras no.
+{初|はじ}めて|{親|おや}{元|もと}を|{離|はな}れて|{親|おや}の|ありがたさが|{身|み}にしみた。 // Solo al vivir lejos de mis padres valoré todo lo que hacían. // {親|おや}{元|もと}を{離|はな}れる va junto. {身|み}にしみる: sentir de verdad.
+{彼|かれ}は|{都合|つごう}が|{悪|わる}くなる|と|{決|き}まって|{話|はなし}をそらす。 // Cuando algo no le conviene, siempre cambia de tema. // 〜と{決|き}まって: siempre que.
+お{忙|いそが}しい|ところを|わざわざ|おいで|いただき|{恐縮|きょうしゅく}です。 // Le agradezco que haya venido con lo ocupado que está. // お{忙|いそが}しいところを: fórmula fija. おいでいただく: honorífico de venir.
+この{薬|くすり}は|よく|{効|き}く|{反面|はんめん}|{眠|ねむ}く|なりやすい。 // Este medicamento es eficaz, pero en cambio da sueño. // 〜{反面|はんめん}: por el lado contrario.
+{味|あじ}は|ともかく|{量|りょう}の|{多|おお}さで|{評判|ひょうばん}の|{店|みせ}だ。 // El sabor es otra cosa, pero es un sitio famoso por la cantidad. // 〜はともかく: dejando aparte.
+{子|こ}どもの|{言|い}う|ことだ|からと|いって|{無視|むし}してはいけない。 // No hay que ignorarlo solo porque lo diga un niño. // 〜からといって: solo porque.
 `;
 // ---------- RESPUESTA RÁPIDA (即時応答): se oye una frase y se elige la contestación natural ----------
 // frase // español // respuesta natural // mala // mala // español de la respuesta // por qué
@@ -1136,6 +1157,27 @@ const RESP_TEXT = `
 あの {映画|えいが}、{見|み}なきゃ よかった。 // Ojalá no hubiera visto esa película. // そんなに つまらなかったの？ // じゃあ、{見|み}に {行|い}こうよ。 // うん、{見|み}ないと だめだね。 // ¿Tan mala era? // 〜なきゃ よかった = 〜なければ よかった: te arrepientes de haberla visto.
 この レポート、もう {少|すこ}し {短|みじか}く できませんか。 // ¿No podría acortar un poco este informe? // では、{後半|こうはん}を {書|か}き{直|なお}して みます。 // ええ、{短|みじか}くて よかったです。 // いいえ、もう {少|すこ}し {長|なが}く なります。 // Entonces probaré a reescribir la segunda parte. // 〜できませんか es una petición, no una pregunta.
 {部長|ぶちょう}、お{先|さき}に {帰|かえ}られましたか。 // ¿El director ya se ha marchado? // いえ、まだ {会議室|かいぎしつ}に いらっしゃいますよ。 // はい、お{先|さき}に {失礼|しつれい}します。 // ええ、{早|はや}く {帰|かえ}って ください。 // No, todavía está en la sala de reuniones. // {帰|かえ}られる aquí es respeto, no pasiva.
+@5
+{例|れい}の{件|けん}、{先方|せんぽう}から{色|いろ}よい{返事|へんじ}はもらえましたか。 // Sobre aquel asunto, ¿han dado una respuesta favorable? // いえ、まだ{渋|しぶ}っているようです。 // ええ、とても{派手|はで}な{色|いろ}でした。 // はい、もう{返事|へんじ}を{書|か}きました。 // No, parece que siguen poniendo pegas. // {色|いろ}よい{返事|へんじ}: respuesta favorable. No tiene que ver con colores.
+{彼|かれ}、{最近|さいきん}、{仕事|しごと}が{手|て}につかないみたいだね。 // Últimamente parece que no se concentra en el trabajo. // お{子|こ}さんが{入院|にゅういん}されたそうですよ。 // ええ、とても{手|て}{先|さき}が{器用|きよう}ですから。 // では、{手袋|てぶくろ}を{貸|か}しましょうか。 // He oído que tiene a un hijo ingresado. // {手|て}につかない: no poder concentrarse por una preocupación.
+この{際|さい}だから、はっきり{言|い}わせてもらうよ。 // Ya que estamos, voy a hablarte claro. // どうぞ。{遠慮|えんりょ}なくおっしゃってください。 // はい、{発音|はつおん}ははっきりしていますね。 // では、またの{機会|きかい}にします。 // Adelante, dígame sin reparos. // この{際|さい}: aprovechando la ocasión. Pide permiso para ser franco.
+{新|しん}{製品|せいひん}の{売|う}れ{行|ゆ}き、どうも{頭|あたま}{打|う}ちのようですね。 // Las ventas del producto nuevo parecen haberse estancado. // そろそろ{次|つぎ}の{手|て}を{考|かんが}えないといけませんね。 // それはお{大事|だいじ}になさってください。 // ええ、{飛|と}ぶように{売|う}れています。 // Habrá que ir pensando en el siguiente paso. // {頭|あたま}{打|う}ち: llegar al tope. Ni es un golpe ni es buena noticia.
+{部長|ぶちょう}に{掛|か}け{合|あ}ってみたけど、{取|と}りつく{島|しま}もなかったよ。 // Intenté negociarlo con el director, pero no hubo manera. // そうか。{別|べつ}の{手|て}を{探|さが}そう。 // よかった、{話|はなし}が{早|はや}いね。 // {島|しま}まで{行|い}ったの？　{大変|たいへん}だったね。 // Ya. Busquemos otra vía. // {取|と}りつく{島|しま}もない: trato tan frío que no deja ni empezar.
+わざわざお{運|はこ}びいただいて、{申|もう}し{訳|わけ}ございません。 // Perdone que le haya hecho venir hasta aquí. // いえ、{近|ちか}くまで{来|く}る{用|よう}がありましたので。 // ええ、とても{重|おも}い{荷物|にもつ}でした。 // では、{私|わたし}が{運|はこ}びましょうか。 // No se preocupe, tenía que venir por esta zona. // お{運|はこ}びいただく es honorífico de «venir», no de «transportar».
+あの{二人|ふたり}、{犬猿|けんえん}の{仲|なか}だって{聞|き}いたけど。 // Dicen que esos dos se llevan como el perro y el gato. // ええ、{同|おな}じ{席|せき}には{着|つ}かせないほうがいいですよ。 // ええ、{二人|ふたり}とも{動物|どうぶつ}が{好|す}きですね。 // それなら、{二人|ふたり}に{司会|しかい}を{頼|たの}みましょう。 // Sí, mejor no los sientes a la misma mesa. // {犬猿|けんえん}の{仲|なか}: como perro y mono; se detestan.
+この{提案|ていあん}、もう{一|ひと}ひねりほしいところだね。 // A esta propuesta le falta una vuelta más. // {分|わ}かりました。もう{少|すこ}し{練|ね}り{直|なお}してみます。 // ありがとうございます。では、これで{提出|ていしゅつ}します。 // はい、ねじはしっかり{締|し}めました。 // De acuerdo, le daré otra vuelta. // もう{一|ひと}ひねり: un toque más de ingenio. Es una crítica suave.
+{先生|せんせい}、そのようなご{謙遜|けんそん}を。 // Profesor, no sea usted tan modesto. // いや、{本当|ほんとう}にまだ{道|みち}{半|なか}ばですよ。 // ええ、{私|わたし}は{何|なん}でも{知|し}っていますから。 // それは{失礼|しつれい}なことを{申|もう}しました。 // No, de verdad, aún me queda medio camino. // {謙遜|けんそん}: modestia. Quien habla está elogiando.
+お{言葉|ことば}ですが、その{数字|すうじ}には{根拠|こんきょ}がないのでは。 // Con el debido respeto, ¿esa cifra no carece de fundamento? // では、{出典|しゅってん}をお{見|み}せしましょう。 // お{褒|ほ}めにあずかり、{光栄|こうえい}です。 // はい、おっしゃるとおりの{金額|きんがく}をお{支払|しはら}いします。 // Entonces le enseñaré la fuente. // お{言葉|ことば}ですが introduce una objeción, nunca un elogio.
+{今回|こんかい}ばかりは、{彼|かれ}も{年貢|ねんぐ}の{納|おさ}め{時|とき}だな。 // Esta vez sí que le ha llegado la hora. // ええ、これだけ{証拠|しょうこ}がそろってはね。 // ええ、{税金|ぜいきん}は{早|はや}めに{払|はら}うべきです。 // いや、まだ{若|わか}いですから、これからですよ。 // Sí, con tantas pruebas reunidas... // {年貢|ねんぐ}の{納|おさ}め{時|とき}: la hora de rendirse. No habla de impuestos.
+{締|し}め{切|き}り、{何|なん}とか{一日|いちにち}だけでも{延|の}ばしていただけないでしょうか。 // ¿No podrían ampliar el plazo aunque fuera un día? // では、{明日|あした}の{正午|しょうご}までなら。 // {一日|いちにち}も{早|はや}いお{返事|へんじ}をお{待|ま}ちしています。 // ええ、{一日|いちにち}で{十分|じゅうぶん}に{伸|の}びました。 // De acuerdo, hasta mañana a mediodía. // Pide una prórroga: se concede o se niega.
+{彼女|かのじょ}の{演奏|えんそう}、{鳥|とり}{肌|はだ}が{立|た}ったよ。 // Su interpretación me puso la piel de gallina. // うん、{圧巻|あっかん}だったね。 // え、{寒|さむ}かった？　{窓|まど}を{閉|し}めようか。 // そんなに{下手|へた}だったの？ // Sí, estuvo soberbia. // Aquí {鳥|とり}{肌|はだ}が{立|た}つ es de emoción; lo aclara {演奏|えんそう}.
+またそんな、{心|こころ}にもないことを。 // Ya estás diciendo cosas que no sientes. // いやいや、{本心|ほんしん}ですよ。 // ええ、{心配|しんぱい}には{及|およ}びません。 // すみません、{覚|おぼ}えていなくて。 // Que no, lo digo de corazón. // {心|こころ}にもない: que no se piensa de verdad. Responde a un halago.
+この{件|けん}は、くれぐれもご{内密|ないみつ}に{願|ねが}います。 // Le ruego la máxima discreción en este asunto. // {承知|しょうち}しました。{口外|こうがい}はいたしません。 // では、{皆|みな}にも{伝|つた}えておきます。 // はい、{国内|こくない}でしたら{送料|そうりょう}は{無料|むりょう}です。 // Entendido. No diré nada a nadie. // {内密|ないみつ}に: en secreto. {口外|こうがい}する: contarlo fuera.
+{彼|かれ}の{話|はなし}は、{話|はなし}{半分|はんぶん}に{聞|き}いておいたほうがいいよ。 // De lo que cuenta, créete la mitad. // やっぱり。どうりで{大|おお}げさだと{思|おも}った。 // じゃあ、{残|のこ}りの{半分|はんぶん}は{明日|あした}{聞|き}くよ。 // うん、とても{短|みじか}い{話|はなし}だったね。 // Lo sabía. Ya me parecía exagerado. // {話|はなし}{半分|はんぶん}に{聞|き}く: no creerse todo.
+それを{言|い}っちゃ、{身|み}もふたもないよ。 // Si lo dices así, no hay más que hablar. // ごめん、ちょっと{率直|そっちょく}すぎたね。 // ふたなら、{台所|だいどころ}にあるよ。 // うん、{中身|なかみ}がぎっしりだね。 // Perdona, he sido demasiado directo. // {身|み}もふたもない: tan crudo que mata la conversación.
+{御社|おんしゃ}の{事情|じじょう}も、お{察|さっ}しいたします。 // Me hago cargo de la situación de su empresa. // ご{理解|りかい}いただけて、{助|たす}かります。 // いいえ、{警察|けいさつ}には{連絡|れんらく}していません。 // では、さっそく{調|しら}べてまいります。 // Le agradezco la comprensión. // {察|さっ}する: hacerse cargo. No confundir con {警察|けいさつ}.
+あいつ、また{仕事|しごと}を{途中|とちゅう}で{投|な}げ{出|だ}したのか。 // ¿Ese ha vuelto a dejar el trabajo a medias? // ええ、しわ{寄|よ}せは{全部|ぜんぶ}こちらに{来|き}ています。 // ええ、{投|な}げるのは{昔|むかし}から{得意|とくい}です。 // いえ、{途中|とちゅう}で{拾|ひろ}っておきました。 // Sí, y las consecuencias nos caen todas a nosotros. // しわ{寄|よ}せ: cargar con lo que otro no hizo.
+{今年|ことし}の{新人|しんじん}は、{粒|つぶ}ぞろいだと{評判|ひょうばん}ですよ。 // Dicen que los nuevos de este año son todos buenos. // それは{先|さき}が{楽|たの}しみですね。 // もう{少|すこ}し{小|ちい}さく{切|き}りましょうか。 // では、{厳|きび}しく{指導|しどう}し{直|なお}しましょう。 // Eso promete. // {粒|つぶ}ぞろい: todos excelentes, sin excepción.
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));
