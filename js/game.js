@@ -1194,7 +1194,7 @@ function drawBattle() {
 async function mainMenu() {
   let i = 0;
   for (;;) {
-    const c = await choose(['🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
+    const c = await choose(['🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, `🧪 Vista 3D (beta): ${TRES.on() ? 'sí' : 'no'}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
     if (c >= 0) i = c;
     if (c === 0) await whatNow();
     else if (c === 1) await practice();
@@ -1204,8 +1204,9 @@ async function mainMenu() {
     else if (c === 5) await showStamps();
     else if (c === 6) await showWorld();
     else if (c === 7) { const q = await choose(['📋 Ver mi ficha', '👕 Cambiar personaje', 'Volver'], { cls: 'menu' }); if (q === 0) await showPlayer(); else if (q === 1) await pickLook(); }
-    else if (c === 8) await options();
-    else if (c === 9) { if (save()) toast('💾 Partida guardada'); }
+    else if (c === 8) { await toggle3D(); return; }
+    else if (c === 9) await options();
+    else if (c === 10) { if (save()) toast('💾 Partida guardada'); }
     else return;
   }
 }
@@ -1637,7 +1638,8 @@ function frame(now) {
   octx.drawImage(cv, 0, 0, W * K, H * K);
 }
 function drawScene(dt) {
-  if (G.scene === 'map' && G.map) { updateMap(dt); drawMap(); }
+  if (G.scene !== 'map') TRES.hide();
+  if (G.scene === 'map' && G.map) { updateMap(dt); if (TRES.map3D()) return; drawMap(); }
   else if (G.scene === 'battle' && G.battle) drawBattle();
   else if (G.scene === 'trip' && G.trip) drawTrip();
   else if (G.scene === 'title') drawTitle();

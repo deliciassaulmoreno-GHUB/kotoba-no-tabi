@@ -4,6 +4,7 @@ html, body { margin: 0; height: 100%; background: #14121c; overflow: hidden; tou
 #wrap { position: absolute; top: 0; left: 0; width: 720px; height: 480px; transform-origin: 0 0; background: #000; overflow: hidden;
   border-radius: 6px; box-shadow: 0 0 0 4px #2c2a3a, 0 10px 40px #000a; }
 #screen { width: 720px; height: 480px; display: block; }
+#screen3 { position: absolute; top: 0; left: 0; width: 720px; height: 480px; display: block; } /* vista 3D (beta), encima del mapa pixel */
 .wmap canvas { image-rendering: pixelated; }
 .hidden { display: none !important; }
 button { font-family: inherit; }
@@ -198,7 +199,7 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 
 /* Vertical: el mapa ocupa el ancho y los textos van debajo a tamaño real */
 .tall #wrap { background: #14121c; border-radius: 0; box-shadow: none; }
-.tall #screen { width: 100%; height: var(--ch); }
+.tall #screen, .tall #screen3 { width: 100%; height: var(--ch); }
 .tall ruby rt { font-size: .5em; }
 .tall #title { bottom: auto; height: var(--ch); }
 .tall #title .tjp { font-size: 44px; margin-top: 16px; letter-spacing: 4px; } .tall #title .ten { font-size: 20px; } .tall #title .tsub { font-size: 14px; margin-top: 2px; } .tall #title .tpress { bottom: 14px; font-size: 16px; }
@@ -286,6 +287,7 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .sbad { border-top: 2px solid #e0dcee; padding: 8px 0; } .sfoot .btn { white-space: nowrap; } .tall .sfoot .btn { font-size: 15px; padding: 5px 9px; min-height: 44px; } .tall .shead2 .goukaku { font-size: 30px; padding: 0 10px; border-width: 4px; }
 .shead2 .goukaku { animation: none; }
 .choice.menu { max-height: calc(100% - 20px); overflow-y: auto; }
+.choice.menu:not(.over) div { padding-top: 3px; padding-bottom: 3px; } .tall .choice.menu div { padding-top: 8px; padding-bottom: 8px; }
 #quiz.low .fb { top: auto; bottom: 8px; }
 .spic { font-size: 54px; line-height: 1.5; text-align: center; letter-spacing: 8px; } .num { font-size: 24px; } .hopts { margin: 6px 0; font-size: .92em; }
 .sbody.wide .sitem { display: none; } .wbtn { float: right; font-size: 13px; padding: 3px 8px; }
