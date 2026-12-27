@@ -318,7 +318,7 @@ function askBuild(q, o = {}) {
     render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak);
   });
 }
-const askAny = (q, o) => (q.build ? askBuild(q, o) : askQuestion(q, o));
+const askAny = (q, o) => (q.write ? askWrite(q, o) : q.build ? askBuild(q, o) : askQuestion(q, o));
 
 // ---------- Tandas ----------
 const DRILLS = [
@@ -336,6 +336,7 @@ const DRILLS = [
   ['cloze', '📄', 'Texto con huecos', () => clozeQ()],
   ['sit', '🙋', 'Qué decir', () => sitQ()],
   ['dict', '👂', 'Dictado', dictQ],
+  ['write', '⌨️', 'Escribir', () => writeDrill()],
 ];
 // los que solo existen en el examen van juntos, en su propio menú
 const EXAM_DRILLS = ['para', 'uso', 'pieza', 'cloze', 'sit'];
@@ -345,7 +346,7 @@ async function examDrills() {
   const l = DRILLS.filter(d => EXAM_DRILLS.includes(d[0]));
   for (let i = 0;;) { i = await choose([...l.map(drillLabel), 'Volver'], { cls: 'menu', start: i }); if (!l[i]) return; await tryDrill(l[i]); }
 }
-const DRILL_MIN = { pair: 2, uso: 2, pieza: 4, dict: 0 }, drillMin = id => DRILL_MIN[id] ?? 1;
+const DRILL_MIN = { pair: 2, uso: 2, pieza: 4, dict: 0, write: 0 }, drillMin = id => DRILL_MIN[id] ?? 1;
 const drillOpen = id => S.level >= drillMin(id);
 const drillPct = id => { const r = ((S.prac || {})[id] || {}).r || []; return r.length ? Math.round(r.filter(Boolean).length / r.length * 100) : null; };
 function noteDrill(id, ok) {
@@ -353,23 +354,26 @@ function noteDrill(id, ok) {
   p.n++; if (ok) { p.ok++; S.xp += 3; } p.r.push(ok ? 1 : 0); if (p.r.length > 20) p.r.shift(); planNote(id);
 }
 // list: [{ q: () => pregunta, id?, e? }]. Lo fallado se puede repetir al terminar.
-async function runSet(title, list, again) {
+async function runSet(title, list, again, bad) {
   const miss = []; let hit = 0;
   for (let i = 0; i < list.length; i++) {
     const it = list[i], q = it.last || it.q(); if (!q) continue;
     const header = `<div class="prog">${title} · ${i + 1} de ${list.length}<div class="pbar"><i style="width:${i / list.length * 100}%"></i></div></div>`;
-    const { ok } = await askAny(q, { feedback: true, header });
-    if (!again) { if (it.id) noteDrill(it.id, ok); const e = it.e || q.entry; if (e && S.known[e.id]) record(e, ok); }
+    const { ok, idx } = await askAny(q, { feedback: true, header });
+    if (!again) { if (it.id) noteDrill(it.id, ok); const e = it.e || q.entry; if (e && S.known[e.id]) { record(e, ok, !!q.write); const x = !ok && !q.write && q.src && q.src[idx]; if (x && x.id && x.id !== e.id) S.known[e.id].cf = x.id; if (!ok && bad) bad.add(e.id); } }
     if (ok) hit++; else miss.push({ ...it, last: q.build ? { ...q, tiles: shuffle(q.tiles) } : q });
   }
   save(); checkRank();
   if (miss.length) await showOverlay('panel', `<h2>📝 ${title}: ${hit} de ${list.length}</h2><div class="small">Mira con calma lo que has fallado:</div>${miss.map(x => `<div class="pcard">${x.last.explain}${x.last.speakAfter ? ' ' + spkBtn(x.last.speakAfter) : ''}</div>`).join('')}<button class="close">✖</button>`);
   if (miss.length && await choose([`🔁 Repetir ${miss.length === 1 ? 'el fallo' : `los ${miss.length} fallos`}`, 'Terminar'], { prompt: { es: `<b>${hit} de ${list.length}</b>. ¿Repites ahora lo que has fallado? Es lo que más ayuda a recordarlo.` } }) === 0) await runSet(title, miss, true);
+  if (!again && !bad) for (const e of [...new Set(miss.map(x => x.e || x.last.entry))].filter(e => e && isStuck(e.id)).slice(0, 2)) await stuckCard(e);   // lo que se olvida una y otra vez se mira despacio
   return { hit, total: list.length };
 }
 // lo que ya se empieza a saber también se pide sin opciones: escribirlo u ordenarlo
 function reviewQ(e) {
   const m = mastery(e.id);
+  if (m >= 3 && writeOn() && Math.random() < .35) { const q = writeReviewQ(e); if (q) return q; }
+  if (isStuck(e.id) && Math.random() < .5) { const q = versusQ(e); if (q) return q; }
   if (m >= 2 && Math.random() < .35) {
     const n = e.ex && !e.lent ? chunksOf(e.ex).length : 0;
     if (S.level >= 1 && e.exEs && n >= 3 && n <= 7 && Math.random() < .5) return orderQ(e, false);
@@ -383,8 +387,8 @@ const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); retu
 const dayDone = () => (S.day || {}).d === dayKey();
 const streak = () => (S.day && (dayDone() || S.day.d === yesterday()) ? S.day.n : 0);
 async function dailySet() {
-  const due = shuffle(dueList()).sort((a, b) => mastery(a.id) - mastery(b.id)).slice(0, S.level ? 4 : 7).map(e => ({ e, q: () => reviewQ(e) }));
-  const open = DRILLS.filter(d => drillOpen(d[0])).sort((a, b) => (drillPct(a[0]) ?? 50) - (drillPct(b[0]) ?? 50));   // más de lo que peor va
+  const due = dueBatch(S.level ? 4 : 7, S.level ? 3 : 5).map(e => ({ e, q: () => reviewQ(e) }));
+  const open = DRILLS.filter(d => drillOpen(d[0]) && (d[0] !== 'write' || writeOn())).sort((a, b) => (drillPct(a[0]) ?? 50) - (drillPct(b[0]) ?? 50));   // más de lo que peor va
   const list = [...due]; for (let i = 0; list.length < 10 && i < 40; i++) { const d = open[i % open.length], q = d[3](); if (q) list.push({ id: d[0], q: () => q }); }
   if (list.length < 5) return say({ who: 'Sakura', es: 'Aprende unas cuantas sílabas más hablando con la gente y tendrás práctica para hoy.' });
   const { hit, total } = await runSet('Práctica del día', list);
@@ -416,6 +420,7 @@ function ruleHTML(id) {
   if (id === 'pieza') return `<h2>🧱 Formar palabras</h2>${tbl(['Pieza', 'Idea', 'Ejemplo'], [['不', 'no es', '不十分'], ['未', 'todavía no', '未完成'], ['無', 'no tiene', '無責任'], ['非', 'fuera de', '非公式'], ['諸', 'varios', '諸問題'], ['副', 'segundo', '副校長'], ['〜的', 'adjetivo', '現実的'], ['〜費', 'gasto', '交通費'], ['〜込み', 'incluido', '税込み'], ['〜沿い', 'a lo largo de', '線路沿い'], ['〜連れ', 'acompañado de', '家族連れ'], ['〜向け', 'pensado para', '子ども向け']])}`;
   if (id === 'cloze') return `<h2>📄 Texto con huecos</h2><div class="pcard">Lee el texto <b>entero</b> antes de contestar: la pista suele estar en la frase de después.</div><div class="pcard"><b>Conectores</b>: ¿lo que sigue continúa, contradice o explica lo anterior?</div><div class="pcard"><b>Final de frase</b>: ¿es pasado, plan, suposición o petición?</div>`;
   if (id === 'sit') return `<h2>🙋 Qué decir</h2><div class="pcard">Oyes una situación y tres frases, y eliges la que dirías <b>tú</b>. En el examen solo tienes un dibujo: las frases no están escritas. Sale en N5, N4 y N3.</div><div class="pcard"><b>¿Quién lo hace?</b> Es la trampa de siempre: ${jpHTML('{撮|と}って ください')} (hazme la foto) · ${jpHTML('{撮|と}りましょうか')} (¿te la hago yo?).</div><div class="pcard"><b>¿Pides permiso o pides un favor?</b> ${jpHTML('{開|あ}けても いいですか')} (¿puedo abrir?) · ${jpHTML('{開|あ}けて いただけますか')} (¿me abre?).</div><div class="pcard"><b>Dar y recibir</b>: ${jpHTML('{借|か}りる')} (tomar prestado) / ${jpHTML('{貸|か}す')} (prestar); ${jpHTML('{預|あず}かる')} (quedarse algo para cuidarlo) / ${jpHTML('{預|あず}ける')} (dejarlo a otro).</div>`;
+  if (id === 'write') return `<h2>⌨️ Escribir</h2><div class="pcard">Reconocer una palabra es la mitad del camino. Escribirla <b>sin opciones delante</b> es lo que la deja lista para hablar.</div><div class="pcard"><b>Tocando</b>: elige las sílabas. ゛ y ゜ cambian la última (か → が, は → ぱ) y 小 la hace pequeña (や → ゃ, つ → っ).</div><div class="pcard"><b>Con teclado</b>: escribe en romaji y se convierte solo. <b>n'</b> para ん delante de vocal o «y» (<b>hon'ya</b> → ほんや), consonante doble para っ (<b>kitte</b> → きって) y guion para ー.</div><div class="pcard">Si te quedas cerca, te dice en qué fijarte y puedes corregirlo una vez. Fallar aquí <b>no quita estrellas</b>.</div>`;
   return `<h2>👂 Dictado</h2><div class="pcard"><b>Vocales largas</b>: duran el doble y cambian el significado. おばさん (tía) / おばあさん (abuela). La «o» larga se escribe casi siempre おう, y la «e» larga, えい.</div><div class="pcard"><b>っ pequeña</b>: una pausa corta. きて (ven) / きって (sello).</div><div class="pcard"><b>Con o sin ゛</b>: か / が, た / だ. ${jpHTML('{柿|かき}')} (caqui) / ${jpHTML('{鍵|かぎ}')} (llave).</div><div class="pcard"><b>ん</b> cuenta como una sílaba entera: ほん son dos.</div><div class="small">Puedes repetir el audio con 🔊 todas las veces que quieras.</div>`;
 }
 async function drillMenu(d) {
@@ -429,12 +434,12 @@ async function drillMenu(d) {
 async function practice() {
   const l = DRILLS.filter(d => !EXAM_DRILLS.includes(d[0]));
   for (let i = 0;;) {
-    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', 'Volver'], { cls: 'menu', start: i }), k = c - 2;
+    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', `🪢 Lo que se me resiste (${stuckList().length})`, 'Volver'], { cls: 'menu', start: i }), k = c - 2;
     if (c >= 0) i = c;
     if (c === 0) await review(); else if (c === 1) await dailySet();
     else if (l[k]) await tryDrill(l[k]);
     else if (k === l.length) await examDrills();
-    else if (k === l.length + 1) await showTexts(); else return;
+    else if (k === l.length + 1) await showTexts(); else if (k === l.length + 2) await stuckSet(); else return;
   }
 }
 

@@ -56,7 +56,8 @@ function repairSave(s) {
     const k = s.known[id]; if (!isObj(k)) { delete s.known[id]; continue; }
     for (const f of ['m', 'ok', 'ko']) if (!isNum(k[f]) || k[f] < 0) k[f] = 0;
     if (k.m > 5) k.m = 5;
-    if (k.due !== undefined && (!isNum(k.due) || k.due > far)) k.due = 0;
+    for (const [f, a, b] of [['iv', 1, 365], ['ef', 1.4, 2.5], ['lp', 1, 9]]) if (k[f] !== undefined) { if (!isNum(k[f])) delete k[f]; else k[f] = Math.max(a, Math.min(b, k[f])); }
+    if (k.due !== undefined && (!isNum(k.due) || k.due > Math.max(far, Date.now() + (k.iv || 0) * 1.2 * DAY))) k.due = 0;
   }
   const near = () => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0]].some(([a, b]) => free(s.map, s.x + a, s.y + b));
   if (!MAPS[s.map]) { s.map = 'asakusa';[s.x, s.y] = ENTRY_AT.asakusa; }

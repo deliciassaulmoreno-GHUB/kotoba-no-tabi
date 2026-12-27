@@ -388,15 +388,15 @@ function learn(id) {
   return true;
 }
 // repaso espaciado: cuanto mejor se sabe algo, más tarde vuelve a tocar
-const MIN = 6e4, DAY = 864e5, GAP = [0, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
+const MIN = 6e4, DAY = 864e5;                        // los intervalos, en js/repaso.js
 const dueList = () => { const now = Date.now(); return knownList(e => (S.known[e.id].due || 0) <= now); };
-function record(e, ok) {
+function record(e, ok, soft) {
   const k = S.known[e.id] || (S.known[e.id] = { m: 0, ok: 0, ko: 0 });
-  const ready = !k.due || Date.now() >= k.due - 6e4;   // repetirla antes de tiempo es práctica: no sube de estrella
+  const m0 = k.m, ready = !k.due || Date.now() >= k.due - 6e4;   // repetirla antes de tiempo es práctica: no sube de estrella
   if (ok && !ready) { k.ok++; S.stats.ok++; S.xp += 1; return; }
   if (ok) { k.ok++; k.m = Math.min(5, k.m + 1); S.stats.ok++; S.xp += 5; if (k.m === 5 && !k.top && (k.top = 1)) toast(`★ ¡Dominada: ${e.title ? jpHTML(e.title) : wordHTML(e)}!`); }
-  else { k.ko++; k.m = Math.max(0, k.m - 1); S.stats.ko++; }
-  k.due = ok ? Date.now() + GAP[k.m] : 0;
+  else { k.ko++; if (!soft) k.m = Math.max(0, k.m - 1); S.stats.ko++; }
+  k.due = ok ? planNext(k, m0) : planFail(k, m0, soft, ready);
 }
 const mastery = id => (S.known[id] ? S.known[id].m : 0);
 const knownList = f => Object.keys(S.known).map(id => ENTRY[id]).filter(e => e && f(e));
@@ -1229,7 +1229,7 @@ async function mainMenu() {
 
 // Repaso espaciado: tandas de 10, primero lo más atrasado y lo que peor se sabe
 async function review() {
-  const due = shuffle(dueList()).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.known[a.id].due || 0) - (S.known[b.id].due || 0)).slice(0, 10);
+  const due = dueBatch(10, 7);
   if (!due.length) return say(Object.keys(S.known).length ? '¡Todo repasado! Vuelve más tarde: cada palabra reaparece cuando estás a punto de olvidarla.' : 'Todavía no has aprendido nada que repasar. ¡Habla con la gente!');
   const { hit } = await runSet('Repaso', due.map(e => ({ e, q: () => reviewQ(e) }))); planNote('rep', due.length);
   const left = dueList().length, c = left ? await choose(['Otra tanda', 'Terminar'], { prompt: { es: `Repaso terminado: <b>${hit} de ${due.length}</b>. Quedan ${left} pendientes.` } }) : 1;
@@ -1302,7 +1302,7 @@ function openDict() {
       const e = items()[sel];
       if (!e) { det.innerHTML = ''; return; }
       const k = S.known[e.id];
-      det.innerHTML = k ? entryDetailHTML(e) + `<div class="stars" style="margin-top:8px">${stars(k.m)}</div><div class="small">Aciertos: ${k.ok} · Fallos: ${k.ko}</div>`
+      det.innerHTML = k ? entryDetailHTML(e) + `<div class="stars" style="margin-top:8px">${stars(k.m)}</div><div class="small">Aciertos: ${k.ok} · Fallos: ${k.ko}${isStuck(e.id) ? ' · 🪢 se resiste' : ''}</div><div class="small">${nextText(k)}</div>`
         : `<div class="big" style="color:#ccd">？</div><div class="mean">Aún no descubierto</div><div class="small">Pista: se aprende en <b>${REGIONS[e.region].name}</b>${e.lvl > lvl() + 1 ? ' (nivel más alto)' : ''}.</div>`;
     }
     const renderAll = () => { renderHead(); renderList(); renderDet(); };
@@ -1388,7 +1388,7 @@ async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
-    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`, `Velocidad de la voz: ${VSPEEDS[o.vspeed || 0]}`,
+    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`, `Velocidad de la voz: ${VSPEEDS[o.vspeed || 0]}`, `Escribir en el repaso: ${WMODES[o.write || 0]}`,
       `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
@@ -1398,9 +1398,10 @@ async function options() {
     else if (c === 4) o.music = (o.music + 2) % 3;
     else if (c === 5) o.listen = o.listen === false;
     else if (c === 6) { o.vspeed = ((o.vspeed || 0) + 1) % 3; speak('{日本語|にほんご}を {勉強|べんきょう}しています。'); }
-    else if (c === 7) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 8) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
-    else if (c === 9) await credits();
+    else if (c === 7) o.write = ((o.write || 0) + 1) % 3;
+    else if (c === 8) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
+    else if (c === 9) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 10) await credits();
     else { save(); return; }
   }
 }
@@ -1559,7 +1560,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1603,6 +1604,7 @@ async function titleScreen() {
     if (!S.flags.news_nivel) { S.flags.news_nivel = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Hay <b>misiones de nivel</b>: historias con escuchas y lecturas largas, como las del examen. Busca a quien tenga un <b>!</b> azul encima o míralas en <b>Menú → Misiones</b>.' }, { who: 'Sakura', es: 'Y en <b>Practicar</b> tienes <b>matices</b>, <b>la estrella</b> y <b>respuesta rápida</b>.' }]); }
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
     if (!S.flags.news_plan) { S.flags.news_plan = true; save(); await say([{ who: 'Sakura', es: 'Ahora te preparo un <b>plan para cada día</b>: repasos, una lectura, una escucha y lo que más te cuesta, según la fecha de tu examen. Está en <b>Menú → Hoy te toca</b>.' }, { who: 'Sakura', es: `Y empieza una historia nueva, <b>Un año en Japón</b>: cenar fuera, perder un tren, hacer papeles… y quien habla eres tú. ${S.level ? 'Busca un <b>!</b> verde o mira <b>Menú → Misiones</b>.' : 'Se abre al llegar a N5.'}` }]); }
+    if (!S.flags.news_rep) { S.flags.news_rep = true; save(); await say([{ who: 'Sakura', es: 'El repaso ahora <b>se adapta a ti</b>: lo que recuerdas bien tarda cada vez más en volver (hasta un año) y lo que olvidas vuelve antes. Lo que más se resiste tiene su propia ficha en <b>Practicar</b>.' }, { who: 'Sakura', es: `Y ya puedes <b>escribir en japonés</b>: Practicar → Escribir.${writeOn() ? ' También saldrá a veces en el repaso, junto a las preguntas con opciones. Se cambia en Opciones.' : ' Es un extra: las preguntas con opciones siguen igual.'}` }]); }
     return;
   }
   if (saved) {
