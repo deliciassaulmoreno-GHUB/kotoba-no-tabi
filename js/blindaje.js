@@ -42,7 +42,8 @@ addEventListener('pagehide', saveOnLeave);
 function repairSave(s) {
   const base = newSave(s.name || 'Viajero');
   for (const k in base) if (s[k] === undefined && k !== 'hist' && k !== 'mapv') s[k] = base[k];
-  for (const k of ['quests', 'hist', 'reads', 'arc', 'eki', 'day', 'plan', 'hoy', 'prac', 'vida']) if (s[k] !== undefined && !isObj(s[k])) delete s[k];
+  for (const k of ['quests', 'hist', 'reads', 'arc', 'eki', 'day', 'plan', 'hoy', 'prac', 'vida', 'habla']) if (s[k] !== undefined && !isObj(s[k])) delete s[k];
+  if (s.habla) for (const k of ['n', 'hoy']) if (!isNum(s.habla[k]) || s.habla[k] < 0) s.habla[k] = 0;
   if (s.plan && !(s.plan.L >= 1 && s.plan.L <= 5 && [0, 1, 2].includes(s.plan.r) && (!s.plan.f || /^\d{4}-\d\d-\d\d$/.test(s.plan.f)))) delete s.plan;
   if (s.hoy && !(isObj(s.hoy.goal) && isObj(s.hoy.got) && Array.isArray(s.hoy.deb))) delete s.hoy;
   if (!isObj(s.opts)) s.opts = base.opts;

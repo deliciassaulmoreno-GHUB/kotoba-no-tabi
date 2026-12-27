@@ -434,9 +434,9 @@ async function drillMenu(d) {
 async function practice() {
   const l = DRILLS.filter(d => !EXAM_DRILLS.includes(d[0]));
   for (let i = 0;;) {
-    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', `🪢 Lo que se me resiste (${stuckList().length})`, 'Volver'], { cls: 'menu', start: i }), k = c - 2;
+    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, '🗣️ Hablar en voz alta', ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', `🪢 Lo que se me resiste (${stuckList().length})`, 'Volver'], { cls: 'menu', start: i }), k = c - 3;
     if (c >= 0) i = c;
-    if (c === 0) await review(); else if (c === 1) await dailySet();
+    if (c === 0) await review(); else if (c === 1) await dailySet(); else if (c === 2) await speakMenu();
     else if (l[k]) await tryDrill(l[k]);
     else if (k === l.length) await examDrills();
     else if (k === l.length + 1) await showTexts(); else if (k === l.length + 2) await stuckSet(); else return;
@@ -450,6 +450,7 @@ function todo() {
   if (due >= 10) add('🔁', `Repasar ${Math.min(10, due)} de ${due}`, 'Están a punto de olvidarse', review);
   const sim = simOpen(); if (sim && !sim.done) add('⏱️', `Seguir el simulacro de ${LEVELS[sim.L].tag}`, `Parte ${sim.i + 1} de ${sim.secs.length}`, simMenu);
   if (!dayDone()) add('🌅', 'Práctica del día', streak() ? `Llevas ${streak()} ${streak() === 1 ? 'día' : 'días seguidos'}` : '10 ejercicios variados', dailySet);
+  if (!spokeToday()) add('🗣️', 'Hablar en voz alta', 'Unas frases, para soltarte', speakMenu);
   if (h) add('⭐', `Historia: ${esc(h.es)}`, placeName(h.map).replace('Tokio · ', ''), () => say(S.hist[h.id] === 1 ? h.step.hint : S.hist[h.id] === 2 ? h.end.hint : `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.`));
   const v = vidaNow(); if (v) add('🎒', `Un año en Japón: ${esc(v.title)}`, placeName(v.map).replace('Tokio · ', ''), () => say(vidaHint(v)));
   for (const m of arcsNow().slice(0, 1)) add(ARCS.find(a => a.lvl === m.lvl).icon, `Misión ${LEVELS[m.lvl].tag}: ${esc(m.title)}`, REGIONS[arcStep(m).map].name.replace('Tokio · ', ''), () => say(arcHint(m)));

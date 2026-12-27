@@ -1560,7 +1560,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1605,6 +1605,7 @@ async function titleScreen() {
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
     if (!S.flags.news_plan) { S.flags.news_plan = true; save(); await say([{ who: 'Sakura', es: 'Ahora te preparo un <b>plan para cada día</b>: repasos, una lectura, una escucha y lo que más te cuesta, según la fecha de tu examen. Está en <b>Menú → Hoy te toca</b>.' }, { who: 'Sakura', es: `Y empieza una historia nueva, <b>Un año en Japón</b>: cenar fuera, perder un tren, hacer papeles… y quien habla eres tú. ${S.level ? 'Busca un <b>!</b> verde o mira <b>Menú → Misiones</b>.' : 'Se abre al llegar a N5.'}` }]); }
     if (!S.flags.news_rep) { S.flags.news_rep = true; save(); await say([{ who: 'Sakura', es: 'El repaso ahora <b>se adapta a ti</b>: lo que recuerdas bien tarda cada vez más en volver (hasta un año) y lo que olvidas vuelve antes. Lo que más se resiste tiene su propia ficha en <b>Practicar</b>.' }, { who: 'Sakura', es: `Y ya puedes <b>escribir en japonés</b>: Practicar → Escribir.${writeOn() ? ' También saldrá a veces en el repaso, junto a las preguntas con opciones. Se cambia en Opciones.' : ' Es un extra: las preguntas con opciones siguen igual.'}` }]); }
+    if (!S.flags.news_habla) { S.flags.news_habla = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>hablar</b>! En Practicar → <b>Hablar en voz alta</b> repites frases, hablas a la vez que la voz o haces un papel en un diálogo. Si quieres, te grabas para compararte: tu voz no sale de este aparato.' }]); }
     return;
   }
   if (saved) {
