@@ -306,13 +306,14 @@ const ICHIDAN = /[いきぎしじちにひびみりえけげせぜてでねへ�
 let WORD_IX = null;
 function storyIndex() {
   if (WORD_IX) return WORD_IX; WORD_IX = {};
-  const gloss = STORY_GLOSS.split(';').map(l => l.split('|')).filter(g => !VOCAB.some(e => e.jp === g[0] && e.kana === g[1])).map(([jp, kana, es]) => ({ id: 'x_' + jp, cat: 'gloss', jp, kana, es, lvl: 0 }));
+  const gloss = (STORY_GLOSS + ';' + STORY_GLOSS2).split(';').map(l => l.split('|')).filter(g => !VOCAB.some(e => e.jp === g[0] && e.kana === g[1])).map(([jp, kana, es]) => ({ id: 'x_' + jp, cat: 'gloss', jp, kana, es, lvl: 0 }));
   for (const e of [...VOCAB, ...gloss]) {
     const add = (jp, kana, next) => (WORD_IX[jp[0]] = WORD_IX[jp[0]] || []).push({ e, jp, kana, next });
     const end = e.kana.slice(-1), kj = !KANA_ONLY.test(e.jp), conj = e.jp.slice(-1) === end && ROWS[end] && /^[^ァ-ヶ]+$/.test(e.jp);
     if (/来る$/.test(e.jp)) for (const r of 'くきこ') add(e.jp.slice(0, -1), e.kana.slice(0, -2) + r, '');
     else if (conj && e.jp.length > (kj ? 1 : 2)) { if (!kj) add(e.jp, e.kana); add(e.jp.slice(0, -1), e.kana.slice(0, -1), end === 'る' && ICHIDAN.test(e.kana) ? '' : ROWS[end] + (e.jp === '行く' ? 'っ' : '')); }
     else add(e.jp, e.kana);
+    if (/..*する$/.test(e.jp) && e.jp.length > 2) add(e.jp.slice(0, -2), e.kana.slice(0, -2), 'さしすせ');
   }
   return WORD_IX;
 }
@@ -326,14 +327,16 @@ function wordAt(chunk) {
     if (!p.startsWith(w.jp) || !r.startsWith(w.kana)) continue;
     const rest = p.slice(w.jp.length), stem = w.next !== undefined;
     if (NO_ENTRY.test(w.jp) || (!stem && w.jp.length === 1 && /^[一-龯]/.test(rest))) continue;      // 三月 no es 三
-    if (stem ? (w.next && !w.next.includes(rest[0] || '-')) || (!w.next && !/^[ぁ-ん]/.test(rest)) : /^(ま[しすせ]|たい|ながら)/.test(rest)) continue;
+    if (stem ? (w.next && !w.next.includes(rest[0] || '-')) || (!w.next && !(w.jp.length > 1 ? /^[ぁ-ん、。]/ : /^[ぁ-ん]/).test(rest)) : /^(ま[しすせ]|たい|ながら)/.test(rest)) continue;
+    if (!r.slice(w.kana.length).startsWith(rest.match(/^[ぁ-ん]*/)[0])) continue;      // 話した no es 話 (はなし)
+    if (!stem && /[^ぁ-ん]し$/.test(w.jp) && /^[たて]/.test(rest)) continue;      // 流した viene de 流す, no de 流し
     if (KANA_ONLY.test(w.jp) && (stem ? FALSE_STEM.test(p) : !AFTER_KANA.test(rest))) continue;
     if (!best || w.jp.length > best.jp.length || (w.jp.length === best.jp.length && w.e.lvl < best.e.lvl)) best = w;
   }
   return best ? best.e : /^[おご]\{/.test(c) ? wordAt(c.slice(1)) : null;
 }
 const chunksIn = jp => jp.split(/([ 　]+|(?<=[、。！？…」』])(?=[^、。！？…」』 　])|(?=[「『]))/).filter(Boolean);
-const storyWords = t => t.ws || (t.ws = [...new Set(t.ls.flatMap(l => chunksIn(l.jp).map(wordAt)).filter(e => e && e.cat === 'word'))]);
+const storyWords = t => t.ws || (t.ws = [...new Set(t.ls.flatMap(l => chunksIn(l.raw || l.jp).map(wordAt)).filter(e => e && e.cat === 'word'))]);
 
 // ---------- Qué historia toca ----------
 // Conocida: respondida bien alguna vez, o de un nivel ya superado
@@ -348,9 +351,16 @@ function storyList() {
 async function storyMenu() {
   if (S.level < 1) return say({ who: 'Sakura', es: 'Primero aprende el hiragana y el katakana. Al llegar a <b>N5</b> podrás leer historias.' });
   for (;;) {
-    const l = storyList();
-    const c = await choose([...l.map(({ t, pct }, i) => { const w = storyNew(t).length; return `${t.id in (S.reads || {}) ? (textOk(t) ? '✅' : '📝') : i ? '📗' : '⭐'} ${jpHTML(t.title)}<small>${i || t.id in (S.reads || {}) ? '' : '<b>Para ti ahora</b> · '}${LEVELS[t.lvl].tag} · ${esc(t.es)}<br>Conoces el ${Math.round(pct * 100)}%${w ? ` · ${w} ${w === 1 ? 'nueva' : 'nuevas'}` : ''}</small>`; }), 'Volver'], { cls: 'menu texts' });
-    if (!l[c]) return;
+    let l = storyList();
+    if (S.level >= 3) {                                  // son muchas: primero el nivel, con la que mejor viene ahora arriba
+      const top = l.find(x => x.t.lvl >= S.level - 1), lv = [...new Set(l.map(x => x.t.lvl))].sort((a, b) => b - a), of = n => l.filter(x => x.t.lvl === n);
+      const c = await choose([`⭐ ${jpHTML(top.t.title)}<small><b>Para ti ahora</b> · ${LEVELS[top.t.lvl].tag} · ${esc(top.t.es)}<br>Conoces el ${Math.round(top.pct * 100)}%</small>`, ...lv.map(n => `📗 Historias de ${LEVELS[n].tag}<small>${of(n).filter(x => x.t.id in (S.reads || {})).length} de ${of(n).length} leídas</small>`), 'Volver'], { cls: 'menu' });
+      if (c === 0) { await doStory(top.t); continue; }
+      if (c < 0 || c > lv.length) return;
+      l = of(lv[c - 1]);
+    }
+    const c = await choose([...l.map(({ t, pct }, i) => { const w = storyNew(t).length; return `${t.id in (S.reads || {}) ? (textOk(t) ? '✅' : '📝') : i ? '📗' : '⭐'} ${jpHTML(t.title)}<small>${i || t.id in (S.reads || {}) ? '' : S.level >= 3 ? '<b>Empieza por esta</b> · ' : '<b>Para ti ahora</b> · '}${LEVELS[t.lvl].tag} · ${esc(t.es)}<br>Conoces el ${Math.round(pct * 100)}%${w ? ` · ${w} ${w === 1 ? 'nueva' : 'nuevas'}` : ''}</small>`; }), 'Volver'], { cls: 'menu texts' });
+    if (!l[c]) { if (S.level >= 3) continue; return; }
     await doStory(l[c].t);
   }
 }
@@ -360,8 +370,8 @@ async function storyMenu() {
 function storyPanel(t) {
   return new Promise(res => {
     const seen = new Set(), news = new Set(storyNew(t)), ws = [];
-    const line = jp => chunksIn(jp).map(c => { const e = wordAt(c); if (!e) return jpHTML(c); ws.push(e); return `<span class="sw${news.has(e) ? ' new' : ''}" data-w="${ws.length - 1}">${jpHTML(c)}</span>`; }).join('');
-    const el = overlay('panel lread story', `<h2>📗 ${jpHTML(t.title)}</h2><div class="small">${esc(t.es)} · ${textBtn(t)}</div>${t.ls.map(l => `<div class="lt"><div class="ljp">${line(l.jp)}</div></div>`).join('')}<div class="lgo"><button class="btn">Ir a las preguntas</button></div><div class="swinfo"></div><button class="close">✖</button>`);
+    const line = l => chunksIn(l.raw || l.jp).map(c => { if (l.raw && !c.trim()) return ''; const e = wordAt(c); if (!e) return jpHTML(c); ws.push(e); return `<span class="sw${news.has(e) ? ' new' : ''}" data-w="${ws.length - 1}">${jpHTML(c)}</span>`; }).join('');
+    const el = overlay('panel lread story', `<h2>📗 ${jpHTML(t.title)}</h2><div class="small">${esc(t.es)} · ${textBtn(t)}</div>${t.ls.map(l => `<div class="lt"><div class="ljp">${line(l)}</div></div>`).join('')}<div class="lgo"><button class="btn">Ir a las preguntas</button></div><div class="swinfo"></div><button class="close">✖</button>`);
     const info = el.querySelector('.swinfo'), sp = [...el.querySelectorAll('.sw')]; let at = -1, tm = 0;
     info.innerHTML = `<small>${TOUCH ? 'Toca una palabra' : 'Toca una palabra o usa ◀ ▶'} para ver qué significa.${news.size ? ' Las subrayadas son nuevas.' : ''}</small>`;
     const show = (i, move) => {
