@@ -332,3 +332,7 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .melo .mm { stroke: #3a6ac8; } .melo .mt { stroke: #d8322c; } .mleg { font-size: 13px; color: #556; } .mleg i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; margin-left: 8px; } .mleg .mm { background: #3a6ac8; } .mleg .mt { background: #d8322c; }
 .tall .hbtn { gap: 6px; margin-top: 6px; } .tall .hbtn .btn { font-size: 15px; padding: 4px 8px; } .tall .hjp { font-size: 22px; line-height: 1.75; margin: 2px 0 0; } .tall .hbody .ro { font-size: 13px; } .tall .hes { font-size: 15px; } .tall .hnote { font-size: 15px; }
 @media (max-height: 700px) { .hval .small { display: none; } .tall .melo { height: 54px; margin-top: 2px; } }
+
+/* historias cortas: cada palabra se puede tocar */
+.box.story, .tall .panel.story { padding-bottom: 0; } .story .lgo { padding-bottom: 14px; } .story .ljp { font-size: 21px; line-height: 2.05; } .sw { cursor: pointer; border-radius: 4px; } .sw.new { border-bottom: 2px dotted #c8553d; } .sw.on { background: #ffe39a; }
+.swinfo { position: sticky; bottom: 0; z-index: 2; background: #2a3350; color: #fff; margin: 0 -8px; padding: 8px 14px; border-radius: 8px 8px 0 0; font-size: 17px; line-height: 1.6; min-height: 44px; } .swinfo .ro { color: #cdd6f5; } .swinfo small { color: #cdd6f5; }
