@@ -74,7 +74,8 @@ const ESCENAS = (() => {
   };
   const isla = (m, h, w, c) => { m.lathe(0, 0, [[w, -.4], [w * .9, 0], [w * .84, .15]], 'e6d6a8', 0, 12, .7); [[0, 0, 1], [-.4, .1, .7], [.42, 0, .62]].forEach(([x, z, k]) => m.ell(x * w, 0, z * w, w * .55 * k, h * k, w * .45 * k, c, 1, 10)); };
   const T = {
-    shin: m => { vagon(m, 15, 'f6f8fa', '2c5cb0', 1); }, tren: m => { vagon(m, 15, 'd8dce0', '4a9a4a', 0); }, bala: m => vagon(m, 15, 'f6f8fa', '2c5cb0', 0),
+    shin: m => { vagon(m, 15, 'f6f8fa', '2c5cb0', 1); }, tren: m => { vagon(m, 15, 'd8dce0', '4a9a4a', 0); }, metro: m => { vagon(m, 15, 'e4e6e8', 'f0902c', 0); },
+    luz: m => { m.box(-.9, 0, 0, 1.8, .07, .05, 'fff6dc', 5, .01); }, pilar: m => { m.box(-.22, -2, 0, .44, 6, .3, '565a64', 6, .02); m.box(-.24, 1.05, .28, .48, .1, .05, 'e8b030', 0, .004); }, caja: m => { m.box(-.3, 0, 0, .6, .5, .16, '6a7078', 0, .03); m.cb(0, .3, .17, .08, .08, .03, '58e088', 5, .01); }, bala: m => vagon(m, 15, 'f6f8fa', '2c5cb0', 0),
     poste: m => { m.cyl(0, -1.2, 0, .07, 5, 'concrete:3', 0, .06, 7); m.cb(0, 3.2, .4, .07, .07, 1.1, 'metal:2', 7); },
     arbol: m => m.add(TREE.leaf(0), 0, 0, 0), arbol2: m => m.add(TREE.leaf(2), 0, 0, 0), sakura: m => m.add(TREE.sakura(1), 0, 0, 0), abeto: m => m.add(TREE.abeto(1), 0, 0, 0), pino: m => m.add(TREE.cedar(0), 0, 0, 0),
     casa: m => { m.cb(0, 0, 0, 3, 1.3, 2.2, 'f2eadc', 0, .04); [-.8, .1, .9].forEach(x => m.cb(x, .5, 1.1, .5, .5, .05, 'glass:3', 4, .01)); m.gable(-1.8, -1.4, 3.6, 2.8, 1.3, .9, 'kawara', 'plaster'); }, casa2: m => { m.cb(0, 0, 0, 2.6, 2.3, 2.2, 'e4d6c0', 0, .04); [-.7, .1, .8].forEach(x => [.5, 1.5].forEach(y => m.cb(x, y, 1.1, .5, .5, .05, 'glass:3', 4, .01))); m.gable(-1.6, -1.4, 3.2, 2.8, 2.3, .8, 'copper', 'plaster'); },
@@ -147,17 +148,50 @@ const ESCENAS = (() => {
   function inside(d, x, y) {
     const b = G.map.bld.find(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.d), t = b ? b.t : '';
     const k = d.train ? 'estacion' : d.heal ? 'ryokan' : d.id === 'hayakawa' || t === 'tokyoeki' ? 'estacion' : t === 'museo' || t === 'reloj' || t === 'relojero' ? 'museo' : t === 'castillo' ? 'castillo' : cooks.test(d.name || '') ? 'cocina' : /hall|oura/.test(t) ? 'templo' : /modern|cilindro|pantalla|tocho|torre|esfera|zoo|almacen/.test(t) ? 'moderna' : /gassho|hut|dogo/.test(t) ? 'ryokan' : 'tienda';
-    return { k, look: d.look || (d.train ? 'guard' : d.heal ? 'lady' : 'oldlady'), t0: G.t };
+    return { k, look: d.look || (d.train ? 'guard' : d.heal ? 'lady' : 'oldlady'), t0: G.t, id: d.id, x: 5, z: 6.5, yaw: PI, w: null };
+  }
+  // ---------- andar por dentro: muebles (x0, z0, x1, z1), sitio de quien atiende y clientes ----------
+  const SEAT = { ryokan: [4.4, 2.3], templo: [5, 2.2], castillo: [5, 2.1, .24], estacion: [5, 1.75], museo: [5, 2.15] }, seatOf = k => SEAT[k] || [5, 2.1];
+  const SOLID = {
+    ryokan: [[6.5, 2.95, 8.2, 5.45], [1.4, 3.35, 3, 4.45], [.4, 0, 2.7, 1.1], [7, 0, 9.6, .9], [.2, 4.6, .8, 5.2]], templo: [[3, 0, 7, 1.35], [.95, 2.2, 2.05, 3.2], [8, 2.4, 8.8, 3.2]], tienda: [[3.05, 0, 6.95, 3.35], [.85, 3.1, 2.35, 4.1], [7.65, 3.1, 9.15, 4.1], [9.1, 4.6, 9.7, 5.2]], cocina: [[0, 0, 10, 4.15]],
+    moderna: [[3.05, 0, 6.95, 3.35], [.85, 3.4, 2.55, 4], [7.45, 3.4, 9.15, 4], [.4, 0, 3.6, .7], [9.1, 4.7, 9.7, 5.3]], museo: [[3.85, 0, 6.15, 3.25], [.6, 2.1, 3.1, 3.9], [6.9, 2.1, 9.4, 3.9]], castillo: [[3.15, 1.05, 6.85, 2.95], [.6, .9, 1.6, 1.7], [8.4, .9, 9.4, 1.7], [.4, 3, .8, 3.4], [9.2, 3, 9.6, 3.4]], estacion: [[3.6, 0, 6.4, 3.05], [6.85, 2.5, 9.7, 4], [.3, 3.8, 2.1, 4.4], [.2, 2.3, .8, 2.9]],
+  };
+  const GUEST = { cocina: [[3.14, 3.9, PI, .16, 1], [8.1, 3.9, PI, .16, 1]], tienda: [[8.4, 2.5, 0]], moderna: [[8.3, 4.5, PI]], museo: [[2.7, 1.2, PI * .95], [7.6, 1.3, PI * 1.1]], templo: [[2.9, 4.6, PI * .8]] };
+  const roomFree = (st, x, z) => x > .3 && x < RW - .3 && z > .75 && z < RD && ![...SOLID[st.k], [seatOf(st.k)[0] - .3, seatOf(st.k)[1] - .3, seatOf(st.k)[0] + .3, seatOf(st.k)[1] + .3], ...(GUEST[st.k] || []).map(([a, b]) => [a - .25, b - .25, a + .25, b + .25])].some(([a, b, c, d]) => x > a - .27 && x < c + .27 && z > b - .27 && z < d + .27);
+  // lo que se tiene delante: quien atiende o algo que mirar
+  function facing(st) {
+    const [ax, az] = seatOf(st.k); let best = null, bd = 9; [[ax, az, null], ...COSAS[st.k]].forEach((c, i) => { const dx = c[0] - st.x, dz = c[1] - st.z, d = Math.hypot(dx, dz), a = Math.abs(((Math.atan2(dx, dz) - st.yaw + PI) % TAU + TAU) % TAU - PI); if (d < (i ? 2 : 2.7) && a < (i ? .8 : 1) && d * (1 + a) < bd) { bd = d * (1 + a); best = { i, c, at: [c[0], c[1]] }; } }); return best;
+  }
+  // Se entra andando, se va a donde se quiera y se sale por abajo (o con B)
+  async function roomWalk(st, event) {
+    let act = false, out = false, menu = false, last = performance.now(); const here = () => G.stage === st && TRES.on();
+    const m = { key: k => { if (k === 'a') act = true; else if (k === 'b') out = true; else if (k === 'start') menu = true; } }; pushModal(m);
+    try {
+      for (st.w = 0; st.z > 5.3 && here(); await sleep(16)) { const n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n; st.z -= dt * 2.6; st.w += dt * 9; } st.w = null; act = out = false;
+      if (!S.flags.sala3d) { S.flags.sala3d = true; toast(TOUCH ? 'Cruceta: andar · A: hablar o mirar · B: salir' : 'Flechas: andar · Z: hablar o mirar · X: salir', 4200); }
+      while (here() && modals.includes(m)) {
+        const n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n;
+        if (menu) { menu = false; st.w = null; await mainMenu(); last = performance.now(); continue; }
+        if (act) { act = false; const f = facing(st); if (f) { st.w = null; st.to = Math.atan2(f.at[0] - st.x, f.at[1] - st.z); if (f.i) { sfx('sel'); await say({ who: S.name, vo: YO, jp: f.c[2], es: f.c[3] }); } else { st.talk = true; try { await event(); } finally { st.talk = false; } } out = false; last = performance.now(); continue; } }
+        const dx = (held.right ? 1 : 0) - (held.left ? 1 : 0), dz = (held.down ? 1 : 0) - (held.up ? 1 : 0);
+        if (dx || dz) {
+          const v = (held.run ? 4.6 : 2.9) * dt / Math.hypot(dx, dz); st.to = Math.atan2(dx, dz); st.w = (st.w || 0) + dt * (held.run ? 13 : 9);
+          if (roomFree(st, st.x + dx * v, st.z)) st.x += dx * v; if (roomFree(st, st.x, st.z + dz * v)) st.z += dz * v; if (st.z > 6.45 && dz > 0) out = true;
+        } else st.w = null;
+        if (st.to !== undefined) st.yaw += (((st.to - st.yaw + PI) % TAU + TAU) % TAU - PI) * Math.min(1, dt * 14);
+        if (out) return; await sleep(16);
+      }
+    } finally { popModal(m); }
   }
   const GENTE = ['suit', 'girl', 'suitf', 'kid', 'traveler', 'oldman', 'teen', 'mama'];
   function stage(st) {
     const el = (G.t - st.t0) / 1000;
     if (st.k === 'anden') return anden(st, el);
-    const walkIn = 1 - ease(el / 1), seat = { ryokan: [4.4, 2.3], templo: [5, 2.2], castillo: [5, 2.1, .24], estacion: [5, 1.75], museo: [5, 2.15] }[st.k] || [5, 2.1];
+    const seat = seatOf(st.k), mark = markOf(st.id);
     return { ...room(`in_${st.k}_${st.k === 'estacion' ? G.mapId : ''}`, ROOMS[st.k]), view: t => {
-      const me = { look: myLook(), x: 4.05, z: 4.4 + walkIn * 2, yaw: PI - .36, walk: walkIn > .02 ? el * 9 : null, k: 1.05 }, folk = [me, { look: st.look, x: seat[0], y: seat[2] || 0, z: seat[1], yaw: st.k === 'ryokan' ? .25 : 0, k: 1.05 }];
+      const f = facing(st), me = { look: myLook(), x: st.x, z: st.z, yaw: st.yaw, walk: st.w, k: 1.05 }, folk = [me, { look: st.look, x: seat[0], y: seat[2] || 0, z: seat[1], yaw: Math.max(-.7, Math.min(.7, Math.atan2(st.x - seat[0], st.z - seat[1]))), k: 1.05 }]; (GUEST[st.k] || []).forEach(([x, z, yaw, y, sit], i) => folk.push({ look: GENTE[(i * 3 + G.mapId.length + st.k.length) % 8], x, z, y: y || 0, yaw, sit: !!sit, k: 1.05 }));
       if (st.k === 'estacion') for (let i = 0; i < 2; i++) { const p = (t * .55 + i * 7) % 14; folk.push({ look: GENTE[(i * 3 + st.k.length) % 8], x: 9.6 - p * .1, z: 7.6 - p * .62, yaw: PI + .16, walk: t * 6 + i }); }
-      return { eye: [5.5 + Math.sin(t * .15) * .25, 4.4, 12.6], tgt: [5, tall() ? .72 : .3, 2.7], fov: .5, near: 2, far: 60, focus: [5, 3], folk, fog: [.045, .035, .05], fogR: [50, 60], low: .12, high: 0, noSnow: true, light: { dir: [-.28, .8, .55], sun: [1.12, .98, .78], sky: [.42, .40, .42], gnd: [.32, .26, .22] } };
+      const px = (st.x - 5) * .22, tk = st.talk ? 2.6 : 0; return { signs: mark ? [[seat[0], 2 + (seat[2] || 0), seat[1], mark]] : [], extra: add => COSAS[st.k].forEach((c, i) => { const on = f && f.c === c, k = on ? 1 : .45 + Math.sin(t * 3 + i) * .2; add(c[0], c[4] + Math.sin(t * 2 + i) * .05, c[1] + .1, on ? .42 : .26, 2.6, 1.7, .4, on ? 1 : k); add(c[0], c[4] + Math.sin(t * 2 + i) * .05, c[1] + .11, on ? .16 : .1, 3, 2.8, 2, 1); }), eye: [5.5 + px + tk + Math.sin(t * .15) * .1, 4.4 + tk * .15, 12.6 - tk * .3], tgt: [5 + px * .8, tall() ? .72 : .3, 2.7], fov: .5, near: 2, far: 60, focus: [5, 3], folk, fog: [.045, .035, .05], fogR: [50, 60], low: .12, high: 0, noSnow: true, light: { dir: [-.28, .8, .55], sun: [1.12, .98, .78], sky: [.42, .40, .42], gnd: [.32, .26, .22] } };
     } };
   }
 
@@ -165,52 +199,63 @@ const ESCENAS = (() => {
   function anden(st, el) {
     const id = G.mapId, W = 26, X0 = 13;
     return { key: 'anden_' + id + st.kind, build: A => {
-      const m = new Malla(), name = plain(PLACE_JP[id] || '駅'); m.box(-4, -1.1, 0, W + 8, 1.1, 7, 'c4c0b8', 6, .02); m.box(-4, 0, .0, W + 8, .025, .22, 'f0efea', 0, .004); m.box(-4, 0, .5, W + 8, .03, .34, 'f0c030', 0, .004); for (let x = -3.9; x < W + 4; x += .2) [.58, .74].forEach(z => m.cb(x, .025, z, .07, .015, .07, 'd8a820', 0, .004));
+      const m = new Malla(), name = plain(PLACE_JP[id] || '駅'), sub = st.kind === 'metro'; if (sub) { m.box(-6, -1.4, -6.6, W + 12, 5.6, .2, '4a4e58', 0, .01); m.box(-4, .95, -5.99, W + 8, .16, .03, 'f0902c', 0, .004); for (let x = -3; x < W + 4; x += 1.6) for (let y = 0; y < 3; y++) m.box(x, .1 + y * 1.1, -5.995, .02, 1.05, .012, 'c4ccd0', 0, .001); for (let x = 1; x < W; x += 4) { m.box(x, 3.12, 3, 2.4, .06, .22, 'fffdf4', 5, .01); m.box(x, 3.12, -5, 2.4, .06, .22, 'fffdf4', 5, .01); } for (let x = 5; x < W; x += 5.6) m.cb(x, 0, -5.4, .42, 3.2, .42, 'dfe6e8', 0, .03); } m.box(-4, -1.1, 0, W + 8, 1.1, 7, 'c4c0b8', 6, .02); m.box(-4, 0, .0, W + 8, .025, .22, 'f0efea', 0, .004); m.box(-4, 0, .5, W + 8, .03, .34, 'f0c030', 0, .004); for (let x = -3.9; x < W + 4; x += .2) [.58, .74].forEach(z => m.cb(x, .025, z, .07, .015, .07, 'd8a820', 0, .004));
       m.box(-6, -1.4, -3, W + 12, .35, 3, '8a8078', 6, .02); for (let x = -5; x < W + 5; x += .62) m.cb(x, -1.06, -1.5, .22, .06, 2, 'wood:2', 3, .01); [-2, -1].forEach(z => m.box(-6, -1, z - .03, W + 12, .09, .06, 'metal:3', 7, .01));
       m.box(-4, -1.1, -6, W + 8, 1.1, 3, 'c4c0b8', 6, .02); m.box(-4, 0, -3.5, W + 8, .025, .3, 'f0c030', 0, .004); m.box(-4, 0, -6.3, W + 8, 3.4, .3, 'e8e6e0', 0, .02); [3, 9.6, 16.2, 22].forEach((x, i) => { m.sign(x, 1.3, -5.97, 3, .9, i % 2 ? name : ['お茶', '日本の旅'][i >> 1], i % 2 ? '20242e' : 'white:4', i % 2 ? 'fbfbf6' : ['3a8a5a', 'c8402e'][i >> 1], 0, A); if (i % 2) m.box(x, 1.4, -5.95, 3, .08, .02, '4a9a4a', 0, .004); });
       for (const x of [3.5, 20.5]) { m.cb(x, 0, 3.6, .24, 3.2, .24, 'metal:3', 7, .03); m.cb(x, 0, -4.6, .24, 3.2, .24, 'metal:3', 7, .03); } m.box(-4, 3.2, 2.4, W + 8, .14, 3, 'metal:4', 0, .03); m.box(-4, 3.2, -6.2, W + 8, .14, 2.6, 'metal:4', 0, .03);
-      m.box(X0 + 1.9, 2.32, 2.55, 2.2, .46, .12, '1c2a5a', 0, .02); m.sign(X0 + 2, 2.36, 2.69, 2, .38, st.kind === 'shin' ? '新幹線のりば' : '電車のりば', 'white:4', null, 0, A, 1); m.cb(X0 - 4, .36, 3.2, 1.9, .08, .5, '3a7ab0', 0, .02); m.cb(X0 - 4, .44, 3.42, 1.9, .5, .07, '3a7ab0', 0, .02); [-.7, .7].forEach(x => m.cb(X0 - 4 + x, 0, 3.2, .1, .36, .4, 'metal:2', 7)); m.add(vend(), X0 + 5.4, 0, 3.4, 0);
+      m.box(X0 + 1.9, 2.32, 2.55, 2.2, .46, .12, '1c2a5a', 0, .02); m.sign(X0 + 2, 2.36, 2.69, 2, .38, { shin: '新幹線のりば', metro: '地下鉄のりば' }[st.kind] || '電車のりば', 'white:4', null, 0, A, 1); m.cb(X0 - 4, .36, 3.2, 1.9, .08, .5, '3a7ab0', 0, .02); m.cb(X0 - 4, .44, 3.42, 1.9, .5, .07, '3a7ab0', 0, .02); [-.7, .7].forEach(x => m.cb(X0 - 4 + x, 0, 3.2, .1, .36, .4, 'metal:2', 7)); m.add(vend(), X0 + 5.4, 0, 3.4, 0);
       return [{ gnd: Array(8).fill('p'.repeat(W)), tiles: Array(8).fill(' '.repeat(W)), trees: [], props: [], bld: [] }, { chunks: [m], foot: [], fx: [], tall: [], hide: [] }];
     }, view: t => {
       const a = st.arr ? (G.t - st.arr) / 1000 : -1, k = ease(a / 2.2), tx = X0 + 2.4 - (a < 0 ? 60 : 44 * (1 - k)), on = Math.max(0, Math.min(1, (a - 2.2) / .9)), folk = [{ look: myLook(), x: X0, z: 2.1 - on * 1.8, yaw: PI, walk: on > 0 && on < 1 ? a * 9 : null }];
       [[-3.2, 1.5, 0], [2.3, 1.3, 1], [3.1, 1.7, 2], [-5.4, 1.4, 5]].forEach(([x, z, g]) => folk.push({ look: GENTE[g], x: X0 + x, z: z - on * 1, yaw: PI, walk: on > 0 && on < 1 ? a * 9 + g : null })); folk.push({ look: 'guard', x: X0 - 6.6, z: 1.2, yaw: PI * .6 });
-      if (a >= 0) { folk.push({ look: '#' + (st.kind === 'shin' ? 'shin' : 'tren'), x: tx, y: -.45, z: -1.5, still: true }); [1, 2].forEach(i => folk.push({ look: st.kind === 'shin' ? '#bala' : '#tren', x: tx - i * 15.3, y: -.45, z: -1.5, still: true })); }
-      return { eye: [X0 + 3.4, 2.9 + Math.sin(t * .3) * .05, 9.6], tgt: [X0 + .3, tall() || st.arr ? .75 : -.9, -.6], fov: .58, near: 1, far: 70, focus: [X0, 0], folk, shake: a >= 0 && a < 1.6 ? .012 : 0, fog: [.60, .78, .90], low: .1, noSnow: true, light: { dir: [-.3, .72, .62], sun: [1.2, 1.08, .9], sky: [.42, .48, .58], gnd: [.28, .26, .24] } };
+      if (a >= 0) { folk.push({ look: { shin: '#shin', metro: '#metro' }[st.kind] || '#tren', x: tx, y: -.45, z: -1.5, still: true }); [1, 2].forEach(i => folk.push({ look: { shin: '#bala', metro: '#metro' }[st.kind] || '#tren', x: tx - i * 15.3, y: -.45, z: -1.5, still: true })); }
+      return { eye: [X0 + 3.4, 2.9 + Math.sin(t * .3) * .05, 9.6], tgt: [X0 + .3, tall() || st.arr || st.kind === 'metro' ? .75 : -.9, -.6], fov: .58, near: 1, far: 70, focus: [X0, 0], folk, shake: a >= 0 && a < 1.6 ? .012 : 0, ...(st.kind === 'metro' ? { fog: [.035, .04, .055], light: { dir: [-.12, .8, .6], sun: [.92, .92, .88], sky: [.40, .43, .46], gnd: [.26, .25, .25] } } : { fog: [.60, .78, .90], light: { dir: [-.3, .72, .62], sun: [1.2, 1.08, .9], sky: [.42, .48, .58], gnd: [.28, .26, .24] } }), low: .1, noSnow: true };
     } };
   }
   const vend = () => { const m = new Malla(); m.cb(0, 0, 0, .84, 1.5, .6, '3a6ab0', 0, .05); m.cb(0, .72, .3, .68, .62, .04, 'white:4', 5, .02); for (let i = 0; i < 8; i++) m.cyl(-.24 + (i % 4) * .16, .78 + (i >> 2) * .28, .345, .05, .18, ['e85048', '58b068', 'f0c040', '48a0e0'][i * 3 % 4], 0, .05, 7); return m; };
 
   // ---------- viaje: el vagón por dentro y el paisaje que pasa ----------
-  const VEL = { shin: 19, tren: 9, bus: 6.5, avion: 9, barco: 1.7 };
+  const VEL = { metro: 12, shin: 19, tren: 9, bus: 6.5, avion: 9, barco: 1.7 };
   const asiento = (m, x, z, c) => { m.cb(x, .06, z, .5, .3, .62, 'metal:2', 0, .03); m.cb(x, .32, z, .6, .14, .7, c, 0, .05); m.cb(x - .3, .4, z, .15, .86, .7, c, 0, .06); m.cb(x - .3, 1.06, z, .17, .2, .5, 'fbf8f0', 0, .04); m.cb(x + .02, .54, z + .37, .42, .06, .06, 'metal:1', 0, .02); };
   function cabina(m, A, k) {
-    const L = 16, fly = k === 'avion', wall = fly ? 'f4f4f6' : k === 'bus' ? 'f0ead8' : 'f2f0ea', c = { shin: '3a5a9a', tren: '3f8a5a', bus: 'c8503c', avion: '4a4a8a' }[k], y0 = fly ? .95 : .92, y1 = fly ? 1.72 : 1.98, gap = fly ? 1.5 : k === 'shin' ? 1.9 : 2.5, ww = fly ? .6 : gap - .42;
+    const L = 16, fly = k === 'avion', wall = fly ? 'f4f4f6' : k === 'bus' ? 'f0ead8' : 'f2f0ea', c = { shin: '3a5a9a', tren: '3f8a5a', bus: 'c8503c', avion: '4a4a8a', metro: 'c8602c' }[k], y0 = fly ? .95 : .92, y1 = fly ? 1.72 : 1.98, gap = fly ? 1.5 : k === 'shin' ? 1.9 : 2.5, ww = fly ? .6 : gap - .42;
     m.box(0, -.12, 0, L, .12, 4.2, k === 'bus' ? '6a6a70' : '8a8a94', 0, .01); m.box(0, .0, 1.9, L, .02, .9, fly ? '5a5a9a' : 'b0a890', 0, .005); m.box(0, 0, -.16, L, y0, .16, wall, 0, .01); m.box(0, y1, -.16, L, 2.7 - y1, .16, wall, 0, .01); m.box(0, y0 - .05, -.02, L, .05, .14, 'metal:3', 0, .01);
     for (let x = 0; x < L; x += gap) { m.box(x + ww, y0, -.16, gap - ww, y1 - y0, .16, wall, 0, .01); if (fly) [[x, y0], [x + ww, y0], [x, y1], [x + ww, y1]].forEach(([a, b]) => m.at(a, b, -.08, () => m.cb(0, -.1, 0, .2, .2, .16, wall, 0, .01), 0, 1, 0, PI / 4)); if (!fly) { m.box(x + .03, y1 - .22, .0, ww - .06, .2, .03, 'e0d4b0', 0, .01); } }
     m.box(0, 2.3, .02, L, .1, .62, fly ? 'e4e4ea' : 'metal:3', 0, .03); if (!fly) for (let x = .5; x < L; x += 1.7) m.cb(x, 2.4, .32, .6, .26, .4, ['8a3a3a', '3a4a6a', '6a5a3a'][Math.round(x) % 3], 0, .05); m.box(0, 2.62, .9, L, .04, .24, 'fffdf4', 5, .01);
-    for (let x = 1.1; x < L; x += 1.55) asiento(m, x, .55, c); for (let x = 1.1; x < L; x += 1.55) asiento(m, x, 1.32, c); if (k === 'bus') for (let x = 1.7; x < L; x += 3.1) { m.cyl(x, 0, 1.85, .03, 2.7, 'f0a030', 0, .03, 8); m.cb(x, 1.25, 1.88, .09, .14, .05, 'e03030', 5, .02); } if (k === 'tren') for (let x = 1; x < L; x += .7) { m.bar([x, 2.3, 1.9], [x, 2.05, 1.9], .012, 'e8e0d0'); m.lathe(x, 1.9, [[.07, 1.93], [.09, 1.95], [.07, 1.97]], 'e8e8e8', 0, 10); }
+    for (let x = 1.1; x < L; x += 1.55) asiento(m, x, .55, c); for (let x = 1.1; x < L; x += 1.55) asiento(m, x, 1.32, c); if (k === 'bus') for (let x = 1.7; x < L; x += 3.1) { m.cyl(x, 0, 1.85, .03, 2.7, 'f0a030', 0, .03, 8); m.cb(x, 1.25, 1.88, .09, .14, .05, 'e03030', 5, .02); } if (k === 'tren' || k === 'metro') for (let x = 1; x < L; x += .7) { m.bar([x, 2.3, 1.9], [x, 2.05, 1.9], .012, 'e8e0d0'); m.lathe(x, 1.9, [[.07, 1.93], [.09, 1.95], [.07, 1.97]], 'e8e8e8', 0, 10); }
     if (k !== 'bus') { m.box(5.2, 2.06, .06, 1.9, .24, .06, '14161c', 0, .01); m.sign(5.26, 2.08, .13, 1.78, .2, 'つぎは ' + plain(PLACE_JP[G.trip.to]), 'ffb040', null, 0, A, 1); }
   }
   function cubierta(m) { const L = 20; m.box(-2, -.15, -.6, L, .15, 5.4, 'wood:4', 3, .01); m.box(-2, -1.6, -.75, L, 1.5, .2, 'f6f6f2', 0, .03); m.box(-2, -.5, -.78, L, .16, .05, '2c5cb0', 0, .01); [.45, .8, 1.08].forEach((y, i) => m.bar([-2, y, -.5], [L - 2, y, -.5], i === 2 ? .045 : .022, i === 2 ? 'wood:3' : 'white:4', 0, 6)); for (let x = -1.6; x < L - 2; x += 1.3) m.cyl(x, 0, -.5, .035, 1.08, 'white:4', 0, .035, 7); for (let x = 1; x < L - 3; x += 3.4) { m.cb(x, .3, 1.5, 1.8, .08, .5, 'wood:3', 3, .02); m.cb(x, .4, 1.74, 1.8, .46, .06, 'wood:3', 3, .02); [-.7, .7].forEach(o => m.cb(x + o, 0, 1.5, .08, .3, .4, 'white:4')); } m.at(9.2, .62, -.44, () => { m.lathe(0, 0, [[.2, -.04], [.3, -.05], [.33, 0], [.3, .05], [.2, .04]], 'e8583c', 0, 16); }, 0, 1, PI / 2); }
   function trip(tr) {
-    const k = tr.kind, sea = k === 'barco', fly = k === 'avion', snow = ['sapporo', 'shirakawa', 'hakodate'].includes(tr.to), fuji = k === 'shin' && !['sendai', 'kanazawa', 'sapporo', 'hakodate'].includes(tr.to), v = VEL[k] || 8;
+    const k = tr.kind, sea = k === 'barco', fly = k === 'avion', sub = k === 'metro', snow = !sub && ['sapporo', 'shirakawa', 'hakodate'].includes(tr.to), fuji = k === 'shin' && !['sendai', 'kanazawa', 'sapporo', 'hakodate'].includes(tr.to), v = VEL[k] || 8;
     return { key: `viaje_${k}_${tr.to}`, build: A => {
       const m = new Malla(), out = new Malla(); if (sea) cubierta(m); else cabina(m, A, k);
-      if (sea) out.box(-70, -1.9, -85, 160, .3, 84, '3f9ac4', 7, .01); else if (!fly) out.box(-70, -1.6, -85, 160, .4, 83, snow ? 'eef4fc' : '8cbc58', 0, .01);
+      if (sea) out.box(-70, -1.9, -85, 160, .3, 84, '3f9ac4', 7, .01); else if (sub) { out.box(-60, -1.6, -2.7, 140, 6, .2, '343842', 6, .01); [[.98, '1c1e24'], [1.08, '22242c'], [1.2, '5a3a2a']].forEach(([y, c]) => out.box(-60, y, -2.5, 140, .045, .05, c, 0, .002)); } else if (!fly) out.box(-70, -1.6, -85, 160, .4, 83, snow ? 'eef4fc' : '8cbc58', 0, .01);
       return [{ gnd: Array(6).fill('p'.repeat(16)), tiles: Array(6).fill(' '.repeat(16)), trees: [], props: [], bld: [], snow: snow && !fly }, { chunks: [m, out], foot: [], fx: [], tall: [], hide: [] }];
     }, view: t => {
       const s = (G.t - tr.t0) / 1000, folk = [], roll = (look, i, n, span, z, y, sp, kk = 1, yw = 0) => { const p = ((i * span / n + R(i, look.length) * span / n * .7 - s * v * sp) % span + span) % span; folk.push({ look, x: 7 - span / 2 + p, y, z, k: kk, yaw: yw, still: true }); };
       const seat = tr.seat ? 1.32 : .55, me = sea ? { look: myLook(), x: 7, z: .15, yaw: PI * .97, y: 0 } : { look: myLook(), x: 1.1 + 1.55 * 3 + .06, y: .1, z: seat, yaw: PI / 2, sit: true, k: .98 }; folk.push(me);
       if (!sea) [[1, .55, 0], [5, .55, 1], [5, 1.32, 2], [7, .55, 4], [tr.seat ? 3 : 6, tr.seat ? .55 : 1.32, 5]].forEach(([c, z, g]) => folk.push({ look: GENTE[g], x: 1.16 + c * 1.55, y: .1, z, yaw: PI / 2, sit: true, k: .98 })); else { folk.push({ look: 'tourist', x: 8.3, z: .1, yaw: PI * 1.05 }, { look: 'kidgirl', x: 9, z: .15, yaw: PI * .9 }, { look: 'oldman', x: 4.4, z: 1.45, y: .02, yaw: PI, sit: true }); }
-      if (fly) for (let i = 0; i < 26; i++) roll('#nube', i, 26, 110, -9 - R(i, 2) * 46, -7 + R(i, 3) * 3.4, .5 + R(i, 4) * .1, 1 + R(i, 5) * 1.3);
+      if (sub) { for (let i = 0; i < 12; i++) roll('#luz', i, 12, 84, -2.42, 1.62, 1); for (let i = 0; i < 9; i++) roll('#pilar', i, 9, 72, -2.4, 0, 1); for (let i = 0; i < 5; i++) roll('#caja', i, 5, 66, -2.45, 1.28, 1); }
+      else if (fly) for (let i = 0; i < 26; i++) roll('#nube', i, 26, 110, -9 - R(i, 2) * 46, -7 + R(i, 3) * 3.4, .5 + R(i, 4) * .1, 1 + R(i, 5) * 1.3);
       else if (sea) { for (let i = 0; i < 7; i++) roll(i % 3 ? '#isla2' : '#isla1', i, 7, 130, -34 - R(i, 2) * 34, -1.7, .8, 1.1 + R(i, 5)); for (let i = 0; i < 22; i++) roll('#espuma', i, 22, 44, -2.5 - R(i, 2) * 22, -1.58 + Math.sin(t * 2 + i) * .03, 1.4, .8 + R(i, 3)); for (let i = 0; i < 3; i++) roll('#velero', i, 3, 80, -14 - i * 6, -1.6 + Math.sin(t + i) * .05, 1.15, 1.2); }
       else {
         const tree = snow ? ['#abeto', '#pino'] : ['#arbol', '#arbol2', '#pino', '#sakura'], y = -1.2; if (k !== 'bus') for (let i = 0; i < 4; i++) roll('#poste', i, 4, 44, -2.6, -.4, 1); for (let i = 0; i < 12; i++) roll(tree[i % tree.length], i, 12, 72, -5 - R(i, 2) * 5, y, 1, 1 + R(i, 3) * .4, i); for (let i = 0; i < 12; i++) roll(snow ? '#nieve' : i % 3 ? '#campo' : '#agua', i, 12, 78, -8 - (i % 3) * 4.2, y + .02, 1, 1.15);
         for (let i = 0; i < 9; i++) roll(i % 2 ? '#casa' : '#casa2', i, 9, 90, -14 - R(i, 2) * 9, y, 1, 1.15, (R(i, 6) - .5) * .5); for (let i = 0; i < 10; i++) roll(tree[(i + 1) % tree.length], i + 40, 10, 96, -24 - R(i, 7) * 12, y, 1, 1.5); if (!snow && k !== 'bus') for (let i = 0; i < 6; i++) roll(i % 2 ? '#bloque' : '#bloque2', i, 6, 120, -34 - R(i, 4) * 8, y, 1, 1.1);
         for (let i = 0; i < 6; i++) roll(snow ? '#montenieve' : '#monte', i, 6, 170, -62, y - 1, .22, 1.2); if (fuji) folk.push({ look: '#fuji', x: 22 - s * .85, y: -2.4, z: -66, k: 1.15, still: true });
       }
-      const rk = sea ? Math.sin(t * .7) * .07 : 0; return { eye: sea ? [5.1, 2.35 + rk, 6.2] : [4.3, 1.62, 5.5], tgt: sea ? [7.6, 1 + rk * 2, -4] : [6.7, 1.3, -.6], fov: .56, near: .5, far: 110, focus: [6, -6], folk, shake: sea || fly ? .002 : .004, low: .1, noSnow: true, fog: fly ? [.42, .68, .92] : snow ? [.70, .80, .90] : [.58, .79, .92], fogR: [38, 100], light: { dir: [-.42, .72, .46], sun: snow ? [1.2, 1.14, 1.05] : [1.34, 1.18, .94], sky: [.42, .50, .62], gnd: [.30, .28, .26] } };
+      const rk = sea ? Math.sin(t * .7) * .07 : 0; return { eye: sea ? [5.1, 2.35 + rk, 6.2] : [4.3, 1.62, 5.5], tgt: sea ? [7.6, 1 + rk * 2, -4] : [6.7, 1.3, -.6], fov: .56, near: .5, far: 110, focus: [6, -6], folk, shake: sea || fly ? .002 : .004, low: .1, noSnow: true, fog: sub ? [.05, .055, .07] : fly ? [.42, .68, .92] : snow ? [.70, .80, .90] : [.58, .79, .92], fogR: [38, 100], light: sub ? { dir: [-.2, .8, .56], sun: [.95, .93, .86], sky: [.42, .43, .45], gnd: [.27, .26, .25] } : { dir: [-.42, .72, .46], sun: snow ? [1.2, 1.14, 1.05] : [1.34, 1.18, .94], sky: [.42, .50, .62], gnd: [.30, .28, .26] } };
     } };
+  }
+
+  // ---------- portada: el camino al Fuji, al atardecer ----------
+  function title(o) {
+    return { key: 'portada', build: () => {
+      const W = 34, H = 30, gnd = []; for (let y = 0; y < H; y++) { let r = ''; for (let x = 0; x < W; x++) r += y > 4 && y < 9 ? '~' : Math.abs(x - 16.5) < 1.7 && y > 9 ? '=' : R(x, y) < .16 ? ',' : '.'; gnd.push(r); }
+      const trees = []; for (let i = 0; i < 6; i++) { trees.push(['sakura', 11 - (i % 2) * 2, 11 + i * 2.6 | 0], ['sakura', 21 + (i % 2) * 2, 11 + i * 2.6 | 0]); } for (let i = 0; i < 8; i++) trees.push([i % 3 ? 'cedar' : 'leaf', i < 4 ? 1 + i * 2 : 24 + (i - 4) * 2, 9 + (i % 2)]);
+      return [{ gnd, tiles: gnd.map(r => r.replace(/[^~]/g, '.')), trees, props: [['toro', 13, 13], ['toro', 19, 13], ['toro', 13, 17], ['toro', 19, 17]], bld: [{ t: 'torii', x: 14, y: 11, w: 5, d: 1, H: 74, legs: 0, plate: 1, o: { H: 74, w: 6, plate: 1 } }, { t: 'pagoda', x: 24, y: 11, w: 4, d: 4, o: { n: 5 } }] }, null];
+    }, view: t => ({ eye: [15.2 + Math.sin(t * .16) * .9, 2.1 + Math.sin(t * .11) * .12, 27.4], tgt: [16.7, tall() ? 3.1 : 3.5, 10], fov: .62, near: 1, far: 130, focus: [16.5, 17], fogR: [60, 170], fog: [.99, .47, .36], low: .1, high: .05, folk: [{ look: o.look, x: 15.8, z: 19.4, yaw: PI - .12, k: 1.05 }, { look: 'sakura', x: 17.3, z: 19.2, yaw: PI + .15, k: 1.05 }, { look: '#fuji', x: 14, y: -1.6, z: -62, k: 1.25, still: true }],
+      extra: add => { for (let i = 0; i < 46; i++) { const k = (t * .07 + R(i, 1)) % 1; add(8 + R(i, 2) * 17 + Math.sin(t * .8 + i) * .6 + k * 2, 5.4 * (1 - k), 12 + R(i, 3) * 12, .1 + R(i, 4) * .05, 1.15, .74, .84, Math.min(1, k * 6, (1 - k) * 6)); } }, light: { dir: [-.62, .46, .56], sun: [1.62, 1.06, .68], sky: [.44, .40, .58], gnd: [.30, .24, .26] } }) };
   }
 
   // ---------- combate: un claro del lugar donde estás, con sus edificios al fondo ----------
@@ -244,5 +289,5 @@ const ESCENAS = (() => {
     if (id === 'kodama') for (let i = 0; i < 12; i++) { const a = t * .3 + i; add(foe.x + Math.cos(a) * (1 + R(i, 1)), .3 + (t * .3 + R(i, 2) * 2) % 2, foe.z + Math.sin(a) * (1 + R(i, 3)), .07, 1, 1.7, .8, .8); }
     if (g && id) for (let i = 0; i < 34; i++) { const a = i * 2.4 + g * 2, r = .3 + ease(g) * (1 + R(i, 1)); add(foe.x + Math.cos(a) * r, .4 + R(i, 2) * 1.6 + g * 1.2, foe.z + Math.sin(a) * r, .1 + R(i, 3) * .05, 1.5, .85, 1.1, 1 - g * .6); }
   }
-  return { thing, battle, stage, trip, inside, rooms: Object.keys(ROOMS), yokai: Object.keys(YOK) };
+  return { thing, battle, stage, trip, inside, title, roomWalk, roomFree, facing, rooms: Object.keys(ROOMS), yokai: Object.keys(YOK) };
 })();

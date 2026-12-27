@@ -153,6 +153,9 @@ const PARA_TEXT = `
 {姉|あね}は [{車|くるま}の {運転|うんてん}が できます]。 // {車|くるま}を {動|うご}かす ことが できます // {車|くるま}を {直|なお}す ことが できます // {車|くるま}を {買|か}う ことが できます // {車|くるま}を {止|と}める ことが できません // Mi hermana sabe conducir. 運転する = hacer andar un coche.
 {会議|かいぎ}は [{三時|さんじ}に {終|お}わる {予定|よてい}です]。 // {三時|さんじ}に {終|お}わる はずです // {三時|さんじ}に {始|はじ}まる はずです // もう {終|お}わりました // {三時|さんじ}まで {始|はじ}まりません // La reunión está previsto que acabe a las tres.
 この {荷物|にもつ}は [{思|おも}ったより {軽|かる}いです]。 // もっと {重|おも}いと {思|おも}って いました // もっと {軽|かる}いと {思|おも}って いました // {思|おも}った とおりの {重|おも}さです // とても {重|おも}いです // Pesa menos de lo que creía. 思ったより: más de lo que uno pensaba.
+@5
+{彼|かれ}の{説明|せつめい}は[{要領|ようりょう}を{得|え}ない]。 // {何|なに}が{言|い}いたいのか{分|わ}からない // とても{分|わ}かりやすい // {時間|じかん}が{短|みじか}すぎる // {事実|じじつ}と{異|こと}なる // 要領を得ない: vago, que no va al grano.
+{会議|かいぎ}は[{滞|とどこお}りなく]{終|お}わった。 // {問題|もんだい}なく{順調|じゅんちょう}に // {予定|よてい}より{遅|おく}れて // {結論|けつろん}が{出|で}ないまま // {途中|とちゅう}で{急|きゅう}に // 滞りなく: sin contratiempos.
 `;
 // ---------- 用法: palabra // español // frase correcta // tres mal usadas // explicación ----------
 const USO_TEXT = `
@@ -289,6 +292,11 @@ const USO_TEXT = `
 {汚|よご}れる // ensuciarse // {雨|あめ}の {日|ひ}に {歩|ある}いて、{靴|くつ}が {汚|よご}れました。 // コップが {落|お}ちて、{汚|よご}れました。 // {時計|とけい}が {汚|よご}れて、{時間|じかん}が わかりません。 // {風|かぜ}で {木|き}が {汚|よご}れました。 // Ropa, zapatos, manos. Las otras piden 割れる, 壊れる y 倒れる.
 {珍|めずら}しい // raro, poco común // この {花|はな}は、{日本|にほん}では とても {珍|めずら}しいです。 // {昨日|きのう} {寝|ね}なかったので、とても {珍|めずら}しいです。 // この お{茶|ちゃ}は {珍|めずら}しくて、まだ {飲|の}めません。 // {弟|おとうと}は {背|せ}が {珍|めずら}しいです。 // Lo que se ve pocas veces. Las otras piden 眠い, 熱い y 高い.
 {準備|じゅんび} // preparativos // {旅行|りょこう}の {準備|じゅんび}は もう できましたか。 // {昨日|きのう} {習|なら}った {漢字|かんじ}を、{家|いえ}で もう {一度|いちど} {準備|じゅんび}しました。 // {壊|こわ}れた {自転車|じてんしゃ}を {店|みせ}で {準備|じゅんび}して もらいました。 // {天気|てんき}の {準備|じゅんび}では、{明日|あした}は {雨|あめ}だそうです。 // Dejar todo listo antes de algo. Las otras piden 復習, 修理 y 予報.
+@5
+{培|つちか}う // cultivar (capacidad, experiencia) // {長年|ながねん}{培|つちか}った{技術|ぎじゅつ}が、{新|あたら}しい{製品|せいひん}に{生|い}かされている。 // {庭|にわ}で{培|つちか}ったトマトを、{毎朝|まいあさ}{食|た}べている。 // {彼|かれ}は{銀行|ぎんこう}で{大金|たいきん}を{培|つちか}った。 // {子|こ}どもの{身長|しんちょう}は、{一年|いちねん}で{五|ご}センチ{培|つちか}った。 // Se cultiva una habilidad con los años; las hortalizas se 育てる y el dinero se ためる.
+{踏|ふ}み{切|き}る // decidirse a dar el paso // {会社|かいしゃ}は、{赤字|あかじ}の{店|みせ}を{閉|し}めることに{踏|ふ}み{切|き}った。 // {彼|かれ}は、{落|お}ちていた{紙|かみ}を{踏|ふ}み{切|き}った。 // {赤|あか}{信号|しんごう}で、{車|くるま}が{急|きゅう}に{踏|ふ}み{切|き}った。 // {毎朝|まいあさ}、{公園|こうえん}を{三周|さんしゅう}{踏|ふ}み{切|き}っている。 // Decidirse a algo tras dudar. Pisar sin más es 踏む.
+いたずらに // en vano, sin provecho // {議論|ぎろん}を{続|つづ}けても、いたずらに{時間|じかん}が{過|す}ぎるだけだ。 // {子|こ}どもが、いたずらに{笑顔|えがお}で{挨拶|あいさつ}した。 // {彼女|かのじょ}はいたずらに{努力|どりょく}して、{試験|しけん}に{合格|ごうかく}した。 // {雨|あめ}がいたずらに{降|ふ}って、{花|はな}が{咲|さ}いた。 // Sin resultado útil. Si se logra algo, ya no es いたずらに.
+{見|み}{劣|おと}り // desmerecer en comparación // この{作品|さくひん}は、プロのものと{比|くら}べても{見|み}{劣|おと}りしない。 // {夜|よる}は{暗|くら}くて、{道|みち}が{見|み}{劣|おと}りする。 // {最近|さいきん}、{小|ちい}さい{字|じ}が{見|み}{劣|おと}りするようになった。 // {彼|かれ}は{約束|やくそく}の{時間|じかん}を{見|み}{劣|おと}りしていた。 // Quedar por debajo al compararlo. Las otras piden 見えにくい y 忘れる.
 `;
 // ---------- 文章の文法: #título // español; el texto, con ①②③④; y cuatro ?opciones (primero la correcta) // explicación ----------
 const HUECOS_TEXT = `
@@ -968,7 +976,7 @@ async function simFinish(st) {
   const r = simGrade(st), use = S.simUse = S.simUse || {};
   st.done = true; simPut(st); for (const k of st.used) use[k] = (use[k] || 0) + 1;
   for (const [id, ok] of r.ids) if (S.known[id]) record(ENTRY[id], ok);
-  (S.sims = S.sims || []).push({ L: st.L, d: Date.now(), n: r.sum, ok: r.ok, r: r.rows.map(x => x[1]) }); if (S.sims.length > 60) S.sims.shift();
+  (S.sims = S.sims || []).push({ L: st.L, d: Date.now(), n: r.sum, ok: r.ok, r: r.rows.map(x => x[1]), t: r.by }); planNote('sim'); if (S.sims.length > 60) S.sims.shift();
   S.xp += 40; save(); sfx(r.ok ? 'stamp' : 'learn');
   await simResult(st); checkRank(); save();
 }

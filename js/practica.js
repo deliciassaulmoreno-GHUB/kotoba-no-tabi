@@ -350,7 +350,7 @@ const drillOpen = id => S.level >= drillMin(id);
 const drillPct = id => { const r = ((S.prac || {})[id] || {}).r || []; return r.length ? Math.round(r.filter(Boolean).length / r.length * 100) : null; };
 function noteDrill(id, ok) {
   const all = S.prac = S.prac || {}, p = all[id] || (all[id] = { n: 0, ok: 0, r: [] });
-  p.n++; if (ok) { p.ok++; S.xp += 3; } p.r.push(ok ? 1 : 0); if (p.r.length > 20) p.r.shift();
+  p.n++; if (ok) { p.ok++; S.xp += 3; } p.r.push(ok ? 1 : 0); if (p.r.length > 20) p.r.shift(); planNote(id);
 }
 // list: [{ q: () => pregunta, id?, e? }]. Lo fallado se puede repetir al terminar.
 async function runSet(title, list, again) {
@@ -446,6 +446,7 @@ function todo() {
   const sim = simOpen(); if (sim && !sim.done) add('⏱️', `Seguir el simulacro de ${LEVELS[sim.L].tag}`, `Parte ${sim.i + 1} de ${sim.secs.length}`, simMenu);
   if (!dayDone()) add('🌅', 'Práctica del día', streak() ? `Llevas ${streak()} ${streak() === 1 ? 'día' : 'días seguidos'}` : '10 ejercicios variados', dailySet);
   if (h) add('⭐', `Historia: ${esc(h.es)}`, placeName(h.map).replace('Tokio · ', ''), () => say(S.hist[h.id] === 1 ? h.step.hint : S.hist[h.id] === 2 ? h.end.hint : `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.`));
+  const v = vidaNow(); if (v) add('🎒', `Un año en Japón: ${esc(v.title)}`, placeName(v.map).replace('Tokio · ', ''), () => say(vidaHint(v)));
   for (const m of arcsNow().slice(0, 1)) add(ARCS.find(a => a.lvl === m.lvl).icon, `Misión ${LEVELS[m.lvl].tag}: ${esc(m.title)}`, REGIONS[arcStep(m).map].name.replace('Tokio · ', ''), () => say(arcHint(m)));
   for (const q of openQuests().slice(0, 2)) add('📜', esc(q.title), REGIONS[q.map].name.replace('Tokio · ', ''), () => say(q.steps[questState(q.id)].hint));
   if (cert() < 6) { const r = readiness(L), n = S.stamps.length, w = STAMPS_FOR[L]; if (cert() <= L) add('🎓', r >= READY && n >= w ? `¡Ya puedes hacer el examen de ${LEVELS[L].tag}!` : `Examen de ${LEVELS[L].tag}`, r >= READY && n >= w ? 'Preséntate cuando quieras' : `${Math.min(100, Math.round(r / READY * 100))}% de preparación · ${Math.min(n, w)} de ${w} sellos`, roadToN1); }

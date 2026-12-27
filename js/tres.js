@@ -159,7 +159,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     gl.bindVertexArray(quad); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     T.pv = gl.createVertexArray(); T.pb = gl.createBuffer(); gl.bindVertexArray(T.pv); gl.bindBuffer(gl.ARRAY_BUFFER, T.pb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
     // señales de misión: roja (historia), azul (nivel), amarilla y celeste
-    const c = mkCanvas(384, 72), g = c.getContext('2d'); [['!', '#f8d048', '#b02418'], ['?', '#88d0f8', '#b02418'], ['!', '#d8322c', '#fff'], ['?', '#d8322c', '#fff'], ['!', '#2f6fd0', '#fff'], ['?', '#2f6fd0', '#fff']].forEach(([k, bg, fg], i) => { const x = i * 64 + 32; g.fillStyle = '#282838'; g.beginPath(); g.arc(x, 31, 28, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 9, 54); g.lineTo(x + 9, 54); g.lineTo(x, 70); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(x, 31, 23, 0, 7); g.fill(); g.fillStyle = fg; g.font = '900 40px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k, x, 33); });
+    const c = mkCanvas(512, 72), g = c.getContext('2d'); [['!', '#f8d048', '#b02418'], ['?', '#88d0f8', '#b02418'], ['!', '#d8322c', '#fff'], ['?', '#d8322c', '#fff'], ['!', '#2f6fd0', '#fff'], ['?', '#2f6fd0', '#fff'], ['!', '#2f9a4a', '#fff'], ['?', '#2f9a4a', '#fff']].forEach(([k, bg, fg], i) => { const x = i * 64 + 32; g.fillStyle = '#282838'; g.beginPath(); g.arc(x, 31, 28, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 9, 54); g.lineTo(x + 9, 54); g.lineTo(x, 70); g.fill(); g.fillStyle = bg; g.beginPath(); g.arc(x, 31, 23, 0, 7); g.fill(); g.fillStyle = fg; g.font = '900 40px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k, x, 33); });
     T.marks = tex(0, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c, gl.LINEAR);
   }
   function fail(e) { console.error(e); dead = true; if (cvs) cvs.classList.add('hidden'); if (S && S.opts) S.opts.v3d = false; toast('⚠️ La vista 3D no funciona en este dispositivo. Sigues en la vista de siempre.', 5000); }
@@ -266,7 +266,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     const v = def.view(t), k = scam && !v.cut ? .07 : 1; scam = scam || { eye: v.eye, tgt: v.tgt }; for (const p of ['eye', 'tgt']) scam[p] = scam[p].map((a, i) => a + (v[p][i] - a) * k);
     const folk = v.folk.map(c => { const w = c.walk, s = w === undefined || w === null ? 0 : Math.sin(w), idle = Math.sin(t * 2.2 + c.x * 3), bob = c.still ? 0 : w === undefined || w === null ? idle * .008 : Math.abs(Math.cos(w)) * .035; const arm = c.arm || 0, leg = c.sit ? -1.35 : 0; return { mesh: charMesh(c.look), pos: [c.x, c.y || 0, c.z, (c.k || 1) * (LOOKS[c.look] && c.look !== 'deer' ? LOOKS[c.look].k || 1 : 1)], yaw: c.yaw || 0, part: [bob, bob * 1.4, s * .62 - arm, -s * .62 - arm, -s * .62 + leg, s * .62 + leg] }; });
     const sh = v.shake || 0, eye = scam.eye.map((a, i) => a + Math.sin(t * (41 + i * 9)) * sh);
-    render(stage, { eye, tgt: scam.tgt, fov: v.fov || .5, near: v.near || 1, far: v.far || 90, focus: v.focus || [scam.tgt[0], scam.tgt[2]], folk, me: null, occ: 0, high: v.high || 0, low: v.low === undefined ? .3 : v.low, fog: v.fog, fogR: v.fogR, light: v.light, extra: v.extra, all: true, t }); return true;
+    render(stage, { eye, tgt: scam.tgt, fov: v.fov || .5, near: v.near || 1, far: v.far || 90, focus: v.focus || [scam.tgt[0], scam.tgt[2]], folk, me: null, occ: 0, high: v.high || 0, low: v.low === undefined ? .3 : v.low, fog: v.fog, fogR: v.fogR, light: v.light, extra: v.extra, signs: v.signs, all: true, t }); return true;
   }
   function render(w, v) {
     const { eye, folk, t } = v, fc = v.focus, r = cvs.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -299,20 +299,22 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     crowd(u, near);
 
     // señales, humo, nieve, pétalos
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (v.marks) marks(VPm, t); points(w, v, VPm, t, H3); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (v.marks || v.signs) marks(VPm, t, v.signs); points(w, v, VPm, t, H3); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, F.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, F.a); gl.blitFramebuffer(0, 0, W3, H3, 0, 0, W3, H3, gl.COLOR_BUFFER_BIT, gl.NEAREST);
 
     gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(T.empty); const [hw, hh] = F.half; gl.useProgram(P.blur.p); gl.uniform1i(P.blur.u.uA, 0); gl.viewport(0, 0, hw, hh); let src = T.a;
     for (let i = 0; i < 4; i++) { const d = i & 1 ? 'b2' : 'b1', s = i < 2 ? 1 : 1.7; gl.bindFramebuffer(gl.FRAMEBUFFER, F[d]); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1f(P.blur.u.uHi, i ? 0 : 1); gl.uniform2f(P.blur.u.uD, i & 1 ? 0 : s / hw, i & 1 ? s / hh : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); src = T[d]; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W3, H3); gl.useProgram(P.comp.p); const c = P.comp.u; gl.uniform1i(c.uA, 0); gl.uniform1i(c.uB, 1); gl.uniform1f(c.uNight, N ? 1 : 0); gl.uniform1f(c.uLow, v.low || 0); gl.uniform4f(c.uFx, G.fade || 0, G.wipe || 0, G.flash ? 1 : 0, v.high || 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, src); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.a); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
   }
-  function marks(VPm, t) {
-    const m = G.map, list = [], add = (x, y, z, k) => list.push([x, y + Math.sin(t * 3.8) * .06, z, (k[0] === '?' ? 1 : 0) + (k[1] === 'M' ? 2 : k[1] === 'N' ? 4 : 0)]);
-    m.npcs.forEach(n => { const k = histMark(n.id) || arcMark(n.id) || questMark(n.id); if (k) { const b = n.mv ? 1 - n.mv.p / 16 : 0; add(n.x + .5 - (n.mv ? n.mv.dx * b : 0), 1.95, n.y + .5 - (n.mv ? n.mv.dy * b : 0), k); } });
+  function marks(VPm, t, signs) {
+    const m = G.map, list = [], add = (x, y, z, k) => list.push([x, y + Math.sin(t * 3.8) * .06, z, (k[0] === '?' ? 1 : 0) + (k[1] === 'M' ? 2 : k[1] === 'N' ? 4 : k[1] === 'V' ? 6 : 0)]);
+    if (signs) signs.forEach(s => add(...s)); else {
+    m.npcs.forEach(n => { const k = markOf(n.id); if (k) { const b = n.mv ? 1 - n.mv.p / 16 : 0; add(n.x + .5 - (n.mv ? n.mv.dx * b : 0), 1.95, n.y + .5 - (n.mv ? n.mv.dy * b : 0), k); } });
     const ek = EKIS[G.mapId]; if (ek && !ekiHas(G.mapId)) add(ek.at[0] + .5, 1.6, ek.at[1] + .5, (S.eki || {})[G.mapId] === 0 ? '?' : '!');
-    for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || arcMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(',').map(Number); add(x + .5, 1.9, y + 1.25, k); } }
+    for (const key in m.doors) { const d = m.doors[key], k = d.id && markOf(d.id); if (k) { const [x, y] = key.split(',').map(Number); add(x + .5, 1.9, y + 1.25, k); } }
+    }
     if (!list.length) return; gl.disable(gl.DEPTH_TEST); gl.useProgram(P.bb.p); const u = P.bb.u; gl.uniformMatrix4fv(u.uVP, false, VPm); gl.uniform1i(u.uA, 0); gl.bindTexture(gl.TEXTURE_2D, T.marks); gl.bindVertexArray(quad);
-    for (const [x, y, z, i] of list) { gl.uniform4f(u.uB, x, y, z, .036); gl.uniform4f(u.uUV, i / 6, 0, 1 / 6, 1.5 * 72 / 64); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } gl.enable(gl.DEPTH_TEST);
+    for (const [x, y, z, i] of list) { gl.uniform4f(u.uB, x, y, z, .036); gl.uniform4f(u.uUV, i / 8, 0, 1 / 8, 1.5 * 72 / 64); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } gl.enable(gl.DEPTH_TEST);
   }
   function points(w, v, VPm, t, H3) {
     const fc = v.focus;
@@ -329,16 +331,16 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     if (!o.length) return; gl.useProgram(P.pts.p); gl.uniformMatrix4fv(P.pts.u.uVP, false, VPm); gl.uniform1f(P.pts.u.uS, H3 / (2 * Math.tan(v.fov / 2))); gl.bindVertexArray(T.pv); gl.bindBuffer(gl.ARRAY_BUFFER, T.pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(o), gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, o.length / 8);
   }
 
-  const on = () => !!(S && S.opts && S.opts.v3d) && !dead;
+  const on = () => !!(S && S.opts ? S.opts.v3d : G.scene === 'title' && G.cover) && !dead;
   // Dibuja en 3D lo que toque; si algo va mal, se vuelve a la vista de siempre sin parar el juego
   function show(def) {
     if (!on()) { hide(); return false; }
     try { if (!gl && !init()) throw new Error('3D: sin WebGL2'); cvs.classList.toggle('hidden', lost); document.body.classList.toggle('v3d', !def && G.scene === 'map' && !lost); document.body.classList.toggle('b3d', G.scene === 'battle' && !lost); return def ? drawStage(def) : draw(); } catch (e) { fail(e); return false; }
   }
-  const map3D = () => show(G.stage ? ESCENAS.stage(G.stage) : null), battle3D = () => show(on() && ESCENAS.battle(G.battle)), trip3D = () => show(on() && ESCENAS.trip(G.trip));
+  const map3D = () => show(G.stage ? ESCENAS.stage(G.stage) : null), battle3D = () => show(on() && ESCENAS.battle(G.battle)), trip3D = () => show(on() && ESCENAS.trip(G.trip)), title3D = () => show(on() && ESCENAS.title(G.cover));
   function hide() { if (cvs && !cvs.classList.contains('hidden')) cvs.classList.add('hidden'); document.body.classList.remove('v3d', 'b3d'); }
   const free3 = () => { if (gl && !lost) { dropMap(); dropW(stage); stage = stageKey = null; mapId = null; } turns = rot = pitch = 0; };
-  return { map3D, battle3D, trip3D, turn, dir, look: () => [turns, rot, pitch], hide, on, clear: free3, stats: () => ({ q, size, chunks: map && map.chunks.length, tris: map && map.chunks.reduce((n, c) => n + c.n / 3, 0), dead, lost }), retry: () => { dead = false; } };
+  return { map3D, battle3D, trip3D, title3D, turn, dir, look: () => [turns, rot, pitch], hide, on, clear: free3, stats: () => ({ q, size, chunks: map && map.chunks.length, tris: map && map.chunks.reduce((n, c) => n + c.n / 3, 0), dead, lost }), retry: () => { dead = false; } };
 })();
 async function toggle3D() {
   S.opts.v3d = !S.opts.v3d;

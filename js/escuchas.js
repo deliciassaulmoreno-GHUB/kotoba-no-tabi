@@ -366,7 +366,7 @@ function heardQ(q, mkSeq) {
   return q;
 }
 const againBtn = '<button class="spk" data-text="seq">🔊 Escuchar otra vez</button>';
-const sitQ = (x = fromDeck('s', SITS)) => heardQ({ prompt: canHear() ? '🎧 ¿Qué dices en esta situación? Elige el número' : `${jpHTML(x.q)} ${jpHTML(SAY_WHAT)}`, body: `<div class="lhear"><span class="spic">${x.pic}</span>${canHear() ? againBtn : ''}</div>`, big: '', opts: x.o, entry: null, why: x.why,
+const sitQ = (x = fromDeck('d', SITS)) => heardQ({ prompt: canHear() ? '🎧 ¿Qué dices en esta situación? Elige el número' : `${jpHTML(x.q)} ${jpHTML(SAY_WHAT)}`, body: `<div class="lhear"><span class="spic">${x.pic}</span>${canHear() ? againBtn : ''}</div>`, big: '', opts: x.o, entry: null, why: x.why,
   explain: `${jpHTML(x.q)}<br><i>${esc(x.es)}</i><br>→ ${jpHTML(x.o[0])} <i>${esc(x.oEs)}</i>` }, o => sitSeq(x, o));
 const muteQ = t => heardQ({ prompt: canHear() ? '🎧 La pregunta y las opciones suenan después. Elige el número' : jpHTML(t.qs[0].q), body: `<div class="lhear">🎧 ${canHear() ? againBtn : textBtn(t)}</div>`, big: '', opts: t.qs[0].o, entry: null, why: esc(t.qs[0].why),
   explain: jpHTML(t.qs[0].q) }, o => textSeq(t, [[t.qs[0].q, o]]));

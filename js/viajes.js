@@ -79,6 +79,7 @@ async function trainEvent() {
   const l = list[c]; if (!l) return;
   if (!isOpen(l.to)) return say(lockMsg(l.to));
   const go = async () => { const [x, y] = cityOf(l.to); loadMap(l.to, x, y, 'down'); };
+  if (kind === 'metro' && TRES.on()) return metro3D(l.to, go);
   if (kind === 'metro') { await fadeTo(1); sfx('sel'); await go(); await fadeTo(0); return say(arriveLine(l.to)); }
   if (S.flags['ride_' + kind]) {
     const q = await choose([`${RIDE[kind].ico} Con calma`, '⏩ Viaje rápido', 'Cancelar'], { prompt: { es: `¿Cómo quieres viajar a ${placeName(l.to)}?` } });
@@ -86,6 +87,15 @@ async function trainEvent() {
     if (q !== 0) return;
   }
   await ride(kind, l.to, go);
+}
+// En la vista 3D el metro se ve: llega al andén y se viaja por el túnel. Con una tecla se pasa al paso siguiente
+const pausa = ms => new Promise(res => { const m = { key: k => { if (k === 'a' || k === 'b') end(); } }, id = setTimeout(end, ms); function end() { clearTimeout(id); popModal(m); res(); } pushModal(m); });
+async function metro3D(to, go) {
+  await fadeTo(1); const st = G.stage = { k: 'anden', kind: 'metro', t0: G.t, arr: 0 }; await fadeTo(0); await pausa(500);
+  st.arr = G.t; sfx('sel'); await pausa(3100);
+  await fadeTo(1); G.trip = { kind: 'metro', t0: G.t, seat: 0, to }; G.scene = 'trip'; await fadeTo(0); await pausa(1600);
+  await say(arriveLine(to));
+  await fadeTo(1); G.trip = null; await go(); await fadeTo(0); save();
 }
 async function ride(kind, to, go) {
   const from = G.mapId; let seat = 0;
@@ -122,7 +132,7 @@ async function ride(kind, to, go) {
 let tripArt = {};
 function tripLayer(k, h, paint) { return tripArt[k] = tripArt[k] || (() => { const P = new Px(480, h); paint(P); return P.canvas(); })(); }
 function drawTrip() {
-  const T = G.trip, t = G.t - T.t0, g = ctx, fly = T.kind === 'avion', sea = T.kind === 'barco', sp = { shin: 1, tren: .55, bus: .4, avion: .3, barco: .22 }[T.kind], snow = ['sapporo', 'shirakawa'].includes(T.to);
+  const T = G.trip, t = G.t - T.t0, g = ctx, fly = T.kind === 'avion', sea = T.kind === 'barco', sp = { shin: 1, tren: .55, bus: .4, avion: .3, barco: .22, metro: .6 }[T.kind], snow = ['sapporo', 'shirakawa'].includes(T.to);
   const roll = (c, y, v) => { const x = -Math.floor(t * v * sp) % 480; g.drawImage(c, x, y); g.drawImage(c, x + 480, y); };
   g.drawImage(tripLayer('sky' + fly, 104, P => paintSky(P, 0, 104, 'sky', fly ? 0 : 14)), 0, 0);
   if (fly) { roll(tripLayer('cl1', 60, P => { for (let i = 0; i < 26; i++) P.ell(h01(i, 1, 1) * 460 + 10, 30 + h01(i, 2, 1) * 14, 16 + h01(i, 3, 1) * 18, 8, 'white', { b: .3 }); }), 46, .03); roll(tripLayer('cl2', 60, P => { for (let i = 0; i < 30; i++) P.ell(h01(i, 5, 1) * 460 + 10, 40 + h01(i, 6, 1) * 12, 20 + h01(i, 7, 1) * 20, 12, 'white', { b: .35 }); }), 66, .08); }

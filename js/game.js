@@ -260,7 +260,7 @@ function lineHTML(ln) {
   if (typeof ln === 'string') return `<div class="txt">${jpHTML(ln)}</div>`;
   let h = ln.who ? `<div class="who">${esc(ln.who)}</div>` : '';
   if (ln.jp) {
-    h += `<div class="jp">${jpHTML(ln.jp)} ${spkBtn(ln.say || ln.jp, ln.who)}</div>`;
+    h += `<div class="jp">${jpHTML(ln.jp)} ${spkBtn(ln.say || ln.jp, ln.vo || ln.who)}</div>`;
     if (!S || S.opts.romaji) h += `<div class="ro">${esc(romaji(ln.jp))}</div>`;
   }
   if (ln.es) h += `<div class="es">${jpHTML(ln.es)}</div>`;
@@ -274,7 +274,7 @@ async function say(lines) {
   for (const ln of lines) {
     box.innerHTML = lineHTML(ln) + '<div class="next">▼</div>';
     box.classList.remove('hidden');
-    if (ln && ln.jp && S && S.opts.voice) speak(ln.say || ln.jp, ln.who);
+    if (ln && ln.jp && S && S.opts.voice) speak(ln.say || ln.jp, ln.vo || ln.who);
     await waitKey();
     sfx('sel');
   }
@@ -622,7 +622,7 @@ async function doText(t) {
   }
   const best = (S.reads = S.reads || {})[t.id] || 0;
   if (hits > best) S.xp += 10 * (hits - best);
-  S.reads[t.id] = Math.max(best, hits); save();
+  S.reads[t.id] = Math.max(best, hits); planNote(t.k === 'L' ? 'L' : 'E'); save();
   await textPanel(t, true, `${hits === t.qs.length ? '✅ ¡Superado!' : '📝 Casi:'} ${hits} de ${t.qs.length}`);
   checkRank(); return hits;
 }
@@ -766,7 +766,7 @@ async function openDoor(x, y) {
   G.door = { x, y, k: 0, open: true }; sfx('door'); await sleep(230);
   const d = G.map.doors[x + ',' + y], room = TRES.on() && ESCENAS.inside(d, x, y);     // en 3D se entra en el edificio
   if (room) { await fadeTo(1, 180); room.t0 = G.t; G.stage = room; await fadeTo(0, 180); }
-  try { await doorEvent(d); } finally {
+  try { await (room ? ESCENAS.roomWalk(room, () => doorEvent(d)) : doorEvent(d)); } finally {
     if (room && G.stage) { await fadeTo(1, 180); G.stage = null; await fadeTo(0, 180); }
     if (G.door) G.door.open = false;
   }
@@ -840,9 +840,9 @@ function drawMap() {
   if (!under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
-  m.npcs.forEach(n => { const k = histMark(n.id) || arcMark(n.id) || questMark(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
+  m.npcs.forEach(n => { const k = markOf(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
   const ek = EKIS[G.mapId]; if (ek && !ekiHas(G.mapId)) drawMark(ctx, ek.at[0] * 16 + 8, ek.at[1] * 16 - 12, (S.eki || {})[G.mapId] === 0 ? '?' : '!', t);
-  for (const key in m.doors) { const d = m.doors[key], k = d.id && (histMark(d.id) || arcMark(d.id) || questMark(d.id)); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
+  for (const key in m.doors) { const d = m.doors[key], k = d.id && markOf(d.id); if (k) { const [x, y] = key.split(','); drawMark(ctx, x * 16 + 8, y * 16 - 12, k, t); } }
   if (m.snow) { ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const v = .018 + (i % 5) * .006; ctx.fillRect(cx + Math.floor(((i * 53 + Math.sin(t / 900 + i) * 8 - cx) % W + W) % W), cy + Math.floor(((i * 37 + t * v - cy) % H + H) % H), i % 4 ? 1 : 2, i % 4 ? 1 : 2); } }
   if (m.lights) { // noche de neones
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#8c84d0'; ctx.fillRect(cx, cy, W, H); ctx.globalCompositeOperation = 'lighter';
@@ -871,7 +871,7 @@ const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { 
 async function talkNPC(n) {
   while (n.mv) await sleep(16);                            // termina el paso antes de atenderte
   if (n.x !== undefined) n.dir = OPP[S.dir];
-  if (await histTalk(n) || await arcTalk(n) || await questTalk(n)) return;
+  if (await histTalk(n) || await arcTalk(n) || await vidaTalk(n) || await questTalk(n)) return;
   if (n.battle) return trainerEvent(n);
   let lines = n.lines;
   if (n.flagLines) for (const f in n.flagLines) if (S.flags[f]) lines = n.flagLines[f];
@@ -914,6 +914,7 @@ const questDone = id => questState(id) === 'fin';
 const openQuests = () => QUESTS.filter(q => typeof questState(q.id) === 'number');
 const stepFor = at => openQuests().find(q => q.steps[questState(q.id)].at === at);
 const questMark = at => (!at ? null : stepFor(at) ? '?' : QUESTS.some(q => q.giver === at && questState(q.id) === undefined) ? '!' : null);
+const markOf = at => histMark(at) || arcMark(at) || vidaMark(at) || questMark(at);
 function setQuest(id, v) { (S.quests = S.quests || {})[id] = v; save(); }
 
 // Primero se oye la frase en japonés sin traducir; después hay que demostrar que se ha entendido
@@ -949,10 +950,10 @@ async function questTalk(n) {
   return true;
 }
 function drawMark(g, x, y, k, t) {
-  const main = k[1] === 'M', lv = k[1] === 'N'; k = k[0];   // historia principal: en rojo; misiones de nivel: en azul
+  const main = k[1] === 'M', lv = k[1] === 'N', vi = k[1] === 'V'; k = k[0];   // historia principal: en rojo; misiones de nivel: en azul; un año en Japón: en verde
   const b = Math.round(Math.sin(t / 260) * 1.5), X = Math.round(x) - 5, Y = Math.round(y) - 13 + b;
   g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 9, 12); g.fillRect(X, Y + 1, 11, 10); g.fillRect(X + 4, Y + 12, 3, 2);
-  g.fillStyle = main ? '#d8322c' : lv ? '#2f6fd0' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main || lv ? '#fff' : '#c83028';
+  g.fillStyle = main ? '#d8322c' : lv ? '#2f6fd0' : vi ? '#2f9a4a' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main || lv || vi ? '#fff' : '#c83028';
   if (k === '!') { g.fillRect(X + 4, Y + 2, 3, 5); g.fillRect(X + 4, Y + 8, 3, 2); }
   else { g.fillRect(X + 3, Y + 2, 5, 1); g.fillRect(X + 7, Y + 3, 1, 2); g.fillRect(X + 5, Y + 5, 2, 1); g.fillRect(X + 5, Y + 6, 1, 1); g.fillRect(X + 5, Y + 8, 1, 2); }
 }
@@ -1033,8 +1034,8 @@ async function showHist() {
 }
 async function showMissions() {
   for (let i = 0;;) {
-    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, `🏮 Misiones de nivel (${arcDone()}/${arcAll()})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
-    if (i === 0) await showHist(); else if (i === 1) await showArcs(); else if (i === 2) await showDiary(); else if (i === 3) await showQuests(); else if (i === 4) await showEki(); else return;
+    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, `🎒 Un año en Japón (${vidaCount()}/${VIDA.length})`, `🏮 Misiones de nivel (${arcDone()}/${arcAll()})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
+    if (i === 0) await showHist(); else if (i === 1) await showVida(); else if (i === 2) await showArcs(); else if (i === 3) await showDiary(); else if (i === 4) await showQuests(); else if (i === 5) await showEki(); else return;
   }
 }
 async function showQuests() {
@@ -1207,8 +1208,10 @@ function drawBattle() {
 async function mainMenu() {
   let i = 0;
   for (;;) {
-    const c = await choose(['🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, `🧪 Vista 3D (beta): ${TRES.on() ? 'sí' : 'no'}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
-    if (c >= 0) i = c;
+    const q = S.plan ? planLeft() : 0, r = await choose([`📅 Hoy te toca${q ? ` (${q})` : S.plan ? ' ✅' : ''}`, '🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, `🧪 Vista 3D (beta): ${TRES.on() ? 'sí' : 'no'}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
+    if (r >= 0) i = r;
+    if (r === 0) { await hoyScreen(); continue; }
+    const c = r - 1;
     if (c === 0) await whatNow();
     else if (c === 1) await practice();
     else if (c === 2) await openDict();
@@ -1228,7 +1231,7 @@ async function mainMenu() {
 async function review() {
   const due = shuffle(dueList()).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.known[a.id].due || 0) - (S.known[b.id].due || 0)).slice(0, 10);
   if (!due.length) return say(Object.keys(S.known).length ? '¡Todo repasado! Vuelve más tarde: cada palabra reaparece cuando estás a punto de olvidarla.' : 'Todavía no has aprendido nada que repasar. ¡Habla con la gente!');
-  const { hit } = await runSet('Repaso', due.map(e => ({ e, q: () => reviewQ(e) })));
+  const { hit } = await runSet('Repaso', due.map(e => ({ e, q: () => reviewQ(e) }))); planNote('rep', due.length);
   const left = dueList().length, c = left ? await choose(['Otra tanda', 'Terminar'], { prompt: { es: `Repaso terminado: <b>${hit} de ${due.length}</b>. Quedan ${left} pendientes.` } }) : 1;
   if (c === 0) return review();
   if (!left) await say(`Repaso terminado: <b>${hit} de ${due.length}</b>. ¡No queda nada pendiente!`);
@@ -1556,7 +1559,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1568,8 +1571,9 @@ async function newGame() {
 }
 
 async function titleScreen() {
-  G.scene = 'title';
-  const t = $('#title'); t.classList.remove('hidden');
+  G.scene = 'title'; G.cover = null;
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.opts && s.opts.v3d) G.cover = { look: LOOKS[s.look] ? s.look : 'player' }; } catch (e) { }   // con la vista 3D puesta, la portada también
+  const t = $('#title'); t.classList.remove('hidden'); t.classList.toggle('c3', !!G.cover);
   t.onclick = () => press('a');
   await waitKey(['a']);
   t.onclick = null;
@@ -1598,6 +1602,7 @@ async function titleScreen() {
     if (!S.flags.news_nivel2) { S.flags.news_nivel2 = true; if (S.flags.news_nivel && S.level >= 4) { save(); await say({ who: 'Sakura', es: 'Ya hay <b>misiones de nivel</b> también para N2 (en Osaka) y N1 (en Nagasaki), con matices, ★ y respuestas rápidas de tu nivel en <b>Practicar</b>.' }); } }
     if (!S.flags.news_nivel) { S.flags.news_nivel = true; save(); if (S.level) await say([{ who: 'Sakura', es: 'Hay <b>misiones de nivel</b>: historias con escuchas y lecturas largas, como las del examen. Busca a quien tenga un <b>!</b> azul encima o míralas en <b>Menú → Misiones</b>.' }, { who: 'Sakura', es: 'Y en <b>Practicar</b> tienes <b>matices</b>, <b>la estrella</b> y <b>respuesta rápida</b>.' }]); }
     if (!S.flags.news_prac) { S.flags.news_prac = true; save(); await say([{ who: 'Sakura', es: 'He preparado <b>ejercicios nuevos</b>: ordenar frases, partículas, conjugar, contar y dictado. Están en <b>Menú → Practicar</b>.' }, { who: 'Sakura', es: 'Y si alguna vez no sabes por dónde seguir, abre <b>Menú → ¿Qué hago ahora?</b>' }]); }
+    if (!S.flags.news_plan) { S.flags.news_plan = true; save(); await say([{ who: 'Sakura', es: 'Ahora te preparo un <b>plan para cada día</b>: repasos, una lectura, una escucha y lo que más te cuesta, según la fecha de tu examen. Está en <b>Menú → Hoy te toca</b>.' }, { who: 'Sakura', es: `Y empieza una historia nueva, <b>Un año en Japón</b>: cenar fuera, perder un tren, hacer papeles… y quien habla eres tú. ${S.level ? 'Busca un <b>!</b> verde o mira <b>Menú → Misiones</b>.' : 'Se abre al llegar a N5.'}` }]); }
     return;
   }
   if (saved) {
@@ -1652,11 +1657,11 @@ function frame(now) {
   octx.drawImage(cv, 0, 0, W * K, H * K);
 }
 function drawScene(dt) {
-  if (!['map', 'battle', 'trip'].includes(G.scene)) TRES.hide();
+  if (!['map', 'battle', 'trip', 'title'].includes(G.scene)) TRES.hide();
   if (G.scene === 'map' && G.map) { updateMap(dt); if (TRES.map3D()) return; drawMap(); }
   else if (G.scene === 'battle' && G.battle) { if (TRES.battle3D()) return; drawBattle(); }
   else if (G.scene === 'trip' && G.trip) { if (TRES.trip3D()) return; drawTrip(); }
-  else if (G.scene === 'title') drawTitle();
+  else if (G.scene === 'title') { if (TRES.title3D()) return; drawTitle(); }
   else if (G.scene === 'intro') drawIntro();
   if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
   if (G.wipe > 0) { ctx.fillStyle = '#000'; const w = Math.round(W * G.wipe); for (let y = 0, i = 0; y < H; y += 8, i++) ctx.fillRect(i & 1 ? W - w : 0, y, w, 8); }
