@@ -1007,6 +1007,16 @@ const STAR_TEXT = `
 {来週|らいしゅう}までに|この|{本|ほん}を|{読|よ}んで|しまわ|なければ なりません。 // Tengo que terminar de leer este libro antes de la semana que viene. // 〜て しまう: terminar del todo.
 {田中|たなか}さんは|{明日|あした}の|{会議|かいぎ}に|{出|で}られない|と|{言|い}って いました。 // Tanaka dijo que no puede asistir a la reunión de mañana. // 〜と {言|い}って いました: contar lo que dijo otro.
 この かばんは|{軽|かる}くて|{旅行|りょこう}に|{持|も}って|いき|やすいです。 // Este bolso es ligero y cómodo para llevar de viaje. // Raíz + やすい: fácil de.
+@1
+{駅|えき}の|{前|まえ}に|{大|おお}きい|スーパーが|できました|。 // Han abierto un supermercado grande delante de la estación. // 駅の 前に: delante de la estación. できる: aparecer, construirse.
+{私|わたし}は|コーヒー|より|お{茶|ちゃ}の|ほうが|{好|す}きです。 // Me gusta más el té que el café. // A より B の ほうが: B más que A.
+{友|とも}だちと|{電話|でんわ}で|{話|はな}し|ながら|{料理|りょうり}を|{作|つく}りました。 // Cociné hablando por teléfono con un amigo. // Raíz + ながら: dos cosas a la vez.
+{部屋|へや}が {暑|あつ}い|ので|{窓|まど}を|{開|あ}けて|も|いいですか。 // Hace calor en la habitación, ¿puedo abrir la ventana? // 〜ので da la razón; 〜ても いいですか pide permiso.
+@2
+{雨|あめ}が|{降|ふ}って|いる|のに|{傘|かさ}を|ささないで {歩|ある}いて います。 // Va sin paraguas aunque está lloviendo. // 〜のに: aunque, contra lo esperable.
+{医者|いしゃ}に|たばこを|{吸|す}わない|ほうが|いいと|{言|い}われました。 // El médico me dijo que era mejor no fumar. // 〜ない ほうが いい: es mejor no hacerlo.
+{荷物|にもつ}が|{重|おも}くて|{一人|ひとり}では|{運|はこ}べ|そうに|ありません。 // El equipaje pesa tanto que no creo que pueda llevarlo solo. // Potencial + そうに ない: no parece posible.
+{母|はは}が|{帰|かえ}って|くる|までに|{部屋|へや}を|{掃除|そうじ}して おきます。 // Limpiaré la habitación antes de que vuelva mi madre. // 〜までに: antes de que, como límite.
 `;
 // ---------- RESPUESTA RÁPIDA (即時応答): se oye una frase y se elige la contestación natural ----------
 // frase // español // respuesta natural // mala // mala // español de la respuesta // por qué
@@ -1226,6 +1236,30 @@ const RESP_TEXT = `
 この {荷物|にもつ}、どこに {置|お}きましょうか。 // ¿Dónde pongo este paquete? // そこに {置|お}いて おいて ください。 // それは {置|お}いて ありました。 // どこにも {置|お}きませんでした。 // Déjelo ahí, por favor. // 〜ましょうか pide instrucciones; 〜て おいて ください: déjelo así.
 {昨日|きのう}の {試合|しあい}、どちらが {勝|か}ったの？ // ¿Quién ganó el partido de ayer? // {見|み}て いないから、わからないんだ。 // とても {広|ひろ}い {所|ところ}だったよ。 // {勝|か}った ほうが いいよ。 // No lo vi, así que no lo sé. // 〜から, わからない: también vale contestar que no lo sabes.
 あれ、かぎが ない。 // Anda, no tengo la llave. // かばんの {中|なか}は {見|み}て みた？ // かぎを {閉|し}めて くれた？ // じゃあ、かぎを {開|あ}けるね。 // ¿Has mirado en el bolso? // 〜て みる: probar a hacer algo.
+@1
+すみません、もう {一度|いちど} {言|い}って ください。 // Perdone, ¿puede repetirlo? // はい、いいですよ。 // はい、{言|い}いました。 // いいえ、{一度|いちど}です。 // Sí, claro. // Te pide un favor: aceptas con いいですよ.
+いつ {日本|にほん}へ {来|き}ましたか。 // ¿Cuándo viniste a Japón? // {去年|きょねん}の {四月|しがつ}です。 // {飛行機|ひこうき}で {来|き}ました。 // {友|とも}だちと {来|き}ました。 // En abril del año pasado. // いつ pregunta cuándo; las otras dicen cómo y con quién.
+この {席|せき}、{空|あ}いて いますか。 // ¿Está libre este asiento? // はい、どうぞ。 // はい、{開|あ}けます。 // いいえ、{座|すわ}ります。 // Sí, adelante. // 空く: quedar libre. 開ける, que suena parecido, es «abrir».
+{猫|ねこ}と {犬|いぬ}と、どちらが {好|す}きですか。 // ¿Qué te gustan más, los gatos o los perros? // {犬|いぬ}の ほうが {好|す}きです。 // はい、{好|す}きです。 // どちらに いますか。 // Me gustan más los perros. // どちら pide elegir: 〜の ほうが.
+おかえりなさい。 // ¡Bienvenido a casa! // ただいま。 // {行|い}ってきます。 // ごめんください。 // ¡Ya estoy en casa! // Van juntas: ただいま y おかえりなさい.
+{学校|がっこう}まで {何分|なんぷん} かかりますか。 // ¿Cuántos minutos se tarda hasta la escuela? // {十分|じゅっぷん}ぐらいです。 // {十時|じゅうじ}です。 // {十人|じゅうにん}です。 // Unos diez minutos. // 何分 pide minutos; no la hora ni personas.
+すみません、{塩|しお}を {取|と}って ください。 // Perdona, ¿me pasas la sal? // はい、どうぞ。 // はい、{取|と}って ください。 // いいえ、{辛|から}いです。 // Sí, toma. // Al dar algo se dice どうぞ.
+{明日|あした}も {来|き}ますか。 // ¿Vienes también mañana? // いいえ、{明日|あした}は {休|やす}みます。 // はい、{昨日|きのう} {来|き}ました。 // いいえ、{毎日|まいにち} {来|き}ました。 // No, mañana descanso. // Pregunta por mañana; las otras hablan del pasado.
+@2
+すみません、この {辺|へん}に {銀行|ぎんこう}は ありませんか。 // Perdone, ¿no hay un banco por aquí? // あそこの {角|かど}に ありますよ。 // {銀行員|ぎんこういん}では ありません。 // はい、お{金|かね}が ありません。 // Sí, en aquella esquina. // 〜は ありませんか pregunta con educación si lo hay.
+{来週|らいしゅう}の パーティー、{来|こ}られそう？ // ¿Crees que podrás venir a la fiesta de la semana que viene? // うん、たぶん {行|い}けると {思|おも}う。 // うん、とても {楽|たの}しかった。 // {来週|らいしゅう}は {月曜日|げつようび}だよ。 // Sí, creo que podré ir. // 来られそう: ¿parece que podrás venir? La fiesta aún no ha sido.
+コピー{機|き}が {動|うご}かないんですが。 // La fotocopiadora no funciona… // じゃあ、{見|み}て みましょう。 // では、{動|うご}かないで ください。 // はい、コピーしました。 // Bueno, voy a echarle un vistazo. // 〜んですが pide ayuda sin decirlo.
+{田中|たなか}さんに {会|あ}ったら、よろしく {言|い}って ください。 // Si ves a Tanaka, dale recuerdos. // はい、{伝|つた}えて おきます。 // いいえ、{会|あ}いませんでした。 // {田中|たなか}さんは {親切|しんせつ}でしたよ。 // Sí, se lo diré. // よろしく 言う: dar recuerdos.
+どうして {昨日|きのう} {来|こ}なかったの？ // ¿Por qué no viniste ayer? // {急|きゅう}に {熱|ねつ}が {出|で}たんだ。 // バスで {行|い}くんだ。 // {明日|あした} {来|く}る つもりだ。 // Me dio fiebre de repente. // どうして pide la razón; 〜んだ la da.
+そろそろ {帰|かえ}りましょうか。 // ¿Nos vamos ya? // そうですね。もう {遅|おそ}いですから。 // いいえ、もう {帰|かえ}りました。 // はい、お{帰|かえ}りなさい。 // Sí, que ya es tarde. // そろそろ: ya va siendo hora.
+この {薬|くすり}は いつ {飲|の}めば いいですか。 // ¿Cuándo tengo que tomar esta medicina? // {食事|しょくじ}の {後|あと}に {飲|の}んで ください。 // {水|みず}で {飲|の}んで ください。 // とても {苦|にが}い {薬|くすり}ですよ。 // Tómela después de comer. // いつ pregunta cuándo, no cómo.
+ご{家族|かぞく}は お{元気|げんき}ですか。 // ¿Qué tal tu familia? // ええ、おかげさまで。 // ええ、お{大事|だいじ}に。 // {五人|ごにん} {家族|かぞく}です。 // Muy bien, gracias. // お大事に se le dice a quien está enfermo.
+{山田|やまだ}さん、この {仕事|しごと}、{頼|たの}んでも いい？ // Yamada, ¿te puedo encargar este trabajo? // ええ、いいですよ。 // ええ、{頼|たの}まれました。 // その {仕事|しごと}は {楽|たの}しかったです。 // Sí, claro. // 〜ても いい？ pide permiso.
+{窓|まど}から {海|うみ}が {見|み}えるんですよ。 // Desde la ventana se ve el mar. // それは いいですね。 // それは いけませんね。 // それは {残念|ざんねん}でしたね。 // ¡Qué bien! // Es algo bueno; いけませんね se dice de una enfermedad o un problema.
+{傘|かさ}を {借|か}りても いいですか。 // ¿Puedo coger un paraguas prestado? // どうぞ、{使|つか}って ください。 // ええ、もう {借|か}りました。 // {雨|あめ}は やみませんでした。 // Adelante, úsalo. // Es quien presta quien contesta: {使|つか}って ください.
+{会議|かいぎ}の {場所|ばしょ}が {変|か}わったそうですね。 // Dicen que ha cambiado el sitio de la reunión. // ええ、{三階|さんがい}に なりました。 // ええ、{三時|さんじ}に なりました。 // ええ、{三人|さんにん}に なりました。 // Sí, ahora es en el tercer piso. // 場所: el lugar, no la hora ni las personas.
+{来|く}る {前|まえ}に {電話|でんわ}して くれれば よかったのに。 // Podrías haberme llamado antes de venir… // すみません、{忘|わす}れて いました。 // どう いたしまして。 // では、{電話|でんわ}して ください。 // Perdona, se me olvidó. // 〜ば よかったのに es un reproche: toca disculparse.
+{引|ひ}っ{越|こ}しは もう {済|す}みましたか。 // ¿Has terminado ya la mudanza? // いえ、まだ {荷物|にもつ}が {残|のこ}って います。 // はい、{東京|とうきょう}に {住|す}んで います。 // はい、{広|ひろ}い {家|いえ}に {住|す}みたいです。 // No, aún quedan cosas. // 済む: terminar. Suena igual que 住む, «vivir».
 `;
 const rowsOf = src => { let L = 1; const out = []; src.trim().split('\n').forEach(l => { if (l[0] === '@') L = +l.slice(1); else out.push({ lvl: L, p: l.split(' // ') }); }); return out; };
 const MATICES = rowsOf(MATIZ_TEXT).map(({ lvl, p }) => ({ lvl, q: p[0], o: splitOpts(p[1]), es: p[2], why: p[3] }));
