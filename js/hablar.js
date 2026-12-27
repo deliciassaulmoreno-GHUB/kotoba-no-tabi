@@ -152,7 +152,7 @@ function speakPool() {
 }
 const speakDialogs = () => LECTURAS.filter(t => { const w = [...new Set(t.ls.map(l => l.who))]; return t.k === 'E' && !w.includes(null) && w.length === 2 && t.ls.length >= 4 && t.ls.length <= 12 && t.lvl <= Math.max(1, S.level) && t.lvl >= Math.max(1, S.level - 1) && t.ls.every(l => l.es); });
 const habla = () => (S.habla = S.habla || { n: 0, d: '', hoy: 0 }), spokeToday = () => (S.habla && S.habla.d === dayKey() ? S.habla.hoy : 0);
-function noteSpeak() { const h = habla(), d = dayKey(); if (h.d !== d) { h.d = d; h.hoy = 0; } h.n++; h.hoy++; S.xp += 3; }
+function noteSpeak() { const h = habla(), d = dayKey(); if (h.d !== d) { h.d = d; h.hoy = 0; } h.n++; h.hoy++; logDay()[6]++; S.xp += 3; }
 const spBar = (t, i, n) => `<div class="prog">${t} · ${i + 1} de ${n}<div class="pbar"><i style="width:${i / n * 100}%"></i></div></div>`;
 async function speakSet(mode, title) {
   let list = shuffle(speakPool()).slice(0, 8).map(x => ({ ...x, mode })); if (!list.length) return say({ who: 'Sakura', es: 'Todavía no hay frases de tu nivel para esto.' });

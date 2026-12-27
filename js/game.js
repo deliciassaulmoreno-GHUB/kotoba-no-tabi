@@ -384,7 +384,7 @@ const maxHP = () => Math.min(20, 6 + S.stamps.reduce((n, id) => n + (isEki(id) ?
 
 function learn(id) {
   if (S.known[id]) return false;
-  S.known[id] = { m: 0, ok: 0, ko: 0 }; S.xp += 2;
+  S.known[id] = { m: 0, ok: 0, ko: 0 }; S.xp += 2; logDay()[4]++;
   return true;
 }
 // repaso espaciado: cuanto mejor se sabe algo, más tarde vuelve a tocar
@@ -392,7 +392,7 @@ const MIN = 6e4, DAY = 864e5;                        // los intervalos, en js/re
 const dueList = () => { const now = Date.now(); return knownList(e => (S.known[e.id].due || 0) <= now); };
 function record(e, ok, soft) {
   const k = S.known[e.id] || (S.known[e.id] = { m: 0, ok: 0, ko: 0 });
-  const m0 = k.m, ready = !k.due || Date.now() >= k.due - 6e4;   // repetirla antes de tiempo es práctica: no sube de estrella
+  const m0 = k.m, ready = !k.due || Date.now() >= k.due - 6e4; logAnswer(ok, ready, k);   // repetirla antes de tiempo es práctica: no sube de estrella
   if (ok && !ready) { k.ok++; S.stats.ok++; S.xp += 1; return; }
   if (ok) { k.ok++; k.m = Math.min(5, k.m + 1); S.stats.ok++; S.xp += 5; if (k.m === 5 && !k.top && (k.top = 1)) toast(`★ ¡Dominada: ${e.title ? jpHTML(e.title) : wordHTML(e)}!`); }
   else { k.ko++; if (!soft) k.m = Math.max(0, k.m - 1); S.stats.ko++; }
@@ -620,7 +620,7 @@ async function doText(t) {
     const header = `<div class="prog">${t.tag || LEVELS[t.lvl].tag} · pregunta ${i + 1} de ${t.qs.length}</div>`;
     if ((await askQuestion(textQ(t, i, i === 0), { feedback: true, full: true, header })).ok) hits++;
   }
-  const best = (S.reads = S.reads || {})[t.id] || 0;
+  noteText(t, hits); const best = (S.reads = S.reads || {})[t.id] || 0;
   if (hits > best) S.xp += 10 * (hits - best);
   S.reads[t.id] = Math.max(best, hits); planNote(t.k === 'L' ? 'L' : 'E'); save();
   await textPanel(t, true, `${hits === t.qs.length ? '✅ ¡Superado!' : '📝 Casi:'} ${hits} de ${t.qs.length}`);
@@ -1209,10 +1209,11 @@ function drawBattle() {
 async function mainMenu() {
   let i = 0;
   for (;;) {
-    const q = S.plan ? planLeft() : 0, r = await choose([`📅 Hoy te toca${q ? ` (${q})` : S.plan ? ' ✅' : ''}`, '🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, `🧪 Vista 3D (beta): ${TRES.on() ? 'sí' : 'no'}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
+    const q = S.plan ? planLeft() : 0, r = await choose([`📅 Hoy te toca${q ? ` (${q})` : S.plan ? ' ✅' : ''}`, '🎯 ¿Qué hago ahora?', `✍️ Practicar${dueList().length ? ` (${dueList().length})` : ''}`, '📖 Diccionario', '🎓 Camino al N1', '📊 Mi progreso', `📜 Misiones${openQuests().length ? ` (${openQuests().length})` : ''}`, '🔴 Sellos 御朱印', '🗾 Mapa de Japón', `👤 ${esc(S.name)}`, `🧪 Vista 3D (beta): ${TRES.on() ? 'sí' : 'no'}`, '⚙️ Opciones', '💾 Guardar', '✖ Cerrar'], { cls: 'menu', start: i });
     if (r >= 0) i = r;
     if (r === 0) { await hoyScreen(); continue; }
-    const c = r - 1;
+    if (r === 5) { await progressScreen(); continue; }
+    const c = r > 5 ? r - 2 : r - 1;
     if (c === 0) await whatNow();
     else if (c === 1) await practice();
     else if (c === 2) await openDict();
@@ -1561,7 +1562,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1608,6 +1609,7 @@ async function titleScreen() {
     if (!S.flags.news_rep) { S.flags.news_rep = true; save(); await say([{ who: 'Sakura', es: 'El repaso ahora <b>se adapta a ti</b>: lo que recuerdas bien tarda cada vez más en volver (hasta un año) y lo que olvidas vuelve antes. Lo que más se resiste tiene su propia ficha en <b>Practicar</b>.' }, { who: 'Sakura', es: `Y ya puedes <b>escribir en japonés</b>: Practicar → Escribir.${writeOn() ? ' También saldrá a veces en el repaso, junto a las preguntas con opciones. Se cambia en Opciones.' : ' Es un extra: las preguntas con opciones siguen igual.'}` }]); }
     if (S.flags.news_cuentos && !S.flags.news_cuentos2 && S.level >= 3) { S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'Ya hay <b>historias cortas</b> también de <b>N3, N2 y N1</b>. Están en Practicar → Historias cortas.' }]); }
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
+    if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
     if (!S.flags.news_habla) { S.flags.news_habla = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>hablar</b>! En Practicar → <b>Hablar en voz alta</b> repites frases, hablas a la vez que la voz o haces un papel en un diálogo. Si quieres, te grabas para compararte: tu voz no sale de este aparato.' }]); }
     return;
   }
