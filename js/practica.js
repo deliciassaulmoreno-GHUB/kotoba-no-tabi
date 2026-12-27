@@ -451,7 +451,8 @@ function todo() {
   const sim = simOpen(); if (sim && !sim.done) add('⏱️', `Seguir el simulacro de ${LEVELS[sim.L].tag}`, `Parte ${sim.i + 1} de ${sim.secs.length}`, simMenu);
   if (!dayDone()) add('🌅', 'Práctica del día', streak() ? `Llevas ${streak()} ${streak() === 1 ? 'día' : 'días seguidos'}` : '10 ejercicios variados', dailySet);
   if (!spokeToday()) add('🗣️', 'Hablar en voz alta', 'Unas frases, para soltarte', speakMenu);
-  const ch = S.level >= 1 && charlasOf(Math.min(5, S.level)).find(x => !charlaDone(x.id)); if (ch) add('💬', `Conversar: ${esc(ch.es)}`, 'Contestas con tus palabras', () => doCharla(ch));
+  const ch = S.level >= 1 && charlasOf(Math.min(5, S.level)).find(x => !charlaDone(x.id)); if (ch) add('💬', `Conversar: ${esc(ch.es)}`, `Contestas con tus palabras${charlaPlace(ch) ? ` · también con ${esc(ch.who)}, en ${esc(charlaPlace(ch))}` : ''}`, () => doCharla(ch));
+  const fd = fallosDue().length; if (fd) add('🔁', `Frases que no te salieron (${Math.min(5, fd)})`, 'De tus conversaciones', falloSet);
   const cu = S.level >= 1 && storyList().find(x => !(x.t.id in (S.reads || {})) && x.pct >= .7); if (cu) add('📗', `Leer: ${esc(cu.t.es)}`, `Historia corta · conoces el ${Math.round(cu.pct * 100)}% de sus palabras`, () => doStory(cu.t));
   if (h) add('⭐', `Historia: ${esc(h.es)}`, placeName(h.map).replace('Tokio · ', ''), () => say(S.hist[h.id] === 1 ? h.step.hint : S.hist[h.id] === 2 ? h.end.hint : `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.`));
   const v = vidaNow(); if (v) add('🎒', `Un año en Japón: ${esc(v.title)}`, placeName(v.map).replace('Tokio · ', ''), () => say(vidaHint(v)));

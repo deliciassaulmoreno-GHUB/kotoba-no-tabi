@@ -617,9 +617,10 @@ const CHARLAS_TEXT = `
 const CHARLA_OOPS = { jp: 'すみません、もう{一度|いちど} お{願|ねが}いします。', es: 'Perdón, ¿me lo repite, por favor?' }, CHARLA_OOPS_C = { jp: 'ごめん、もう{一回|いっかい} {言|い}って？', es: 'Perdona, ¿me lo dices otra vez?' };
 // Para grabar las voces: [quién, frase]
 function charlaLines() {
-  const out = []; let who;
-  for (const l of CHARLAS_TEXT.trim().split('\n')) {
-    if (l.startsWith('#C ')) { const p = l.slice(3).split(' // '); who = p[3]; out.push([who, (p[5] ? CHARLA_OOPS_C : CHARLA_OOPS).jp]); }
+  const out = [], whos = {}, n = {}; let who;
+  for (const l of (CHARLAS_TEXT.trim() + '\n' + CHARLAS2_TEXT.trim()).split('\n')) {
+    if (l.startsWith('#V ')) who = whos[l.split(' ')[1]];
+    else if (l.startsWith('#C ')) { const p = l.slice(3).split(' // '); who = p[3]; const id = `C${p[0]}_${n[p[0]] = (n[p[0]] || 0) + 1}`; whos[id] = whos[id] || who; out.push([who, (p.includes('casual') ? CHARLA_OOPS_C : CHARLA_OOPS).jp]); }
     else if ('><!~'.includes(l[0])) out.push([l[0] === '!' ? 'Yo' : who, (' ' + l.slice(1)).replace(/^.*=> /, '').split(' // ')[0].trim()]);
   }
   return out;

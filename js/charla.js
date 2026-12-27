@@ -7,21 +7,30 @@
 // Forma con la que se compara: hiragana, sin espacios, y cada frase en su línea (así ^ y $ valen para cada una)
 const plainJP = t => normKana(String(t).normalize('NFKC').replace(/[。.！!？?…\n]+/g, '\n').replace(/[\s、,「」『』・~〜()（）]+/g, m => (m.includes('\n') ? '\n' : ''))).trim();
 // se prepara al usarla: normKana necesita js/game.js, que se carga después
-const jpRe = src => { let re; return { test: t => (re = re || new RegExp(normKana(src.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '(?:$1|$2)')), 'mi')).test(t) }; };
+const jpRe = src => { let re; return { test: t => (re = re || new RegExp(normKana(src.replace(/@([a-z]+)/g, (_, k) => `(?:${CHARLA_MAC[k]})`).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '(?:$1|$2)')), 'mi')).test(t) }; };
 const CHARLAS = [];
 {
-  const n = {}, two = s => { const [jp, es] = s.split(' // '); return { jp, es }; }; let c, t;
-  for (const l of CHARLAS_TEXT.trim().split('\n')) {
-    const k = l[0], r = l.slice(2).trim();
-    if (l.startsWith('#C ')) { const [a, jp, es, who, sit, x] = l.slice(3).split(' // '), lvl = +a; n[lvl] = (n[lvl] || 0) + 1; CHARLAS.push(c = { id: `C${lvl}_${n[lvl]}`, lvl, jp, es, who, sit, casual: x === 'casual', turns: [], bye: null }); }
-    else if (k === '>') c.turns.push(t = { ...two(r), goal: '', ideas: [], models: [], reacts: [] });
-    else if (k === '?') t.goal = r;
-    else if (k === '=') { const [label, src] = r.split(' :: '); t.ideas.push({ label, re: jpRe(src) }); }
-    else if (k === '!') t.models.push(two(r));
-    else if (k === '~') { const [p, a] = (' ' + l.slice(1)).split('=> '); t.reacts.push({ re: p.trim() ? jpRe(p.trim()) : null, ...two(a) }); }
-    else if (k === '<') c.bye = two(r);
+  const two = s => { const [jp, es] = s.split(' // '); return { jp, es }; }, alts = [];
+  for (const [text, pre] of [[CHARLAS_TEXT, 'C'], [CHARLAS2_TEXT, 'M']]) {
+    const n = {}; let c, t, base = null;                                   // base: turno del que se escribe otra versión
+    for (const l of text.trim().split('\n')) {
+      const k = l[0], r = l.slice(2).trim();
+      if (l.startsWith('#C ')) { const [a, jp, es, who, sit, ...x] = l.slice(3).split(' // '), lvl = +a, id = `${pre}${lvl}_${n[lvl] = (n[lvl] || 0) + 1}`, at = x.find(y => y[0] === '@'); CHARLAS.push(c = { id, lvl, jp, es, who, sit, casual: x.includes('casual'), at: at ? at.slice(1) : CHARLA_AT[id], turns: [], bye: null }); base = null; }
+      else if (l.startsWith('#V ')) { const [id, i] = r.split(' '); c = CHARLAS.find(x => x.id === id); base = c.turns[i - 1]; }
+      else if (k === '+') base = t.base || t;
+      else if (k === '>') { t = { ...two(r), goal: '', ideas: [], models: [], reacts: [], alt: [] }; if (base) { t.base = base; base.alt.push(t); alts.push(t); base = null; } else c.turns.push(t); }
+      else if (k === '?') t.goal = r;
+      else if (k === '=') { const [label, src] = r.split(' :: '); t.ideas.push({ label, re: jpRe(src) }); }
+      else if (k === '!') t.models.push(two(r));
+      else if (k === '~') { const [p, a] = (' ' + l.slice(1)).split('=> '); t.reacts.push({ re: p.trim() ? jpRe(p.trim()) : null, ...two(a) }); }
+      else if (k === '<') c.bye = two(r);
+    }
   }
+  for (const t of alts) { const b = t.base; t.goal = t.goal || b.goal; for (const k of ['ideas', 'models', 'reacts']) if (!t[k].length) t[k] = b[k]; }
+  CHARLAS.sort((a, b) => a.lvl - b.lvl);
 }
+// Los turnos de una vez concreta: la primera, los de siempre; después van cambiando
+function turnsOf(c, n = 0) { let j = 0; return c.turns.map((t, i) => { const v = t.alt.length ? Math.floor(n / (j++ % 2 ? 2 : 1)) % (t.alt.length + 1) : 0; return { ...(v ? t.alt[v - 1] : t), key: `${c.id}.${i}.${v}` }; }); }
 
 // ---------- Errores típicos ----------
 const I_ADJ = '{高|たか}|{安|やす}|{美味|おい}し|おいし|{楽|たの}し|{忙|いそが}し|{大|おお}き|{小|ちい}さ|{新|あたら}し|{古|ふる}|{暑|あつ}|{熱|あつ}|{寒|さむ}|{冷|つめ}た|{難|むずか}し|{面白|おもしろ}|{嬉|うれ}し|{悲|かな}し|{近|ちか}|{遠|とお}|{早|はや}|{速|はや}|{痛|いた}|{悪|わる}|{良|よ}|い|{甘|あま}|{辛|から}|{多|おお}|{少|すく}な|{長|なが}|{短|みじか}|{怖|こわ}|{眠|ねむ}|{寂|さび}し|{優|やさ}し|{明|あか}る|{暗|くら}|{重|おも}|{軽|かる}|つまらな|すご|うるさ|かわい|{若|わか}|ほし|{欲|ほ}し|[きみりいちじべえしせ]た';
@@ -42,7 +51,7 @@ const SLIPS = [
   [`(?:${I_ADJ})いの(?:{本|ほん}|{人|ひと}|{店|みせ}|{部屋|へや}|もの|こと|{映画|えいが}|{料理|りょうり})`, 'Entre un adjetivo en い y el nombre no va の: {高|たか}い {店|みせ}.'],
   ['こんにちわ|こんばんわ', 'Se dice «wa», pero se escribe con <b>は</b>: こんにち<b>は</b>, こんばん<b>は</b>.'],
 ].map(([re, es]) => ({ re: jpRe(re), es }));
-const POLITE = /です|ます|ません|でした|ました|ください|下さい|でしょう|ましょ|ござい|お願い|おねがい|ますか|ありがとう|すみません|はじめまして|初めまして|こんにち|こんばん|おはよう/;
+const POLITE = /です|ます|ません|でした|ました|ください|下さい|でしょう|ましょ|ござい|お願い|おねがい|ますか|ありがとう|すみません|はじめまして|初めまして|こんにち|こんばん|おはよう|さようなら/;
 
 // Qué ideas se han dicho, qué falta y qué conviene mirar
 function readAnswer(c, t, text) {
@@ -52,13 +61,36 @@ function readAnswer(c, t, text) {
   return { ok: hit.every(Boolean), some: hit.some(Boolean), hit, notes: notes.slice(0, 2), react: r, jp: /[ぁ-ヶ一-龯]/.test(p) };
 }
 // romaji → kana en un campo de texto normal: así vale cualquier teclado, y el japonés del móvil se queda como está
+// Las letras sueltas en mayúscula (talla L, SNS) se dejan; «wa», «o» y «e» entre espacios son las partículas は, を y へ
 const liveKana = v => v.replace(/([a-zA-Zāīūēō'-]+)(.?)/g, (all, w, next) => {
   if (!/[a-z]/i.test(w)) return w.replace(/^-+$/, 'ー') + next;
+  if (/^[B-DF-HJ-NP-TV-Z]{1,3}$/.test(w)) return w + next;
   const t = typeKana(w.toLowerCase()); return next && t.rest ? endKana(t.out, t.rest) + next : t.out + t.rest + next;
-});
+}).replace(/([^\s、。!?！？])([ 　])([わおえ])(?=[ 　])/g, (_, a, sp, p) => a + sp + { わ: 'は', お: 'を', え: 'へ' }[p]).replace(/きにょう/g, 'きんよう');
 
 const charlaDone = id => (S.charla || {})[id];
 const charlasOf = L => CHARLAS.filter(c => c.lvl === L);
+// ---------- Lo que no salió: vuelve a los 1, 3 y 7 días ----------
+// S.fallos[clave del turno] = { i: días hasta la próxima, d: cuándo toca }
+const FALLO_DAYS = [1, 3, 7], falloAt = i => Date.now() + (i * 24 - 6) * 36e5;
+function noteFallo(key, ok) {
+  const f = S.fallos = S.fallos || {}, x = f[key];
+  if (!ok) { if (x || Object.keys(f).length < 60) f[key] = { i: 1, d: falloAt(1) }; }
+  else if (x && x.d <= Date.now()) { const n = FALLO_DAYS[FALLO_DAYS.indexOf(x.i) + 1]; if (n) f[key] = { i: n, d: falloAt(n) }; else delete f[key]; }
+}
+const ownAnswer = r => r.ok && !r.model && r.help < 2;
+const falloTurn = key => { const [id, i, v] = key.split('.'), c = CHARLAS.find(x => x.id === id), t = c && c.turns[i], u = t && (+v ? t.alt[v - 1] : t); return u && { c, t: { ...u, key } }; };
+const fallosDue = () => Object.entries(S.fallos || {}).filter(([k, x]) => x.d <= Date.now() && falloTurn(k)).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
+async function falloSet() {
+  const l = fallosDue().slice(0, 5).map(falloTurn); let ok = 0, n = 0;
+  for (const { c, t } of l) { const r = await askFree({ ...c, turns: l }, t, n); if (!r) break; n++; if (ownAnswer(r)) ok++; noteFallo(t.key, ownAnswer(r)); S.xp += ownAnswer(r) ? 3 : 1; save(); }
+  if (n) { checkRank(); await say({ who: 'Sakura', es: ok === n ? '¡Esta vez te han salido solas!' : `Te han salido solas <b>${ok} de ${n}</b>. Las demás vuelven mañana.` }); }
+}
+// ---------- En el mapa ----------
+let charlaMaps = null;
+const charlaPlace = c => { if (!charlaMaps) { charlaMaps = {}; for (const m in MAPS) for (const n of [...MAPS[m].npcs, ...Object.values(MAPS[m].doors)]) if (n.id) charlaMaps[n.id] = m; } return c.at && charlaMaps[c.at] ? placeName(charlaMaps[c.at]).replace('Tokio · ', '') : ''; };
+const charlaAt = at => at && S.level >= 1 && CHARLAS.find(c => c.at === at && c.lvl <= S.level);
+const charlaMark = at => { const c = charlaAt(at); return c && c.lvl >= S.level - 1 && !charlaDone(c.id) ? '…C' : null; };
 // Un turno. Devuelve { text, help, ok, notes, react } o null (salir)
 function askFree(c, t, i) {
   return new Promise(res => {
@@ -113,28 +145,29 @@ function askFree(c, t, i) {
   });
 }
 async function doCharla(c) {
+  const turns = turnsOf(c, (charlaDone(c.id) || {}).n || 0);
   await say({ who: 'Sakura', es: `<b>${jpHTML(c.jp)}</b> · ${esc(c.es)}<br>${esc(c.sit)}` });
   const out = [];
-  for (let i = 0; i < c.turns.length; i++) { const r = await askFree(c, c.turns[i], i); if (!r) return void save(); out.push(r); S.xp += r.model ? 1 : 3; }
+  for (let i = 0; i < turns.length; i++) { const r = await askFree(c, turns[i], i); if (!r) return void save(); out.push(r); noteFallo(turns[i].key, ownAnswer(r)); S.xp += r.model ? 1 : 3; }
   const own = out.filter(r => !r.model).length, h = S.charla = S.charla || {}, k = h[c.id] = h[c.id] || { n: 0, b: 0 }; k.n++; k.b = Math.max(k.b, own); k.d = dayKey(); logDay()[5]++; save(); checkRank();
   await say({ who: c.who, ...c.bye });
   for (let i = 0;;) {
-    i = await choose(['📋 Repasar lo que he dicho', '🗣️ Decirlo en voz alta', '🔁 Repetir la conversación', 'Volver'], { cls: 'menu', start: i, prompt: { who: 'Sakura', es: own === out.length ? '¡Has llevado toda la conversación con tus propias palabras!' : `Has contestado <b>${own} de ${out.length}</b> veces con tus propias palabras. Repítela otro día: saldrá más fácil.` } });
-    if (i === 0) await showOverlay('panel lread', `<h2>💬 ${jpHTML(c.jp)}</h2>${c.turns.map((t, j) => `<div class="lt"><span class="lwho">${esc(c.who)}</span><div class="ljp">${jpHTML(t.jp)} ${spkBtn(t.jp, c.who)}</div><div class="cl me"><span class="lwho">Tú</span><div class="ljp">${esc(out[j].text)}</div></div>${out[j].notes.map(n => `<div class="cnote">✏️ ${jpHTML(n)}</div>`).join('')}<div class="cmod">${t.models.map(m => `<div class="ljp">${jpHTML(m.jp)} ${spkBtn(m.jp, 'Yo')}</div><div class="exe">${esc(m.es)}</div>`).join('')}</div></div>`).join('')}<button class="close">✖</button>`);
-    else if (i === 1) { for (let j = 0; j < c.turns.length; j++) { const p = c.turns[j], r = await askSpeak({ ...pick(p.models), who: 'Yo', mode: 'rol', cue: { ...p, who: c.who } }, spBar('En voz alta', j, c.turns.length)); if (!r) break; noteSpeak(); } save(); checkRank(); }
+    i = await choose(['📋 Repasar lo que he dicho', '🗣️ Decirlo en voz alta', '🔁 Repetirla con cambios', 'Volver'], { cls: 'menu', start: i, prompt: { who: 'Sakura', es: own === out.length ? '¡Has llevado toda la conversación con tus propias palabras!' : `Has contestado <b>${own} de ${out.length}</b> veces con tus propias palabras. Las que no te han salido volverán en unos días, en Practicar → Conversaciones.` } });
+    if (i === 0) await showOverlay('panel lread', `<h2>💬 ${jpHTML(c.jp)}</h2>${turns.map((t, j) => `<div class="lt"><span class="lwho">${esc(c.who)}</span><div class="ljp">${jpHTML(t.jp)} ${spkBtn(t.jp, c.who)}</div><div class="cl me"><span class="lwho">Tú</span><div class="ljp">${esc(out[j].text)}</div></div>${out[j].notes.map(n => `<div class="cnote">✏️ ${jpHTML(n)}</div>`).join('')}<div class="cmod">${t.models.map(m => `<div class="ljp">${jpHTML(m.jp)} ${spkBtn(m.jp, 'Yo')}</div><div class="exe">${esc(m.es)}</div>`).join('')}</div></div>`).join('')}<button class="close">✖</button>`);
+    else if (i === 1) { for (let j = 0; j < turns.length; j++) { const p = turns[j], r = await askSpeak({ ...pick(p.models), who: 'Yo', mode: 'rol', cue: { ...p, who: c.who } }, spBar('En voz alta', j, turns.length)); if (!r) break; noteSpeak(); } save(); checkRank(); }
     else if (i === 2) return doCharla(c); else return;
   }
 }
-const CHARLA_RULE = () => `<h2>💬 Cómo funciona</h2><div class="pcard"><b>Contesta lo que quieras</b>: no hay opciones. Escribe en romaji y se convierte solo, o usa el teclado japonés del móvil (también su dictado).</div><div class="pcard"><b>Qué entiende</b>: busca las ideas que pide cada turno y avisa de algunos errores frecuentes. No es una persona: puede no reconocer una respuesta buena y no ve todos los fallos. Si crees que la tuya vale, pulsa «Creo que vale» y compárala con los ejemplos.</div><div class="pcard"><b>Nada sale de aquí</b>: lo que escribes se queda en este aparato y no se guarda al terminar.</div><button class="close">✖</button>`;
+const CHARLA_RULE = () => `<h2>💬 Cómo funciona</h2><div class="pcard"><b>Contesta lo que quieras</b>: no hay opciones. Escribe en romaji y se convierte solo, o usa el teclado japonés del móvil (también su dictado).</div><div class="pcard"><b>Qué entiende</b>: busca las ideas que pide cada turno y avisa de algunos errores frecuentes. No es una persona: puede no reconocer una respuesta buena y no ve todos los fallos. Si crees que la tuya vale, pulsa «Creo que vale» y compárala con los ejemplos.</div><div class="pcard"><b>En el mapa</b>: quien lleva un globo <b>…</b> encima tiene una conversación para ti. Al repetirla cambian algunas preguntas, y lo que no te salió vuelve a los pocos días.</div><div class="pcard"><b>Nada sale de aquí</b>: lo que escribes se queda en este aparato y no se guarda al terminar.</div><button class="close">✖</button>`;
 async function charlaMenu() {
   if (S.level < 1) return say({ who: 'Sakura', es: 'Las conversaciones empiezan en <b>N5</b>. Primero, las sílabas: ya falta menos.' });
   if (!S.flags.charla) { S.flags.charla = true; save(); await say([{ who: 'Sakura', es: 'Aquí conversas <b>sin opciones</b>: lees o escuchas, y contestas con tus palabras.' }, { who: 'Sakura', es: 'Entiendo ideas sueltas, no todo lo que se puede decir. Lo importante es que <b>te salga a ti</b>; después comparas con los ejemplos.' }]); }
   let L = Math.min(5, S.level);
   await withMusic('silencio', async () => {
     for (let i = 0;;) {
-      const l = charlasOf(L), more = S.level > 1, c = await choose([...l.map(x => { const d = charlaDone(x.id); return `${d ? (d.b >= x.turns.length ? '✅' : '☑️') : '💬'} ${jpHTML(x.jp)}<small>${esc(x.es)}${d ? ` · ${d.b} de ${x.turns.length} con tus palabras` : ''}</small>`; }), ...(more ? ['Cambiar de nivel'] : []), '📘 Cómo funciona', 'Volver'], { cls: 'menu texts', start: i, prompt: { es: `💬 <b>Conversaciones · ${LEVELS[L].tag}</b>` } });
-      if (l[c]) { i = c; await doCharla(l[c]); } else if (more && c === l.length) { const n = Math.min(5, S.level), k = await choose(Array.from({ length: n }, (_, j) => LEVELS[j + 1].tag), { cls: 'menu', start: L - 1 }); if (k >= 0) { L = k + 1; i = 0; } }
-      else if (c === l.length + (more ? 1 : 0)) await showOverlay('panel lread rule', CHARLA_RULE()); else return;
+      const due = fallosDue().length, l = charlasOf(L), more = S.level > 1, k0 = due ? 1 : 0, c = await choose([...(due ? [`🔁 Lo que no te salió (${due})<small>Frases de otras conversaciones, para probar otra vez</small>`] : []), ...l.map(x => { const d = charlaDone(x.id); return `${d ? (d.b >= x.turns.length ? '✅' : '☑️') : '💬'} ${jpHTML(x.jp)}<small>${esc(x.es)}${charlaPlace(x) ? ` · 📍 ${esc(x.who)}, en ${esc(charlaPlace(x))}` : ''}${d ? ` · ${d.b} de ${x.turns.length} con tus palabras` : ''}</small>`; }), ...(more ? ['Cambiar de nivel'] : []), '📘 Cómo funciona', 'Volver'], { cls: 'menu texts', start: i, prompt: { es: `💬 <b>Conversaciones · ${LEVELS[L].tag}</b>` } });
+      if (k0 && c === 0) await falloSet(); else if (l[c - k0]) { i = c; await doCharla(l[c - k0]); } else if (more && c === l.length + k0) { const n = Math.min(5, S.level), k = await choose(Array.from({ length: n }, (_, j) => LEVELS[j + 1].tag), { cls: 'menu', start: L - 1 }); if (k >= 0) { L = k + 1; i = 0; } }
+      else if (c === l.length + k0 + (more ? 1 : 0)) await showOverlay('panel lread rule', CHARLA_RULE()); else return;
     }
   });
 }
