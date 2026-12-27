@@ -346,3 +346,5 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .srow .gok { color: #1f7d2d; } .srow .gmid { color: #9a6200; } .srow .glow { color: #c22a24; } .srow .gnd { color: #667; font-weight: normal; } .pbar i.gok { background: #2a9d3a; } .pbar i.gmid { background: #e0a030; } .pbar i.glow { background: #d8322c; }
 .pdays { display: flex; gap: 4px; align-items: flex-end; } .pdays div { flex: 1; min-width: 0; text-align: center; font-size: 12px; line-height: 1.2; color: #556; } .pdays i { display: block; min-height: 2px; background: #3f6fc4; border-radius: 3px 3px 0 0; } .pdays small { font-size: 10px; }
 .mano .cscroll { text-align: center; } .mask { font-size: 16px; line-height: 1.5; color: #334; } .lienzo { display: block; aspect-ratio: 1; margin: 6px auto 0; border: 2px solid #3d3a5c; border-radius: 10px; touch-action: none; cursor: crosshair; }
+
+.trz { z-index: 48; }
