@@ -37,25 +37,25 @@ const I_ADJ = '{高|たか}|{安|やす}|{美味|おい}し|おいし|{楽|た�
 const NA_ADJ = 'きれい|{綺麗|きれい}|{有名|ゆうめい}|{静|しず}か|{元気|げんき}|{便利|べんり}|{不便|ふべん}|{暇|ひま}|{好|す}き|{嫌|きら}い|{上手|じょうず}|{下手|へた}|{親切|しんせつ}|{大変|たいへん}|{簡単|かんたん}|{大丈夫|だいじょうぶ}|{大切|たいせつ}|{複雑|ふくざつ}';
 const PLACE = '{駅|えき}|{学校|がっこう}|{家|いえ}|うち|レストラン|カフェ|{図書館|としょかん}|{公園|こうえん}|{会社|かいしゃ}|{部屋|へや}|{店|みせ}|ホテル|{日本|にほん}|{東京|とうきょう}|スペイン|{大学|だいがく}|{病院|びょういん}';
 const SLIPS = [
-  [`(?:${I_ADJ})いでした`, 'Un adjetivo en い lleva el pasado dentro: {高|たか}い → {高|たか}<b>かったです</b>, no «{高|たか}いでした».'],
+  [`(?:${I_ADJ})いでした`, 'Un adjetivo en い lleva el pasado dentro: {高|たか}い → {高|たか}<b>かったです</b>, no «{高|たか}いでした».', /[^飲読休のよす]みたいで|おもいでし/],
   [`(?:${I_ADJ})い(?:じゃ|では)(?:ない(?!か|ですか|$)|ありません(?!か))`, 'La negación de un adjetivo en い es <b>くない</b>: {高|たか}い → {高|たか}<b>くないです</b>.'],
-  [`(?:${I_ADJ})いだ(?:$|から|と|けど|よ|ね)`, 'Detrás de un adjetivo en い no va だ: {高|たか}い<b>から</b>, {高|たか}い<b>と {思|おも}う</b>.'],
+  [`(?:${I_ADJ})いだ(?:$|から|と|けど|よ|ね)`, 'Detrás de un adjetivo en い no va だ: {高|たか}い<b>から</b>, {高|たか}い<b>と {思|おも}う</b>.', /[^飲読休のよす]みたいだ/],
   [`(?:${NA_ADJ})(?:くない|くなかった|かった(?!ら))`, 'きれい, {好|す}き, {有名|ゆうめい}… no son adjetivos en い: {好|す}き<b>じゃ ない</b>, {好|す}き<b>でした</b>.'],
   ['を(?:{好|す}き|{嫌|きら}い|{上手|じょうず}|{下手|へた}|{苦手|にがて})', 'Lo que gusta o se da bien lleva <b>が</b>: {寿司|すし}<b>が</b> {好|す}きです.'],
   ['を(?:{欲|ほ}しい|{分|わ}か[りるっら]|できま)', 'Con ほしい, わかる y できる lo normal es <b>が</b>: {日本語|にほんご}<b>が</b> わかります.'],
-  ['を{会|あ}[いっえおう]', 'Con {会|あ}う, la persona lleva <b>に</b>: {友達|ともだち}<b>に</b> {会|あ}います.'],
-  ['を{乗|の}[りっれるろ]', 'Con {乗|の}る, el vehículo lleva <b>に</b>: {電車|でんしゃ}<b>に</b> {乗|の}ります.'],
+  ['を会[いっえおう]|(?:さん|くん|ちゃん|ともだち|せんせい|かぞく)をあ[いっ]', 'Con {会|あ}う, la persona lleva <b>に</b>: {友達|ともだち}<b>に</b> {会|あ}います.'],
+  ['を乗[りっれるろ](?![越超切換過継取出回こかすつとだ]|ま(?!し))|(?:でんしゃ|バス|タクシー|ちかてつ|ひこうき|じてんしゃ)をの[りっ](?![こかすつと])', 'Con {乗|の}る, el vehículo lleva <b>に</b>: {電車|でんしゃ}<b>に</b> {乗|の}ります.'],
   [`(?:${PLACE})でいます`, 'Dónde <b>está</b> algo se dice con <b>に</b>: {家|いえ}<b>に</b> います. で es para lo que se hace allí.'],
   [`(?:${PLACE})に(?:{食|た}べ|{飲|の}み|{勉強|べんきょう}し|{働|はたら}[いき])`, 'El lugar donde se <b>hace</b> algo lleva <b>で</b>: {家|いえ}<b>で</b> {食|た}べます.'],
   ['(?:{行|い}く|{飲|の}む|{買|か}う|{話|はな}す|{待|ま}つ|{読|よ}む|{聞|き}く|{書|か}く|{食|た}べる|{見|み}る|{来|く}る|する)ます', 'Delante de ます va la raíz, no la forma del diccionario: {行|い}く → {行|い}<b>きます</b>, {食|た}べる → {食|た}べ<b>ます</b>.'],
-  [`(?:${I_ADJ})いの(?:{本|ほん}|{人|ひと}|{店|みせ}|{部屋|へや}|もの|こと|{映画|えいが}|{料理|りょうり})`, 'Entre un adjetivo en い y el nombre no va の: {高|たか}い {店|みせ}.'],
+  [`(?:${I_ADJ})いの(?:{本|ほん}|{人|ひと}|{店|みせ}|{部屋|へや}|もの|こと|{映画|えいが}|{料理|りょうり}|カメラ|ケーキ|かばん|{車|くるま}|{服|ふく}|{町|まち})`, 'Entre un adjetivo en い y el nombre no va の: {高|たか}い {店|みせ}.'],
   ['こんにちわ|こんばんわ', 'Se dice «wa», pero se escribe con <b>は</b>: こんにち<b>は</b>, こんばん<b>は</b>.'],
-].map(([re, es]) => ({ re: jpRe(re), es }));
+].map(([re, es, but]) => ({ re: jpRe(re), es, but }));
 const POLITE = /です|ます|ません|でした|ました|ください|下さい|でしょう|ましょ|ござい|お願い|おねがい|ますか|ありがとう|すみません|はじめまして|初めまして|こんにち|こんばん|おはよう|さようなら/;
 
 // Qué ideas se han dicho, qué falta y qué conviene mirar
 function readAnswer(c, t, text) {
-  const p = plainJP(text), hit = t.ideas.map(x => x.re.test(p)), notes = SLIPS.filter(s => s.re.test(p)).map(s => s.es);
+  const p = plainJP(text), hit = t.ideas.map(x => x.re.test(p)), notes = SLIPS.filter(s => s.re.test(p) && !(s.but && s.but.test(text))).map(s => s.es);
   if (!c.casual && p.length > 5 && !POLITE.test(p) && !/(?:ので|から|けど|が|て)$/.test(p)) notes.push('Se entiende, pero con alguien que no conoces mucho conviene terminar en <b>です</b> o <b>ます</b>.');
   const r = t.reacts.find(x => !x.re || x.re.test(p));
   return { ok: hit.every(Boolean), some: hit.some(Boolean), hit, notes: notes.slice(0, 2), react: r, jp: /[ぁ-ヶ一-龯]/.test(p) };

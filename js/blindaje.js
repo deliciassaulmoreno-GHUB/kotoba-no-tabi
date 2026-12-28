@@ -42,12 +42,14 @@ addEventListener('pagehide', saveOnLeave);
 function repairSave(s) {
   const base = newSave(s.name || 'Viajero');
   for (const k in base) if (s[k] === undefined && k !== 'hist' && k !== 'mapv') s[k] = base[k];
-  for (const k of ['quests', 'hist', 'reads', 'arc', 'eki', 'day', 'plan', 'hoy', 'prac', 'vida', 'habla', 'charla', 'fallos', 'log', 'mano', 'oido', 'corta']) if (s[k] !== undefined && !isObj(s[k])) delete s[k];
+  for (const k of ['quests', 'hist', 'reads', 'arc', 'eki', 'day', 'plan', 'hoy', 'prac', 'vida', 'habla', 'charla', 'fallos', 'log', 'mano', 'oido', 'corta', 'escrito', 'borrador']) if (s[k] !== undefined && !isObj(s[k])) delete s[k];
   if (s.habla) for (const k of ['n', 'hoy']) if (!isNum(s.habla[k]) || s.habla[k] < 0) s.habla[k] = 0;
   for (const d in s.log || {}) if (!Array.isArray(s.log[d]) || s.log[d].length !== 7 || !s.log[d].every(isNum)) delete s.log[d];
   for (const c in s.fallos || {}) if (!isObj(s.fallos[c]) || !isNum(s.fallos[c].d) || !isNum(s.fallos[c].i)) delete s.fallos[c];
   for (const c in s.charla || {}) if (!isObj(s.charla[c]) || !isNum(s.charla[c].b)) delete s.charla[c];
   if (s.mano && !(isNum(s.mano.n) && isObj(s.mano.k))) delete s.mano;
+  for (const k in s.escrito || {}) { const x = s.escrito[k]; if (!isObj(x) || !isNum(x.n) || !isNum(x.b)) delete s.escrito[k]; else if (typeof x.t !== 'string') x.t = ''; }
+  if (s.borrador && (typeof s.borrador.id !== 'string' || typeof s.borrador.t !== 'string')) delete s.borrador;
   for (const k of ['oido', 'corta']) for (const x in s[k] || {}) if (!isNum(s[k][x])) delete s[k][x];
   if (s.plan && !(s.plan.L >= 1 && s.plan.L <= 5 && [0, 1, 2].includes(s.plan.r) && (!s.plan.f || /^\d{4}-\d\d-\d\d$/.test(s.plan.f)))) delete s.plan;
   if (s.hoy && !(isObj(s.hoy.goal) && isObj(s.hoy.got) && Array.isArray(s.hoy.deb))) delete s.hoy;

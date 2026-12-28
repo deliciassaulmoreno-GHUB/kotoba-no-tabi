@@ -217,7 +217,7 @@ function press(k) {
   if (G.scene === 'map' && !G.busy) mapPress(k);
 }
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; }
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === 'Shift') held.run = true;
   if ((e.code === 'KeyQ' || e.code === 'KeyE') && !e.repeat && !modals.length) TRES.turn(e.code === 'KeyQ' ? -1 : 1);   // girar la cámara (vista 3D)
   const k = KEYMAP[e.code]; if (!k) return;
@@ -1573,7 +1573,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1621,6 +1621,7 @@ async function titleScreen() {
     if (S.flags.news_cuentos && !S.flags.news_cuentos2 && S.level >= 3) { S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'Ya hay <b>historias cortas</b> también de <b>N3, N2 y N1</b>. Están en Practicar → Historias cortas.' }]); }
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
     if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
+    if (!S.flags.news_textos) { S.flags.news_textos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escribir un texto</b> tienes temas cortos de cada nivel: un mensaje, una nota, un diario… Yo reviso los errores más frecuentes y luego comparas con un modelo.' }]); }
     if (!S.flags.news_real) { S.flags.news_real = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escucha real</b> hay escenas de la calle, a velocidad natural y con ruido. Y las <b>formas cortas</b> que se usan de verdad al hablar.' }]); }
     if (!S.flags.news_trazos) { S.flags.news_trazos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escribir a mano</b> ahora te enseño el <b>orden de los trazos</b>. Primero los calcas uno a uno y luego los escribes de memoria.' }, { who: 'Sakura', es: 'Y en el diccionario, toca ✍️ junto a un kanji o una sílaba para verlo escribirse.' }]); }
     if (!S.flags.news_charla2 && S.level >= 1) { S.flags.news_charla2 = true; save(); await say([{ who: 'Sakura', es: 'La gente del mapa ahora <b>conversa contigo</b>. Busca a quien lleve un globo <b>…</b> encima: un niño y el guardia de Asakusa, el cocinero de ramen de Shinjuku, el panadero de Kichijōji…' }, { who: 'Sakura', es: 'Si repites una conversación, cambian las preguntas. Y lo que no te salga volverá unos días después, en Practicar → <b>Conversaciones</b>.' }]); }
@@ -1654,7 +1655,7 @@ function fit() {
 }
 // En el iPhone, el teclado empuja la página hacia arriba y a veces no la devuelve: se recoloca al cerrarlo,
 // al volver al juego y al girar. Mientras se escribe no se toca nada.
-const typing = () => TOUCH && document.activeElement && document.activeElement.tagName === 'INPUT';
+const typing = () => TOUCH && document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
 function settle() {
   if (typing()) return;
   for (const n of [document.documentElement, document.body, $('#wrap')]) if (n.scrollTop || n.scrollLeft) n.scrollTop = n.scrollLeft = 0;
@@ -1668,7 +1669,7 @@ addEventListener('resize', settle); addEventListener('scroll', settle);
 $('#wrap').addEventListener('scroll', settle);
 if (window.visualViewport) visualViewport.addEventListener('resize', settleSoon);
 // tocar fuera del cuadro de texto cierra el teclado
-addEventListener('click', e => { if (typing() && e.target.tagName !== 'INPUT') { document.activeElement.blur(); settleSoon(); } }, true);
+addEventListener('click', e => { if (typing() && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { document.activeElement.blur(); settleSoon(); } }, true);
 fit();
 
 let lastT = performance.now();
