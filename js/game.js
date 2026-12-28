@@ -546,6 +546,7 @@ function askQuestion(q, o = {}) {
     };
     const m = { key(k) {
       if (answered) return;
+      if (k === 'b' && q.help) return q.help();
       if (q.body) {                                         // una columna: ↑↓ eligen y ←→ mueven el texto
         const t = el.querySelector('.lect');
         if (k === 'left' || k === 'right') { if (q.side) q.side(k); else if (t) t.scrollTop += k === 'left' ? -70 : 70; return; }
@@ -1573,7 +1574,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_papeles = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1621,6 +1622,7 @@ async function titleScreen() {
     if (S.flags.news_cuentos && !S.flags.news_cuentos2 && S.level >= 3) { S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'Ya hay <b>historias cortas</b> también de <b>N3, N2 y N1</b>. Están en Practicar → Historias cortas.' }]); }
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
     if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
+    if (!S.flags.news_papeles) { S.flags.news_papeles = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Leer cosas reales</b> hay cartas, carteles, recibos, horarios y formularios como los de Japón. Tú decides qué harías.' }]); }
     if (!S.flags.news_textos) { S.flags.news_textos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escribir un texto</b> tienes temas cortos de cada nivel: un mensaje, una nota, un diario… Yo reviso los errores más frecuentes y luego comparas con un modelo.' }]); }
     if (!S.flags.news_real) { S.flags.news_real = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escucha real</b> hay escenas de la calle, a velocidad natural y con ruido. Y las <b>formas cortas</b> que se usan de verdad al hablar.' }]); }
     if (!S.flags.news_trazos) { S.flags.news_trazos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escribir a mano</b> ahora te enseño el <b>orden de los trazos</b>. Primero los calcas uno a uno y luego los escribes de memoria.' }, { who: 'Sakura', es: 'Y en el diccionario, toca ✍️ junto a un kanji o una sílaba para verlo escribirse.' }]); }
