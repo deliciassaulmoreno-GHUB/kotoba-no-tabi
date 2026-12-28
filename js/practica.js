@@ -336,16 +336,10 @@ const DRILLS = [
   ['cloze', '📄', 'Texto con huecos', () => clozeQ()],
   ['sit', '🙋', 'Qué decir', () => sitQ()],
   ['dict', '👂', 'Dictado', dictQ],
-  ['write', '⌨️', 'Escribir', () => writeDrill()],
+  ['write', '⌨️', 'Escribir palabras', () => writeDrill()],
 ];
-// los que solo existen en el examen van juntos, en su propio menú
-const EXAM_DRILLS = ['para', 'uso', 'pieza', 'cloze', 'sit'];
 const drillLabel = d => { const p = drillPct(d[0]); return `${drillOpen(d[0]) ? d[1] : '🔒'} ${d[2]}${p === null ? '' : ` · ${p}%`}`; };
 const tryDrill = async d => (drillOpen(d[0]) ? drillMenu(d) : say({ who: 'Sakura', es: `Este ejercicio se abre al llegar a <b>${LEVELS[drillMin(d[0])].tag}</b>.` }));
-async function examDrills() {
-  const l = DRILLS.filter(d => EXAM_DRILLS.includes(d[0]));
-  for (let i = 0;;) { i = await choose([...l.map(drillLabel), 'Volver'], { cls: 'menu', start: i }); if (!l[i]) return; await tryDrill(l[i]); }
-}
 const DRILL_MIN = { pair: 2, uso: 2, pieza: 4, dict: 0, write: 0 }, drillMin = id => DRILL_MIN[id] ?? 1;
 const drillOpen = id => S.level >= drillMin(id);
 const drillPct = id => { const r = ((S.prac || {})[id] || {}).r || []; return r.length ? Math.round(r.filter(Boolean).length / r.length * 100) : null; };
@@ -431,15 +425,31 @@ async function drillMenu(d) {
     else return;
   }
 }
-async function practice() {
-  const l = DRILLS.filter(d => !EXAM_DRILLS.includes(d[0]));
+// Menú Practicar: arriba lo de cada día y debajo un grupo por habilidad. Cada ejercicio está en un solo grupo.
+// [icono, nombre, qué hay dentro, [ejercicios: id de DRILLS o [nombre, explicación, función]]]
+const PRACTICE = [
+  ['📖', 'Leer', 'Textos, historias y cosas reales', [
+    ['📖 Textos de lectura', 'Cortos y largos, con preguntas', () => showTexts(S.level, ['L'])], ['📗 Historias cortas', 'Con palabras que ya conoces; tócalas para ver qué significan', () => storyMenu()], ['🪧 Cosas reales', 'Cartas, carteles, horarios, formularios…', () => papelMenu()]]],
+  ['🎧', 'Escuchar', 'Diálogos, la calle y dictado', [
+    ['🎧 Diálogos y avisos', 'Con preguntas, como en el examen', () => showTexts(S.level, ['E', 'G', 'C'])], ['🏙️ Escucha real', 'A velocidad natural y con ruido', () => realMenu()], 'resp', 'sit', 'dict']],
+  ['🗣️', 'Hablar', 'Conversaciones y voz alta', [
+    ['💬 Conversaciones', 'Contestas escribiendo lo que quieras', () => charlaMenu()], ['🗣️ Hablar en voz alta', 'Repetir, hablar a la vez y hacer un papel', () => speakMenu()]]],
+  ['✍️', 'Escribir', 'Textos, palabras y trazos', [
+    ['📝 Escribir un texto', 'Mensajes, notas, diario…, con corrección', () => textMenu()], 'write', ['✍️ Escribir a mano', 'Kanji y kana, trazo a trazo', () => drawMenu()]]],
+  ['🧩', 'Gramática', 'Ordenar, partículas, conjugar…', ['order', 'part', 'conj', 'matiz', 'star', 'cloze']],
+  ['🔤', 'Palabras', 'Contar, usos y significados', ['count', 'pair', 'para', 'uso', 'pieza']],
+];
+const DRILL_INFO = { resp: '¿Qué contestas?', sit: 'La frase para cada situación', dict: 'Escribe lo que oyes', write: 'Sin opciones, letra a letra', order: 'Coloca las piezas', part: 'は, が, を, に…', conj: 'Verbos y adjetivos', matiz: 'Estructuras que se parecen', star: 'Ordenar, como en el JLPT', cloze: 'Un texto entero, como en el JLPT', count: '一本, 二匹, 三枚…', pair: '開ける / 開く', para: 'Dos formas de decir lo mismo', uso: '¿En qué frase está bien?', pieza: 'Prefijos y sufijos' };
+async function practiceGroup([icon, name, , list]) {
   for (let i = 0;;) {
-    const c = await choose([`🔁 Repasar (${dueList().length})`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}`, '💬 Conversaciones', '📝 Escribir un texto', '🗣️ Hablar en voz alta', '🏙️ Escucha real', '📗 Historias cortas', '🪧 Leer cosas reales', ...l.map(drillLabel), '📝 Más ejercicios del JLPT', '📚 Lectura y escucha', `🪢 Lo que se me resiste (${stuckList().length})`, '✍️ Escribir a mano', 'Volver'], { cls: 'menu', start: i }), k = c - 8;
-    if (c >= 0) i = c;
-    if (c === 0) await review(); else if (c === 1) await dailySet(); else if (c === 2) await charlaMenu(); else if (c === 3) await textMenu(); else if (c === 4) await speakMenu(); else if (c === 5) await realMenu(); else if (c === 6) await storyMenu(); else if (c === 7) await papelMenu();
-    else if (l[k]) await tryDrill(l[k]);
-    else if (k === l.length) await examDrills();
-    else if (k === l.length + 1) await showTexts(); else if (k === l.length + 2) await stuckSet(); else if (k === l.length + 3) await drawMenu(); else return;
+    const c = await choose([...list.map(x => { if (typeof x !== 'string') return `${x[0]}<small>${x[1]}</small>`; return `${drillLabel(DRILLS.find(d => d[0] === x))}<small>${DRILL_INFO[x]}</small>`; }), 'Volver'], { cls: 'menu texts', start: i, prompt: { es: `${icon} <b>${name}</b>` } }), x = list[c];
+    if (!x) return; i = c; if (typeof x === 'string') await tryDrill(DRILLS.find(d => d[0] === x)); else await x[2]();
+  }
+}
+async function practice() {
+  for (let i = 0;;) {
+    const stuck = stuckList().length, c = await choose([`🔁 Repasar (${dueList().length})<small>Lo que estás a punto de olvidar</small>`, `🌅 Práctica del día ${dayDone() ? '✅' : ''}<small>10 ejercicios variados</small>`, `🪢 Lo que se me resiste (${stuck})<small>Lo que has olvidado varias veces</small>`, ...PRACTICE.map(g => `${g[0]} ${g[1]}<small>${g[2]}</small>`), 'Volver'], { cls: 'menu texts', start: i });
+    if (c >= 0) i = c; if (c === 0) await review(); else if (c === 1) await dailySet(); else if (c === 2) await stuckSet(); else if (PRACTICE[c - 3]) await practiceGroup(PRACTICE[c - 3]); else return;
   }
 }
 
