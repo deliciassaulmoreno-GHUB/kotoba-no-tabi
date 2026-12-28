@@ -138,7 +138,7 @@ if (location.protocol === 'https:' && !(navigator.connection && navigator.connec
 
 const VOX = new Audio(); let voxURL = '', sayN = 0;
 // Velocidad de la voz: a quien empieza se le habla más despacio (N5, y algo menos en N4). El tono no cambia.
-const VSPEEDS = ['según tu nivel', 'lenta', 'normal'], voiceSlow = () => { const o = (S && S.opts.vspeed) || 0; return o === 1 ? .8 : o === 2 || !S ? 1 : [.82, .82, .9][G.voiceL ?? S.level] || 1; };
+const VSPEEDS = ['según tu nivel', 'lenta', 'normal'], voiceSlow = () => { if (G.vrate) return G.vrate; const o = (S && S.opts.vspeed) || 0; return o === 1 ? .8 : o === 2 || !S ? 1 : [.82, .82, .9][G.voiceL ?? S.level] || 1; };
 VOX.preservesPitch = VOX.webkitPreservesPitch = VOX.mozPreservesPitch = true;
 // las sílabas sueltas ya están grabadas despacio
 const rateOf = t => { const r = voiceSlow(), one = String(t).match(ONE_RUBY); return (one ? one[2] : spoken(t)).length < 3 ? Math.max(r, .92) : r; };
@@ -548,7 +548,7 @@ function askQuestion(q, o = {}) {
       if (answered) return;
       if (q.body) {                                         // una columna: ↑↓ eligen y ←→ mueven el texto
         const t = el.querySelector('.lect');
-        if (k === 'left' || k === 'right') { if (t) t.scrollTop += k === 'left' ? -70 : 70; return; }
+        if (k === 'left' || k === 'right') { if (q.side) q.side(k); else if (t) t.scrollTop += k === 'left' ? -70 : 70; return; }
         if (k === 'up' || k === 'down') { i = (i + (k === 'up' ? total - 1 : 1)) % total; sfx('sel'); return render(); }
       }
       if (k === 'left') i = (i + total - 1) % total;
@@ -579,7 +579,7 @@ function askQuestion(q, o = {}) {
       const d = e.target.closest('[data-i]');
       if (!answered && d) answer(+d.dataset.i); else if (answered) press('a');
     };
-    render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak); if (q.play) playText(G.heard = q.play);
+    render(); el.classList.remove('hidden'); pushModal(m); if (q.auto) speak(q.speak); if (q.play) (q.play.ls.some(l => l.vo) ? playReal : playText)(G.heard = q.play);
     if (q.body) { const t = el.querySelector('.lect'); if (t) t.scrollTop = 0; }
   });
 }
@@ -1394,7 +1394,7 @@ const VOICE_CAST = ['四国めたん (Shikoku Metan)', '玄野武宏 (Kurono Tak
 async function credits() {
   const nw = packsWanted().length, st = packsReady >= nw ? 'Voces de tu nivel guardadas en este dispositivo: funcionan sin conexión.' : packsReady ? `Descargando las voces de tu nivel para jugar sin conexión: ${Math.round(packsReady / nw * 100)}%.` : '';
   await showOverlay('panel', `<h2>Créditos</h2><div class="pcard"><b>Voces</b><br>${VOICE_CAST.map(v => 'VOICEVOX:' + v).join('<br>')}</div>
-    <div class="pcard"><b>Música</b><br>Piezas originales, compuestas y sintetizadas para este juego</div>
+    <div class="pcard"><b>Música y ruidos de fondo</b><br>Originales, sintetizados para este juego; el murmullo de gente está hecho con las voces de VOICEVOX</div>
     <div class="pcard"><b>Diccionarios de consulta</b><br>JMdict y KANJIDIC2, del EDRDG (CC BY-SA 4.0)</div><div class="pcard"><b>Orden de los trazos</b><br>Datos adaptados de KanjiVG, © Ulrich Apel (kanjivg.tagaini.net), CC BY-SA 3.0</div><div class="small">${st}</div><button class="close">✖</button>`);
 }
 async function options() {
@@ -1573,7 +1573,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1621,6 +1621,7 @@ async function titleScreen() {
     if (S.flags.news_cuentos && !S.flags.news_cuentos2 && S.level >= 3) { S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'Ya hay <b>historias cortas</b> también de <b>N3, N2 y N1</b>. Están en Practicar → Historias cortas.' }]); }
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
     if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
+    if (!S.flags.news_real) { S.flags.news_real = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escucha real</b> hay escenas de la calle, a velocidad natural y con ruido. Y las <b>formas cortas</b> que se usan de verdad al hablar.' }]); }
     if (!S.flags.news_trazos) { S.flags.news_trazos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → <b>Escribir a mano</b> ahora te enseño el <b>orden de los trazos</b>. Primero los calcas uno a uno y luego los escribes de memoria.' }, { who: 'Sakura', es: 'Y en el diccionario, toca ✍️ junto a un kanji o una sílaba para verlo escribirse.' }]); }
     if (!S.flags.news_charla2 && S.level >= 1) { S.flags.news_charla2 = true; save(); await say([{ who: 'Sakura', es: 'La gente del mapa ahora <b>conversa contigo</b>. Busca a quien lleve un globo <b>…</b> encima: un niño y el guardia de Asakusa, el cocinero de ramen de Shinjuku, el panadero de Kichijōji…' }, { who: 'Sakura', es: 'Si repites una conversación, cambian las preguntas. Y lo que no te salga volverá unos días después, en Practicar → <b>Conversaciones</b>.' }]); }
     if (!S.flags.news_habla) { S.flags.news_habla = true; save(); await say([{ who: 'Sakura', es: '¡Ya puedes <b>hablar</b>! En Practicar → <b>Hablar en voz alta</b> repites frases, hablas a la vez que la voz o haces un papel en un diálogo. Si quieres, te grabas para compararte: tu voz no sale de este aparato.' }]); }

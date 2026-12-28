@@ -77,8 +77,9 @@ document.addEventListener('visibilitychange', () => { if (!AC) return; if (docum
 async function downloadMusic() {
   if (!window.caches) return;
   try {
-    const c = await caches.open(MUSIC_CACHE), all = Object.keys(MUSIC_INDEX), want = new Set(all.map(k => new URL(musicURL(k), location.href).href));
+    const c = await caches.open(MUSIC_CACHE), all = Object.keys(MUSIC_INDEX), amb = Object.keys(AMB_INDEX).map(ambURL), want = new Set([...all.map(musicURL), ...amb].map(u => new URL(u, location.href).href));
     for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
     if (musicLevel()) for (const k of all) if (!await c.match(musicURL(k))) { const r = await fetch(musicURL(k)); if (!r.ok) return; await c.put(musicURL(k), r); }
+    for (const u of amb) if (!await c.match(u)) { const r = await fetch(u); if (!r.ok) return; await c.put(u, r); }
   } catch (e) { }
 }

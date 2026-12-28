@@ -323,6 +323,8 @@ img.ekis { width: 150px; height: 150px; display: block; margin: 4px auto; transf
 .wtop { flex: 0 1 auto; min-height: 64px; overflow-y: auto; margin-bottom: auto; } .write > :not(.wtop):not(.fb) { flex-shrink: 0; } #quiz.write .wgrid { width: 100%; }
 #quiz.write .fb { position: static; flex: 0 1 auto; overflow-y: auto; margin-top: 8px; }
 @media (max-height: 620px) { .tall .wk { height: 35px; } .tall .write .slot { min-height: 38px; margin-bottom: 4px; } .tall .write .bgo .btn { min-height: 38px; } }
+/* Escucha real (js/calle.js) */
+.lhear.real { flex-wrap: wrap; } .lhear.real div, .rbtn { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .rbtn { margin: 8px 0; }
 /* Hablar en voz alta (js/hablar.js) */
 .habla { display: flex; flex-direction: column; text-align: center; } .hbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; } .hbody .qp { font-size: 16px; color: #556; }
 .hjp { font-size: 26px; line-height: 1.9; color: #1a1a2a; margin: 6px 0 2px; } .hq { font-size: 20px; color: #7a6a9a; } .hes { font-size: 17px; color: #445; } .hcue { font-size: 17px; line-height: 1.8; color: #667; background: #f4f1ff; border-radius: 8px; padding: 2px 10px; margin-top: 4px; }
