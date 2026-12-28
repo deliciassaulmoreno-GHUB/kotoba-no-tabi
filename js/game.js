@@ -873,8 +873,9 @@ const asLines = (lines, who) => lines.map(l => typeof l === 'string' && who ? { 
 async function talkNPC(n) {
   while (n.mv) await sleep(16);                            // termina el paso antes de atenderte
   if (n.x !== undefined) n.dir = OPP[S.dir];
-  if (await histTalk(n) || await arcTalk(n) || await vidaTalk(n) || await questTalk(n)) return;
+  if (await recEntrega(n) || await histTalk(n) || await arcTalk(n) || await vidaTalk(n) || await questTalk(n)) return;
   if (n.battle) return trainerEvent(n);
+  if (await recTalk(n)) return;
   let lines = n.lines;
   if (n.flagLines) for (const f in n.flagLines) if (S.flags[f]) lines = n.flagLines[f];
   const news = teachList(n.teach);
@@ -894,6 +895,7 @@ async function talkNPC(n) {
   }
   await say(asLines(lines, n.name));
   if (!news.length && n.after && !seen) await say(asLines(n.after, n.name));
+  if (seen && !news.length) await recDePaso(n);
   S.flags[seenKey] = true;
   await teach(news, n.name);
   if (ch && !seen && await choose(['💬 Sí, conversemos', 'Ahora no'], { prompt: { who: n.name, es: `¿Hablamos un rato? <b>${esc(ch.es)}</b>, con tus propias palabras.` } }) === 0) return talk();
@@ -921,7 +923,7 @@ const questDone = id => questState(id) === 'fin';
 const openQuests = () => QUESTS.filter(q => typeof questState(q.id) === 'number');
 const stepFor = at => openQuests().find(q => q.steps[questState(q.id)].at === at);
 const questMark = at => (!at ? null : stepFor(at) ? '?' : QUESTS.some(q => q.giver === at && questState(q.id) === undefined) ? '!' : null);
-const markOf = at => histMark(at) || arcMark(at) || vidaMark(at) || questMark(at) || charlaMark(at);
+const markOf = at => recDestino(at) || histMark(at) || arcMark(at) || vidaMark(at) || questMark(at) || recOferta(at) || charlaMark(at);
 function setQuest(id, v) { (S.quests = S.quests || {})[id] = v; save(); }
 
 // Primero se oye la frase en japonés sin traducir; después hay que demostrar que se ha entendido
@@ -962,10 +964,10 @@ function drawMark(g, x, y, k, t) {
     g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 13, 9); g.fillRect(X, Y + 1, 15, 7); g.fillRect(X + 4, Y + 9, 4, 1); g.fillRect(X + 4, Y + 10, 2, 1); g.fillStyle = '#fff'; g.fillRect(X + 1, Y + 1, 13, 7); g.fillRect(X + 5, Y + 8, 2, 1); g.fillStyle = '#3f6fc4'; for (const i of [3, 6, 9]) g.fillRect(X + i, Y + 4, 2, 2);
     return;
   }
-  const main = k[1] === 'M', lv = k[1] === 'N', vi = k[1] === 'V'; k = k[0];   // historia principal: en rojo; misiones de nivel: en azul; un año en Japón: en verde
+  const main = k[1] === 'M', lv = k[1] === 'N', vi = k[1] === 'V', re = k[1] === 'R'; k = k[0];   // historia principal: en rojo; misiones de nivel: en azul; un año en Japón: en verde; recados: en naranja
   const b = Math.round(Math.sin(t / 260) * 1.5), X = Math.round(x) - 5, Y = Math.round(y) - 13 + b;
   g.fillStyle = '#282838'; g.fillRect(X + 1, Y, 9, 12); g.fillRect(X, Y + 1, 11, 10); g.fillRect(X + 4, Y + 12, 3, 2);
-  g.fillStyle = main ? '#d8322c' : lv ? '#2f6fd0' : vi ? '#2f9a4a' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main || lv || vi ? '#fff' : '#c83028';
+  g.fillStyle = main ? '#d8322c' : lv ? '#2f6fd0' : vi ? '#2f9a4a' : re ? '#e87a20' : k === '!' ? '#f8d048' : '#88d0f8'; g.fillRect(X + 1, Y + 1, 9, 10); g.fillStyle = main || lv || vi || re ? '#fff' : '#c83028';
   if (k === '!') { g.fillRect(X + 4, Y + 2, 3, 5); g.fillRect(X + 4, Y + 8, 3, 2); }
   else { g.fillRect(X + 3, Y + 2, 5, 1); g.fillRect(X + 7, Y + 3, 1, 2); g.fillRect(X + 5, Y + 5, 2, 1); g.fillRect(X + 5, Y + 6, 1, 1); g.fillRect(X + 5, Y + 8, 1, 2); }
 }
@@ -1596,7 +1598,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_cartas = S.flags.news_menu = S.flags.news_papeles = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_recado = S.flags.news_cartas = S.flags.news_menu = S.flags.news_papeles = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1645,6 +1647,7 @@ async function titleScreen() {
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → Leer → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
     if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
     if (!S.flags.news_cartas) { S.flags.news_cartas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>seis lugares nuevos</b> con sus misiones! Aomori, Hiraizumi, Kōya-san, Izumo, Kumamoto y Yakushima. Se llega desde Sendai, Osaka, Himeji, Hiroshima y Fukuoka.' }, { who: 'Sakura', es: 'Y la historia sigue: tu abuela volvió a Japón en 1992 y dejó en ellos seis <b>cartas para Hana</b>. Las tienes en Menú → Misiones.' }]); }
+    if (!S.flags.news_recado) { S.flags.news_recado = true; save(); await say([{ who: 'Sakura', es: 'Novedad: el <b>juego del recado</b>. Quien lleve un <b>!</b> naranja te dirá unas frases con las palabras que más se te resisten, y tú se las llevas a otra persona del lugar.' }]); }
     if (!S.flags.news_menu) { S.flags.news_menu = true; save(); await say([{ who: 'Sakura', es: 'He ordenado <b>Menú → Practicar</b>: ahora los ejercicios están en grupos (<b>Leer, Escuchar, Hablar, Escribir, Gramática y Palabras</b>). Está todo lo de antes, solo que más fácil de encontrar.' }]); }
     if (!S.flags.news_papeles) { S.flags.news_papeles = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → Leer → <b>Cosas reales</b> hay cartas, carteles, recibos, horarios y formularios como los de Japón. Tú decides qué harías.' }]); }
     if (!S.flags.news_textos) { S.flags.news_textos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → Escribir → <b>Escribir un texto</b> tienes temas cortos de cada nivel: un mensaje, una nota, un diario… Yo reviso los errores más frecuentes y luego comparas con un modelo.' }]); }

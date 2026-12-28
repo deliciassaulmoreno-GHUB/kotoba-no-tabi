@@ -68,11 +68,13 @@ function versusQ(e) {
   return finalizeQ({ prompt: `¿Cuál es «<b>${esc(e.es)}</b>»?`, big: '', src, opts: src.map(o => wordHTML(o)), entry: e, speakAfter: sayOf(e), explain: `${wordHTML(e)} = ${esc(e.es)} · ${wordHTML(c)} = ${esc(c.es)}` });
 }
 function otherExQ(e) { const o = otherEx(e); return o && sentenceQ(o, false); }
+// acertarla afloja el atasco, como mucho una vez al día
+function suelta(id) { const k = S.known[id]; if (k.lp && k.sd !== dayKey()) { k.sd = dayKey(); if (!--k.lp) { delete k.lp; delete k.sd; } } }
 async function stuckSet() {
   const l = stuckList().slice(0, 5); if (!l.length) return say({ who: 'Sakura', es: 'Ahora mismo no se te resiste nada. Aquí aparecerá lo que olvides varias veces.' });
   for (const e of l) await stuckCard(e);
   const bad = new Set(), run = await runSet('Las que se resisten', [...shuffle(l).map(e => ({ e, q: () => versusQ(e) || makeQuestion(e) })), ...shuffle(l).map(e => ({ e, q: () => { const q = otherExQ(e); if (q) q.entry = e; return q || makeQuestion(e); } }))], false, bad);
-  for (const e of l) { const k = S.known[e.id]; if (!bad.has(e.id) && k.lp && k.sd !== dayKey()) { k.sd = dayKey(); if (!--k.lp) { delete k.lp; delete k.sd; } } }
+  for (const e of l) if (!bad.has(e.id)) suelta(e.id);
   save(); const left = stuckList().length; await say({ who: 'Sakura', es: `${run.hit} de ${run.total}. ${left ? `Quedan <b>${left}</b> por soltar: vuelve mañana, que un día por medio ayuda.` : '¡Ya no se te resiste ninguna!'}` });
 }
 
