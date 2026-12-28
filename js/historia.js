@@ -467,14 +467,14 @@ F おばあさんは、{約束|やくそく}を {忘|わす}れて いません�
 F ノートは、まだ {半分|はんぶん} {白|しろ}いです。{次|つぎ}の ページは、あなたが {書|か}いて ください。あなたの {日本語|にほんご}で。 // El cuaderno aún está medio en blanco. Las próximas páginas escríbelas tú. Con tu japonés.
 `;
 const HISTORIA = [], HTAG = ['', 'N5–N4', 'N3–N2', 'N1'];
-HISTORIA_TEXT.trim().split('\n').forEach(line => {
+[HISTORIA_TEXT, CARTAS_TEXT].forEach((txt, i) => txt.trim().split('\n').forEach(line => {   // parte 1: el cuaderno · parte 2: las cartas a Hana (js/cartas.js)
   const h = HISTORIA[HISTORIA.length - 1], t = h && h.texts[h.texts.length - 1], m = line.match(/^([PORVF]) (.*)$/), p = (m ? m[2] : line).split(' // ');
-  if (line[0] === '%') { const [map, title, es, who, look, at] = line.slice(1).split('|'); HISTORIA.push({ id: map, map, giver: 'hist_' + map, title: title.replace(/¦/g, '|'), es, who, look, at, fin: [], texts: [] }); }
+  if (line[0] === '%') { const [map, title, es, who, look, at] = line.slice(1).split('|'); HISTORIA.push({ id: map, map, part: i + 1, giver: 'hist_' + map, title: title.replace(/¦/g, '|'), es, who, look, at, fin: [], texts: [] }); }
   else if (line[0] === '@') h.texts.push({ id: `H_${h.id}_${line[1]}`, k: 'L', lvl: [0, 2, 4, 5][+line[1]], tag: HTAG[+line[1]], title: h.title, es: h.es, ls: [], qs: [], cat: 'texto' });
   else if (!m) line[0] === '?' ? t.qs.push({ q: p[0].slice(1), o: p.slice(1, 5), why: p[5] }) : t.ls.push({ who: null, jp: p[0], es: p[1] });
   else if (m[1] === 'P') h.page = { who: 'Abuela', jp: p[0], es: p[1] };
   else if (m[1] === 'O') h.offer = { jp: p[0], es: p[1], q: p[2], o: p.slice(3) };
   else if (m[1] === 'R') h.step = { hint: p[0], jp: p[1], es: p[2], q: p[3], o: p.slice(4) };
   else if (m[1] === 'V') h.end = { hint: p[0], jp: p[1], es: p[2] };
-  else h.fin.push({ who: 'Hana', jp: p[0], es: p[1] });
-});
+  else h.fin.push({ who: i ? h.who : 'Hana', jp: p[0], es: p[1] });
+}));

@@ -217,5 +217,6 @@ for (const id in LAYOUT) {
   m.arrive = l.arrive || l.station; m.snow = l.snow;
 }
 // cronistas de la historia principal, junto al monumento de cada lugar
-const CHRON_AT = { asakusa: [13, 10], ueno: [16, 8], tokio: [15, 15], kamakura: [16, 12], sendai: [10, 10], sapporo: [25, 9], kyoto: [26, 20], nara: [23, 10], osakajo: [21, 12], hiroshima: [19, 20], fukuoka: [36, 14], naha: [33, 10] };
+const CHRON_AT = { asakusa: [13, 10], ueno: [16, 8], tokio: [15, 15], kamakura: [16, 12], sendai: [10, 10], sapporo: [25, 9], kyoto: [26, 20], nara: [23, 10], osakajo: [21, 12], hiroshima: [19, 20], fukuoka: [36, 14], naha: [33, 10],
+  aomori: [20, 32], hiraizumi: [23, 10], koyasan: [30, 23], izumo: [33, 11], kumamoto: [16, 13], yakushima: [27, 12] };
 HISTORIA.forEach(h => { const [x, y] = CHRON_AT[h.map]; MAPS[h.map].npcs.push({ id: h.giver, name: h.who, look: h.look, x, y, dir: 'down', lines: [] }); });

@@ -973,11 +973,13 @@ function drawMark(g, x, y, k, t) {
 // ---------- HISTORIA PRINCIPAL (js/historia.js) ----------
 // S.hist[id]: 1 = hay que ver a alguien · 2 = toca leer · 'fin' = página conseguida
 const histOf = at => HISTORIA.find(h => h.giver === at || h.at === at);
-const histLeft = () => HISTORIA.filter(h => !histDone(h.id));
-const histReady = h => h.id !== 'naha' || histLeft().length === 1;   // el último capítulo pide todas las demás páginas
+const histPart = p => HISTORIA.filter(h => h.part === p), histLeft = (p = 1) => histPart(p).filter(h => !histDone(h.id));
+const histReady = h => histPart(h.part).pop() !== h || histLeft(h.part).length === 1;   // el último capítulo de cada parte pide todos los demás
+const cartasListas = () => !histLeft(2).length && histDone('naha') && !S.flags.cartas;   // las seis cartas están listas para entregárselas a Hana
 function histMark(at) {
   const h = at && histOf(at), s = h && S.hist[h.id];
-  if (!h || s === 'fin') return null;
+  if (!h) return null;
+  if (s === 'fin') return at === 'hist_naha' && cartasListas() ? '!M' : null;
   return at === h.at ? (s === 1 ? '?M' : null) : s === undefined ? (histReady(h) ? '!M' : null) : s === 2 ? '?M' : null;
 }
 const setHist = (h, v) => { S.hist[h.id] = v; save(); };
@@ -990,17 +992,18 @@ async function histTalk(n) {
     S.xp += await questAsk(n.name, h.step) ? 3 : 8;
     setHist(h, 2); sfx('sel'); toast(`⭐ ${h.end.hint}`); return true;
   }
+  if (s === 'fin' && h.id === 'naha' && cartasListas()) { await entregaCartas(); return true; }
   if (s === 'fin') {
     const c = await choose(['Leer otra vez la historia', 'Ahora no'], { prompt: { who: h.who, jp: h.end.jp, es: h.end.es } });
     if (c === 0) await histRead(h, true);
     return true;
   }
   if (s === undefined) {
-    if (!histReady(h)) { await say({ who: h.who, es: `Vienes por el cuaderno, ¿verdad? Trae primero todas las demás páginas. Te faltan <b>${histLeft().length - 1}</b>: míralas en Menú → Misiones.` }); return true; }
-    const c = await choose(['Sí, quiero conocerla', 'Ahora no'], { prompt: { who: h.who, es: `Guardo una página del cuaderno de tu abuela. Para dártela, tienes que entender la historia de este lugar. ¿Empezamos?` } });
+    if (!histReady(h)) { await say({ who: h.who, es: h.part === 2 ? `Tengo la última carta. Pero hay que leerlas en orden: trae primero las demás. Te faltan <b>${histLeft(2).length - 1}</b>: míralas en Menú → Misiones.` : `Vienes por el cuaderno, ¿verdad? Trae primero todas las demás páginas. Te faltan <b>${histLeft().length - 1}</b>: míralas en Menú → Misiones.` }); return true; }
+    const c = await choose(['Sí, quiero conocerla', 'Ahora no'], { prompt: { who: h.who, es: h.part === 2 ? 'Guardo una carta que tu abuela dejó aquí en 1992, para una amiga que se llama Hana. Para dártela, tienes que entender la historia de este lugar. ¿Empezamos?' : 'Guardo una página del cuaderno de tu abuela. Para dártela, tienes que entender la historia de este lugar. ¿Empezamos?' } });
     if (c !== 0) return true;
     await questAsk(h.who, h.offer);
-    setHist(h, 1); sfx('stamp'); toast(`⭐ Historia principal: <b>${esc(h.es)}</b>`);
+    setHist(h, 1); sfx('stamp'); toast(`⭐ ${h.part === 2 ? 'Cartas a Hana' : 'Historia principal'}: <b>${esc(h.es)}</b>`);
     await say(`⭐ <b>${esc(h.es)}</b><br>${h.step.hint}`); return true;
   }
   if (s === 1) { await say({ who: h.who, es: h.step.hint }); return true; }
@@ -1008,16 +1011,30 @@ async function histTalk(n) {
   if (!await histRead(h)) { await say({ who: h.who, es: 'Todavía no la has entendido del todo. Vuelve a hablar conmigo cuando quieras intentarlo otra vez.' }); return true; }
   setHist(h, 'fin'); S.xp += 60; sfx('stamp'); save();
   await say({ who: h.who, jp: h.end.jp, es: h.end.es });
-  await histPage(h, '¡Nueva página del cuaderno!');
+  await histPage(h, h.part === 2 ? '¡Una carta para Hana!' : '¡Nueva página del cuaderno!');
   if (h.fin.length) {
     await say(h.fin);
-    await showOverlay('card', `<div class="ctitle">⭐ ¡Historia principal completada!</div><div class="big" style="font-size:22px">📔</div><div class="mean">Has reunido las ${HISTORIA.length} páginas del cuaderno de tu abuela.</div><div class="small">Puedes releerlo en Menú → Misiones. La carta te espera en el camino al N1.</div><div class="hint">Z para continuar</div>`, ['a']);
+    if (h.part === 2) await say(histDone('naha') ? '💌 Tienes las seis cartas. Llévaselas a <b>Hana</b>: te espera en <b>Okinawa</b>.' : '💌 Tienes las seis cartas. Para saber quién es Hana, completa antes <b>el cuaderno de la abuela</b>: Menú → Misiones → Historia principal.');
+    else await showOverlay('card', `<div class="ctitle">⭐ ¡Historia principal completada!</div><div class="big" style="font-size:22px">📔</div><div class="mean">Has reunido las ${histPart(1).length} páginas del cuaderno de tu abuela.</div><div class="small">Puedes releerlo en Menú → Misiones. La carta te espera en el camino al N1.</div><div class="hint">Z para continuar</div>`, ['a']);
   }
   const to = Object.keys(HNEED).filter(k => HNEED[k] === h.id && !wasOpen(k)), open = to.filter(isOpen), shut = to.filter(k => !isOpen(k));
   if (open.length) await say(`🗾 Ya puedes ir a: ${open.map(k => `<b>${placeName(k)}</b>`).join(', ')}.`);
   if (shut.length) await say(`Con esta página y el sello de ${[...new Set(shut.flatMap(k => NEED[k]))].filter(id => !S.stamps.includes(id)).map(id => `<b>${STAMPS.find(x => x.id === id).name}</b>`).join(' o de ')} podrás ir a: ${shut.map(k => `<b>${placeName(k)}</b>`).join(', ')}.`);
+  if (h.id === 'naha' && cartasListas()) await say('💌 Y llevas contigo las seis cartas de tu abuela. Vuelve a hablar con <b>Hana</b> para entregárselas.');
   checkRank(); return true;
 }
+// Final de la segunda parte: Hana lee las cartas y contesta
+async function entregaCartas() {
+  if (await choose(['Sí, entregárselas', 'Todavía no'], { prompt: { who: 'Hana', es: 'Llevas un paquete de cartas muy antiguas… ¿Son para mí?' } }) !== 0) return;
+  await withMusic('templo', async () => {
+    await say(CARTA_HANA);
+    await showOverlay('panel letter', `<h2>💌 La respuesta de Hana</h2>${respuestaHTML()}<button class="close">✖</button>`);
+  });
+  S.flags.cartas = true; S.xp += 120; sfx('stamp'); save();
+  await showOverlay('card', '<div class="ctitle">💌 ¡Cartas entregadas!</div><div class="big" style="font-size:22px">📔</div><div class="mean">Treinta y cuatro años después, las seis cartas han llegado a Okinawa.</div><div class="small">La respuesta de Hana está en Menú → Misiones → Cartas a Hana.</div><div class="hint">Z para continuar</div>', ['a']);
+  checkRank();
+}
+const respuestaHTML = () => CARTA_RESPUESTA.map(l => `<div class="lt"><div class="ljp">${jpHTML(l.jp)} ${spkBtn(l.jp, 'Hana')}</div><div class="exe">${esc(l.es)}</div></div>`).join('');
 // La misma historia, en la versión de tu nivel (o más difícil); al releer, en la que quieras
 async function histRead(h, again) {
   if (!S.level) { await textPanel(h.texts[0], true); return true; }
@@ -1030,24 +1047,28 @@ async function histRead(h, again) {
     if (await choose(['Intentarlo otra vez', 'Más tarde'], { prompt: { who: h.who, es: `Has acertado ${hits} de ${t.qs.length}; hacen falta ${Math.floor(t.qs.length / 2) + 1}. ¿Lo intentas de nuevo?` } }) !== 0) return false;
   }
 }
-const pageHTML = h => `<div class="small">Página ${HISTORIA.indexOf(h) + 1} de ${HISTORIA.length} · ${placeName(h.map)}</div><div class="lt"><div class="ljp">${jpHTML(h.page.jp)} ${spkBtn(h.page.jp, 'Abuela')}</div><div class="exe">${esc(h.page.es)}</div></div>`;
-const histPage = (h, title) => showOverlay('panel letter', `<h2>📔 ${title || 'El cuaderno de la abuela'}</h2>${pageHTML(h)}<button class="close">✖</button>`);
-const showDiary = () => showOverlay('panel letter', `<h2>📔 El cuaderno de la abuela</h2>${HISTORIA.filter(h => histDone(h.id)).map(pageHTML).join('') || '<div class="exe">Todavía no tienes ninguna página. La primera la guarda la cronista Kiku, junto al Sensō-ji de Asakusa.</div>'}<button class="close">✖</button>`);
-async function showHist() {
-  for (let i = Math.max(0, HISTORIA.findIndex(h => !histDone(h.id)));;) {
-    i = await choose([...HISTORIA.map(h => { const s = S.hist[h.id]; return `${s === 'fin' ? '✅' : s ? '⭐' : isOpen(h.map) && histReady(h) ? '❗' : '🔒'} ${esc(h.es)}<small>${placeName(h.map).replace('Tokio · ', '')}</small>`; }), 'Volver'], { cls: 'menu texts', start: i });
-    const h = HISTORIA[i]; if (!h) return;
+const pageHTML = h => `<div class="small">${h.part === 2 ? 'Carta' : 'Página'} ${histPart(h.part).indexOf(h) + 1} de ${histPart(h.part).length} · ${placeName(h.map)}</div><div class="lt"><div class="ljp">${jpHTML(h.page.jp)} ${spkBtn(h.page.jp, 'Abuela')}</div><div class="exe">${esc(h.page.es)}</div></div>`;
+const histPage = (h, title) => showOverlay('panel letter', `<h2>${h.part === 2 ? '💌' : '📔'} ${title || (h.part === 2 ? 'Cartas a Hana' : 'El cuaderno de la abuela')}</h2>${pageHTML(h)}<button class="close">✖</button>`);
+const showDiary = () => showOverlay('panel letter', `<h2>📔 El cuaderno de la abuela</h2>${histPart(1).filter(h => histDone(h.id)).map(pageHTML).join('') || '<div class="exe">Todavía no tienes ninguna página. La primera la guarda la cronista Kiku, junto al Sensō-ji de Asakusa.</div>'}<button class="close">✖</button>`);
+async function showHist(part = 1) {
+  const all = histPart(part);
+  if (part === 2 && !Object.keys(S.hist).some(k => all.some(h => h.id === k))) await say({ who: 'Sakura', es: 'Tu abuela volvió a Japón en 1992 para buscar a su amiga <b>Hana</b>. No la encontró, pero le dejó seis cartas por el camino, de norte a sur. ¿Las reunimos?' });
+  for (let i = Math.max(0, all.findIndex(h => !histDone(h.id)));;) {
+    i = await choose([...all.map(h => { const s = S.hist[h.id]; return `${s === 'fin' ? '✅' : s ? '⭐' : isOpen(h.map) && histReady(h) ? '❗' : '🔒'} ${esc(h.es)}<small>${placeName(h.map).replace('Tokio · ', '')}</small>`; }), ...(part === 2 && !histLeft(2).length ? ['💌 La entrega a Hana'] : []), 'Volver'], { cls: 'menu texts', start: i });
+    const h = all[i];
+    if (!h && i === all.length && part === 2 && !histLeft(2).length) { if (S.flags.cartas) await showOverlay('panel letter', `<h2>💌 La respuesta de Hana</h2>${respuestaHTML()}<button class="close">✖</button>`); else await say(histDone('naha') ? 'Lleva las cartas a <b>Hana</b>, en <b>Okinawa</b>: tiene un <b>!</b> rojo encima.' : 'Primero completa <b>el cuaderno de la abuela</b>: así sabrás quién es Hana y dónde está.'); continue; }
+    if (!h) return;
     const s = S.hist[h.id];
     if (s === 'fin') {
-      const c = await choose(['📔 Página del cuaderno', '📖 Leer la historia', 'Volver'], { cls: 'menu' });
+      const c = await choose([part === 2 ? '💌 Leer la carta' : '📔 Página del cuaderno', '📖 Leer la historia', 'Volver'], { cls: 'menu' });
       if (c === 0) await histPage(h); else if (c === 1) await histRead(h, true);
-    } else await say(s === 1 ? h.step.hint : s === 2 ? h.end.hint : !isOpen(h.map) ? lockMsg(h.map) : histReady(h) ? `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.` : 'Este es el último capítulo: antes tienes que reunir todas las demás páginas.');
+    } else await say(s === 1 ? h.step.hint : s === 2 ? h.end.hint : !isOpen(h.map) ? lockMsg(h.map) : histReady(h) ? `Busca a <b>${h.who}</b> en <b>${placeName(h.map)}</b>: lleva un <b>!</b> rojo encima.` : part === 2 ? 'Esta es la última carta: antes tienes que reunir las otras cinco.' : 'Este es el último capítulo: antes tienes que reunir todas las demás páginas.');
   }
 }
 async function showMissions() {
   for (let i = 0;;) {
-    i = await choose([`⭐ Historia principal (${HISTORIA.length - histLeft().length}/${HISTORIA.length})`, `🎒 Un año en Japón (${vidaCount()}/${VIDA.length})`, `🏮 Misiones de nivel (${arcDone()}/${arcAll()})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
-    if (i === 0) await showHist(); else if (i === 1) await showVida(); else if (i === 2) await showArcs(); else if (i === 3) await showDiary(); else if (i === 4) await showQuests(); else if (i === 5) await showEki(); else return;
+    i = await choose([`⭐ Historia principal (${histPart(1).length - histLeft().length}/${histPart(1).length})`, `💌 Cartas a Hana (${histPart(2).length - histLeft(2).length}/${histPart(2).length})`, `🎒 Un año en Japón (${vidaCount()}/${VIDA.length})`, `🏮 Misiones de nivel (${arcDone()}/${arcAll()})`, '📔 El cuaderno de la abuela', `📜 Encargos de la gente (${QUESTS.filter(q => questDone(q.id)).length}/${QUESTS.length})`, `🔖 Sellos de estación (${ekiCount()}/${EKI_IDS.length})`, 'Volver'], { cls: 'menu', start: i });
+    const go = [showHist, () => showHist(2), showVida, showArcs, showDiary, showQuests, showEki][i]; if (!go) return; await go();
   }
 }
 async function showQuests() {
@@ -1355,6 +1376,7 @@ const JAPAN = [
   [[104, 123], [122, 121], [128, 127], [116, 131], [104, 129]],
   [[64, 120], [78, 122], [83, 134], [77, 146], [68, 148], [61, 138], [59, 126]],
   [[26, 146], [34, 144], [36, 154], [28, 156]],
+  [[71, 153], [77, 153], [78, 158], [72, 159]],   // Yakushima
 ];
 async function showWorld() {
   const c = mkCanvas(240, 160), g = c.getContext('2d'), P = new Px(240, 160);
@@ -1574,7 +1596,7 @@ async function newGame() {
   await pickLook(false);
   const c = await choose(['Hacer la prueba de nivel', 'Empezar desde cero'], { prompt: { who: 'Sakura', es: 'Para adaptar el viaje a ti, ¿hacemos una prueba de nivel? Se adapta a ti: si estás empezando, son unos minutos.' }, cancel: false });
   const L = c === 0 ? await withMusic('examen', () => placementTest()) : 0;
-  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_menu = S.flags.news_papeles = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
+  setLevel(L, true); S.cert = L; S.flags.story = S.flags.news_cartas = S.flags.news_menu = S.flags.news_papeles = S.flags.news_textos = S.flags.news_real = S.flags.news_trazos = S.flags.news_charla2 = S.flags.news_tokio = S.flags.news_japon = S.flags.news_vocab = S.flags.news_lect = S.flags.news_gram = S.flags.news_hist = S.flags.news_10mil = S.flags.news_music = S.flags.news_zonas = S.flags.news_eki = S.flags.news_prac = S.flags.news_nivel = S.flags.news_nivel2 = S.flags.news_plan = S.flags.news_rep = S.flags.news_habla = S.flags.news_cuentos = S.flags.news_cuentos2 = S.flags.news_charla = true;
   await say([{ who: 'Sakura', es: `Tu nivel: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>` }, { who: 'Sakura', es: LEVEL_MSG[L] },
     { who: 'Sakura', es: 'Puedes cambiar el nivel y las ayudas (romaji, furigana, voz) en Menú → Opciones, y ver tu progreso en Menú → Camino al N1. ¡Vamos a Asakusa!' }]);
   await fadeTo(1);
@@ -1622,6 +1644,7 @@ async function titleScreen() {
     if (S.flags.news_cuentos && !S.flags.news_cuentos2 && S.level >= 3) { S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'Ya hay <b>historias cortas</b> también de <b>N3, N2 y N1</b>. Están en Practicar → Leer → Historias cortas.' }]); }
     if (!S.flags.news_cuentos && S.level >= 1) { S.flags.news_cuentos = true; if (S.level >= 3) S.flags.news_cuentos2 = true; save(); await say([{ who: 'Sakura', es: 'He traído <b>historias cortas</b> para tu nivel. Están en Practicar → Leer → <b>Historias cortas</b>, ordenadas según las palabras que ya sabes. Toca cualquier palabra para ver qué significa.' }]); }
     if (!S.flags.news_charla) { S.flags.news_charla = true; save(); await say([{ who: 'Sakura', es: `Novedades: en Practicar ya puedes <b>escribir a mano</b>${S.level ? ' y tener <b>conversaciones</b> en las que contestas con tus propias palabras, sin opciones' : ''}.` }, { who: 'Sakura', es: 'Y en Menú → <b>Mi progreso</b> verás qué recuerdas de verdad y qué conviene reforzar.' }]); }
+    if (!S.flags.news_cartas) { S.flags.news_cartas = true; save(); await say([{ who: 'Sakura', es: '¡Hay <b>seis lugares nuevos</b> con sus misiones! Aomori, Hiraizumi, Kōya-san, Izumo, Kumamoto y Yakushima. Se llega desde Sendai, Osaka, Himeji, Hiroshima y Fukuoka.' }, { who: 'Sakura', es: 'Y la historia sigue: tu abuela volvió a Japón en 1992 y dejó en ellos seis <b>cartas para Hana</b>. Las tienes en Menú → Misiones.' }]); }
     if (!S.flags.news_menu) { S.flags.news_menu = true; save(); await say([{ who: 'Sakura', es: 'He ordenado <b>Menú → Practicar</b>: ahora los ejercicios están en grupos (<b>Leer, Escuchar, Hablar, Escribir, Gramática y Palabras</b>). Está todo lo de antes, solo que más fácil de encontrar.' }]); }
     if (!S.flags.news_papeles) { S.flags.news_papeles = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → Leer → <b>Cosas reales</b> hay cartas, carteles, recibos, horarios y formularios como los de Japón. Tú decides qué harías.' }]); }
     if (!S.flags.news_textos) { S.flags.news_textos = true; save(); await say([{ who: 'Sakura', es: 'Novedades: en Practicar → Escribir → <b>Escribir un texto</b> tienes temas cortos de cada nivel: un mensaje, una nota, un diario… Yo reviso los errores más frecuentes y luego comparas con un modelo.' }]); }

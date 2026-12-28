@@ -11,6 +11,7 @@ const NEED = {
   tokaido: ['asakusa'], kyoto: ['asakusa', 'nagoya'], arashiyama: ['kyoto'], kinkaku: ['kyoto'], nara: ['kyoto'], osaka: ['kyoto'], osakajo: ['osaka'], hiroshima: ['osaka'], miyajima: ['osaka'], fukuoka: ['hiroshima'],
   takayama: ['nagoya'], shirakawa: ['takayama', 'kanazawa'], sapporo: ['sendai'], naha: ['fukuoka'],
   yokohama: ['tokio'], hakone: ['yokohama'], ise: ['nagoya'], kobe: ['osaka'], himeji: ['kobe'], matsuyama: ['hiroshima'], nagasaki: ['fukuoka'], hakodate: ['sendai'],
+  hiraizumi: ['sendai'], aomori: ['hiraizumi', 'hakodate'], koyasan: ['osaka'], izumo: ['himeji', 'hiroshima'], kumamoto: ['fukuoka'], yakushima: ['kumamoto'],
 };
 const CITY = { kyoto: 'Kioto', osaka: 'Osaka', hiroshima: 'Hiroshima' };
 const placeName = id => CITY[id] || REGIONS[MAPS[id].region].name;
@@ -33,7 +34,9 @@ const SHINKANSEN = ['tokio', 'nagoya', 'kyoto', 'osaka', 'kobe', 'himeji', 'hiro
 const LINKS = [['asakusa', 'nikko', 'tren'], ['tokio', 'kamakura', 'tren'], ['kyoto', 'nara', 'tren'], ['osaka', 'nara', 'tren'], ['kyoto', 'arashiyama', 'tren'], ['kyoto', 'kinkaku', 'bus'], ['osaka', 'osakajo', 'metro'], ['nagoya', 'takayama', 'tren'],
   ['takayama', 'shirakawa', 'bus'], ['kanazawa', 'shirakawa', 'bus'], ['tokio', 'sendai', 'shin'], ['tokio', 'kanazawa', 'shin'], ['sendai', 'sapporo', 'shin'], ['tokio', 'sapporo', 'avion'], ['tokio', 'naha', 'avion'], ['fukuoka', 'naha', 'avion'],
   ['tokio', 'yokohama', 'tren'], ['yokohama', 'kamakura', 'tren'], ['yokohama', 'hakone', 'tren'], ['shinjuku', 'hakone', 'tren'], ['nagoya', 'ise', 'tren'], ['nara', 'ise', 'tren'], ['osaka', 'kobe', 'tren'], ['kobe', 'himeji', 'tren'],
-  ['hiroshima', 'matsuyama', 'barco'], ['fukuoka', 'nagasaki', 'tren'], ['sendai', 'hakodate', 'shin'], ['hakodate', 'sapporo', 'tren']];
+  ['hiroshima', 'matsuyama', 'barco'], ['fukuoka', 'nagasaki', 'tren'], ['sendai', 'hakodate', 'shin'], ['hakodate', 'sapporo', 'tren'],
+  ['sendai', 'hiraizumi', 'tren'], ['hiraizumi', 'aomori', 'shin'], ['sendai', 'aomori', 'shin'], ['tokio', 'aomori', 'shin'], ['aomori', 'hakodate', 'shin'], ['osaka', 'koyasan', 'tren'], ['himeji', 'izumo', 'tren'], ['hiroshima', 'izumo', 'bus'], ['tokio', 'izumo', 'tren'],
+  ['fukuoka', 'kumamoto', 'shin'], ['fukuoka', 'yakushima', 'avion'], ['kumamoto', 'yakushima', 'barco']];
 const RIDE = { metro: { ico: '🚇', name: 'Metro' }, tren: { ico: '🚃', name: 'Tren' }, bus: { ico: '🚌', name: 'Autobús' }, shin: { ico: '🚄', name: 'Shinkansen' }, avion: { ico: '✈️', name: 'Avión' }, barco: { ico: '⛴️', name: 'Ferry' } };
 function linksFrom(id) {
   const out = [], add = (to, kind) => { if (to !== id && MAPS[to] && !out.some(o => o.to === to && o.kind === kind)) out.push({ to, kind }); };
@@ -49,6 +52,7 @@ const EKIBEN = {
   osaka: ['たこ{飯|めし}{弁当|べんとう}', 'arroz con pulpo'], hiroshima: ['あなごめし', 'arroz con anguila de mar'], fukuoka: ['かしわめし', 'arroz con pollo'], sendai: ['{牛|ぎゅう}たん{弁当|べんとう}', 'lengua de ternera a la brasa'],
   kanazawa: ['ますの{寿司|すし}', 'sushi prensado de trucha'], sapporo: ['いくら{弁当|べんとう}', 'huevas de salmón'],
   yokohama: ['シウマイ{弁当|べんとう}', 'empanadillas chinas al vapor'], ise: ['てこね{寿司|ずし}', 'arroz con atún marinado, plato de pescadores'], kobe: ['{牛|ぎゅう}めし', 'arroz con ternera'], himeji: ['{穴子|あなご}{寿司|ずし}', 'sushi de anguila de mar'], matsuyama: ['{鯛|たい}めし', 'arroz con besugo'], nagasaki: ['{角煮|かくに}めし', 'arroz con panceta guisada'], hakodate: ['いかめし', 'calamar relleno de arroz'],
+  aomori: ['ほたて{弁当|べんとう}', 'vieiras de la bahía con arroz'], hiraizumi: ['うにご{飯|はん}{弁当|べんとう}', 'arroz con erizo de mar'], koyasan: ['{柿|かき}の{葉|は}{寿司|ずし}', 'sushi envuelto en hoja de caqui'], izumo: ['{出雲|いずも}そば{弁当|べんとう}', 'fideos de alforfón al estilo de Izumo'], kumamoto: ['{鮎|あゆ}{弁当|べんとう}', 'arroz con ayu, un pescado de río'],
 };
 const cityOf = id => MAPS[id].station;
 const PLATFORMS = [['{十四番線|じゅうよんばんせん}', 14], ['{十六番線|じゅうろくばんせん}', 16], ['{二十番線|にじゅうばんせん}', 20], ['{二十三番線|にじゅうさんばんせん}', 23]];
@@ -64,7 +68,8 @@ const arriveLine = id => ({ who: 'Megafonía', jp: `まもなく、${PLACE_JP[id
 const PLACE_JP = { tokio: '{東京|とうきょう}', nagoya: '{名古屋|なごや}', kyoto: '{京都|きょうと}', osaka: '{新大阪|しんおおさか}', hiroshima: '{広島|ひろしま}', fukuoka: '{博多|はかた}', sendai: '{仙台|せんだい}', kanazawa: '{金沢|かなざわ}', sapporo: '{札幌|さっぽろ}', naha: '{那覇|なは}',
   nikko: '{日光|にっこう}', kamakura: '{鎌倉|かまくら}', nara: '{奈良|なら}', arashiyama: '{嵐山|あらしやま}', kinkaku: '{金閣寺|きんかくじ}', osakajo: '{大阪城|おおさかじょう}', takayama: '{高山|たかやま}', shirakawa: '{白川郷|しらかわごう}', asakusa: '{浅草|あさくさ}', ueno: '{上野|うえの}', akihabara: '{秋葉原|あきはばら}',
   shibuya: '{渋谷|しぶや}', shinjuku: '{新宿|しんじゅく}', harajuku: '{原宿|はらじゅく}', shiba: '{芝公園|しばこうえん}', odaiba: 'お{台場|だいば}', gotokuji: '{豪徳寺|ごうとくじ}', todoroki: '{等々力|とどろき}', kichijoji: '{吉祥寺|きちじょうじ}',
-  yokohama: '{横浜|よこはま}', hakone: '{箱根湯本|はこねゆもと}', ise: '{伊勢市|いせし}', kobe: '{神戸|こうべ}', himeji: '{姫路|ひめじ}', matsuyama: '{松山|まつやま}', nagasaki: '{長崎|ながさき}', hakodate: '{函館|はこだて}' };
+  yokohama: '{横浜|よこはま}', hakone: '{箱根湯本|はこねゆもと}', ise: '{伊勢市|いせし}', kobe: '{神戸|こうべ}', himeji: '{姫路|ひめじ}', matsuyama: '{松山|まつやま}', nagasaki: '{長崎|ながさき}', hakodate: '{函館|はこだて}',
+  hiraizumi: '{平泉|ひらいずみ}', aomori: '{青森|あおもり}', koyasan: '{高野山|こうやさん}', izumo: '{出雲市|いずもし}', kumamoto: '{熊本|くまもと}', yakushima: '{屋久島|やくしま}' };
 // todas las frases fijas, para grabar sus voces
 const travelLines = () => [L_CLERK, L_SEAT, L_BENTO, L_MANNER, L_PLANE, L_BUS, L_FERRY, ...PLATFORMS.map(platformLine), ...Object.keys(PLACE_JP).filter(id => MAPS[id]).map(arriveLine), ...ekiLines()];
 
