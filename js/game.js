@@ -225,6 +225,7 @@ document.addEventListener('keydown', e => {
   if (e.repeat && !DIRK.includes(k)) return;
   press(k);
 });
+addEventListener('blur', () => { for (const k in held) held[k] = false; });   // al cambiar de ventana no llega el keyup
 document.addEventListener('keyup', e => { if (e.key === 'Shift') held.run = false; const k = KEYMAP[e.code]; if (k) held[k] = false; });
 document.querySelectorAll('.giro').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (!modals.length) TRES.turn(+b.dataset.g); }));
 document.querySelectorAll('#pad button').forEach(b => {
@@ -760,7 +761,7 @@ function updateMap(dt) {
   if (tileAt(nx, ny) === ',') G.fx.push({ k: 'grass', x: nx, y: ny, t: 0, ms: 330 });
 }
 function playerFrame() {
-  if (G.mv) return G.mv.run ? (G.mv.p < 10 ? 4 + (G.stepN % 2) : 3) : stepFrame(G.mv.p, G.stepN);
+  if (G.mv) return G.mv.run ? (G.mv.p < 10 ? 3 : 4 + (G.stepN % 2)) : stepFrame(G.mv.p, G.stepN);
   if (G.bump) return G.bump < BUMP_MS / 2 ? 1 + (G.bumpN % 2) : 0;
   return G.turn > TURN_MS / 3 ? 1 : 0;
 }

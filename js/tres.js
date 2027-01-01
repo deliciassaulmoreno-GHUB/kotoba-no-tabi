@@ -19,14 +19,18 @@ const TRES = (() => {
   const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n';
   const VS = HEAD + `
 layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; layout(location=2) in vec4 aC; layout(location=3) in vec2 aU;
-uniform mat4 uVP; uniform vec4 uPos; uniform float uPart[6]; uniform float uT; uniform float uChar; uniform float uYaw;
+uniform mat4 uVP; uniform vec4 uPos; uniform float uPart[6]; uniform float uT; uniform float uChar; uniform float uYaw; uniform float uRun;
 out vec3 vW; out vec3 vL; out vec3 vN; out vec4 vC; out vec2 vU; flat out int vM; out float vD;
 void main(){
   vec3 p=aP, n=aN.xyz/127.; vM=int(aN.w); vC=aC; vU=aU*64.-8.;
   if(uChar>.5){
     int k=int(aC.a*255.+.5); float a=k<6?uPart[k]:0.; float y0=k>=4?.34:k>=2?.68:0.;
-    if(k>=2){ float s=sin(a),c=cos(a); p.y-=y0; p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c); n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c); p.y+=y0; }
+    if(k>=2){ float s=sin(a),c=cos(a); p.y-=y0;
+      if(k<4&&p.y<-.12){ float e=-1.5*uRun,es=sin(e),ec=cos(e); p.y+=.12; p=vec3(p.x,p.y*ec-p.z*es-.12,p.y*es+p.z*ec); n=vec3(n.x,n.y*ec-n.z*es,n.y*es+n.z*ec); } // codos doblados
+      if(k>=4&&p.y<-.1){ p.y+=uRun*max(0.,a)*.1; p.z-=uRun*max(0.,a)*.07; } // el pie de atrás se levanta
+      p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c); n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c); p.y+=y0; }
     else p.y+=a;
+    if(k<4) p.z+=uRun*.17*max(0.,p.y-.34); // el cuerpo se echa hacia delante
     float s=sin(uYaw),c=cos(uYaw); p*=uPos.w; p=vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c)+uPos.xyz; n=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c); vC.a=1.;
   } else if(vM==1||vM==18){ float w=max(0.,p.y-(vM==18?0.:.7)); vec2 g=vec2(sin(uT*1.5+p.x*.7+p.z*.5),cos(uT*1.1+p.z*.8))*(vM==18?.12:.022)*w;
     if(vM==18){ vec2 d=p.xz-uPos.xz; float r=length(d); g+=d/max(r,.05)*smoothstep(.75,.1,r)*w*.9; } p.xz+=g; }
@@ -223,9 +227,9 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
   function people(t) {
     const m = G.map, out = [], add = (key, look, dir, x, z, walk, run, me) => {
       const to = YAW[dir]; let a = yaw.get(key) ?? to, d = to - a; d = ((d + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; a += d * .28; yaw.set(key, a);
-      const L = LOOKS[look] || LOOKS.player, s = walk === null ? 0 : Math.sin(walk), amp = run ? 1.05 : .62, bob = walk === null ? Math.sin(t * 2.2 + x * 3) * .006 : Math.abs(Math.cos(walk)) * (run ? .06 : .035);
+      const L = LOOKS[look] || LOOKS.player, s = walk === null ? 0 : Math.sin(walk), amp = run ? 1.05 : .62, bob = walk === null ? Math.sin(t * 2.2 + x * 3) * .006 : run ? 0 : Math.abs(Math.cos(walk)) * .035, hop = run ? Math.abs(s) * .07 : 0;
       const tx = Math.floor(x), tz = Math.floor(z), deck = map.wet[tz] && map.wet[tz][tx] ? .06 : 0;
-      out.push({ mesh: charMesh(look), pos: [x, deck, z, look === 'deer' ? 1 : (L.k || 1) * 1.02], yaw: a, part: [bob, bob * 1.25, s * amp, -s * amp, -s * amp, s * amp], me, who: true });
+      out.push({ mesh: charMesh(look), pos: [x, deck + hop, z, look === 'deer' ? 1 : (L.k || 1) * 1.02], yaw: a, part: [bob, bob * 1.25, s * amp, -s * amp, -s * amp, s * amp], run, me, who: true });
     };
     m.npcs.forEach((n, i) => { const b = n.mv ? 1 - n.mv.p / 16 : 0; add(mapId + (n.id || i), n.look, n.dir, n.x + .5 - (n.mv ? n.mv.dx * b : 0), n.y + .55 - (n.mv ? n.mv.dy * b : 0), n.mv ? (n.mv.p / 16 + n.steps) * Math.PI : null); });
     if (G.door && G.door.k) out.push({ mesh: charMesh('#puerta'), pos: [G.door.x + .5, 0, G.door.y + .94, Math.max(.05, G.door.k)], yaw: 0, part: [0, 0, 0, 0, 0, 0] });
@@ -264,7 +268,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     const now = performance.now(), t = now / 1000; calm(now);
     if (stageKey !== def.key || !stage) { dropW(stage); stage = null; const text = MODELOS.atlas(), [m, parts] = def.build(text), wet = wetGrid(m); stage = world(m, wet, text, parts || MODELOS.scene(m, def.key, wet, text)); stageKey = def.key; scam = null; }
     const v = def.view(t), k = scam && !v.cut ? .07 : 1; scam = scam || { eye: v.eye, tgt: v.tgt }; for (const p of ['eye', 'tgt']) scam[p] = scam[p].map((a, i) => a + (v[p][i] - a) * k);
-    const folk = v.folk.map(c => { const w = c.walk, s = w === undefined || w === null ? 0 : Math.sin(w), idle = Math.sin(t * 2.2 + c.x * 3), bob = c.still ? 0 : w === undefined || w === null ? idle * .008 : Math.abs(Math.cos(w)) * .035; const arm = c.arm || 0, leg = c.sit ? -1.35 : 0; return { mesh: charMesh(c.look), pos: [c.x, c.y || 0, c.z, (c.k || 1) * (LOOKS[c.look] && c.look !== 'deer' ? LOOKS[c.look].k || 1 : 1)], yaw: c.yaw || 0, part: [bob, bob * 1.4, s * .62 - arm, -s * .62 - arm, -s * .62 + leg, s * .62 + leg] }; });
+    const folk = v.folk.map(c => { const w = c.walk, s = w === undefined || w === null ? 0 : Math.sin(w), idle = Math.sin(t * 2.2 + c.x * 3), bob = c.still ? 0 : w === undefined || w === null ? idle * .008 : Math.abs(Math.cos(w)) * .035; const amp = c.run ? 1.05 : .62, hop = c.run ? Math.abs(s) * .07 : 0, arm = c.arm || 0, leg = c.sit ? -1.35 : 0; return { mesh: charMesh(c.look), pos: [c.x, (c.y || 0) + hop, c.z, (c.k || 1) * (LOOKS[c.look] && c.look !== 'deer' ? LOOKS[c.look].k || 1 : 1)], yaw: c.yaw || 0, run: c.run, part: [bob, bob * 1.4, s * amp - arm, -s * amp - arm, -s * amp + leg, s * amp + leg] }; });
     const sh = v.shake || 0, eye = scam.eye.map((a, i) => a + Math.sin(t * (41 + i * 9)) * sh);
     render(stage, { eye, tgt: scam.tgt, fov: v.fov || .5, near: v.near || 1, far: v.far || 90, focus: v.focus || [scam.tgt[0], scam.tgt[2]], folk, me: null, occ: 0, high: v.high || 0, low: v.low === undefined ? .3 : v.low, fog: v.fog, fogR: v.fogR, light: v.light, extra: v.extra, signs: v.signs, all: true, t }); return true;
   }
@@ -279,7 +283,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     const inside = ({ box: b }) => planes.every(p => p[0] * (p[0] > 0 ? b[3] : b[0]) + p[1] * (p[1] > 0 ? b[4] : b[1]) + p[2] * (p[2] > 0 ? b[5] : b[2]) + p[3] > 0);
     const vis = w.chunks.filter(inside), visS = w.chunks.filter(({ box: b }) => b[3] > fc[0] - 17 && b[0] < fc[0] + 15 && b[5] > fc[1] - 16 && b[2] < fc[1] + 16);
 
-    const crowd = (u, list) => { gl.uniform1f(u.uChar, 1); for (const c of list) { gl.uniform4fv(u.uPos, c.pos); gl.uniform1f(u.uYaw, c.yaw); gl.uniform1fv(u.uPart, c.part); gl.bindVertexArray(c.mesh.vao); gl.drawElements(gl.TRIANGLES, c.mesh.n, c.mesh.type, 0); } };
+    const crowd = (u, list) => { gl.uniform1f(u.uChar, 1); for (const c of list) { gl.uniform4fv(u.uPos, c.pos); gl.uniform1f(u.uYaw, c.yaw); gl.uniform1f(u.uRun, c.run ? 1 : 0); gl.uniform1fv(u.uPart, c.part); gl.bindVertexArray(c.mesh.vao); gl.drawElements(gl.TRIANGLES, c.mesh.n, c.mesh.type, 0); } };
     const ground = (u, list) => { gl.uniform1f(u.uT, t); gl.uniform1f(u.uChar, 0); gl.uniform4f(u.uPos, px, 0, pz, 1); for (const c of list) { gl.bindVertexArray(c.vao); gl.drawElements(gl.TRIANGLES, c.n, c.type, 0); } };
     const near = folk.filter(c => c.mesh && (v.all || Math.abs(c.pos[0] - fc[0]) < 19 && Math.abs(c.pos[2] - fc[1]) < 19));
     gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);

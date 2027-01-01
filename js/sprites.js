@@ -157,16 +157,29 @@ const OW = {
   topD1: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '..oaoaabbaAoSo..', '..oaoaabbaAooo..', '..osoccccCo.....', '..ooo...........'], topD2: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '..osoaabbaAoAo..', '..oooaabbaAoAo..', '....occccCoSo...', '...........ooo..'],
   topU1: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '..osoaaaaaAoAo..', '..oooaaaaaAoAo..', '....occccCoSo...', '...........ooo..'], topU2: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '..oaoaaaaaAoSo..', '..oaoaaaaaAooo..', '..osoccccCo.....', '..ooo...........'],
   topR1: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaaAAabo....', '....oaaaAAAoo...', '....oaaaaAoSo...', '....occcccCoo...'], topR2: [11, '.....oaaaao.....', '....oaaaaabo....', '...oAAaaaabo....', '..oAAoaaaabo....', '..oSooaaaaAo....', '...oocccccCo....'],
-  topD4: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '.oAsSaabbaAoAAo.', '..oooaabbaAoSSo.', '....occcccCooo..'], topD5: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '.oaaoaabbaAsSAo.', '.osSoaabbaAooo..', '..ooocccccCo....'],
-  topU4: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '.oaaoaaaaaAoAAo.', '..oooaaaaaAoSSo.', '....occcccCooo..'], topU5: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '.oaaoaaaaaAoAAo.', '.osSoaaaaaAooo..', '..ooocccccCo....'],
-  topR4: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaaAAaboo...', '....oaaaAAASSo..', '....oaaaaaAoo...', '....occcccCo....'], topR5: [11, '.....oaaaao.....', '...ooaaaaabo....', '..oAAAaaaabo....', '..oSooaaaabo....', '...ooaaaaaAo....', '....occcccCo....'],
-  leg4: [17, '....occCccCo....', '....okKoocCo....', '....okKookKo....', '.....ooookkKo...', '........oooo....'], leg5: [17, '....occCccCo....', '....occookKo....', '....okKookKo....', '...okkKoooo.....', '....oooo........'],
-  legR3: [17, '....occcccCo....', '...okoccCo......', '...okKokkKo.....', '....oooooo......'], legR4: [17, '...occcccccCo...', '.okoccooocccCo..', '.okKoo...ookkKo.', '..ooo.....oooo..'],
+  // filas de 20 px: sobresalen dos por cada lado (zancada de perfil)
+  topD3: [11, '....oaaaaaAo....', '...oaaabbaaAo...', '..oaaaabbaaaAo..', '.oaaoaabbaAoAAo.', '..osoaabbaAoSo..', '...oocccccCoo...'],
+  topD4: [11, '....oaaaaaAo....', '..ooaaabbaaAo...', '.oaaaaabbaaaAoo.', '.oasSoabbaAoaAAo', '..oooaabbaAooSSo', '....occcccCo.oo.'], topD5: [11, '....oaaaaaAo....', '...oaaabbaaAoo..', '.ooaaaabbaaaAAo.', 'oaaaoabbaAoSsAo.', 'osSooabbaAAooo..', '.oo.occcccCo....'],
+  topU3: [11, '....oaaaaaAo....', '...oaaaaaaaAo...', '..oaaaaaaaaaAo..', '.oaaoaaaaaAoAAo.', '..oaoaaaaaAoAo..', '...oocccccCoo...'],
+  topU4: [11, '....oaaaaaAo....', '..ooaaaaaaaAo...', '.oaaaaaaaaaaAoo.', '.oaaAoaaaaAoaAAo', '..oooaaaaaAooSSo', '....occcccCo.oo.'], topU5: [11, '....oaaaaaAo....', '...oaaaaaaaAoo..', '.ooaaaaaaaaaAAo.', 'oaaaoaaaaAoAAAo.', 'osSooaaaaAAooo..', '.oo.occcccCo....'],
+  topR3: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaAAaaboo...', '....oaAAAASSo...', '....oaaaaaooo...', '....occcccCo....'],
+  topR4: [11, '.....oaaaao.....', '....oaaaaabo....', '....oaaaaabooo..', '....oaAAAAASSo..', '....oaaaaaAoo...', '....occcccCo....'], topR5: [11, '.....oaaaao.....', '..oooaaaaabo....', '.oAAAaaaaabo....', '.oAoaaaaaabo....', '.oSSoaaaaaAo....', '..ooocccccCo....'],
+  armR5: [13, '..ooAAA.........', '.oAAAoo.........', '.oSSoo..........', '..oo............'], // brazo por delante de la mochila
+  leg4: [17, '....occCccCo....', '....okKoccCo....', '.....ooocCCo....', '........okKo....', '........oooo....'], leg5: [17, '....occCccCo....', '....occookKo....', '....occCooo.....', '....okKo........', '....oooo........'],
+  legR3: [17, '....occcccCo....', '...okoccCo......', '...okKokkKo.....', '....oooooo......'],
+  legR4: [17, '..oo..occcccCo......', '.okKooccccoccCoo....', '.okKCccCoo.occkKo...', '..oooooo....ookkKo..', '..............oooo..'], legR5: [17, '..oo..occcccCo......', '.okKooccccoCCCoo....', '.okkccccoo.oCCkKo...', '..oooooo....ookkKo..', '..............oooo..'],
+  skirt4: [16, '...occcccccCo...', '..occcccccccCo..', '....okKoosSo....', '.....oo.osSo....', '........okKo....', '........oooo....'], skirt5: [16, '...occcccccCo...', '..occcccccccCo..', '....osSookKo....', '....osSo.oo.....', '....okKo........', '....oooo........'],
+  skirtR4: [16, '......occcccCo......', '....occcccccCCo.....', '..oooSSooooossSo....', '.okKSSo....ossSooo..', '.oooo.......ookkKo..', '..............oooo..'],
+  // pies, mangas y vuelo del kimono y la hakama
+  kfD0: [20, '....owwoowwo....', '.....oo..oo.....'], kfD1: [20, '.....ooowwwo....', '.......owwwo....', '........ooo.....'], kfD2: [20, '....owwwooo.....', '....owwwo.......', '.....ooo........'],
+  kfR0: [20, '....owwowwo.....', '.....oo.oo......'], kfR1: [20, '...owwooowwo....', '...ooo...ooo....'], kfR2: [20, '....owwoowwo....', '....ooo..ooo....'], kfR4: [19, '..oaaaaaaaAAAo..', '.owwooooooowwwo.', '.ooo.......oooo.'],
+  kimD4: [13, '.oaao......oaAo.', '.osSo......oaAAo', '..oo.......oSSo.', '............oo..'], kimD5: [13, '.oaao......oaAo.', 'oaaao......osSo.', '.osSo.......oo..', '..oo............'],
+  kimR4: [14, '.......oAAoo....', '.......oAASSo...', '........oooo....'], kimR5: [14, '...oAAo.........', '..oSSAo.........', '...ooo..........'],
   leg0: [17, '....occCccCo....', '....occoocCo....', '....okKookKo....', '....oooooooo....'], leg1: [17, '....occCccCo....', '....okKoocCo....', '....ooookkKo....', '........oooo....'], leg2: [17, '....occCccCo....', '....occookKo....', '....okkKoooo....', '....oooo........'],
   legR0: [17, '....occcccCo....', '.....occCo......', '.....okkKo......', '.....ooooo......'], legR1: [17, '....occcccCo....', '...occoooccCo...', '..okKo..okkKo...', '..oooo..ooooo...'], legR2: [17, '....occcccCo....', '....occoccCo....', '...okKookkKo....', '...ooooooooo....'],
   skirt: [16, '...occcccccCo...', '..occcccccccCo..', '....osSoosSo....', '....okKookKo....', '....oooooooo....'], skirt1: [16, '...occcccccCo...', '..occcccccccCo..', '....okKoosSo....', '....ooookkKo....', '........oooo....'], skirt2: [16, '...occcccccCo...', '..occcccccccCo..', '....osSookKo....', '....okkKoooo....', '....oooo........'],
   skirtR0: [16, '....occcccCo....', '...occccccCCo...', '.....ossSo......', '.....okkKo......', '.....ooooo......'], skirtR1: [16, '....occcccCo....', '...occccccCCo...', '...osSo.osSo....', '..okKo..okkKo...', '..oooo..ooooo...'], skirtR2: [16, '....occcccCo....', '...occccccCCo...', '....osSosSo.....', '...okKookkKo....', '...ooooooooo....'],
-  kimD: [11, '....oawsswAo....', '...oaaawwaaAo...', '..oaaaaawaaaAo..', '..oaaottttoAAo..', '..osoottttooSo..', '...ooaaaaaAoo...', '....oaaaaAAo....', '....oaaaaAAo....', '....oaaaaAAo....', '....owwoowwo....', '.....oo..oo.....'], kimU: [11, '....oawwwwAo....', '...oaaaaaaaAo...', '..oaaattttaaAo..', '..oaaottttoAAo..', '..oaoottttooAo..', '...ooaaaaaAoo...', '....oaaaaAAo....', '....oaaaaAAo....', '....oaaaaAAo....', '....owwoowwo....', '.....oo..oo.....'], kimR: [11, '.....oaawso.....', '....oaaaawo.....', '....oaaaaao.....', '...otaaAtto.....', '...otaAAoSo.....', '....oaaAAo......', '....oaaaaAo.....', '....oaaaaAo.....', '...oaaaaaAAo....', '....owwowwo.....', '.....oo.oo......'],
+  kimD: [11, '....oawsswAo....', '...oaaawwaaAo...', '..oaaaaawaaaAo..', '..oaaottttoAAo..', '..osoottttooSo..', '...ooaaaaaAoo...', '....oaaaaAAo....', '....oaaaaAAo....', '....oaaaaAAo....'], kimU: [11, '....oawwwwAo....', '...oaaaaaaaAo...', '..oaaattttaaAo..', '..oaaottttoAAo..', '..oaoottttooAo..', '...ooaaaaaAoo...', '....oaaaaAAo....', '....oaaaaAAo....', '....oaaaaAAo....'], kimR: [11, '.....oaawso.....', '....oaaaawo.....', '....oaaaaao.....', '...otaaAtto.....', '...otaAAoSo.....', '....oaaAAo......', '....oaaaaAo.....', '....oaaaaAo.....', '...oaaaaaAAo....'],
   hakD: [14, '..oaaottttoaAo..', '..osoccccccoSo..', '...occcccccCo...', '...occCccCcCo...', '..occcCccCccCo..', '..occcCccCccCo..'], hakR: [14, '...oaaaAtto.....', '...oaaAAoSo.....', '....occcco......', '....occcccCo....', '...occcCccCo....', '...occcCccCCo...'],
   packU: [11, '....oggggGGo....', '...oggggggGGo...', '...oggggggGGo...', '...ogGGGGGGGo...', '...oggggggGGo...', '....oooooooo....'], packD: [12, '....g......g....', '....g......g....', '....g......g....'], packR: [11, '..ooo...........', '.oggGo..........', '.oggGo..........', '.oggGo..........', '.ogGGo..........', '..ooo...........'],
   scarfD: [11, '...oyyyyyyyyo...', '....oyyyoyo.....', '.......oyyo.....', '.......oyo......'], scarfU: [11, '...oyyyyyyyyo...'], scarfR: [11, '....oyyyyyo.....', '..oyyoo.........'],
@@ -177,24 +190,27 @@ function owSprite(look, dir, f) {
   const set = (l, hex, tones) => { const r = RID[hex] !== undefined ? hex : mk(hex); [...l].forEach((c, i) => { C[c] = [RID[r], T5(tones[i])]; }); };
   set('sS', L.skin || 'skin', [3, 2]); set('hHi', L.hair, [3, 2, 4]); set('aA', L.a, [3, 2]); set('b', L.b, [3]); set('cC', L.c || L.a, [3, 2]); set('kK', '6a4634', [3, 2]); set('w', 'white', [4]); set('t', L.beard || L.kesa || L.apron || (L.fit === 'hakama' ? L.b : L.b), [3]); set('r', L.pin || 'd84040', [3]); set('qQz', L.hatc || L.a, [3, 2, 4]); set('gG', L.pack || L.a, [3, 2]); set('y', L.scarf || L.a, [3]); C.o = [RID.black, T5(1)]; C.e = [RID.black, T5(0)];
   const pen = P => {
-    const lay = (n, dy = 0, dx = 0) => { const q = OW[n]; if (!q) return; for (let i = 1; i < q.length; i++) for (let x = 0; x < 16; x++) { const c = C[q[i][x - dx]]; if (c) { const y = q[0] + i - 1 + dy + 9; if (y >= 0 && y < 32) P.put(y * 16 + x, c[0], c[1]); } } };
-    // al dar el paso el cuerpo baja un píxel; al correr, además, se echa hacia delante
-    const run = f > 2, dy = f ? 1 : 0, dx = run && D === 'R' ? 1 : 0, hy = dy + (kid ? 2 : 0) + (run && D === 'D' ? 1 : 0), hx = dx, R_ = D === 'R';
+    const lay = (n, dy = 0, dx = 0) => { const q = OW[n]; if (!q) return; for (let i = 1; i < q.length; i++) { const r = q[i], x0 = 2 + dx + (16 - r.length) / 2, y = q[0] + i - 1 + dy + 9; if (y >= 0 && y < 32) for (let j = 0; j < r.length; j++) { const c = C[r[j]], x = x0 + j; if (c && x >= 0 && x < 20) P.put(y * 20 + x, c[0], c[1]); } } };
+    // andando, el cuerpo baja un píxel en cada paso; corriendo baja en el apoyo, salta en la zancada y la cabeza va por delante
+    const run = f > 2, air = f > 3, dy = f && !air ? 1 : 0, dx = 0, hy = dy + (kid ? 2 : 0) + (run && D === 'D' ? 1 : 0), hx = run && D === 'R' ? 1 : 0, R_ = D === 'R';
     const body = n => lay(n, dy, dx), head = n => lay(n, hy, hx);
-    if (long) { lay('kim' + D); if (L.fit === 'hakama') lay(R_ ? 'hakR' : 'hakD'); }
+    if (long) {
+      lay('kf' + (R_ ? 'R' + (air ? 4 : f % 3) : 'D' + f % 3)); lay('kim' + D); if (L.fit === 'hakama') lay(R_ ? 'hakR' : 'hakD');
+      if (air) lay('kim' + (R_ ? 'R' : 'D') + f);
+    }
     else {
-      body('top' + D + (f && f !== 3 ? f : ''));
-      if (L.skirt) lay('skirt' + (R_ ? 'R' + (f % 3) : f % 3 || '')); else lay(R_ ? 'legR' + (f > 3 ? 4 : f) : 'leg' + (f === 3 ? 0 : f));
+      body('top' + D + (f || ''));
+      if (L.skirt) lay('skirt' + (R_ ? 'R' + (air ? 4 : f % 3) : air ? f : f % 3 || '')); else lay(R_ ? 'legR' + f : 'leg' + (f === 3 ? 0 : f));
     }
     if (D === 'D') { if (L.kesa) lay('kesaD'); if (L.apron) body('apronD'); if (L.sailor) body('sailorD'); if (L.camera) body('cameraD'); if (L.pack) body('packD'); }
-    if (L.pack && D !== 'D') body('pack' + D); if (L.scarf) body('scarf' + D);
+    if (L.pack && D !== 'D') body('pack' + D); if (L.pack && R_ && f === 5) body('armR5'); if (L.scarf) body('scarf' + D);
     if (L.hs === 'long' && D !== 'D') body('long' + D);
     head('head' + D); if (L.hs !== 'bald') head('hair' + D); if (!['short', 'bald'].includes(L.hs)) head(L.hs + D);
-    if (L.beard && D !== 'U') body('beard' + D); if (L.hat) head(({ cap: 'cap' + D, officer: 'cap' + D, straw: 'strawD', band: 'bandD', eboshi: 'eboshiD' })[L.hat]);
+    if (L.beard && D !== 'U') head('beard' + D); if (L.hat) head(({ cap: 'cap' + D, officer: 'cap' + D, straw: 'strawD', band: 'bandD', eboshi: 'eboshiD' })[L.hat]);
   };
-  const P = new Px(16, 32); pen(P); return { c: P.canvas({ max: 15 }), w: 16, h: 32, ax: 8, ay: 30 };
+  const P = new Px(20, 32); pen(P); return { c: P.canvas({ max: 15 }), w: 20, h: 32, ax: 10, ay: 30 };
 }
-// s = 1: mapa (16×32) · s > 1: combate (64×64)
+// s = 1: mapa (20×32, figura de 16) · s > 1: combate (64×64)
 function charSprite(look, dir, f, s = 1) {
   const key = `ch_${look}_${dir}_${f}_${s}`; if (spriteCache[key]) return spriteCache[key];
   if (look === 'deer') { const r = pxSprite('deer_r' + f, 32, 32, 15, 29, P => drawDeer(P, f), { outline: true, inner: .12, max: 15 }, .46); return (spriteCache[key] = dir === 'left' || dir === 'down' ? mirror(r) : r); }
