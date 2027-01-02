@@ -18,7 +18,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 const MAPV = 2, HOME = { map: 'asakusa', x: 23, y: 16 }; // versión de los mapas y posada inicial
 let S = null; // partida guardada
-const G = { scene: 'title', map: null, mapId: null, mv: null, busy: false, lock: false, t: 0, battle: null, flash: 0, fade: 0, stepN: 0, petals: [] };
+const G = { scene: 'title', map: null, mapId: null, mv: null, busy: false, lock: false, t: 0, battle: null, tr: null, pass: null, fade: 0, stepN: 0, petals: [] };
 
 // ============================================================
 //  TEXTO JAPONÉS: furigana, romaji, voz, sonido
@@ -228,7 +228,27 @@ document.addEventListener('keydown', e => {
 addEventListener('blur', () => { for (const k in held) held[k] = false; });   // al cambiar de ventana no llega el keyup
 document.addEventListener('keyup', e => { if (e.key === 'Shift') held.run = false; const k = KEYMAP[e.code]; if (k) held[k] = false; });
 document.querySelectorAll('.giro').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (!modals.length) TRES.turn(+b.dataset.g); }));
-document.querySelectorAll('#pad button').forEach(b => {
+// Cruceta: se puede deslizar el pulgar de una flecha a otra sin levantarlo, como en una consola
+let padDir = null, padId = 0, padRep = 0;
+{
+  const dp = $('.dpad'), way = e => {
+    const r = dp.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, a = Math.abs(x), b = Math.abs(y);
+    return a > b * 1.25 ? (x < 0 ? 'left' : 'right') : b > a * 1.25 ? (y < 0 ? 'up' : 'down') : padDir || (a > b ? (x < 0 ? 'left' : 'right') : y < 0 ? 'up' : 'down');   // en la diagonal se queda la que había
+  };
+  const set = k => {
+    if (k === padDir) return;
+    if (padDir) held[padDir] = false;
+    padDir = k; dp.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    if (k) { held[k] = performance.now(); padRep = held[k] + 400; }
+  };
+  dp.addEventListener('pointerdown', e => { e.preventDefault(); try { dp.setPointerCapture(e.pointerId); } catch (x) { } padId = e.pointerId; set(way(e)); press(padDir); });
+  dp.addEventListener('pointermove', e => { if (padDir && e.pointerId === padId) set(way(e)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => dp.addEventListener(ev, e => { if (e.pointerId === padId) set(null); }));
+  addEventListener('blur', () => set(null));
+}
+// en los menús, la cruceta mantenida repite
+function padRepeat() { if (padDir && modals.length && performance.now() > padRep) { padRep = performance.now() + 110; press(padDir); } }
+document.querySelectorAll('#pad .abtn button').forEach(b => {
   const k = b.dataset.k;
   b.addEventListener('pointerdown', e => {
     e.preventDefault(); held[k] = performance.now();
@@ -269,14 +289,49 @@ function lineHTML(ln) {
 }
 $('#dialog').addEventListener('click', e => { if (!e.target.closest('.spk')) press('a'); });
 
+// Las letras salen una a una, a los ritmos de los juegos de la época; A o un toque completa la frase
+const TXT_MS = [134, 67, 17, 0], TXT_NAMES = ['lento', 'medio', 'rápido', 'de golpe'];
+const CALMO = matchMedia('(prefers-reduced-motion: reduce)').matches, textV = () => S && TXT_MS[S.opts.text] !== undefined ? S.opts.text : CALMO ? 3 : 2;
+function typeOut(box) {
+  const ms = TXT_MS[textV()]; if (!ms) return;
+  // el hueco de lo que falta ya está reservado, para que las líneas no salten; cada kanji sale con su furigana
+  const main = [], ro = []; let jpLen = 0;
+  const walk = (el, out, jp) => {
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 3) {
+        if (!n.data.trim()) continue;
+        const s = [...n.data], a = document.createTextNode(''), b = document.createElement('span'); b.className = 'tw'; b.textContent = n.data; n.replaceWith(a, b);
+        out.push({ n: s.length, set(k) { a.data = s.slice(0, k).join(''); if (k < s.length) b.textContent = s.slice(k).join(''); else b.remove(); } }); if (jp) jpLen += s.length;
+      } else if (n.nodeType === 1 && !n.matches('.who, .spk, .next')) {
+        if (n.tagName === 'RUBY') { const k = [...n.firstChild.textContent].length; n.classList.add('tw'); out.push({ n: k, set: x => n.classList.toggle('tw', x < k) }); if (jp) jpLen += k; }
+        else walk(n, n.classList.contains('ro') ? ro : out, jp || n.classList.contains('jp'));
+      }
+    }
+  };
+  walk(box, main, false); box.classList.add('tipo');
+  const sum = l => l.reduce((a, u) => a + u.n, 0), N = sum(main), R = sum(ro), t0 = performance.now();
+  const fill = (l, n) => { for (const u of l) { const k = Math.max(0, Math.min(n, u.n)); if (u.k !== k) { u.k = k; u.set(k); } n -= u.n; } };
+  return new Promise(res => {
+    const end = () => { fill(main, N); fill(ro, R); box.classList.remove('tipo'); popModal(m); res(); };
+    const m = { key(k) { if (k === 'a' || k === 'b') end(); } }; pushModal(m);
+    const go = () => {
+      if (!modals.includes(m)) return box.classList.remove('tipo');
+      const n = Math.floor((performance.now() - t0) / ms); if (n >= N) return end();
+      fill(main, n); fill(ro, jpLen ? Math.floor(Math.min(1, n / jpLen) * R) : n);      // el romaji acompaña al japonés
+      requestAnimationFrame(go);
+    }; go();
+  });
+}
+
 async function say(lines) {
   if (!Array.isArray(lines)) lines = [lines];
   const box = $('#dialog');
   for (const ln of lines) {
     box.innerHTML = lineHTML(ln) + '<div class="next">▼</div>';
-    box.classList.remove('hidden');
+    box.classList.remove('hidden'); box.scrollTop = 0;
     if (ln && ln.jp && S && S.opts.voice) speak(ln.say || ln.jp, ln.vo || ln.who);
-    await waitKey();
+    await typeOut(box);
+    await waitKey(['a', 'b'], box);
     sfx('sel');
   }
   box.classList.add('hidden');
@@ -533,12 +588,12 @@ const makeQuestion = e => mastery(e.id) >= 3 && e.ex && e.exEs && !e.lent && Mat
 function askQuestion(q, o = {}) {
   return new Promise(res => {
     const el = $('#quiz');
-    el.className = 'box' + (o.full ? ' full' : '') + (q.body ? ' lec' : '') + (q.low ? ' low' : '');
-    const n = q.opts.length, total = n + (o.dontKnow ? 1 : 0);
+    el.className = 'box' + (o.full ? ' full' : '') + (q.body ? ' lec' : '') + (q.low ? ' low' : '') + (o.flee ? ' conhuir' : '');
+    const n = q.opts.length, total = n + (o.dontKnow || o.flee ? 1 : 0);
     let i = 0, answered = false;
     const render = () => {
       const opts = q.opts.map((t, j) => `<div class="opt ${j === i ? 'sel' : ''}" data-i="${j}">${t}</div>`).join('')
-        + (o.dontKnow ? `<div class="opt dk ${i === n ? 'sel' : ''}" data-i="${n}">No lo sé 🤔</div>` : '');
+        + (o.dontKnow ? `<div class="opt dk ${i === n ? 'sel' : ''}" data-i="${n}">No lo sé 🤔</div>` : o.flee ? `<div class="opt huir ${i === n ? 'sel' : ''}" data-i="${n}">🏃 Huir</div>` : '');
       const old = el.querySelector('.lect'), top = old && !el.classList.contains('hidden') ? old.scrollTop : 0;
       el.innerHTML = `${o.header || ''}${q.body || ''}<div class="qp">${q.prompt}</div>`
         + (q.big ? `<div class="qbig">${q.big}${q.speak ? ' ' + spkBtn(q.speak) : ''}</div>` : '')
@@ -548,6 +603,7 @@ function askQuestion(q, o = {}) {
     const m = { key(k) {
       if (answered) return;
       if (k === 'b' && q.help) return q.help();
+      if (k === 'b' && o.flee) { if (i === n) return answer(n); i = n; sfx('sel'); return render(); }      // B lleva a «Huir»; otra vez, huye
       if (q.body) {                                         // una columna: ↑↓ eligen y ←→ mueven el texto
         const t = el.querySelector('.lect');
         if (k === 'left' || k === 'right') { if (q.side) q.side(k); else if (t) t.scrollTop += k === 'left' ? -70 : 70; return; }
@@ -563,6 +619,7 @@ function askQuestion(q, o = {}) {
     } };
     async function answer(j) {
       answered = true; popModal(m); if (q.body) hush();
+      if (o.flee && j === n) { el.classList.add('hidden'); return res({ flee: true }); }
       const ok = j === q.ans;
       if (!o.feedback) { el.classList.add('hidden'); return res({ ok, idx: j }); }
       el.querySelectorAll('.opt').forEach((d, k) => { d.classList.remove('sel'); if (k === q.ans) d.classList.add('good'); else if (k === j) d.classList.add('bad'); });
@@ -677,7 +734,7 @@ function loadMap(id, x, y, dir) {
   G.mapId = id; G.map = MAPS[id];
   S.map = id; S.x = x; S.y = y; if (dir) S.dir = dir;
   S.flags['visit_' + G.map.region] = true;
-  G.mv = null; G.fx = []; G.door = null; G.stage = null; G.going = false; G.turn = 0; G.bump = 0; G.scene = 'map';
+  G.mv = null; G.fx = []; G.door = G.pass = null; G.stage = null; G.going = false; G.turn = 0; G.bump = 0; G.scene = 'map';
   showBanner(); save();
 }
 const tileAt = (x, y) => { const r = G.map.tiles[y]; return r ? r[x] : undefined; };
@@ -700,7 +757,7 @@ async function runScript(fn) {
 }
 
 // Tiempos de los juegos de GBA (59,7 fotogramas/s): andar una casilla son 16 fotogramas; correr, 8
-const STEP_MS = 268, RUN_MS = 134, TURN_MS = 100, BUMP_MS = 536;
+const STEP_MS = 268, RUN_MS = 134, TURN_MS = 100, BUMP_MS = 536, DOOR_MS = 200;
 
 // ---------- la gente también se mueve ----------
 const STROLL = ['kid', 'girl', 'tourist', 'traveler', 'deer', 'maiko2'], LOOK_AROUND = ['oldman', 'oldlady', 'monk', 'maiko', 'sakura'];
@@ -730,7 +787,7 @@ const stepFrame = (p, n) => p < 8 ? 1 + (n % 2) : 0;
 function updateMap(dt) {
   updateNPCs(dt);
   G.fx = G.fx.filter(f => (f.t += dt) < f.ms);
-  if (G.door) G.door.k = Math.max(0, Math.min(1, G.door.k + (G.door.open ? dt : -dt) / 200));
+  if (G.door) G.door.k = Math.max(0, Math.min(1, G.door.k + (G.door.open ? dt : -dt) / DOOR_MS));
   let rest = 0;
   if (G.mv) {
     G.mv.p += dt * 16 / (G.mv.run ? RUN_MS : STEP_MS);
@@ -761,18 +818,35 @@ function updateMap(dt) {
   if (tileAt(nx, ny) === ',') G.fx.push({ k: 'grass', x: nx, y: ny, t: 0, ms: 330 });
 }
 function playerFrame() {
+  if (G.pass) return stepFrame(passing().p, G.stepN);
   if (G.mv) return G.mv.run ? (G.mv.p < 10 ? 3 : 4 + (G.stepN % 2)) : stepFrame(G.mv.p, G.stepN);
   if (G.bump) return G.bump < BUMP_MS / 2 ? 1 + (G.bumpN % 2) : 0;
   return G.turn > TURN_MS / 3 ? 1 : 0;
 }
+// Se abre la puerta, entras andando y se cierra; al terminar, sales por ella (si no te has ido a otra zona)
 async function openDoor(x, y) {
-  G.door = { x, y, k: 0, open: true }; sfx('door'); await sleep(230);
+  const open = async () => { G.door = { x, y, k: 0, open: true }; sfx('door'); await sleep(DOOR_MS + 30); };
+  await open(); await passDoor(false); G.door.open = false; await sleep(DOOR_MS);
   const d = G.map.doors[x + ',' + y], room = TRES.on() && ESCENAS.inside(d, x, y);     // en 3D se entra en el edificio
-  if (room) { await fadeTo(1, 180); room.t0 = G.t; G.stage = room; await fadeTo(0, 180); }
-  try { await (room ? ESCENAS.roomWalk(room, () => doorEvent(d)) : doorEvent(d)); } finally {
+  try {
+    if (room) { await fadeTo(1, 180); room.t0 = G.t; G.stage = room; await fadeTo(0, 180); }
+    await (room ? ESCENAS.roomWalk(room, () => doorEvent(d)) : doorEvent(d));
+  } finally {
     if (room && G.stage) { await fadeTo(1, 180); G.stage = null; await fadeTo(0, 180); }
-    if (G.door) G.door.open = false;
+    if (G.pass) { await open(); S.dir = OPP[S.dir]; await passDoor(true); if (G.door) G.door.open = false; }
   }
+}
+// un paso normal a través de la puerta; dentro no se te ve
+async function passDoor(out) {
+  const [dx, dy] = DIRS[out ? OPP[S.dir] : S.dir], q = G.pass = { dx, dy, out, t0: G.t };
+  while (G.pass === q && passing().p < 16) await sleep(16);
+  if (G.pass !== q) return;
+  G.stepN++; G.pass = out ? null : { dx, dy, hid: true };
+}
+function passing() {
+  const q = G.pass; if (!q) return null;
+  if (q.hid) return { p: 0, x: q.dx * 16, y: q.dy * 16, hid: true };
+  const p = Math.min(16, (G.t - q.t0) * 16 / STEP_MS), k = q.out ? 16 - p : p; return { p, x: q.dx * k, y: q.dy * k };
 }
 
 function onStep() {
@@ -815,6 +889,7 @@ function drawMap() {
   const m = G.map, art = getMapArt(G.mapId), mw = m.tiles[0].length, mh = m.tiles.length, q = Math.round, t = G.t;
   let ppx = S.x * 16, ppy = S.y * 16;
   if (G.mv) { ppx += G.mv.dx * G.mv.p; ppy += G.mv.dy * G.mv.p; }
+  const pas = passing(); if (pas) { ppx += pas.x; ppy += pas.y; }
   const cx = q(Math.max(0, Math.min(ppx - 112, mw * 16 - W))), cy = q(Math.max(0, Math.min(ppy - 72 + m.camY, mh * 16 - H)));
   ctx.drawImage(art.base, cx, cy, W, H, 0, 0, W, H);
   ctx.save(); ctx.translate(-cx, -cy);
@@ -827,7 +902,7 @@ function drawMap() {
   const frame = playerFrame();
   const list = art.objs.filter(o => o.x - o.s.ax < cx + W && o.x - o.s.ax + o.s.w > cx && o.y + 8 > cy && o.y - o.s.h < cy + H);
   m.npcs.forEach(n => { const b = n.mv ? 16 - n.mv.p : 0, nx = n.x * 16 - (n.mv ? n.mv.dx * b : 0), ny = n.y * 16 - (n.mv ? n.mv.dy * b : 0); list.push({ s: charSprite(n.look, n.dir, n.mv ? stepFrame(n.mv.p, n.steps) : 0), x: q(nx + 8), y: q(ny + 14), key: ny + 2, who: true }); });
-  const me = { s: charSprite(myLook(), S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: ppy + 2, me: true, who: true }; list.push(me);
+  const me = { s: charSprite(myLook(), S.dir, frame), x: q(ppx + 8), y: q(ppy + 14), key: pas && G.door ? G.door.y * 16 + 10 : ppy + 2, me: true, who: true }; if (!pas || !pas.hid) list.push(me);
   list.forEach(o => { if (o.who) drawReflection(o, m, t); });
   if (G.door && G.door.k) list.push({ door: G.door, key: G.door.y * 16 + 9 });
   const under = [[S.x, S.y]]; if (G.mv) under.push([S.x + G.mv.dx, S.y + G.mv.dy]);
@@ -840,7 +915,7 @@ function drawMap() {
       if (f) drawRustle(ctx, x * 16, y * 16, f.t / f.ms); else blit(ctx, tallTop(), x * 16 + 8, y * 16 + 16);
     });
   });
-  if (!under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
+  if (!pas && !under.some(([x, y]) => tileAt(x, y) === ',')) { ctx.globalAlpha = .35; blit(ctx, me.s, me.x, me.y); ctx.globalAlpha = 1; } // silueta si queda detrás de algo
   for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) if (tileAt(x, y) === 'E') drawFlame(ctx, x * 16 + 16, y * 16 + 5, t);
   m.bld.forEach(b => { if (b.t === 'jokoro') drawSmoke(ctx, b.x * 16 + 16, b.y * 16 - 4, t); });
   m.npcs.forEach(n => { const k = markOf(n.id); if (k) drawMark(ctx, n.x * 16 + 8 - (n.mv ? n.mv.dx * (16 - n.mv.p) : 0), n.y * 16 - 16 - (n.mv ? n.mv.dy * (16 - n.mv.p) : 0), k, t); });
@@ -1168,21 +1243,35 @@ async function wildBattle() {
 
 function hpBar(v, m) {
   const p = Math.max(0, v / m * 100), col = p > 50 ? '#3ac060' : p > 20 ? '#f2c12e' : '#e84a3a';
-  return `<div class="hp"><span>HP</span><div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`;
+  return `<div class="hp"><span>HP</span><div class="bar"><i style="width:${p}%;background:${col}" data-p="${p}"></i></div></div>`;
+}
+// la barra baja poco a poco, punto a punto; devuelve lo que tarda
+function hpMove(el, v, m) {
+  const i = el.querySelector('.bar i'), d = document.createElement('div'); d.innerHTML = hpBar(v, m);
+  const n = d.querySelector('i'), ms = Math.abs(i.dataset.p - n.dataset.p) * 8;
+  i.style.transition = `width ${ms}ms linear, background 0s ${ms / 2}ms`; i.style.width = n.style.width; i.style.background = n.style.background; i.dataset.p = n.dataset.p; return ms;
 }
 function updateHUD() {
-  const B = G.battle; if (!B) return;
+  const B = G.battle; if (!B) return 0;
+  if (B.hud) { $('#bMe .hj').textContent = `気 ${S.hp}/${maxHP()}`; return Math.max(hpMove($('#bFoe'), B.foeHP, B.foeMax), hpMove($('#bMe'), S.hp, maxHP())); }
+  B.hud = true;
   $('#bFoe').innerHTML = `<div class="hn">${esc(B.cfg.name)} <span class="hj">${B.cfg.jp || ''}</span></div>${hpBar(B.foeHP, B.foeMax)}`;
   $('#bMe').innerHTML = `<div class="hn">${esc(S.name)} <span class="hj">気 ${S.hp}/${maxHP()}</span></div>${hpBar(S.hp, maxHP())}`;
+  return 0;
 }
 
-async function wipe(a, b, ms) { const t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / ms); G.wipe = a + (b - a) * k; if (k >= 1) break; await sleep(16); } }
+// Ritmo del combate: los dos entran deslizándose desde lados opuestos; quien pega embiste, y quien recibe parpadea antes de que baje su barra
+const SLIDE_MS = 2010, COLPO_MS = 170, BLINK_MS = 536, SINK_MS = 268;
+const blinkOff = x => x >= 0 && x < BLINK_MS && !(Math.floor(x / 67) & 1);
+const darkSprite = s => { const c = mkCanvas(s.c.width, s.c.height), g = c.getContext('2d'); g.drawImage(s.c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(40,36,66,.66)'; g.fillRect(0, 0, c.width, c.height); return { ...s, c }; };
 async function battle(cfg) {
-  const B = G.battle = { cfg, foeHP: cfg.hp, foeMax: cfg.hp, hurt: -9999, shake: -9999, gone: 0 };
+  const B = G.battle = { cfg, foeHP: cfg.hp, foeMax: cfg.hp, hurt: -9999, shake: -9999, gone: 0, lost: 0, slide: () => Math.max(0, 1 - (G.t - B.t0) / SLIDE_MS) };
   sfx('enc');
-  for (let i = 0; i < 3; i++) { G.flash = 1; await sleep(80); G.flash = 0; await sleep(80); }
-  await wipe(0, 1, 420);
-  G.scene = 'battle'; wipe(1, 0, 320); $('#banner').classList.add('hidden'); updateHUD(); $('#bhud').classList.remove('hidden');
+  if (CALMO) await fadeTo(1); else { await trans('gray', 536); await (cfg.kind === 'wild' ? trans('slice', 520) : trans('kasa', 1140)); }
+  B.t0 = CALMO ? G.t - SLIDE_MS : G.t; G.scene = 'battle'; $('#banner').classList.add('hidden');
+  if (CALMO) await fadeTo(0); else trans('open', 640);
+  while (B.slide() > 0) await sleep(16);
+  updateHUD(); $('#bhud').classList.remove('hidden'); if (!CALMO) await sleep(390);
   if (cfg.kind === 'wild') {
     await say(`¡Un yōkai salvaje aparece: <b>${cfg.name}</b> (${cfg.jp})!`);
     const seenKey = 'seen_' + cfg.id;
@@ -1192,18 +1281,21 @@ async function battle(cfg) {
   } else {
     await say(`¡<b>${esc(cfg.name)}</b> te desafía! Cada respuesta correcta es un golpe.`);
   }
-  let streak = 0, last = null, count = 0;
+  let streak = 0, last = null, count = 0, fled = false;
+  const ask = x => { B.ask = x; $('#bMe').classList.toggle('bob', x); };
   while (B.foeHP > 0 && S.hp > 0) {
     const e = pickEntry(cfg, last, count, B.fresh); last = e.id; count++;
-    const { ok } = await askQuestion(makeQuestion(e), { feedback: true });
+    ask(true); const { ok, flee } = await askQuestion(makeQuestion(e), { feedback: true, flee: cfg.kind === 'wild' }); ask(false);
+    if (flee) { fled = true; break; }
     record(e, ok);
     if (ok) {
       streak++; const dmg = streak >= 3 ? 2 : 1;
       if (dmg > 1) toast('🔥 ¡Combo! Daño ×2');
-      B.foeHP = Math.max(0, B.foeHP - dmg); B.hurt = G.t; sfx('hit');
+      B.foeHP = Math.max(0, B.foeHP - dmg); B.hurt = G.t;
     } else { streak = 0; S.hp--; B.shake = G.t; }
-    updateHUD(); await sleep(500);
+    await sleep(COLPO_MS); sfx('hit'); await sleep(BLINK_MS); await sleep(updateHUD() + 120);
   }
+  if (fled) { await say('¡Has escapado sin problemas!'); await fadeTo(1); $('#bhud').classList.add('hidden'); G.battle = null; G.scene = 'map'; await fadeTo(0); save(); return false; }
   const won = B.foeHP <= 0;
   if (won) {
     B.gone = G.t; await sleep(600);
@@ -1212,30 +1304,36 @@ async function battle(cfg) {
     await say(cfg.kind === 'wild' ? `¡Has calmado a ${cfg.name}! Se aleja contento. (+${xp} XP)` : `¡Has vencido a ${esc(cfg.name)}! (+${xp} XP)`);
     checkRank();
   } else {
+    B.lost = G.t; await sleep(SINK_MS + 300);
     await say(['¡Te has quedado sin energía (気)!', 'No pasa nada: repasa las palabras falladas en el diccionario. Vuelves al último lugar donde descansaste.']);
   }
-  $('#bhud').classList.add('hidden'); G.battle = null;
-  if (!won) { await fadeTo(1); S.hp = maxHP(); loadMap(S.ryokan.map, S.ryokan.x, S.ryokan.y, 'down'); await fadeTo(0); }
-  else G.scene = 'map';
-  save();
+  await fadeTo(1); $('#bhud').classList.add('hidden'); G.battle = null;
+  if (!won) { S.hp = maxHP(); loadMap(S.ryokan.map, S.ryokan.x, S.ryokan.y, 'down'); } else G.scene = 'map';
+  await fadeTo(0); save();
   return won;
 }
 
 function drawBattle() {
-  const B = G.battle, t = G.t, wild = B.cfg.kind === 'wild';
-  ctx.save();
-  if (t - B.shake < 300) ctx.translate(Math.round(Math.sin(t / 18) * 2), Math.round(Math.cos(t / 23) * 1.4));
+  const B = G.battle, t = G.t, wild = B.cfg.kind === 'wild', R = Math.round, sl = B.slide(), h = t - B.hurt, s = t - B.shake;
+  const lunge = x => x < 0 || x > 268 ? 0 : x < 134 ? x / 134 : 2 - x / 134, shk = x => x >= 0 && x < 200 ? [3, -3][Math.floor(x / 33) & 1] : 0;
   drawBackdrop(ctx, REGIONS[B.cfg.region] ? B.cfg.region : 'tokaido');
-  // rival
-  if (!(t - B.hurt < 400 && Math.floor(t / 60) % 2 === 0)) {
-    let dy = wild ? Math.round(Math.sin(t / 420)) : 0;
-    if (B.gone) { ctx.globalAlpha = Math.max(0, 1 - (t - B.gone) / 500); dy -= (t - B.gone) / 25; }
-    if (wild) blit(ctx, yokaiSprite(B.cfg.id), 182, 67 + dy);
-    else blit(ctx, charSprite(B.cfg.look, 'down', 0, 2), 182, 67 + dy);
-    ctx.globalAlpha = 1;
+  // quien cae vencido se hunde tras su suelo
+  const fig = (sp, x, y, t1) => {
+    const k = t1 ? Math.min(1, (t - t1) / SINK_MS) : 0; if (k >= 1) return;
+    ctx.save(); if (k) { ctx.beginPath(); ctx.rect(0, 0, W, y + 3); ctx.clip(); } blit(ctx, sp, R(x), R(y + k * sp.h)); ctx.restore();
+  };
+  // rival: los yōkai se calman y se alejan flotando; los maestros se hunden
+  B.sp = B.sp || (wild ? yokaiSprite(B.cfg.id) : charSprite(B.cfg.look, 'down', 0, 2));
+  const fx = 182 - sl * W - lunge(s) * 18 + shk(h - COLPO_MS); let fy = 67 + lunge(s) * 8;
+  if (!blinkOff(h - COLPO_MS)) {
+    if (wild) { fy += sl || B.gone ? 0 : R(Math.sin(t / 420)); if (B.gone) { ctx.globalAlpha = Math.max(0, 1 - (t - B.gone) / 500); fy -= (t - B.gone) / 25; } }
+    fig(B.sp, fx, fy, wild ? 0 : B.gone); ctx.globalAlpha = 1;
+    const k = wild && !B.gone ? 1 - Math.max(0, Math.min(1, (t - B.t0 - SLIDE_MS) / SINK_MS)) : 0;      // entra en sombra y se aclara al llegar
+    if (k) { ctx.globalAlpha = k; fig(B.dk = B.dk || darkSprite(B.sp), fx, fy); ctx.globalAlpha = 1; }
   }
-  blit(ctx, charSprite(myLook(), 'up', 0, 2), 60, 108);
-  ctx.restore();
+  if (!blinkOff(s - COLPO_MS)) fig(charSprite(myLook(), 'up', 0, 2), 60 + sl * W + lunge(h) * 18 + shk(s - COLPO_MS), 108 - lunge(h) * 8 + (B.ask ? 1 + R(Math.sin(t / 97.4)) : 0), B.lost);      // mientras eliges, se mece un píxel
+  const star = (x, y, k) => { if (k < 0 || k > 1) return; for (let i = 0; i < 8; i++) { const a = i * .785, r = 4 + k * 13, z = k < .5 ? 3 : 2; ctx.fillStyle = i & 1 ? '#ffe060' : '#fff'; ctx.fillRect(R(x + Math.cos(a) * r), R(y + Math.sin(a) * r), z, z); } };
+  star(178, 44, (h - COLPO_MS) / 200); star(63, 84, (s - COLPO_MS) / 200);
 }
 
 // ============================================================
@@ -1427,7 +1525,7 @@ async function options() {
   let i = 0;
   for (;;) {
     const o = S.opts, yn = v => v ? 'Sí' : 'No';
-    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`, `Velocidad de la voz: ${VSPEEDS[o.vspeed || 0]}`, `Escribir en el repaso: ${WMODES[o.write || 0]}`,
+    const c = await choose([`Romaji: ${yn(o.romaji)}`, `Furigana: ${yn(o.furigana)}`, `Voz automática: ${yn(o.voice)}`, `Efectos de sonido: ${yn(o.sound)}`, `Música: ${MUSIC_NAMES[o.music]}`, `Preguntas de escucha: ${yn(o.listen !== false)}`, `Velocidad de la voz: ${VSPEEDS[o.vspeed || 0]}`, `Escribir en el repaso: ${WMODES[o.write || 0]}`, `Texto de los diálogos: ${TXT_NAMES[textV()]}`,
       `Nivel: ${LEVELS[S.level].tag} (${LEVELS[S.level].name})`, 'Repetir prueba de nivel', 'Créditos', 'Volver'], { cls: 'menu wide', start: i });
     if (c >= 0) i = c;
     if (c === 0) o.romaji = !o.romaji;
@@ -1438,9 +1536,10 @@ async function options() {
     else if (c === 5) o.listen = o.listen === false;
     else if (c === 6) { o.vspeed = ((o.vspeed || 0) + 1) % 3; speak('{日本語|にほんご}を {勉強|べんきょう}しています。'); }
     else if (c === 7) o.write = ((o.write || 0) + 1) % 3;
-    else if (c === 8) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
-    else if (c === 9) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
-    else if (c === 10) await credits();
+    else if (c === 8) o.text = (textV() + 1) % 4;
+    else if (c === 9) { setLevel((S.level + 1) % LEVELS.length, false); toast(`Nivel: ${LEVELS[S.level].tag}`); }
+    else if (c === 10) { const L = await withMusic('examen', () => placementTest(true)); if (L < 0) continue; setLevel(L, true); S.cert = Math.max(S.exam || 0, L); save(); await say(`Resultado: <b>${LEVELS[L].tag} · ${LEVELS[L].name}</b>. Las ayudas se han ajustado a tu nivel.`); }
+    else if (c === 11) await credits();
     else { save(); return; }
   }
 }
@@ -1681,6 +1780,7 @@ function fit() {
     return;
   }
   const free = innerWidth - L - R - (side ? 280 : 0), s = Math.min(free / 728, H / 488);
+  document.body.style.setProperty('--z', side ? Math.max(1, Math.min(1.45, .95 / s)) : 1);      // móvil en horizontal: textos y menús crecen para poder leerse
   w.style.cssText = `transform:scale(${s});left:${(innerWidth + L - R - 720 * s) / 2}px;top:${T + Math.max(4 * s, (H - 480 * s) / 2)}px`;
 }
 // En el iPhone, el teclado empuja la página hacia arriba y a veces no la devuelve: se recoloca al cerrarlo,
@@ -1706,8 +1806,29 @@ let lastT = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(50, now - lastT); lastT = now; G.t += dt;
-  guardFrame(() => drawScene(dt));
-  octx.drawImage(cv, 0, 0, W * K, H * K);
+  padRepeat(); guardFrame(() => drawScene(dt));
+  octx.drawImage(cv, 0, 0, W * K, H * K); drawFx();
+}
+// Pasos al combate, por encima de las dos vistas: dos fundidos a gris, la pantalla cortada en líneas (yōkai)
+// o sombrillas que ruedan y la borran (maestros), y el telón que se abre
+const fxc = $('#fx'), fctx = fxc.getContext('2d'), KASA = [0, 16, 32, 8, 24]; let fxSnap = null;
+const trans = (k, ms) => new Promise(r => { G.tr = { k, ms, r, t0: performance.now() }; });
+function drawFx() {
+  const f = G.tr; fxc.classList.toggle('hidden', !f); if (!f) return;
+  const p = Math.min(1, (performance.now() - f.t0) / f.ms), g = fctx, FW = fxc.width, FH = fxc.height, u = FW / W; g.clearRect(0, 0, FW, FH);
+  if (f.k === 'gray') { g.fillStyle = `rgba(90,90,90,${1 - Math.abs(p * 2 % 1 * 2 - 1)})`; g.fillRect(0, 0, FW, FH); }
+  else if (f.k === 'slice') {
+    if (!f.on) { f.on = true; fxSnap = fxSnap || mkCanvas(FW, FH); const s = fxSnap.getContext('2d'), c3 = $('#screen3'); s.imageSmoothingEnabled = false; s.drawImage(c3.classList.contains('hidden') ? cv : c3, 0, 0, FW, FH); }
+    g.fillStyle = '#000'; g.fillRect(0, 0, FW, FH); const d = p * p * FW; for (let y = 0; y < H; y++) g.drawImage(fxSnap, 0, y * u, FW, u, y & 1 ? d : -d, y * u, FW, u);
+  } else if (f.k === 'kasa') for (let i = 0; i < 5; i++) {
+    const x = Math.max(0, p * 68 - KASA[i]) * 8, h = 32 * u, cx = (i & 1 ? W + 16 - x : x - 16) * u, cy = (i * 32 + 16) * u;
+    g.fillStyle = '#000'; if (x) g.fillRect(i & 1 ? cx : 0, i * h, i & 1 ? FW - cx : cx, h);
+    g.save(); g.translate(cx, cy); g.rotate((i & 1 ? -1 : 1) * x / 16);
+    [['#4a1a22', 16], ['#c8322c', 15], ['#f8f0dc', 10.5], ['#c8322c', 7.5], ['#4a1a22', 2]].forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(0, 0, r * u, 0, 7); g.fill(); });
+    g.strokeStyle = '#7a1e22'; g.lineWidth = u * .7; for (let j = 0; j < 12; j++) { const a = j * Math.PI / 6; g.beginPath(); g.moveTo(Math.cos(a) * 2 * u, Math.sin(a) * 2 * u); g.lineTo(Math.cos(a) * 15 * u, Math.sin(a) * 15 * u); g.stroke(); }
+    g.restore();
+  } else if (f.k === 'open') { g.fillStyle = '#000'; const h = (1 - p) * FH / 2; g.fillRect(0, 0, FW, h); g.fillRect(0, FH - h, FW, h); }
+  if (p >= 1) { if (f.k === 'open' || f.k === 'gray') G.tr = null; f.r(); }      // los otros dejan la pantalla en negro hasta el telón
 }
 function drawScene(dt) {
   if (!['map', 'battle', 'trip', 'title'].includes(G.scene)) TRES.hide();
@@ -1716,8 +1837,6 @@ function drawScene(dt) {
   else if (G.scene === 'trip' && G.trip) { if (TRES.trip3D()) return; drawTrip(); }
   else if (G.scene === 'title') { if (TRES.title3D()) return; drawTitle(); }
   else if (G.scene === 'intro') drawIntro();
-  if (G.flash) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
-  if (G.wipe > 0) { ctx.fillStyle = '#000'; const w = Math.round(W * G.wipe); for (let y = 0, i = 0; y < H; y += 8, i++) ctx.fillRect(i & 1 ? W - w : 0, y, w, 8); }
   if (G.fade > 0) { ctx.fillStyle = `rgba(0,0,0,${G.fade})`; ctx.fillRect(0, 0, W, H); }
 }
 requestAnimationFrame(frame);

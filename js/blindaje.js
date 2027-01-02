@@ -101,7 +101,7 @@ function rescue(e) {
   if (rescues.length > 4) return failBox();
   modals.length = 0; $('#layer').innerHTML = '';
   for (const q of ['#dialog', '#quiz', '#bhud', '#title']) $(q).classList.add('hidden');
-  G.battle = G.trip = null; G.fade = G.wipe = G.flash = 0; G.music = null; G.busy = false; hush();
+  G.battle = G.trip = G.tr = G.pass = G.door = null; G.fade = 0; G.music = null; G.busy = false; hush();
   if (!(S.hp > 0)) S.hp = maxHP();
   try { repairSave(S); loadMap(S.map, S.x, S.y, S.dir); } catch (e2) { console.error(e2); return failBox(); }
   toast('⚠️ Algo ha fallado, pero tu partida está a salvo. Puedes seguir jugando.', 5000);

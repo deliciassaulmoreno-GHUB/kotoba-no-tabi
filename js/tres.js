@@ -128,7 +128,7 @@ void main(){
 vec3 tone(vec3 x){ x*=1.02; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47); float k=smoothstep(.27,.56,d-(u.y>.47?uFx.w:uLow)); vec3 c=mix(a,b,k*.95)+max(b-.55,0.)*(.16+.45*uNight);
   c=tone(c); c=pow(c,vec3(1./2.2)); float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.02); vec2 v=(u-.5)*vec2(1.,.9); c*=1.-dot(v,v)*.42;
-  float f=uFx.x; float row=mod(floor((1.-u.y)*20.),2.); if(uFx.y>0.&&(row<.5?u.x<uFx.y:u.x>1.-uFx.y)) f=1.; c=mix(c,vec3(0.),f); c=mix(c,vec3(1.),uFx.z); o=vec4(c,1.); }`;
+  c=mix(c,vec3(0.),uFx.x); o=vec4(c,1.); }`;
   const VP = HEAD + 'layout(location=0) in vec4 aP; layout(location=1) in vec4 aC; uniform mat4 uVP; uniform float uS; out vec4 c; void main(){ gl_Position=uVP*vec4(aP.xyz,1.); gl_PointSize=aP.w*uS/gl_Position.w; c=aC; }';
   const FP = HEAD + 'in vec4 c; out vec4 o; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.35,r)*c.a; if(a<.01) discard; o=vec4(c.rgb*a,a); }';
   const VB = HEAD + 'layout(location=0) in vec2 aQ; uniform mat4 uVP; uniform vec4 uB; uniform vec4 uUV; out vec2 u; void main(){ gl_Position=uVP*vec4(uB.xyz,1.); gl_Position.xy+=aQ*vec2(uB.w,uB.w*uUV.w)*gl_Position.w; u=vec2(uUV.x+(aQ.x*.5+.5)*uUV.z,.5-aQ.y*.5); }';
@@ -234,7 +234,8 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     m.npcs.forEach((n, i) => { const b = n.mv ? 1 - n.mv.p / 16 : 0; add(mapId + (n.id || i), n.look, n.dir, n.x + .5 - (n.mv ? n.mv.dx * b : 0), n.y + .55 - (n.mv ? n.mv.dy * b : 0), n.mv ? (n.mv.p / 16 + n.steps) * Math.PI : null); });
     if (G.door && G.door.k) out.push({ mesh: charMesh('#puerta'), pos: [G.door.x + .5, 0, G.door.y + .94, Math.max(.05, G.door.k)], yaw: 0, part: [0, 0, 0, 0, 0, 0] });
     let x = S.x, z = S.y, w = null; if (G.mv) { x += G.mv.dx * G.mv.p / 16; z += G.mv.dy * G.mv.p / 16; w = (G.mv.p / 16 + G.stepN) * Math.PI; } else if (G.bump) w = G.bump / BUMP_MS * Math.PI * 2;
-    add('yo', myLook(), S.dir, x + .5, z + .55, w, G.mv && G.mv.run, true); return out;
+    const q = passing(); if (q) { x += q.x / 16; z += q.y / 16; if (q.p) w = (q.p / 16 + G.stepN) * Math.PI; }
+    add('yo', myLook(), S.dir, x + .5, z + .55, w, G.mv && G.mv.run, true); if (q && q.hid) out[out.length - 1].pos[3] = .001; return out;
   }
   // ---------- cámara: vueltas de 90° y arrastre con el dedo ----------
   let rot = 0, turns = 0, pitch = 0, drag = null, stage = null, stageKey = null, scam = null;
@@ -258,7 +259,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
     const D = 23.5 + tilt * 2.5, pit = Math.max(.34, Math.min(1.35, .82 - tilt * .27 + pitch)), ay = .5 + tilt * 1.3, cp = Math.cos(pit), eye = [cam[0] + D * cp * sr, D * Math.sin(pit) + ay, cam[1] + D * cp * cr];
     // ¿hay algo entre la cámara y el personaje? solo entonces se abre un hueco para verlo
     const o = [me.pos[0], .75, me.pos[2]], d = [cp * sr, Math.sin(pit), cp * cr]; let hid = false;
-    for (const [x0, x1, z0, z1, top] of map.hide) { let a = .25, b = 9; for (const [p, v, lo, hi] of [[o[0], d[0], x0, x1], [o[1], d[1], 0, top * .8], [o[2], d[2], z0, z1]]) { if (Math.abs(v) < 1e-5) { if (p < lo || p > hi) b = -1; continue; } const u = (lo - p) / v, w = (hi - p) / v; a = Math.max(a, Math.min(u, w)); b = Math.min(b, Math.max(u, w)); } if (a < b) { hid = true; break; } }
+    if (!G.pass) for (const [x0, x1, z0, z1, top] of map.hide) { let a = .25, b = 9; for (const [p, v, lo, hi] of [[o[0], d[0], x0, x1], [o[1], d[1], 0, top * .8], [o[2], d[2], z0, z1]]) { if (Math.abs(v) < 1e-5) { if (p < lo || p > hi) b = -1; continue; } const u = (lo - p) / v, w = (hi - p) / v; a = Math.max(a, Math.min(u, w)); b = Math.min(b, Math.max(u, w)); } if (a < b) { hid = true; break; } }
     occ += ((hid ? 1 : 0) - occ) * .14;
     render(map, { eye, tgt: [cam[0], ay, cam[1]], fov: .465, near: 4, far: 74, focus: [cam[0] - sr * 2, cam[1] - cr * 2], folk, me, occ, high: tilt * .16, low: 0, marks: true, t }); return true;
   }
@@ -308,7 +309,7 @@ void main(){ vec3 a=texture(uA,u).rgb,b=texture(uB,u).rgb; float d=abs(u.y-.47);
 
     gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(T.empty); const [hw, hh] = F.half; gl.useProgram(P.blur.p); gl.uniform1i(P.blur.u.uA, 0); gl.viewport(0, 0, hw, hh); let src = T.a;
     for (let i = 0; i < 4; i++) { const d = i & 1 ? 'b2' : 'b1', s = i < 2 ? 1 : 1.7; gl.bindFramebuffer(gl.FRAMEBUFFER, F[d]); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1f(P.blur.u.uHi, i ? 0 : 1); gl.uniform2f(P.blur.u.uD, i & 1 ? 0 : s / hw, i & 1 ? s / hh : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); src = T[d]; }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W3, H3); gl.useProgram(P.comp.p); const c = P.comp.u; gl.uniform1i(c.uA, 0); gl.uniform1i(c.uB, 1); gl.uniform1f(c.uNight, N ? 1 : 0); gl.uniform1f(c.uLow, v.low || 0); gl.uniform4f(c.uFx, G.fade || 0, G.wipe || 0, G.flash ? 1 : 0, v.high || 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, src); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.a); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W3, H3); gl.useProgram(P.comp.p); const c = P.comp.u; gl.uniform1i(c.uA, 0); gl.uniform1i(c.uB, 1); gl.uniform1f(c.uNight, N ? 1 : 0); gl.uniform1f(c.uLow, v.low || 0); gl.uniform4f(c.uFx, G.fade || 0, 0, 0, v.high || 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, src); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.a); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
   }
   function marks(VPm, t, signs) {
     const m = G.map, list = [], add = (x, y, z, k) => list.push([x, y + Math.sin(t * 3.8) * .06, z, k[1] === 'C' ? 8 : (k[0] === '?' ? 1 : 0) + (k[1] === 'M' ? 2 : k[1] === 'N' ? 4 : k[1] === 'V' ? 6 : k[1] === 'R' ? 9 : 0)]);

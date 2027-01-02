@@ -14,7 +14,7 @@
   <title>言葉の旅 · Kotoba no Tabi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all';dispatchEvent(new Event('fuentes'))">
-  <link rel="stylesheet" href="css/style.css?v=79">
+  <link rel="stylesheet" href="css/style.css?v=80">
   <script>
     // Si falta algún archivo, se dice y se ofrece arreglarlo, en vez de dejar la pantalla en negro
     function failBox(title, text, btn, fn) {
@@ -42,6 +42,7 @@
   <div id="wrap">
     <canvas id="screen" width="960" height="640"></canvas>
     <canvas id="screen3" class="hidden"></canvas>
+    <canvas id="fx" class="hidden" width="960" height="640"></canvas>
     <button class="giro gl" data-g="-1" aria-label="Girar la cámara a la izquierda" title="Girar la cámara (Q)">⟲</button><button class="giro gr" data-g="1" aria-label="Girar la cámara a la derecha" title="Girar la cámara (E)">⟳</button>
 
     <div id="title" class="hidden">
@@ -76,84 +77,84 @@
     </div>
   </div>
 
-  <script src="js/pixel.js?v=79"></script>
-  <script src="js/vocab.js?v=79"></script>
-  <script src="js/vocab3.js?v=79"></script>
-  <script src="js/vocab2.js?v=79"></script>
-  <script src="js/vocab1.js?v=79"></script>
-  <script src="js/vocab4.js?v=79"></script>
-  <script src="js/vocab5.js?v=79"></script>
-  <script src="js/vocab6.js?v=79"></script>
-  <script src="js/vocab7.js?v=79"></script>
-  <script src="js/ejemplos.js?v=79"></script>
-  <script src="js/sinonimos.js?v=79"></script>
-  <script src="js/kanji.js?v=79"></script>
-  <script src="js/grammar.js?v=79"></script>
-  <script src="js/grammar2.js?v=79"></script>
-  <script src="js/tokio.js?v=79"></script>
-  <script src="js/japon.js?v=79"></script>
-  <script src="js/japon2.js?v=79"></script>
-  <script src="js/japon3.js?v=79"></script>
-  <script src="js/data.js?v=79"></script>
-  <script src="js/lecturas.js?v=79"></script>
-  <script src="js/niveles.js?v=79"></script>
-  <script src="js/escuchas.js?v=79"></script>
-  <script src="js/largas.js?v=79"></script>
-  <script src="js/n2.js?v=79"></script>
-  <script src="js/n3.js?v=79"></script>
-  <script src="js/n1.js?v=79"></script>
-  <script src="js/n54.js?v=79"></script>
-  <script src="js/n321.js?v=79"></script>
-  <script src="js/cuentos.js?v=79"></script>
-  <script src="js/cuentos2.js?v=79"></script>
-  <script src="js/charlas.js?v=79"></script>
-  <script src="js/charlas2.js?v=79"></script>
-  <script src="js/oido.js?v=79"></script>
-  <script src="js/temas.js?v=79"></script>
-  <script src="js/papeles.js?v=79"></script>
-  <script src="js/cartas.js?v=79"></script>
-  <script src="js/historia.js?v=79"></script>
-  <script src="js/maps.js?v=79"></script>
-  <script src="js/voces.js?v=79"></script>
-  <script src="js/planos.js?v=79"></script>
-  <script src="js/planos2.js?v=79"></script>
-  <script src="js/planos3.js?v=79"></script>
-  <script src="js/layouts.js?v=79"></script>
-  <script src="js/scenery.js?v=79"></script>
-  <script src="js/monumentos.js?v=79"></script>
-  <script src="js/monumentos2.js?v=79"></script>
-  <script src="js/monumentos3.js?v=79"></script>
-  <script src="js/sprites.js?v=79"></script>
-  <script src="js/musica.js?v=79"></script>
-  <script src="js/viajes.js?v=79"></script>
-  <script src="js/estaciones.js?v=79"></script>
-  <script src="js/practica.js?v=79"></script>
-  <script src="js/simulacro.js?v=79"></script>
-  <script src="js/plan.js?v=79"></script>
-  <script src="js/vida.js?v=79"></script>
-  <script src="js/repaso.js?v=79"></script>
-  <script src="js/recados.js?v=79"></script>
-  <script src="js/hablar.js?v=79"></script>
-  <script src="js/ruidos.js?v=79"></script>
-  <script src="js/calle.js?v=79"></script>
-  <script src="js/charla.js?v=79"></script>
-  <script src="js/textos.js?v=79"></script>
-  <script src="js/reales.js?v=79"></script>
-  <script src="js/progreso.js?v=79"></script>
-  <script src="js/trazos.js?v=79"></script>
-  <script src="js/orden.js?v=79"></script>
-  <script src="js/mano.js?v=79"></script>
-  <script src="js/banda.js?v=79"></script>
-  <script src="js/modelos.js?v=79"></script>
-  <script src="js/escenas.js?v=79"></script>
-  <script src="js/tres.js?v=79"></script>
-  <script src="js/blindaje.js?v=79"></script>
-  <script src="js/game.js?v=79"></script>
+  <script src="js/pixel.js?v=80"></script>
+  <script src="js/vocab.js?v=80"></script>
+  <script src="js/vocab3.js?v=80"></script>
+  <script src="js/vocab2.js?v=80"></script>
+  <script src="js/vocab1.js?v=80"></script>
+  <script src="js/vocab4.js?v=80"></script>
+  <script src="js/vocab5.js?v=80"></script>
+  <script src="js/vocab6.js?v=80"></script>
+  <script src="js/vocab7.js?v=80"></script>
+  <script src="js/ejemplos.js?v=80"></script>
+  <script src="js/sinonimos.js?v=80"></script>
+  <script src="js/kanji.js?v=80"></script>
+  <script src="js/grammar.js?v=80"></script>
+  <script src="js/grammar2.js?v=80"></script>
+  <script src="js/tokio.js?v=80"></script>
+  <script src="js/japon.js?v=80"></script>
+  <script src="js/japon2.js?v=80"></script>
+  <script src="js/japon3.js?v=80"></script>
+  <script src="js/data.js?v=80"></script>
+  <script src="js/lecturas.js?v=80"></script>
+  <script src="js/niveles.js?v=80"></script>
+  <script src="js/escuchas.js?v=80"></script>
+  <script src="js/largas.js?v=80"></script>
+  <script src="js/n2.js?v=80"></script>
+  <script src="js/n3.js?v=80"></script>
+  <script src="js/n1.js?v=80"></script>
+  <script src="js/n54.js?v=80"></script>
+  <script src="js/n321.js?v=80"></script>
+  <script src="js/cuentos.js?v=80"></script>
+  <script src="js/cuentos2.js?v=80"></script>
+  <script src="js/charlas.js?v=80"></script>
+  <script src="js/charlas2.js?v=80"></script>
+  <script src="js/oido.js?v=80"></script>
+  <script src="js/temas.js?v=80"></script>
+  <script src="js/papeles.js?v=80"></script>
+  <script src="js/cartas.js?v=80"></script>
+  <script src="js/historia.js?v=80"></script>
+  <script src="js/maps.js?v=80"></script>
+  <script src="js/voces.js?v=80"></script>
+  <script src="js/planos.js?v=80"></script>
+  <script src="js/planos2.js?v=80"></script>
+  <script src="js/planos3.js?v=80"></script>
+  <script src="js/layouts.js?v=80"></script>
+  <script src="js/scenery.js?v=80"></script>
+  <script src="js/monumentos.js?v=80"></script>
+  <script src="js/monumentos2.js?v=80"></script>
+  <script src="js/monumentos3.js?v=80"></script>
+  <script src="js/sprites.js?v=80"></script>
+  <script src="js/musica.js?v=80"></script>
+  <script src="js/viajes.js?v=80"></script>
+  <script src="js/estaciones.js?v=80"></script>
+  <script src="js/practica.js?v=80"></script>
+  <script src="js/simulacro.js?v=80"></script>
+  <script src="js/plan.js?v=80"></script>
+  <script src="js/vida.js?v=80"></script>
+  <script src="js/repaso.js?v=80"></script>
+  <script src="js/recados.js?v=80"></script>
+  <script src="js/hablar.js?v=80"></script>
+  <script src="js/ruidos.js?v=80"></script>
+  <script src="js/calle.js?v=80"></script>
+  <script src="js/charla.js?v=80"></script>
+  <script src="js/textos.js?v=80"></script>
+  <script src="js/reales.js?v=80"></script>
+  <script src="js/progreso.js?v=80"></script>
+  <script src="js/trazos.js?v=80"></script>
+  <script src="js/orden.js?v=80"></script>
+  <script src="js/mano.js?v=80"></script>
+  <script src="js/banda.js?v=80"></script>
+  <script src="js/modelos.js?v=80"></script>
+  <script src="js/escenas.js?v=80"></script>
+  <script src="js/tres.js?v=80"></script>
+  <script src="js/blindaje.js?v=80"></script>
+  <script src="js/game.js?v=80"></script>
   <script>
     if (missing || !window.kotobaOK) failBox();
     // sin conexión: solo en la versión publicada (o con ?sw para probarlo)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) {
-      navigator.serviceWorker.register('sw.js?v=79').catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=80').catch(() => {});
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     }
   </script>
