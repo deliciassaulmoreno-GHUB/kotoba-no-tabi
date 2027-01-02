@@ -1183,4 +1183,862 @@ const CHARLAS2_TEXT = `
 ! はい、{週末|しゅうまつ}は いつでも {大丈夫|だいじょうぶ}です。 // Sí, los fines de semana puedo siempre.
 ! {土曜日|どようび}は {働|はたら}けますが、{日曜日|にちようび}は {用事|ようじ}が あります。 // El sábado puedo, pero el domingo tengo cosas que hacer.
 ~ => わかりました。{相談|そうだん}して {決|き}めましょう。 // De acuerdo. Lo hablamos y decidimos.
+#C 3 // {体|からだ}を {動|うご}かす {習慣|しゅうかん} // Hábitos saludables // Corredora // Una corredora estira junto al foso del castillo de Osaka y te pregunta por tus hábitos. // @corredora
+> おはようございます。よく ここで {会|あ}いますね。{普段|ふだん}、{何|なに}か {運動|うんどう}を して いますか。 // Buenos días. Nos vemos mucho por aquí. ¿Suele hacer algún deporte?
+? Cuenta qué ejercicio haces, o por qué no haces.
+= tu ejercicio o su falta :: {運動|うんどう}|{歩|ある}|{散歩|さんぽ}|{走|はし}|{泳|およ}|{水泳|すいえい}|ヨガ|ジム|{自転車|じてんしゃ}|サッカー|テニス|{筋|きん}トレ|ダンス|{階段|かいだん}|{何|なに}も|して(?:います|いません|いない|る)
+! {毎朝|まいあさ}、{会社|かいしゃ}まで {歩|ある}くように して います。 // Todas las mañanas procuro ir andando al trabajo.
+! {運動|うんどう}した ほうが いいと {分|わ}かって いるんですが、なかなか {続|つづ}きません。 // Sé que debería hacer ejercicio, pero no consigo mantenerlo.
+~ {続|つづ}きません|{続|つづ}かない|{何|なに}も|していません|してない|@no => {分|わ}かります。{私|わたし}も {最初|さいしょ}は {三日|みっか}で やめて しまいました。 // Lo entiendo. Yo al principio lo dejé a los tres días.
+~ => いいですね。{無理|むり}なく {続|つづ}けるのが {一番|いちばん}です。 // ¡Qué bien! Lo mejor es mantenerlo sin forzar.
++
+> おはようございます。{今日|きょう}も {暑|あつ}く なりそうですね。{体調|たいちょう}は いかがですか。 // Buenos días. Hoy también parece que va a hacer calor. ¿Qué tal se encuentra?
+? Di cómo estás y por qué.
+= cómo te encuentras :: {元気|げんき}|{調子|ちょうし}|{体調|たいちょう}|{疲|つか}|{眠|ねむ}|{悪|わる}い|{良|い}い|よく|{大丈夫|だいじょうぶ}|{痛|いた}|だるい|{絶好調|ぜっこうちょう}
+= el motivo :: @porque|て|おかげ|せい
+! ゆうべ よく {寝|ね}たので、{調子|ちょうし}が いいです。 // Anoche dormí bien, así que estoy en forma.
+! {寝不足|ねぶそく}の せいで、{少|すこ}し {体|からだ}が だるいんです。 // Por dormir poco, me noto algo flojo/a.
+~ {疲|つか}|{悪|わる}|{眠|ねむ}|{痛|いた}|だるい|{寝不足|ねぶそく} => それは いけませんね。{今日|きょう}は {無理|むり}を しないで くださいね。 // Vaya. Hoy no se fuerce, ¿eh?
+~ => それは {何|なに}よりです。 // Me alegro mucho.
+> {私|わたし}は {走|はし}り{始|はじ}めてから、{朝|あさ}ごはんが おいしく なりました。{食事|しょくじ}で {気|き}を つけて いる ことは ありますか。 // Desde que empecé a correr, me sabe mejor el desayuno. ¿Cuida algo de la alimentación?
+? Explica qué haces, o qué no consigues hacer, con la comida.
+= la comida :: {食|た}べ|{飲|の}|{野菜|やさい}|{塩|しお}|{甘|あま}い|{果物|くだもの}|{朝|あさ}ご|{料理|りょうり}|{肉|にく}|{魚|さかな}|お{酒|さけ}|{水|みず}|{自炊|じすい}|{外食|がいしょく}|{特|とく}に
+! できるだけ {野菜|やさい}を たくさん {食|た}べるように して います。 // Procuro comer toda la verdura que puedo.
+! {甘|あま}い {物|もの}を {減|へ}らそうと {思|おも}って いるのに、つい {食|た}べて しまいます。 // Quiero reducir los dulces, pero al final siempre caigo.
+~ しまい|しまう|ちゃう|つい|{外食|がいしょく}|{特|とく}に => ははは、たまには いいじゃ ないですか。{我慢|がまん}の しすぎも {体|からだ}に {悪|わる}いですよ。 // Ja, ja, de vez en cuando no pasa nada. Aguantarse demasiado tampoco es sano.
+~ => さすがですね。{私|わたし}も {見習|みなら}わないと。 // Qué bien. Debería aprender de usted.
+> {実|じつ}は、{来月|らいげつ} {市民|しみん}マラソンが あるんです。{一緒|いっしょ}に {出|で}て みませんか。{五|ご}キロの コースも ありますよ。 // El mes que viene hay una carrera popular. ¿Se anima a participar conmigo? También hay un recorrido de cinco kilómetros.
+? Acepta con alguna duda, o rechaza con una razón.
+= tu respuesta :: {出|で}ます|{出|で}て|{出|で}たい|{参加|さんか}|{挑戦|ちょうせん}|やって|ぜひ|{無理|むり}|{自信|じしん}|{難|むずか}し|{今回|こんかい}|{遠慮|えんりょ}|{応援|おうえん}|@perdon|{考|かんが}え
+= la razón o la duda :: @porque|けど|けれど|が|なら|かどうか|でも
+! {五|ご}キロなら {走|はし}れるかもしれません。ぜひ {挑戦|ちょうせん}して みたいです。 // Cinco kilómetros quizá sí pueda. Me encantaría intentarlo.
+! {誘|さそ}って くれて うれしいんですが、{自信|じしん}が ないので、{今回|こんかい}は {応援|おうえん}に {行|い}きます。 // Gracias por invitarme, pero no me veo capaz; esta vez iré a animar.
+~ {応援|おうえん}|{遠慮|えんりょ}|{無理|むり}|@perdon|{自信|じしん}が(?:ない|なく|ありません) => {残念|ざんねん}ですけど、{気|き}が {変|か}わったら いつでも {言|い}って くださいね。 // Qué pena, pero si cambia de idea, dígamelo cuando quiera.
+~ => やった！ では、{来週|らいしゅう}から {一緒|いっしょ}に {練習|れんしゅう}しましょう。 // ¡Bien! Pues a partir de la semana que viene entrenamos juntos.
+> {長|なが}く {続|つづ}ける ために、{何|なに}が {一番|いちばん} {大切|たいせつ}だと {思|おも}いますか。 // ¿Qué cree que es lo más importante para mantener un hábito?
+? Da tu opinión con una razón.
+= lo importante :: {楽|たの}し|{無理|むり}|{目標|もくひょう}|{友達|ともだち}|{仲間|なかま}|{毎日|まいにち}|{少|すこ}し|{習慣|しゅうかん}|{気持|きも}ち|{決|き}め|{休|やす}|{大切|たいせつ}|{大事|だいじ}
+= tu opinión o razón :: {思|おも}|@porque|こと|でしょう|たほうが|ば
+! {無理|むり}を しないで、{少|すこ}しずつ {続|つづ}ける ことだと {思|おも}います。 // Creo que ir poco a poco, sin forzarse.
+! {仲間|なかま}が いれば、{楽|たの}しく {続|つづ}けられると {思|おも}います。 // Si se tienen compañeros, creo que se mantiene a gusto.
+~ {仲間|なかま}|{友達|ともだち}|{一緒|いっしょ} => {本当|ほんとう}に そうですね。{今日|きょう}から {私|わたし}たちも {仲間|なかま}です。 // Cuánta razón. Desde hoy, nosotros también somos compañeros.
+~ => いい {考|かんが}えですね。{私|わたし}も {忘|わす}れないように します。 // Buena idea. Procuraré no olvidarlo.
+< では、もう {一周|いっしゅう} {走|はし}って きます。また {明日|あした}！ // Bueno, voy a dar otra vuelta. ¡Hasta mañana!
+#C 3 // {受験生|じゅけんせい}の {悩|なや}み // Dar consejo a quien estudia // Estudiante de oposiciones // En un puesto de Fukuoka, un opositor agobiado busca con quién hablar. Te trata con confianza. // @opositor // casual
+> はあ…。{来月|らいげつ} {試験|しけん}なのに、{全然|ぜんぜん} {集中|しゅうちゅう}できないんだ。こういう {時|とき}、どう してる？ // Ay… El examen es el mes que viene y no consigo concentrarme. ¿Tú qué haces en estos casos?
+? Cuéntale qué haces tú o aconséjale algo.
+= tu consejo :: たら|たほうが|{方|ほう}が|してる|しています|する|{休|やす}|寝|ね[るてたま]|{散歩|さんぽ}|{場所|ばしょ}|{音楽|おんがく}|コーヒー|スマホ|{決|き}め|みて|{図書館|としょかん}|{運動|うんどう}
+! {少|すこ}し {散歩|さんぽ}したら？ {気分|きぶん}が {変|か}わるよ。 // ¿Y si das un paseo? Cambias de aires.
+! {私|わたし}は スマホを {別|べつ}の {部屋|へや}に {置|お}いてるよ。 // Yo dejo el móvil en otra habitación.
+~ スマホ|{携帯|けいたい} => うっ、{耳|みみ}が {痛|いた}い。{今|いま}も {見|み}てた ところなんだ。 // Uf, me has pillado. Justo lo estaba mirando.
+~ => なるほど。{今日|きょう} {帰|かえ}ったら やって みるよ。 // Ya veo. Hoy al volver lo pruebo.
+> {親|おや}には「もっと {頑張|がんば}れ」って {言|い}われるんだ。でも、もう {十分|じゅうぶん} {頑張|がんば}ってるのに…。 // Mis padres me dicen que me esfuerce más. Pero si ya me esfuerzo de sobra…
+? Muéstrale que le entiendes y anímale.
+= comprensión :: {分|わ}かる|{分|わ}かり|{大変|たいへん}|つらい|{辛|つら}|{頑張|がんば}って|よね|{嫌|いや}|{気持|きも}ち|そうだ|{疲|つか}|{偉|えら}|すごい|{無理|むり}
+! その {気持|きも}ち、よく {分|わ}かるよ。{十分|じゅうぶん} {頑張|がんば}ってると {思|おも}う。 // Te entiendo muy bien. Creo que te esfuerzas de sobra.
+! それは つらいね。でも、{心配|しんぱい}してるから そう {言|い}うんじゃ ない？ // Qué duro. Pero quizá lo dicen porque se preocupan, ¿no?
+~ {心配|しんぱい} => まあ、そうかもしれないな。{今度|こんど} {電話|でんわ}して みるよ。 // Bueno, puede ser. Les llamaré un día de estos.
+~ => ありがとう。そう {言|い}って くれるだけで {楽|らく}に なるよ。 // Gracias. Solo con que me lo digas ya me siento mejor.
++
+> {友達|ともだち}は みんな {就職|しゅうしょく}して、{楽|たの}しそうなんだ。{俺|おれ}だけ {置|お}いて いかれた {気|き}が して…。 // Mis amigos ya trabajan todos y se les ve felices. Siento que solo yo me he quedado atrás…
+? Consuélale con tus palabras.
+= el consuelo :: {自分|じぶん}|ペース|{人|ひと}それぞれ|{比|くら}べ|{大丈夫|だいじょうぶ}|{焦|あせ}|{気持|きも}ち|{分|わ}か|{遅|おそ}く|{夢|ゆめ}|{必要|ひつよう}|{頑張|がんば}
+! {人|ひと}と {比|くら}べなくても いいよ。{自分|じぶん}の ペースで {大丈夫|だいじょうぶ}。 // No hace falta compararse. Ve a tu ritmo, no pasa nada.
+! {焦|あせ}る {気持|きも}ちは {分|わ}かるけど、{遅|おそ}すぎる ことは ないよ。 // Entiendo las prisas, pero nunca es demasiado tarde.
+~ => そうだよな。{人|ひと}は {人|ひと}、{俺|おれ}は {俺|おれ}だ。 // Es verdad. Ellos son ellos y yo soy yo.
+> ところで、{日本語|にほんご}、{上手|じょうず}だね。どうやって {続|つづ}けてきたの？ // Por cierto, hablas muy bien japonés. ¿Cómo has hecho para no dejarlo?
+? Explica cómo estudias o qué te ayuda a seguir.
+= cómo lo haces :: {毎日|まいにち}|{毎朝|まいあさ}|{少|すこ}し|{好|す}き|{楽|たの}し|ドラマ|アニメ|{本|ほん}|{漫画|まんが}|ゲーム|{友達|ともだち}|{話|はな}|{単語|たんご}|{勉強|べんきょう}|{続|つづ}け|アプリ|{旅行|りょこう}|{聞|き}
+! {毎日|まいにち} {少|すこ}しだけでも {読|よ}むように してるんだ。 // Procuro leer todos los días, aunque sea un poco.
+! {好|す}きな ドラマを {見|み}ながら {覚|おぼ}えたよ。 // Aprendí viendo las series que me gustan.
+~ ゲーム|アニメ|ドラマ|{漫画|まんが}|{好|す}き|{楽|たの}し => いいなあ。{楽|たの}しいから {続|つづ}くんだね。 // Qué envidia. Claro, dura porque te divierte.
+~ => {毎日|まいにち}の {積|つ}み{重|かさ}ねか。{見習|みなら}わないとな。 // Un poco cada día, ¿eh? Tengo que tomar ejemplo.
+> {試験|しけん}が {終|お}わったら、{何|なに}か おいしい {物|もの}でも {食|た}べに {行|い}かない？ // Cuando pase el examen, ¿vamos a comer algo rico?
+? Acepta y propón qué o cuándo, o pon una excusa.
+= tu respuesta :: {行|い}|いいね|いいよ|ぜひ|もちろん|@perdon|{忙|いそが}し|{食|た}べ|{楽|たの}しみ|{約束|やくそく}
+= la propuesta o la razón :: ラーメン|{寿司|すし}|{焼|や}き|{肉|にく}|{魚|さかな}|{鍋|なべ}|カレー|{店|みせ}|@dia|@porque|{終|お}わったら|{後|あと}|{屋台|やたい}|けど|{物|もの}|{料理|りょうり}
+! いいね！ もつ{鍋|なべ}が {食|た}べたいな。 // ¡Genial! Me apetece motsunabe.
+! ぜひ {行|い}こう。{試験|しけん}の {次|つぎ}の {週末|しゅうまつ}は どう？ // ¡Claro! ¿Qué tal el fin de semana después del examen?
+~ @perdon|{忙|いそが}し => そっか。じゃあ、{時間|じかん}が できたら {連絡|れんらく}して。 // Vaya. Pues cuando tengas tiempo, dime algo.
+~ => {決|き}まり！ それを {楽|たの}しみに {頑張|がんば}るよ。 // ¡Hecho! Aguantaré pensando en eso.
+> {話|はなし}を {聞|き}いて もらって、{元気|げんき}が {出|で}てきた。もう {一時間|いちじかん}、{勉強|べんきょう}してから {寝|ね}るよ。 // Hablar contigo me ha animado. Voy a estudiar una hora más antes de dormir.
+? Despídete deseándole suerte, sin que se pase.
+= ánimo o cuidado :: {頑張|がんば}|{応援|おうえん}|{無理|むり}|{早|はや}く|寝|ね[るてたま]|{休|やす}|{大丈夫|だいじょうぶ}|きっと|{合格|ごうかく}|{体|からだ}|{気|き}を
+! {無理|むり}しないでね。{応援|おうえん}してるよ。 // No te pases. Tienes todo mi apoyo.
+! きっと {合格|ごうかく}できるよ。{頑張|がんば}って！ // Seguro que apruebas. ¡Ánimo!
+~ {無理|むり}|{早|はや}く|寝|ね[るてたま]|{休|やす} => うん、{今日|きょう}は {早|はや}めに {寝|ね}るよ。 // Sí, hoy me acostaré pronto.
+~ => ありがとう。{合格|ごうかく}したら、{一番|いちばん}に {知|し}らせるよ！ // Gracias. ¡Si apruebo, serás el primero en saberlo!
+< じゃあ、また ここで {会|あ}おう！ // ¡Nos vemos aquí otro día!
+#C 3 // {国|くに}の {料理|りょうり} // La comida de tu país // Vendedora del mercado // En el mercado matinal de Takayama, una vendedora quiere saber qué se come en tu tierra. // @asaichi
+> いらっしゃい！ {朝|あさ}{採|と}れたばかりの トマトだよ。お{国|くに}では、トマトで {何|なに}を {作|つく}るんだい？ // ¡Pase, pase! Tomates recién cogidos. En su país, ¿qué hacen con el tomate?
+? Nombra un plato y explica un poco cómo es.
+= el plato :: サラダ|スープ|ソース|ガスパチョ|パスタ|パン|{料理|りょうり}|{煮|に}|{焼|や}|パエリア|ピザ|{作|つく}|という|といって
+= cómo es :: {冷|つめ}た|{温|あたた}か|{入|い}れ|{混|ま}ぜ|{使|つか}|{一緒|いっしょ}|{塩|しお}|オリーブ|{油|あぶら}|{野菜|やさい}|{煮|に}|{焼|や}|{切|き}|のせ|{塗|ぬ}|{食|た}べ|{作|つく}|おいし
+! ガスパチョという {冷|つめ}たい スープを {作|つく}ります。 // Hacemos una sopa fría que se llama gazpacho.
+! パンに トマトを {塗|ぬ}って、{塩|しお}と オリーブオイルを かけて {食|た}べます。 // Untamos tomate en el pan y lo comemos con sal y aceite de oliva.
+~ {冷|つめ}た => へえ、{冷|つめ}たい スープ！ {夏|なつ}に ぴったりだねえ。 // ¡Anda, sopa fría! Ideal para el verano.
+~ => おいしそうだねえ。{今度|こんど} {作|つく}って みるよ。 // Suena riquísimo. Un día lo hago.
+> {日本|にほん}の {食|た}べ{物|もの}で、{最初|さいしょ} びっくりした ものは あるかい？ // ¿Hay alguna comida japonesa que le sorprendiera al principio?
+? Cuenta cuál y qué te pareció.
+= la comida :: {納豆|なっとう}|{刺身|さしみ}|{卵|たまご}|{梅干|うめぼ}し|わさび|{魚|さかな}|タコ|{海苔|のり}|{味噌|みそ}|あんこ|{豆|まめ}|こんにゃく|{馬|うま}|{生|なま}|{寿司|すし}|お{茶|ちゃ}|{漬物|つけもの}|{特|とく}に
+= qué te pareció :: びっくり|{驚|おどろ}|おいし|{臭|くさ}|{匂|にお}|{苦手|にがて}|{好|す}き|{食|た}べられ|{最初|さいしょ}|{今|いま}|{慣|な}れ|{変|へん}|{辛|から}|{甘|あま}|{酸|す}っぱ|@no
+! {納豆|なっとう}です。{最初|さいしょ}は {匂|にお}いが {苦手|にがて}でしたが、{今|いま}は {大好|だいす}きです。 // El nattō. Al principio no soportaba el olor, pero ahora me encanta.
+! {生|なま}の {卵|たまご}を {食|た}べるのに {驚|おどろ}きました。 // Me sorprendió que se comiera huevo crudo.
+~ {納豆|なっとう} => あはは、やっぱり！ {体|からだ}に いいから、{毎朝|まいあさ} {食|た}べなさいよ。 // ¡Ja, ja, lo sabía! Es muy sano, cómalo cada mañana.
+~ => そうかい。{所|ところ} {変|か}われば {品|しな} {変|か}わる、だねえ。 // ¿Ah, sí? En cada tierra, su costumbre.
++
+> うちの {漬物|つけもの}、{一|ひと}つ {食|た}べて みて。どうだい、{正直|しょうじき}に {言|い}って いいよ。 // Pruebe uno de nuestros encurtidos. ¿Qué tal? Sea sincero/a.
+? Di qué te parece con algún detalle.
+= el sabor :: おいし|{美味|おい}し|うま|{味|あじ}|{酸|す}っぱ|しょっぱ|{塩|しお}|{甘|あま}|{辛|から}|{歯|は}ごたえ|{香|かお}り|{好|す}き|ご{飯|はん}|さっぱり
+! さっぱりして いて、とても おいしいです。ご{飯|はん}に {合|あ}いそうですね。 // Es fresco y está buenísimo. Debe de ir muy bien con arroz.
+! {少|すこ}し しょっぱいですが、{好|す}きな {味|あじ}です。 // Está un poco salado, pero me gusta.
+~ しょっぱ|{塩|しお}|{辛|から} => {山|やま}の {冬|ふゆ}は {長|なが}いからね。{昔|むかし}は {塩|しお}で {保存|ほぞん}したんだよ。 // Es que el invierno en la montaña es largo. Antes se conservaba con sal.
+~ => うれしいねえ。{母|はは}から {習|なら}った {味|あじ}なんだよ。 // ¡Qué alegría! Es la receta de mi madre.
+> お{国|くに}では、{家族|かぞく}が {集|あつ}まる {日|ひ}に {何|なに}を {食|た}べるの？ // ¿Qué comen en su país cuando se reúne la familia?
+? Cuenta la ocasión y la comida.
+= la ocasión :: クリスマス|{正月|しょうがつ}|{誕生日|たんじょうび}|{日曜日|にちようび}|{週末|しゅうまつ}|{祭|まつ}り|{夏|なつ}|{冬|ふゆ}|{時|とき}|{日|ひ}|{毎週|まいしゅう}|{集|あつ}ま
+= la comida :: {食|た}べ|{作|つく}|{焼|や}|{肉|にく}|{魚|さかな}|ケーキ|お{菓子|かし}|{料理|りょうり}|スープ|パエリア|{鶏|とり}|ワイン|{飲|の}
+! {日曜日|にちようび}に {家族|かぞく}が {集|あつ}まって、{父|ちち}が パエリアを {作|つく}ります。 // Los domingos se reúne la familia y mi padre hace paella.
+! クリスマスには、{祖母|そぼ}が {作|つく}った スープを みんなで {食|た}べます。 // En Navidad comemos todos la sopa que hace mi abuela.
+~ {祖母|そぼ}|おばあ|{母|はは}|{父|ちち}|お{母|かあ}|お{父|とう} => {家族|かぞく}の {味|あじ}だね。{離|はな}れて いると {恋|こい}しく なるでしょう。 // El sabor de casa. De lejos se echa de menos, ¿verdad?
+~ => にぎやかで いいねえ。うちも {正月|しょうがつ}は {大騒|おおさわ}ぎだよ。 // Qué animado. En mi casa, en Año Nuevo, también es una fiesta.
+> この {辺|へん}の {名物|めいぶつ}も {試|ため}して いってよ。{飛騨牛|ひだぎゅう}と {朴葉|ほおば}みそ、どっちが いい？ // Pruebe también lo típico de aquí. ¿Ternera de Hida o miso en hoja de magnolia?
+? Elige y da una razón, o pregunta algo.
+= tu elección :: {牛|ぎゅう}|{肉|にく}|みそ|{味噌|みそ}|{両方|りょうほう}|{前|まえ}の|{後|あと}の|どちら|どっち|おすすめ
+= la razón o la pregunta :: @porque|か$|{食|た}べた|{初|はじ}めて|{好|す}き|{食|た}べられ|ないので|みたい|{気|き}に
+! {食|た}べた ことが ないので、{朴葉|ほおば}みそに します。 // Como no lo he probado nunca, me quedo con el miso en hoja de magnolia.
+! {飛騨牛|ひだぎゅう}が {食|た}べて みたいです。どこで {食|た}べられますか。 // Me gustaría probar la ternera de Hida. ¿Dónde se puede comer?
+~ どこ|か$|ますか|ですか => この {道|みち}を まっすぐ {行|い}った {角|かど}の {店|みせ}が おすすめだよ。 // Le recomiendo la tienda de la esquina, siguiendo recto por esta calle.
+~ => いいのを {選|えら}んだねえ。ご{飯|はん}が {何杯|なんばい}でも {食|た}べられるよ。 // Buena elección. Se puede uno comer los tazones de arroz que quiera.
+> おしゃべりに {付|つ}き{合|あ}って くれて ありがとうね。はい、トマト、おまけ！ // Gracias por la charla. ¡Tenga, un tomate de regalo!
+? Agradécelo y di algo amable.
+= el agradecimiento :: @gracias|いただき|うれし|{嬉|うれ}し|ごちそう|いいんですか
+! いいんですか。ありがとうございます。{大切|たいせつ}に いただきます。 // ¿De verdad? Muchas gracias. Lo disfrutaré.
+! わあ、うれしいです！ また {必|かなら}ず {来|き}ます。 // ¡Qué ilusión! Volveré sin falta.
+~ また|{来|き}ます|{来|く}る => {待|ま}ってるよ。{朝|あさ} {早|はや}くに おいで。 // Aquí le espero. Venga tempranito.
+~ => {遠慮|えんりょ}しないで。{冷|ひ}やして {食|た}べると おいしいよ。 // Sin cumplidos. Frío está más rico.
+< {気|き}を つけて {帰|かえ}りなさいよ。 // Vaya con cuidado.
+#C 3 // {街頭|がいとう}インタビュー // Entrevista en la calle // Regidor // En Odaiba, un equipo de televisión pregunta a la gente por el uso del móvil. // @tele
+> すみません、テレビの {者|もの}ですが、{今|いま} {少|すこ}し お{時間|じかん}を いただけますか。{携帯電話|けいたいでんわ}に ついて {伺|うかが}って いるんです。 // Disculpe, somos de la tele. ¿Tiene un momento? Preguntamos sobre el uso del móvil.
+? Acepta (quizá con una condición) o pon una pega.
+= tu respuesta :: {大丈夫|だいじょうぶ}|いいですよ|{構|かま}いません|はい|どうぞ|{少|すこ}し|@perdon|{急|いそ}いで|{時間|じかん}|{恥|は}ずかし|{顔|かお}|{分|ふん}
+! {少|すこ}しだけなら {大丈夫|だいじょうぶ}です。 // Si es solo un momento, sí.
+! いいですけど、{顔|かお}は {映|うつ}さないで いただけますか。 // De acuerdo, pero ¿podrían no sacarme la cara?
+~ {顔|かお}|{映|うつ}|{恥|は}ずかし => もちろんです。{声|こえ}だけ {使|つか}わせて いただきます。 // Por supuesto. Usaremos solo la voz.
+~ @perdon|{急|いそ}いで => では、{一分|いっぷん}だけ！ すぐ {終|お}わりますので。 // Pues ¡solo un minuto! Acabamos enseguida.
+~ => ありがとうございます。すぐ {終|お}わります。 // Muchas gracias. Será rápido.
+> では、{一日|いちにち}に どのくらい {携帯|けいたい}を {見|み}て いますか。{何|なに}に {使|つか}う ことが {多|おお}いですか。 // ¿Cuánto tiempo mira el móvil al día? ¿Para qué lo usa más?
+? Di cuánto y para qué.
+= cuánto :: {時間|じかん}|{分|ふん}|ずっと|あまり|{一日中|いちにちじゅう}|{朝|あさ}|{夜|よる}|@num|{寝|ね}る{前|まえ}|いつも
+= para qué :: {連絡|れんらく}|{動画|どうが}|{音楽|おんがく}|{地図|ちず}|ニュース|{調|しら}べ|{写真|しゃしん}|ゲーム|{勉強|べんきょう}|{仕事|しごと}|メール|メッセージ|{友達|ともだち}|{家族|かぞく}|SNS|{辞書|じしょ}|{見|み}
+! {一日|いちにち}に {三時間|さんじかん}ぐらいです。{家族|かぞく}と {連絡|れんらく}を {取|と}る ことが {多|おお}いです。 // Unas tres horas al día. Sobre todo para hablar con mi familia.
+! {二時間|にじかん}くらいだと {思|おも}います。{単語|たんご}を {調|しら}べたり、{動画|どうが}を {見|み}たり して います。 // Unas dos horas, creo. Busco palabras y veo vídeos.
+~ {勉強|べんきょう}|{単語|たんご}|{辞書|じしょ}|{調|しら}べ => {勉強|べんきょう}にも {使|つか}って いるんですね。すばらしい。 // Así que también para estudiar. ¡Estupendo!
+~ => なるほど。{皆|みな}さん だいたい {同|おな}じくらいですね。 // Ya veo. Casi todo el mundo dice más o menos lo mismo.
+> {携帯|けいたい}が ない {生活|せいかつ}なんて、{想像|そうぞう}できますか。 // ¿Se imagina la vida sin móvil?
+? Responde e imagina qué pasaría.
+= si te lo imaginas :: できません|できない|できます|{想像|そうぞう}|{困|こま}|{不便|ふべん}|{大丈夫|だいじょうぶ}|{自由|じゆう}|{静|しず}か|{無理|むり}|{平気|へいき}|{楽|らく}|いい
+= qué pasaría :: たら|ば|なら|と{思|おも}|かもしれ|でしょう|{時間|じかん}|{道|みち}|{迷|まよ}|{連絡|れんらく}|{本|ほん}|{昔|むかし}
+! {想像|そうぞう}できません。{地図|ちず}が なかったら、すぐ {道|みち}に {迷|まよ}って しまいます。 // No me la imagino. Sin el mapa me perdería enseguida.
+! {不便|ふべん}かもしれませんが、{本|ほん}を {読|よ}む {時間|じかん}が {増|ふ}えると {思|おも}います。 // Quizá sería incómodo, pero tendría más tiempo para leer.
+~ {本|ほん}|{自由|じゆう}|{静|しず}か|{時間|じかん}が|{増|ふ}え => それも {悪|わる}くないですね。{私|わたし}も {一日|いちにち} {試|ため}して みようかな。 // No suena mal. Igual lo pruebo yo un día.
+~ => ですよね。{私|わたし}も {財布|さいふ}より {先|さき}に {携帯|けいたい}を {確認|かくにん}します。 // ¿Verdad? Yo miro si llevo el móvil antes que la cartera.
++
+> {食事中|しょくじちゅう}に {携帯|けいたい}を {見|み}る {人|ひと}を、どう {思|おも}いますか。 // ¿Qué opina de la gente que mira el móvil mientras come?
+? Da tu opinión y por qué.
+= tu opinión :: {思|おも}|よくない|{良|よ}くない|{失礼|しつれい}|{構|かま}|{仕方|しかた}|いい|{気|き}に|{残念|ざんねん}|{寂|さび}し|{場合|ばあい}|{嫌|いや}
+= la razón :: @porque|が|{時|とき}|なら|{一緒|いっしょ}|{話|はな}|{相手|あいて}|{一人|ひとり}|けど
+! {誰|だれ}かと {一緒|いっしょ}の {時|とき}は、{失礼|しつれい}だと {思|おも}います。 // Cuando estás con alguien, me parece una falta de respeto.
+! {一人|ひとり}で {食|た}べるなら {構|かま}わないと {思|おも}いますが、{料理|りょうり}が {冷|さ}めて しまいますよね。 // Si comes solo, no me parece mal, pero la comida se enfría.
+~ => なるほど、{貴重|きちょう}な ご{意見|いけん}です。{私|わたし}も {気|き}を つけます。 // Ya veo, una opinión muy valiosa. Yo también tendré cuidado.
+> {子供|こども}に {携帯|けいたい}を {持|も}たせるなら、{何歳|なんさい}からが いいと {思|おも}いますか。 // Si se da un móvil a un niño, ¿a partir de qué edad le parece bien?
+? Di una edad o una condición, y por qué.
+= la edad o la condición :: {歳|さい}|{才|さい}|{小学|しょうがく}|{中学|ちゅうがく}|{高校|こうこう}|@num|{家庭|かてい}|ルール|{人|ひと}に|{必要|ひつよう}|{早|はや}|{大|おお}きく
+= la razón :: @porque|{思|おも}|なら|ば|たほうが|{危|あぶ}な|{安心|あんしん}
+! {中学生|ちゅうがくせい}に なってからが いいと {思|おも}います。{小|ちい}さい {子|こ}には {危|あぶ}ない {情報|じょうほう}も {多|おお}いからです。 // Mejor a partir de secundaria, porque hay información peligrosa para los pequeños.
+! {年齢|ねんれい}より、{家族|かぞく}で ルールを {決|き}める ことが {必要|ひつよう}だと {思|おも}います。 // Más que la edad, creo que hace falta acordar reglas en familia.
+~ ルール|{約束|やくそく} => ルール、{大事|だいじ}ですね。うちの {子|こ}とも {話|はな}し{合|あ}って みます。 // Las reglas, claro. Lo hablaré con mi hijo.
+~ => {同|おな}じ {意見|いけん}の {方|かた}が {多|おお}いですね。 // Mucha gente piensa igual.
+> ありがとうございました。{来週|らいしゅう}の {月曜日|げつようび}に {放送|ほうそう}します。{最後|さいご}に {一言|ひとこと}、どうぞ！ // Muchas gracias. Se emite el lunes que viene. ¡Una última palabra, por favor!
+? Di algo a la cámara: un mensaje, un saludo…
+= tu mensaje :: {見|み}て|ください|ましょう|こんにちは|{楽|たの}し|{頑張|がんば}|ありがとう|{元気|げんき}|{大切|たいせつ}|{日本|にほん}|{携帯|けいたい}|{皆|みな}さん|みなさん|よろしく|{何|なに}を
+! {皆|みな}さん、たまには {携帯|けいたい}を {置|お}いて、{空|そら}を {見|み}ましょう！ // ¡Dejen de vez en cuando el móvil y miren el cielo!
+! {家族|かぞく}の {皆|みな}さん、{元気|げんき}に して いますよ！ // ¡Familia, estoy bien!
+~ => {最高|さいこう}です！ {絶対|ぜったい}に {使|つか}わせて いただきます。 // ¡Genial! Esto seguro que lo ponemos.
+< ご{協力|きょうりょく}、ありがとうございました！ // ¡Gracias por su colaboración!
+#C 3 // {旅|たび}の {失敗談|しっぱいだん} // Un viaje que salió mal // Viajera alojada en un templo // En un templo de Kōya-san, otra huésped y tú compartís anécdotas después de cenar. // @alojada
+> こんばんは。{精進料理|しょうじんりょうり}、おいしかったですね。こちらへは お{一人|ひとり}で いらっしゃったんですか。 // Buenas noches. Qué rica la cena vegetariana. ¿Ha venido solo/a?
+? Di con quién has venido y por qué a Kōya-san.
+= con quién :: {一人|ひとり}|{友達|ともだち}|{家族|かぞく}|{妻|つま}|{夫|おっと}|{彼|かれ}|{彼女|かのじょ}|{二人|ふたり}|{同僚|どうりょう}|{両親|りょうしん}|と{来|き}|はい|いいえ
+= el motivo :: @porque|たくて|たかった|{思|おも}|{興味|きょうみ}|{静|しず}か|{休|やす}|{見|み}|{泊|と}ま|{好|す}き
+! はい、{一人|ひとり}です。{静|しず}かな {所|ところ}で ゆっくり {休|やす}みたかったんです。 // Sí, solo/a. Quería descansar en un sitio tranquilo.
+! いいえ、{友達|ともだち}と {一緒|いっしょ}です。お{寺|てら}に {泊|と}まって みたかったので。 // No, con un amigo. Queríamos dormir en un templo.
+~ {一人|ひとり} => {私|わたし}もです。{一人旅|ひとりたび}は {気楽|きらく}で いいですよね。 // Yo también. Viajar sola es muy cómodo, ¿verdad?
+~ => いいですね。にぎやかな {旅|たび}も {楽|たの}しそうです。 // Qué bien. También debe de ser divertido ir acompañado.
+> {実|じつ}は {今日|きょう}、ケーブルカーの {駅|えき}に {財布|さいふ}を {忘|わす}れて しまったんです。{旅行中|りょこうちゅう}に {困|こま}った ことって ありますか。 // Hoy me he dejado la cartera en la estación del funicular. ¿Ha tenido usted algún apuro viajando?
+? Cuenta un apuro: qué pasó.
+= el apuro :: {忘|わす}れ|なくし|{無|な}くし|{落|お}とし|{遅|おく}れ|{間違|まちが}え|{迷|まよ}|{乗|の}り|{盗|ぬす}まれ|{止|と}ま|{雨|あめ}|{病気|びょうき}|{熱|ねつ}|{壊|こわ}れ|{取|と}られ|{困|こま}|{閉|し}ま
+= cómo lo cuentas :: て(?:しまい|しまった)|ました|でした|んです|った|ちゃ
+! {電車|でんしゃ}を {間違|まちが}えて、{知|し}らない {町|まち}まで {行|い}って しまいました。 // Me equivoqué de tren y acabé en un pueblo desconocido.
+! {大雨|おおあめ}で {飛行機|ひこうき}が {止|と}まって、{空港|くうこう}に {一晩|ひとばん} {泊|と}まったんです。 // Cancelaron el vuelo por la lluvia y pasé la noche en el aeropuerto.
+~ {電車|でんしゃ}|バス|{迷|まよ}|{間違|まちが}え => それは {大変|たいへん}でしたね。どうやって {戻|もど}ったんですか… でも、{今|いま} ここに いるから {安心|あんしん}ですね。 // ¡Qué faena! A saber cómo volvió… Pero si está aquí, todo acabó bien.
+~ => ええっ、それは {大変|たいへん}でしたね。 // ¡Vaya, menudo apuro!
+> その {時|とき}、{誰|だれ}かに {助|たす}けて もらいましたか。 // ¿Le ayudó alguien entonces?
+? Explica quién te ayudó, o cómo lo resolviste.
+= la ayuda o la solución :: てもら|てくれ|ていただ|{自分|じぶん}で|{一人|ひとり}で|{駅員|えきいん}|{警察|けいさつ}|{人|ひと}|{友達|ともだち}|{誰|だれ}も|{電話|でんわ}|{調|しら}べ|{親切|しんせつ}
+! はい。{駅員|えきいん}さんが {親切|しんせつ}に {道|みち}を {教|おし}えて くれました。 // Sí, un empleado de la estación me indicó muy amablemente.
+! いいえ、{誰|だれ}も いなかったので、{自分|じぶん}で {調|しら}べて なんとか しました。 // No, no había nadie, así que lo busqué yo y me las arreglé.
+~ {自分|じぶん}|{一人|ひとり}で|{誰|だれ}も => すごい！ {私|わたし}だったら {泣|な}いて いたと {思|おも}います。 // ¡Increíble! Yo me habría echado a llorar.
+~ => {旅先|たびさき}の {親切|しんせつ}は、{一生|いっしょう} {忘|わす}れられませんよね。 // La amabilidad en los viajes no se olvida nunca.
++
+> その {経験|けいけん}から、{何|なに}か {変|か}わりましたか。{旅|たび}の {準備|じゅんび}とか。 // ¿Cambió algo desde aquello? Al preparar los viajes, por ejemplo.
+? Di qué haces ahora de otra manera.
+= lo que haces ahora :: ように|てお|{必|かなら}ず|{前|まえ}に|{確認|かくにん}|{準備|じゅんび}|{調|しら}べ|{持|も}|{早|はや}|{写真|しゃしん}|コピー|{予約|よやく}|{変|か}わ
+! それからは、{必|かなら}ず {早|はや}めに {出|で}るように して います。 // Desde entonces procuro salir siempre con tiempo.
+! {大切|たいせつ}な {物|もの}は、{写真|しゃしん}を {撮|と}って おく ことに しました。 // Decidí hacer fotos de las cosas importantes.
+~ => {失敗|しっぱい}は いい {先生|せんせい}ですね。{私|わたし}も {真似|まね}します。 // Los fallos son buenos maestros. Le copiaré la idea.
+> {今|いま}まで {行|い}った {中|なか}で、{一番|いちばん} よかった {所|ところ}は どこですか。{私|わたし}、{次|つぎ}の {旅|たび}を {考|かんが}えて いるんです。 // De los sitios donde ha estado, ¿cuál le gustó más? Estoy pensando en mi próximo viaje.
+? Recomienda un lugar y di qué tiene de bueno.
+= el lugar :: {所|ところ}|{町|まち}|{島|しま}|{山|やま}|{海|うみ}|{京都|きょうと}|{大阪|おおさか}|{東京|とうきょう}|{北海道|ほっかいどう}|{沖縄|おきなわ}|{奈良|なら}|{広島|ひろしま}|{日光|にっこう}|{鎌倉|かまくら}|スペイン|{国|くに}|{温泉|おんせん}|です
+= lo bueno :: {景色|けしき}|きれい|{美|うつく}し|{静|しず}か|おいし|{人|ひと}|{優|やさ}し|{親切|しんせつ}|{食|た}べ|{楽|たの}し|{自然|しぜん}|{歴史|れきし}|{温泉|おんせん}|{最高|さいこう}|@porque|よかった
+! {宮島|みやじま}です。{海|うみ}に {立|た}つ {鳥居|とりい}が {本当|ほんとう}に きれいでした。 // Miyajima. El torii en el mar era una preciosidad.
+! {北海道|ほっかいどう}が おすすめです。{自然|しぜん}が {豊|ゆた}かで、{食|た}べ{物|もの}も おいしいですよ。 // Le recomiendo Hokkaidō: mucha naturaleza y se come muy bien.
+~ {北海道|ほっかいどう}|{海|うみ}|{島|しま} => いいですねえ。{写真|しゃしん}で {見|み}て、ずっと {憧|あこが}れて いたんです。 // ¡Qué bien! Lo he visto en fotos y siempre he soñado con ir.
+~ => へえ、{知|し}らなかったです。{早速|さっそく} {調|しら}べて みます。 // Anda, no lo sabía. Ahora mismo lo busco.
+> {明日|あした}は {六時|ろくじ}から お{勤|つと}めですよ。{起|お}きられますか。 // Mañana el rezo es a las seis. ¿Podrá levantarse?
+? Di si irás y cómo te las arreglarás.
+= si irás :: {起|お}き|{行|い}|{頑張|がんば}|{大丈夫|だいじょうぶ}|{無理|むり}|{自信|じしん}|{参加|さんか}|寝|ね[るてたま]|{目覚|めざ}まし|{心配|しんぱい}|{起|お}こし
+! {目覚|めざ}ましを {二|ふた}つ かけて おくので、{大丈夫|だいじょうぶ}です。 // Pondré dos despertadores, así que sí.
+! {自信|じしん}が ないので、{起|お}こして もらえませんか。 // No me fío mucho de mí. ¿Podría despertarme?
+~ {起|お}こし|{自信|じしん}|{心配|しんぱい}|{無理|むり} => あはは、いいですよ。{戸|と}を たたきますね。 // Ja, ja, claro. Llamaré a su puerta.
+~ => {頼|たの}もしいですね。では、{本堂|ほんどう}で {会|あ}いましょう。 // ¡Así me gusta! Nos vemos en la sala principal.
+< では、お{休|やす}みなさい。いい {夢|ゆめ}を。 // Buenas noches. Que descanse.
+#C 3 // {荷物|にもつ}が {届|とど}かない // El paquete que no llega // Repartidora // Esperabas un paquete en Hakodate y no aparece. Te cruzas con la repartidora. // @repartidorhk
+> こんにちは。お{届|とど}け{物|もの}の ことで {何|なに}か お{困|こま}りですか。 // Hola. ¿Tiene algún problema con un envío?
+? Explica qué pasa con tu paquete y desde cuándo.
+= el problema :: {届|とど}|{来|き}て|{来|こ}ない|{来|き}ません|まだ|{荷物|にもつ}|{着|つ}|{受|う}け{取|と}
+= desde cuándo :: @dia|@hora|はず|{日|にち}|{前|まえ}|{予定|よてい}|{午前|ごぜん}|{午後|ごご}|から|{約束|やくそく}|まで
+! {昨日|きのう} {届|とど}く はずの {荷物|にもつ}が、まだ {来|こ}ないんです。 // El paquete que tenía que llegar ayer todavía no ha venido.
+! {午前中|ごぜんちゅう}に {届|とど}く {予定|よてい}でしたが、まだ {受|う}け{取|と}って いません。 // Debía llegar por la mañana, pero aún no lo he recibido.
+~ => {申|もう}し{訳|わけ}ありません。すぐに お{調|しら}べします。 // Lo siento mucho. Lo compruebo ahora mismo.
+> {中身|なかみ}は {何|なに}か、{箱|はこ}の {大|おお}きさは どのくらいか、{教|おし}えて いただけますか。 // ¿Me puede decir qué contiene y qué tamaño tiene la caja?
+? Describe el paquete.
+= el contenido :: {本|ほん}|{服|ふく}|{靴|くつ}|{食|た}べ{物|もの}|{食|しょく}|お{菓子|かし}|{薬|くすり}|{機械|きかい}|パソコン|{手紙|てがみ}|{書類|しょるい}|{中|なか}|プレゼント|{入|はい}|カメラ|お{土産|みやげ}
+= el tamaño :: {大|おお}き|{小|ちい}さ|くらい|ぐらい|センチ|{重|おも}|{軽|かる}|{箱|はこ}|{袋|ふくろ}|{茶色|ちゃいろ}|{白|しろ}|{同|おな}じ
+! {本|ほん}が {五冊|ごさつ} {入|はい}って います。{小|ちい}さいですが、{重|おも}い {箱|はこ}です。 // Lleva cinco libros. Es una caja pequeña, pero pesada.
+! {母|はは}が {送|おく}った お{菓子|かし}です。{靴|くつ}の {箱|はこ}くらいの {大|おお}きさです。 // Son dulces que me manda mi madre. Del tamaño de una caja de zapatos.
+~ {母|はは}|{父|ちち}|{家族|かぞく}|プレゼント|{友達|ともだち} => {大切|たいせつ}な お{荷物|にもつ}ですね。{必|かなら}ず {見|み}つけます。 // Es un paquete importante. Lo encontraré sin falta.
+~ => ありがとうございます。それらしい {物|もの}が、{一|ひと}つ {車|くるま}に あります。 // Gracias. En la furgoneta hay uno que encaja.
+> あ、{分|わ}かりました。{昨日|きのう} {伺|うかが}った {時|とき}、お{留守|るす}だったようです。{紙|かみ}は {入|はい}って いませんでしたか。 // ¡Ah, ya lo tengo! Ayer fuimos y parece que no estaba en casa. ¿No le dejaron un aviso?
+? Di si viste el aviso o dónde estabas.
+= el aviso o tu ausencia :: {紙|かみ}|{入|はい}って|{見|み}て|{見|み}ません|{気|き}が{付|つ}|{気|き}づ|{家|いえ}に|うちに|{出|で}かけ|{留守|るす}|{仕事|しごと}|{外|そと}|{知|し}ら|@no
+! {仕事|しごと}で {出|で}かけて いましたが、{紙|かみ}は {見|み}て いません。 // Había salido a trabajar, pero no vi ningún aviso.
+! すみません、{気|き}が{付|つ}きませんでした。 // Perdone, no me di cuenta.
+~ すみません|ごめん|{気|き}が|{気|き}づ => いえいえ、こちらこそ {電話|でんわ}を すれば よかったです。 // No, no, debimos llamarle nosotros.
+~ => そうでしたか。こちらの {確認|かくにん}が {足|た}りませんでした。 // Vaya. Fue un descuido nuestro.
+> {今|いま} お{渡|わた}しする ことも、{後|あと}で お{届|とど}けする ことも できますが、どう なさいますか。 // Puedo dárselo ahora o llevárselo luego. ¿Qué prefiere?
+? Elige y explica; si es luego, di a qué hora.
+= tu elección :: {今|いま}|ここで|{後|あと}で|{届|とど}け|{持|も}って|{受|う}け{取|と}|もら|@hora
+= la explicación :: @porque|まで|{以降|いこう}|@hora|{重|おも}|{家|いえ}|なら|て
+! {重|おも}いので、{夜|よる} {七時|しちじ}ごろ {家|いえ}に {届|とど}けて もらえますか。 // Como pesa, ¿me lo puede llevar a casa sobre las siete?
+! すぐ {使|つか}いたいので、{今|いま} ここで {受|う}け{取|と}ります。 // Lo necesito ya, así que lo recojo aquí.
+~ {今|いま}|ここで => では、こちらに サインを お{願|ねが}いします。 // Entonces, firme aquí, por favor.
+~ => かしこまりました。その {時間|じかん}に {伺|うかが}います。 // Muy bien. Pasaré a esa hora.
++
+> {次|つぎ}から、お{留守|るす}の {時|とき}は どう しましょうか。{玄関|げんかん}の {前|まえ}に {置|お}く ことも できます。 // Para otra vez, si no está, ¿qué hacemos? Podemos dejarlo delante de la puerta.
+? Di qué prefieres y por qué.
+= tu preferencia :: {置|お}いて|{玄関|げんかん}|{前|まえ}に|{電話|でんわ}|{連絡|れんらく}|{隣|となり}|{箱|はこ}|ロッカー|コンビニ|{持|も}って{来|き}|もう{一度|いちど}|{結構|けっこう}
+= la razón :: @porque|が|ば|たら|て{欲|ほ}し|ほうが|ください|もらえ
+! {雨|あめ}に {濡|ぬ}れると {困|こま}るので、{電話|でんわ}を して いただけますか。 // Si llueve se mojaría, así que ¿podría llamarme?
+! {玄関|げんかん}の {前|まえ}に {置|お}いて もらえれば {助|たす}かります。 // Si me lo dejan delante de la puerta, me viene bien.
+~ {電話|でんわ}|{連絡|れんらく} => {承知|しょうち}しました。{必|かなら}ず お{電話|でんわ}します。 // De acuerdo. Le llamaremos sin falta.
+~ => {分|わ}かりました。{次|つぎ}から そう します。 // Entendido. Así lo haremos.
+> この{度|たび}は ご{迷惑|めいわく}を おかけしました。 // Disculpe las molestias.
+? Quítale importancia y agradece su trabajo.
+= el agradecimiento :: いえ|@gracias|{気|き}に|{大丈夫|だいじょうぶ}|{助|たす}か|お{疲|つか}れ|ご{苦労|くろう}|{親切|しんせつ}|とんでも
+! いえいえ、すぐに {見|み}つかって {助|たす}かりました。 // No, no, menos mal que ha aparecido enseguida.
+! {大丈夫|だいじょうぶ}ですよ。{雪|ゆき}の {中|なか}、いつも ありがとうございます。 // No pasa nada. Gracias por venir siempre, aun con nieve.
+~ {雪|ゆき}|{寒|さむ}|{暑|あつ}|お{疲|つか}れ|いつも => そう {言|い}って いただけると、{坂道|さかみち}も {苦|く}に なりません。 // Oyendo eso, ni las cuestas me pesan.
+~ => ありがとうございます。また よろしく お{願|ねが}いします。 // Gracias. Hasta la próxima.
+< では、{次|つぎ}の お{届|とど}けが あるので、{失礼|しつれい}します！ // ¡Me voy, que tengo más repartos!
+#C 4 // スマホと {子供|こども} // Los niños y las pantallas // Profesor // En Nikkō, un profesor de excursión con su clase te pide una opinión de fuera. // @profenik
+> {修学旅行|しゅうがくりょこう}なのに、{子供|こども}たちは {景色|けしき}より {画面|がめん}ばかり {見|み}て います。こう いう {光景|こうけい}を、どう {思|おも}われますか。 // Están de viaje escolar y miran más la pantalla que el paisaje. ¿Qué le parece una escena así?
+? Da tu opinión, matizando: ni todo malo ni todo bueno.
+= tu opinión :: {思|おも}|{残念|ざんねん}|{仕方|しかた}|{当然|とうぜん}|{気|き}に(?:な|し)|{問題|もんだい}|{心配|しんぱい}|{理解|りかい}|もったいない|{悪|わる}|{自然|しぜん}な
+= el matiz o la razón :: が|けれど|けど|とはいえ|ものの|一方|いっぽう|{反面|はんめん}|@porque|でも|しかし|かもしれ
+! もったいないとは {思|おも}いますが、{写真|しゃしん}を {共有|きょうゆう}する ことも {今|いま}の {楽|たの}しみ{方|かた}かもしれません。 // Me parece una pena, pero quizá compartir fotos sea la forma actual de disfrutar.
+! {残念|ざんねん}な {気|き}も しますけれど、{大人|おとな}も {同|おな}じですから、{責|せ}められないと {思|おも}います。 // Da un poco de pena, pero los adultos hacemos lo mismo; no creo que se les pueda reprochar.
+~ {大人|おとな}|{私|わたし}たち|{同|おな}じ => {耳|みみ}の {痛|いた}い ご{指摘|してき}です。{実|じつ}は {私|わたし}も、{朝|あさ}から {何度|なんど}も {見|み}て しまいました。 // Ahí me ha dado. La verdad es que yo también lo he mirado varias veces desde la mañana.
+~ => なるほど。{頭|あたま}ごなしに {否定|ひてい}しては いけませんね。 // Ya veo. No hay que condenarlo de entrada.
+> {学校|がっこう}では、{全面的|ぜんめんてき}に {禁止|きんし}すべきだと いう {意見|いけん}も {出|で}て います。 // En el colegio hay quien pide que se prohíban por completo.
+? Di si estás a favor o en contra y por qué.
+= tu postura :: {賛成|さんせい}|{反対|はんたい}|{禁止|きんし}|べき|{難|むずか}し|{必要|ひつよう}|{疑問|ぎもん}|{無理|むり}|{効果|こうか}|{行|い}き{過|す}ぎ
+= el argumento :: @porque|より|ば|だけでは|かえって|{恐|おそ}れ|{使|つか}い{方|かた}|{一方|いっぽう}|として|{上|うえ}|べき|かねな
+! {禁止|きんし}するだけでは、{正|ただ}しい {使|つか}い{方|かた}が {身|み}に つかないので、{反対|はんたい}です。 // Estoy en contra: con prohibir no se aprende a usarlos bien.
+! {授業中|じゅぎょうちゅう}に {限|かぎ}って {禁止|きんし}するのであれば、{賛成|さんせい}です。{集中|しゅうちゅう}できなく なる {恐|おそ}れが ありますから。 // Si se limita a las horas de clase, estoy a favor, porque hay riesgo de que no se concentren.
+~ {反対|はんたい}|{疑問|ぎもん}|かえって|だけでは => おっしゃる{通|とお}り、{隠|かく}れて {使|つか}うように なるだけかもしれませんね。 // Tiene razón, quizá solo lograríamos que lo usaran a escondidas.
+~ => {保護者|ほごしゃ}の {方々|かたがた}も、ほぼ {同|おな}じ ご{意見|いけん}です。 // Los padres opinan más o menos lo mismo.
++
+> {保護者|ほごしゃ}から「{連絡|れんらく}が {取|と}れないと {不安|ふあん}だ」と いう {声|こえ}も あって、{板挟|いたばさ}みなんです。 // También hay padres que dicen que se angustian si no pueden contactar con ellos, y yo estoy entre dos fuegos.
+? Muestra comprensión y propón una solución intermedia.
+= comprensión :: {大変|たいへん}|{分|わ}か|{難|むずか}し|{気持|きも}ち|ごもっとも|{確|たし}かに|{悩|なや}|{苦労|くろう}|{無理|むり}も
+= la propuesta :: たら|{方法|ほうほう}|{預|あず}|{時間|じかん}|{決|き}め|ルール|{先生|せんせい}|{学校|がっこう}|{電話|でんわ}|ては|{案|あん}|{話|はな}し{合|あ}
+! お{気持|きも}ちは よく {分|わ}かります。{朝|あさ} {預|あず}かって、{帰|かえ}りに {返|かえ}すと いう {方法|ほうほう}は どうでしょうか。 // Entiendo muy bien cómo se siente. ¿Y si los recogen por la mañana y los devuelven al salir?
+! それは {大変|たいへん}ですね。{緊急|きんきゅう}の {時|とき}は {学校|がっこう}に {電話|でんわ}する、と {決|き}めて おいては いかがですか。 // Qué difícil. ¿Y si acuerdan que en una urgencia llamen al colegio?
+~ => それなら {双方|そうほう}が {納得|なっとく}できそうです。{職員会議|しょくいんかいぎ}で {提案|ていあん}して みます。 // Así quizá todos queden conformes. Lo propondré en el claustro.
+> {子供|こども}の {頃|ころ}、{画面|がめん}の ない {時間|じかん}を どう {過|す}ごして いましたか。{生徒|せいと}に {聞|き}かせたいんです。 // De pequeño/a, ¿en qué pasaba el tiempo sin pantallas? Quiero contárselo a mis alumnos.
+? Cuenta un recuerdo de tu infancia.
+= el recuerdo :: {遊|あそ}|{本|ほん}|{外|そと}|{公園|こうえん}|{川|かわ}|{海|うみ}|{木|き}|{森|もり}|{兄弟|きょうだい}|{友達|ともだち}|{祖父|そふ}|{祖母|そぼ}|{絵|え}を|ボール|{自転車|じてんしゃ}|{虫|むし}|ゲーム|テレビ
+= en pasado, como costumbre :: ものです|たものだ|ました|でした|ていた|かった|った
+! {日|ひ}が {暮|く}れるまで、{近所|きんじょ}の {友達|ともだち}と {外|そと}で {遊|あそ}んだ ものです。 // Solía jugar en la calle con los amigos del barrio hasta que anochecía.
+! {祖父|そふ}と {一緒|いっしょ}に {川|かわ}へ {行|い}って、{石|いし}を {投|な}げて ばかり いました。 // Iba con mi abuelo al río y no paraba de tirar piedras.
+~ {祖父|そふ}|{祖母|そぼ}|おじい|おばあ => お{年寄|としよ}りと {過|す}ごす {時間|じかん}は、{何|なに}にも {代|か}えられませんね。 // El tiempo con los mayores no tiene precio.
+~ => いいですねえ。{今日|きょう}の {夜|よる}、{部屋|へや}で {話|はな}して やります。 // Qué bonito. Esta noche se lo contaré en la habitación.
+> では {最後|さいご}に、うちの {生徒|せいと}に {一言|ひとこと}、{旅|たび}の {楽|たの}しみ{方|かた}を {教|おし}えて やって ください。 // Y para terminar, dígales unas palabras a mis alumnos sobre cómo disfrutar de un viaje.
+? Dales un consejo breve, con palabras para jóvenes.
+= el consejo :: て{見|み}|てみ|ください|ましょう|{歩|ある}|{話|はな}|{目|め}|{耳|みみ}|{匂|にお}|{覚|おぼ}え|{忘|わす}れ|{楽|たの}し|{写真|しゃしん}|ほうが|{友達|ともだち}|{心|こころ}
+! {写真|しゃしん}を {撮|と}る {前|まえ}に、まず {自分|じぶん}の {目|め}で ゆっくり {見|み}て ください。 // Antes de hacer la foto, miradlo despacio con vuestros propios ojos.
+! {知|し}らない {人|ひと}に {話|はな}しかけて みましょう。{思|おも}いがけない {出会|であ}いが ありますよ。 // Probad a hablar con desconocidos: hay encuentros inesperados.
+~ => {聞|き}いたか、みんな！ …あ、{一人|ひとり}だけ {聞|き}いて いました。{十分|じゅうぶん}です。 // ¿Habéis oído? …Ah, solo me escuchaba uno. Con eso basta.
+< {貴重|きちょう}な お{話|はなし}、{心|こころ}より {感謝|かんしゃ}します。 // Gracias de corazón por sus palabras.
+#C 4 // {古|ふる}い {町並|まちな}みを {守|まも}る // Conservar o construir // Arquitecta // En el barrio de casas de té de Kanazawa, una arquitecta mide una fachada que quizá derriben. // @arquitecto
+> この {家|いえ}、{築|ちく}{百二十年|ひゃくにじゅうねん}なんです。{持|も}ち{主|ぬし}は、{取|と}り{壊|こわ}して マンションに したいそうで。{率直|そっちょく}に どう {思|おも}われますか。 // Esta casa tiene ciento veinte años. El dueño quiere derribarla y hacer pisos. ¿Qué opina, con franqueza?
+? Opina teniendo en cuenta también al dueño.
+= tu opinión :: {残|のこ}|{壊|こわ}|{惜|お}し|もったいない|{残念|ざんねん}|{思|おも}|{守|まも}|{保存|ほぞん}|{仕方|しかた}|{価値|かち}|{反対|はんたい}|{賛成|さんせい}
+= el punto de vista del dueño :: {持|も}ち{主|ぬし}|{費用|ひよう}|お{金|かね}|{維持|いじ}|{生活|せいかつ}|{立場|たちば}|{事情|じじょう}|{負担|ふたん}|{権利|けんり}|{修理|しゅうり}|{住|す}
+! {個人的|こじんてき}には {残|のこ}して ほしいですが、{維持|いじ}する {費用|ひよう}を {考|かんが}えると、{持|も}ち{主|ぬし}を {責|せ}められません。 // Personalmente, me gustaría que se conservara, pero, pensando en lo que cuesta mantenerla, no puedo culpar al dueño.
+! {壊|こわ}すのは {惜|お}しいです。ただ、{住|す}んで いる {人|ひと}の {生活|せいかつ}も {大切|たいせつ}だと {思|おも}います。 // Sería una lástima derribarla. Eso sí, la vida de quien vive en ella también importa.
+~ {費用|ひよう}|お{金|かね}|{維持|いじ}|{負担|ふたん}|{修理|しゅうり} => まさに そこなんです。{屋根|やね}の {修理|しゅうり}だけで、{車|くるま}が {一台|いちだい} {買|か}えますから。 // Ese es el problema. Solo arreglar el tejado cuesta lo que un coche.
+~ => {両方|りょうほう}の {立場|たちば}を {考|かんが}えて くださって、ありがとうございます。 // Gracias por pensar en las dos partes.
+> {残|のこ}すと したら、どんな {使|つか}い{道|みち}が あると {思|おも}いますか。{住|す}む {人|ひと}は もう いないんです。 // Si se conservara, ¿qué uso le daría? Ya no vive nadie.
+? Propón un uso y qué ventaja tendría.
+= el uso :: カフェ|{喫茶|きっさ}|{宿|やど}|{旅館|りょかん}|ホテル|{店|みせ}|{美術館|びじゅつかん}|{博物館|はくぶつかん}|{図書館|としょかん}|{工房|こうぼう}|{教室|きょうしつ}|レストラン|{集|あつ}ま|オフィス|{事務所|じむしょ}|{展示|てんじ}|{体験|たいけん}|{住|す}|ギャラリー|{貸|か}し
+= la ventaja :: ば|ことで|ことができ|@porque|でき|{観光客|かんこうきゃく}|{地元|じもと}|{若|わか}|{収入|しゅうにゅう}|{生|い}か|{伝|つた}|つなが|{人|ひと}が
+! {宿|やど}に すれば、{収入|しゅうにゅう}で {建物|たてもの}を {維持|いじ}できるのでは ないでしょうか。 // Si se hiciera un alojamiento, ¿no se podría mantener el edificio con los ingresos?
+! {地元|じもと}の {職人|しょくにん}の {工房|こうぼう}に する ことで、{技術|ぎじゅつ}も {伝|つた}えられると {思|おも}います。 // Convertirla en taller de artesanos locales serviría además para transmitir la técnica.
+~ {職人|しょくにん}|{工房|こうぼう}|{技術|ぎじゅつ}|{教室|きょうしつ}|{体験|たいけん} => それは いい！ {金箔|きんぱく}の {職人|しょくにん}が、ちょうど {場所|ばしょ}を {探|さが}して いるんです。 // ¡Qué buena idea! Justo hay un artesano del pan de oro que busca local.
+~ => {悪|わる}くない {案|あん}ですね。{採算|さいさん}が {取|と}れるか どうか、{計算|けいさん}して みます。 // No es mala idea. Haré números a ver si es rentable.
++
+> {市|し}から {補助金|ほじょきん}が {出|で}ますが、{外観|がいかん}を {変|か}えては いけないと いう {条件|じょうけん}{付|つ}きです。{厳|きび}しすぎるでしょうか。 // El ayuntamiento da una ayuda, con la condición de no cambiar la fachada. ¿Es demasiado estricto?
+? Di si la condición te parece razonable y razónalo.
+= tu opinión :: {厳|きび}し|{妥当|だとう}|{当然|とうぜん}|{仕方|しかた}|{必要|ひつよう}|{思|おも}|{納得|なっとく}|{適切|てきせつ}|{賛成|さんせい}|{柔軟|じゅうなん}
+= el razonamiento :: @porque|{以上|いじょう}|ば|{税金|ぜいきん}|{中|なか}は|{内側|うちがわ}|{内部|ないぶ}|{一方|いっぽう}|ただ|が|{町並|まちな}み|{景観|けいかん}
+! {税金|ぜいきん}を {使|つか}う {以上|いじょう}、{妥当|だとう}な {条件|じょうけん}だと {思|おも}います。 // Puesto que se usa dinero público, me parece una condición razonable.
+! {外観|がいかん}は {仕方|しかた}が ないと {思|おも}いますが、{内部|ないぶ}は {自由|じゆう}に させて ほしいですね。 // La fachada, qué remedio; pero por dentro deberían dejar libertad.
+~ {内部|ないぶ}|{内側|うちがわ}|{中|なか}は|{柔軟|じゅうなん} => ご{安心|あんしん}ください。{中|なか}は かなり {自由|じゆう}に {変|か}えられます。 // Tranquilo/a: por dentro se puede cambiar bastante.
+~ => そう {言|い}って いただけると、{持|も}ち{主|ぬし}を {説得|せっとく}しやすく なります。 // Con esa opinión me será más fácil convencer al dueño.
+> あなたの {国|くに}では、{古|ふる}い {建物|たてもの}は どう {扱|あつか}われて いますか。 // ¿Cómo se trata en su país a los edificios antiguos?
+? Compara con tu país, con algún ejemplo.
+= tu país :: {国|くに}|スペイン|ヨーロッパ|{町|まち}|{法律|ほうりつ}|{石|いし}|{教会|きょうかい}|{城|しろ}|{建物|たてもの}|{中心|ちゅうしん}|{村|むら}|{故郷|こきょう}|{私|わたし}の
+= cómo se tratan o la diferencia :: {違|ちが}|{同|おな}じ|に{比|くら}べ|{一方|いっぽう}|{残|のこ}|{守|まも}|{使|つか}|{壊|こわ}|{多|おお}|{保護|ほご}|{住|す}|{修復|しゅうふく}|{放置|ほうち}
+! {石|いし}の {建物|たてもの}が {多|おお}いので、{何百年|なんびゃくねん}も {前|まえ}の {家|いえ}に {普通|ふつう}に {住|す}んで います。 // Como muchas son de piedra, se vive con normalidad en casas de hace siglos.
+! {中心部|ちゅうしんぶ}は {法律|ほうりつ}で {守|まも}られて いますが、{村|むら}の {家|いえ}は {放置|ほうち}される ことも {多|おお}いです。 // El centro está protegido por ley, pero en los pueblos muchas casas quedan abandonadas.
+~ {村|むら}|{放置|ほうち}|{田舎|いなか}|{壊|こわ} => {空|あ}き{家|や}の {問題|もんだい}は、どこも {同|おな}じなんですね。 // Así que el problema de las casas vacías es igual en todas partes.
+~ => {石|いし}と {木|き}の {違|ちが}いは {大|おお}きいですね。{木|き}は {直|なお}し{続|つづ}けないと {残|のこ}りません。 // La diferencia entre piedra y madera es grande. La madera solo dura si se repara sin parar.
+> {来月|らいげつ}、{持|も}ち{主|ぬし}と {話|はな}し{合|あ}います。{何|なに}を {一番|いちばん} {伝|つた}えるべきだと {思|おも}いますか。 // El mes que viene hablo con el dueño. ¿Qué cree que debería transmitirle ante todo?
+? Dale un consejo para la negociación.
+= el consejo :: べき|たほうが|こと|{聞|き}|{伝|つた}え|{説明|せつめい}|{思|おも}い{出|で}|{数字|すうじ}|{具体的|ぐたいてき}|{価値|かち}|{気持|きも}ち|{相手|あいて}|{案|あん}|{選択肢|せんたくし}
+! {説得|せっとく}する {前|まえ}に、まず {相手|あいて}の {事情|じじょう}を よく {聞|き}くべきだと {思|おも}います。 // Creo que, antes de convencerle, debería escuchar bien su situación.
+! {壊|こわ}した {場合|ばあい}と {残|のこ}した {場合|ばあい}を、{数字|すうじ}で {具体的|ぐたいてき}に {比|くら}べて {見|み}せる ことです。 // Mostrarle con números concretos la comparación entre derribar y conservar.
+~ {聞|き}|{気持|きも}ち|{思|おも}い{出|で} => そうですね。{図面|ずめん}より {先|さき}に、お{茶|ちゃ}を {持|も}って {行|い}く ことに します。 // Es verdad. Llevaré té antes que planos.
+~ => {早速|さっそく} {資料|しりょう}を {作|つく}り{直|なお}します。 // Ahora mismo rehago la documentación.
+< {完成|かんせい}したら、ぜひ {見|み}に いらして ください。 // Cuando esté terminada, venga a verla.
+#C 4 // {撮影|さつえい}の {許可|きょか} // Pedir un permiso // Conservador // Quieres grabar un pequeño vídeo en el museo del castillo de Osaka y necesitas autorización. // @museocast
+> {博物館|はくぶつかん}の {者|もの}です。{撮影|さつえい}の {件|けん}で ご{相談|そうだん}が あると {伺|うかが}いましたが。 // Soy del museo. Me han dicho que quería consultarnos algo sobre una grabación.
+? Explica con cortesía qué quieres grabar y para qué.
+= qué quieres hacer :: {撮影|さつえい}|{撮|と}|{動画|どうが}|{映像|えいぞう}|{写真|しゃしん}|{取材|しゅざい}|ビデオ
+= para qué :: ため|{紹介|しょうかい}|{目的|もくてき}|{課題|かだい}|{学校|がっこう}|ブログ|{作品|さくひん}|{知|し}って|{伝|つた}え|{発表|はっぴょう}|{仕事|しごと}|{勉強|べんきょう}|{思|おも}
+! お{忙|いそが}しい ところ {恐|おそ}れ{入|い}ります。{日本|にほん}の {城|しろ}を {海外|かいがい}に {紹介|しょうかい}する {動画|どうが}を {撮影|さつえい}したいのですが。 // Perdone que le moleste. Quisiera grabar un vídeo para dar a conocer los castillos japoneses en el extranjero.
+! {大学|だいがく}の {課題|かだい}の ために、{館内|かんない}で {写真|しゃしん}を {撮|と}らせて いただけないでしょうか。 // Para un trabajo de la universidad, ¿me permitirían hacer fotos dentro?
+~ {海外|かいがい}|{外国|がいこく}|{紹介|しょうかい} => {海外|かいがい}の {方|かた}に {知|し}って いただけるのは、{私|わたし}どもと しても ありがたい お{話|はなし}です。 // Darnos a conocer fuera también es bueno para nosotros.
+~ => {趣旨|しゅし}は {承知|しょうち}しました。もう {少|すこ}し {詳|くわ}しく {伺|うかが}えますか。 // Entiendo el propósito. ¿Podría darme más detalles?
+> {展示品|てんじひん}には、{光|ひかり}に {弱|よわ}い ものも {含|ふく}まれて おります。{機材|きざい}や {人数|にんずう}は どの {程度|ていど}を お{考|かんが}えですか。 // Hay piezas sensibles a la luz. ¿Qué equipo y cuánta gente tiene pensado?
+? Di equipo y personas, y tranquilízale.
+= el equipo o la gente :: カメラ|スマートフォン|スマホ|{三脚|さんきゃく}|マイク|{名|めい}|{人|にん}|{一人|ひとり}|{二人|ふたり}|{照明|しょうめい}|{機材|きざい}|だけ
+= tranquilizarle :: {使|つか}わな|{使|つか}いません|{使用|しよう}|{気|き}を|{注意|ちゅうい}|{迷惑|めいわく}|{触|ふ}れ|{守|まも}|{従|したが}|{最小限|さいしょうげん}|{小|ちい}さ|フラッシュ|{持|も}ち{込|こ}|ように
+! {小型|こがた}の カメラ {一台|いちだい}だけです。{照明|しょうめい}や フラッシュは {一切|いっさい} {使|つか}いません。 // Solo una cámara pequeña. No usaré focos ni flash en absoluto.
+! {二人|ふたり}で {伺|うかが}います。{他|ほか}の お{客様|きゃくさま}の ご{迷惑|めいわく}に ならないように {注意|ちゅうい}いたします。 // Iremos dos. Tendremos cuidado de no molestar a los demás visitantes.
+~ フラッシュ|{照明|しょうめい} => それを {伺|うかが}って {安心|あんしん}しました。 // Me tranquiliza oírlo.
+~ => その {規模|きぼ}でしたら、{問題|もんだい}は なさそうです。 // A esa escala, no parece haber problema.
+> ただ、{二階|にかい}の {屏風|びょうぶ}だけは、{所有者|しょゆうしゃ}の {意向|いこう}で {撮影|さつえい}を お{断|ことわ}りして いるんです。 // Lo único: el biombo de la segunda planta no se puede grabar, por deseo de su propietario.
+? Acéptalo con elegancia, o pregunta si hay alternativa.
+= aceptar o preguntar :: {承知|しょうち}|{分|わ}かりました|{了解|りょうかい}|かしこまりました|{残念|ざんねん}|{仕方|しかた}|{代|か}わり|{方法|ほうほう}|いただけ|でしょうか|{従|したが}|{控|ひか}え
+! {承知|しょうち}しました。そう いう ことでしたら、{屏風|びょうぶ}は {控|ひか}えさせて いただきます。 // Entendido. Siendo así, me abstendré de grabar el biombo.
+! {残念|ざんねん}ですが、{仕方|しかた}が ありませんね。{代|か}わりに {使|つか}える {画像|がぞう}などは ございますか。 // Es una pena, pero qué se le va a hacer. ¿Tendrían alguna imagen que se pueda usar en su lugar?
+~ {代|か}わり|{画像|がぞう}|{資料|しりょう}|{方法|ほうほう}|ございますか|ありますか => {公式|こうしき}の {写真|しゃしん}でしたら、{申請書|しんせいしょ}を {出|だ}して いただければ お{貸|か}しできます。 // Las fotos oficiales sí se las podemos prestar si presenta una solicitud.
+~ => ご{理解|りかい}いただき、ありがとうございます。 // Gracias por su comprensión.
++
+> {開館中|かいかんちゅう}は {混|こ}み{合|あ}いますので、{開館前|かいかんまえ}の {八時|はちじ}から {一時間|いちじかん}で お{願|ねが}いできますか。 // Durante el horario hay mucha gente. ¿Podría ser antes de abrir, una hora desde las ocho?
+? Acepta, o negocia el horario con una razón.
+= tu respuesta :: {構|かま}いません|{大丈夫|だいじょうぶ}|{助|たす}か|{問題|もんだい}|{伺|うかが}|{承知|しょうち}|{難|むずか}し|{可能|かのう}|いただけ|{早|はや}|{喜|よろこ}んで|@hora
+= la razón o el detalle :: @porque|が|ば|なら|{前|まえ}|まで|て|{人|ひと}
+! {人|ひと}が {映|うつ}らない ほうが いいので、{早朝|そうちょう}は かえって {助|たす}かります。 // Prefiero que no salga gente, así que a primera hora me viene incluso mejor.
+! {一時間|いちじかん}ですと {少|すこ}し {厳|きび}しいので、{三十分|さんじゅっぷん}ほど {延|の}ばして いただけないでしょうか。 // Una hora es algo justo. ¿Podrían alargarlo unos treinta minutos?
+~ {延|の}ば|{長|なが}|{厳|きび}し|{難|むずか}し => では、{七時半|しちじはん}に {門|もん}を {開|あ}けて おきましょう。 // Pues tendré la puerta abierta a las siete y media.
+~ => では、{通用口|つうようぐち}で お{待|ま}ちして おります。 // Entonces, le espero en la puerta de servicio.
+> {完成|かんせい}した {映像|えいぞう}は、{公開前|こうかいまえ}に {拝見|はいけん}できますでしょうか。 // ¿Podríamos ver el vídeo antes de que se publique?
+? Responde y concreta cuándo o cómo se lo enviarás.
+= la respuesta :: もちろん|はい|{送|おく}|お{見|み}せ|{確認|かくにん}|ぜひ|{必|かなら}ず|{喜|よろこ}んで|{届|とど}け|{構|かま}いません
+= cuándo o cómo :: {前|まえ}|まで|{次第|しだい}|たら|メール|{週間|しゅうかん}|@dia|{後|ご}|{月|げつ}|リンク|{直接|ちょくせつ}
+! もちろんです。{完成|かんせい}し{次第|しだい}、メールで お{送|おく}りします。 // Por supuesto. En cuanto esté terminado se lo mando por correo.
+! はい、{公開|こうかい}の {一週間前|いっしゅうかんまえ}までに {必|かなら}ず {確認|かくにん}して いただきます。 // Sí, se lo enseñaré sin falta una semana antes de publicarlo.
+~ => {楽|たの}しみに して おります。{修正|しゅうせい}を お{願|ねが}いする {場合|ばあい}は、{早|はや}めに ご{連絡|れんらく}します。 // Lo espero con ganas. Si hubiera que corregir algo, le avisaré pronto.
+> では、こちらの {申請書|しんせいしょ}に ご{記入|きにゅう}ください。{他|ほか}に ご{不明|ふめい}な {点|てん}は ございますか。 // Rellene entonces esta solicitud. ¿Alguna otra duda?
+? Pregunta algo práctico, o di que no y agradécelo.
+= la pregunta o el agradecimiento :: か$|でしょうか|@gracias|{特|とく}に|{以上|いじょう}|ございません|@no|{印鑑|いんかん}|{駐車場|ちゅうしゃじょう}|{提出|ていしゅつ}
+! {提出|ていしゅつ}は いつまでに すれば よろしいでしょうか。 // ¿Hasta cuándo puedo entregarla?
+! {特|とく}に ございません。ご{丁寧|ていねい}に ありがとうございます。 // Ninguna más. Gracias por su amabilidad.
+~ いつまで|{提出|ていしゅつ}|{期限|きげん} => {撮影|さつえい}の {三日前|みっかまえ}までに お{願|ねが}いします。 // Hasta tres días antes de la grabación.
+~ か$|でしょうか => その{点|てん}は {後|のち}ほど、{書面|しょめん}で ご{案内|あんない}いたします。 // Eso se lo indicaremos luego por escrito.
+~ => では、{良|よ}い {作品|さくひん}に なりますように。 // Que le salga un buen trabajo.
+< {当日|とうじつ}、お{待|ま}ちして おります。 // Le esperamos ese día.
+#C 4 // {小|ちい}さな ミスの {報告|ほうこく} // Reconocer un error en el trabajo // Obrera // Trabajas unos días en un taller de Nagoya y has apuntado mal una medida. Hablas con la encargada. // @ingeniera2
+> お{疲|つか}れ{様|さま}。{顔色|かおいろ}が {悪|わる}いけど、{何|なに}か あったんですか。 // Buen trabajo. Tiene mala cara, ¿ha pasado algo?
+? Confiesa el error sin excusas.
+= que hay un error :: ミス|{間違|まちが}|{誤|あやま}|{失敗|しっぱい}|{違|ちが}|{書|か}き|{確認|かくにん}|{報告|ほうこく}|てしま
+= la disculpa o la seriedad :: @perdon|{報告|ほうこく}|お{話|はなし}|{責任|せきにん}|てしま|{実|じつ}は|{私|わたし}の
+! {実|じつ}は、{部品|ぶひん}の {寸法|すんぽう}を {書|か}き{間違|まちが}えて しまいました。{申|もう}し{訳|わけ}ありません。 // Verá, he apuntado mal la medida de una pieza. Lo siento mucho.
+! ご{報告|ほうこく}しなければ ならない ことが あります。{私|わたし}の {確認不足|かくにんぶそく}で、{数字|すうじ}に {誤|あやま}りが ありました。 // Tengo que informarle de algo: por no comprobarlo bien, hay un error en los números.
+~ => {言|い}って くれて よかった。まず、{状況|じょうきょう}を {正確|せいかく}に {教|おし}えて ください。 // Menos mal que lo ha dicho. Primero, cuénteme la situación con exactitud.
+> {気|き}が{付|つ}いたのは いつですか。もう {加工|かこう}して しまった {物|もの}は ありますか。 // ¿Cuándo se ha dado cuenta? ¿Hay piezas ya trabajadas?
+? Di cuándo te diste cuenta y hasta dónde ha llegado.
+= cuándo :: {今朝|けさ}|さっき|{先|さき}ほど|{昨日|きのう}|@hora|{昼|ひる}|{今|いま}|{休憩|きゅうけい}|たった|{前|まえ}|{時|とき}
+= hasta dónde ha llegado :: {個|こ}|@num|まだ|すでに|{止|と}め|{加工|かこう}|{出荷|しゅっか}|{幸|さいわ}い|ありません|{全部|ぜんぶ}|{部品|ぶひん}|{分|ぶん}
+! {先|さき}ほど {気|き}が{付|つ}きました。すでに {十個|じゅっこ}ほど {加工|かこう}して しまいましたが、{機械|きかい}は {止|と}めて あります。 // Me he dado cuenta hace un momento. Ya se han trabajado unas diez, pero la máquina está parada.
+! {昼休|ひるやす}みの {後|あと}です。{幸|さいわ}い、まだ {一|ひと}つも {出荷|しゅっか}して いません。 // Después de la pausa de mediodía. Por suerte, no se ha enviado ninguna.
+~ {止|と}め => {止|と}めたのは いい {判断|はんだん}です。{被害|ひがい}が {広|ひろ}がらずに {済|す}みました。 // Hizo bien en parar. Así no ha ido a más.
+~ => {分|わ}かりました。{今|いま}なら まだ {間|ま}に{合|あ}います。 // De acuerdo. Aún estamos a tiempo.
+> {原因|げんいん}は {何|なん}だと {思|おも}いますか。{責|せ}めて いるんじゃなくて、{仕組|しく}みを {直|なお}したいんです。 // ¿Cuál cree que fue la causa? No es por culparle: quiero arreglar el sistema.
+? Explica la causa con honestidad.
+= la causa :: {確認|かくにん}|{急|いそ}|{焦|あせ}|{似|に}て|{見|み}|{思|おも}い{込|こ}|{疲|つか}|{慣|な}れ|{聞|き}|{字|じ}|{表|ひょう}|{数字|すうじ}|{図面|ずめん}|{忙|いそが}し|{説明|せつめい}
+= la explicación :: @porque|せい|て(?:い|し)|{原因|げんいん}|{思|おも}|ず|まま|ばかりに|こと
+! {急|いそ}いで いたばかりに、{図面|ずめん}を {見直|みなお}さずに {書|か}いて しまいました。 // Por ir con prisas, lo apunté sin repasar el plano.
+! {表|ひょう}の {数字|すうじ}が {似|に}て いて、{同|おな}じだと {思|おも}い{込|こ}んで いました。 // Los números de la tabla se parecían y di por hecho que eran iguales.
+~ {似|に}て|{表|ひょう}|{字|じ}|{見|み}にく|{図面|ずめん} => {実|じつ}は {去年|きょねん}も {同|おな}じ {所|ところ}で {間違|まちが}いが ありました。{表|ひょう}の ほうを {直|なお}しましょう。 // El año pasado hubo un fallo en el mismo sitio. Arreglemos la tabla.
+~ => {正直|しょうじき}に {話|はな}して くれて、ありがとう。 // Gracias por hablar con sinceridad.
++
+> {取引先|とりひきさき}には {私|わたし}から {連絡|れんらく}します。{納期|のうき}に {間|ま}に{合|あ}わせるには、どう すれば いいと {思|おも}いますか。 // Al cliente le aviso yo. ¿Cómo podríamos llegar al plazo?
+? Propón qué hacer y ofrécete.
+= la propuesta :: {残業|ざんぎょう}|{作|つく}り{直|なお}|{手伝|てつだ}|{分担|ぶんたん}|{優先|ゆうせん}|{先|さき}に|{私|わたし}が|{今日|きょう}|{明日|あした}|{早|はや}|{急|いそ}|ば|たら|{順番|じゅんばん}
+= ofrecerte :: させて|ます|たい|{私|わたし}|ください|つもり
+! {今日中|きょうじゅう}に {作|つく}り{直|なお}せば {間|ま}に{合|あ}うと {思|おも}います。{私|わたし}に {残|のこ}らせて ください。 // Si las rehacemos hoy, creo que llegamos. Déjeme quedarme a mí.
+! {急|いそ}ぎの {分|ぶん}を {優先|ゆうせん}して、{残|のこ}りは {明日|あした}の {朝|あさ} {早|はや}く {来|き}て やります。 // Damos prioridad a lo urgente, y el resto lo hago mañana viniendo temprano.
+~ => {助|たす}かります。でも、{一人|ひとり}で {抱|かか}え{込|こ}まないで。{二人|ふたり}で やれば {早|はや}いですよ。 // Se agradece. Pero no cargue usted solo/a: entre dos es más rápido.
+> {同|おな}じ ことを {繰|く}り{返|かえ}さない ために、{何|なに}か {工夫|くふう}は できないでしょうか。 // ¿Se nos ocurre algo para que no vuelva a pasar?
+? Propón una medida concreta.
+= la medida :: {二人|ふたり}|{声|こえ}に{出|だ}|{確認|かくにん}|{色|いろ}|{表|ひょう}|リスト|{写真|しゃしん}|{印|しるし}|メモ|{必|かなら}ず|ルール|{見直|みなお}|ダブル|チェック|{番号|ばんごう}
+= la propuesta :: たら|ば|ように|ては|ましょう|{思|おも}|べき|ことに
+! {二人|ふたり}で {確認|かくにん}する ように したら どうでしょうか。 // ¿Y si lo comprobamos siempre entre dos?
+! {似|に}て いる {数字|すうじ}に {色|いろ}を {付|つ}ければ、{間違|まちが}いが {減|へ}ると {思|おも}います。 // Si marcamos con color los números parecidos, creo que habrá menos errores.
+~ => いいですね。{明日|あした}の {朝礼|ちょうれい}で {提案|ていあん}して ください。 // Muy bien. Propóngalo mañana en la reunión.
+> {気|き}に しないで、とは {言|い}いません。でも、{隠|かく}さなかった ことは {立派|りっぱ}ですよ。 // No le diré que no le dé importancia. Pero no ocultarlo ha sido admirable.
+? Responde con humildad y mirando adelante.
+= humildad o gratitud :: @gracias|{恐縮|きょうしゅく}|{反省|はんせい}|{今後|こんご}|{気|き}を|{以後|いご}|{二度|にど}と|とんでも|{勉強|べんきょう}|{努力|どりょく}|{頑張|がんば}|{救|すく}われ
+! ありがとうございます。{今後|こんご}は {必|かなら}ず {見直|みなお}すように します。 // Gracias. De ahora en adelante lo repasaré siempre.
+! そう {言|い}って いただけると {救|すく}われます。{深|ふか}く {反省|はんせい}して います。 // Oírlo me alivia. Lo lamento de veras.
+~ => {私|わたし}も {新人|しんじん}の {頃|ころ}、{百個|ひゃっこ} {無駄|むだ}に した ことが あるんです。{内緒|ないしょ}ですよ。 // Yo, de novata, eché a perder cien. Pero no lo cuente.
+< さあ、{手|て}を {動|うご}かしましょう！ // ¡Venga, manos a la obra!
+#C 4 // {地震|じしん}への {備|そな}え // Prepararse para un terremoto // Vecino donante // En Kumamoto, un vecino que vivió el terremoto de 2016 organiza un simulacro y te invita. // @donantekm
+> {今度|こんど}、{町内|ちょうない}で {避難|ひなん}{訓練|くんれん}を やるんですよ。{地震|じしん}を {経験|けいけん}した ことは ありますか。 // Vamos a hacer un simulacro de evacuación en el barrio. ¿Ha vivido alguna vez un terremoto?
+? Di si lo has vivido y qué sentiste o sentirías.
+= tu experiencia :: ことが|ことは|@no|{経験|けいけん}|{揺|ゆ}れ|{一度|いちど}|{何度|なんど}|{国|くに}|{初|はじ}めて|{小|ちい}さ|{大|おお}き
+= lo que sentiste o sentirías :: {怖|こわ}|{驚|おどろ}|びっくり|{不安|ふあん}|パニック|{分|わ}から|{動|うご}け|{心配|しんぱい}|{頭|あたま}|{慌|あわ}て|{落|お}ち{着|つ}|{思|おも}
+! {国|くに}では {経験|けいけん}した ことが ないので、{揺|ゆ}れたら どう すれば いいか {分|わ}からず、{不安|ふあん}です。 // En mi país nunca lo he vivido; no sabría qué hacer si temblara, y me da inquietud.
+! {一度|いちど}だけ {揺|ゆ}れを {感|かん}じた ことが ありますが、{怖|こわ}くて {動|うご}けませんでした。 // Solo una vez noté un temblor, y del miedo no pude moverme.
+~ => それが {普通|ふつう}です。だからこそ、{体|からだ}で {覚|おぼ}えて おくんですよ。 // Es lo normal. Por eso mismo hay que aprenderlo con el cuerpo.
+> あの {時|とき}は、{水|みず}も {電気|でんき}も {止|と}まりました。{家|いえ}に {何|なに}か {用意|ようい}して いますか。 // Aquella vez nos quedamos sin agua y sin luz. ¿Tiene algo preparado en casa?
+? Di qué tienes preparado o qué te falta.
+= lo que tienes o te falta :: {水|みず}|{食|た}べ{物|もの}|{食料|しょくりょう}|{電池|でんち}|ライト|{懐中電灯|かいちゅうでんとう}|ラジオ|{薬|くすり}|{袋|ふくろ}|かばん|リュック|{何|なに}も|{充電|じゅうでん}|{用意|ようい}|{準備|じゅんび}|トイレ
+= hasta qué punto :: ています|てい(?:ない|ません)|てあ|ておか|ておき|べき|まだ|だけ|つもり|ないと|たら|{分|ぶん}|なければ
+! {水|みず}は {三日分|みっかぶん} {用意|ようい}して ありますが、ラジオは まだ {買|か}って いません。 // Tengo agua para tres días, pero la radio aún no la he comprado.
+! {恥|は}ずかしながら、{何|なに}も {準備|じゅんび}して いません。{早速|さっそく} {揃|そろ}えなければ なりませんね。 // Me da vergüenza, pero no tengo nada. Tendré que ponerme ya.
+~ {何|なに}も|@no|まだ => {気|き}が{付|つ}いた {日|ひ}が {始|はじ}め{時|どき}です。まずは {水|みず}と {靴|くつ}から。 // El mejor día para empezar es hoy. Primero, agua y zapatos.
+~ => しっかり して いますね。{枕元|まくらもと}に {靴|くつ}も {置|お}いて おくと いいですよ。 // Muy previsor/a. Tenga también zapatos junto a la cama.
++
+> {家具|かぐ}は {固定|こてい}して いますか。{私|わたし}は {本棚|ほんだな}に {挟|はさ}まれそうに なりました。 // ¿Tiene fijados los muebles? A mí casi me aplasta una estantería.
+? Responde y di qué harás al respecto.
+= cómo lo tienes :: {固定|こてい}|{棚|たな}|{家具|かぐ}|{寝室|しんしつ}|{低|ひく}い|{賃貸|ちんたい}|{穴|あな}|{倒|たお}れ|まだ|{置|お}いて|@no
+= qué harás :: ます|つもり|ておき|たい|よう(?:に|と)|たほうが|ば|てみ
+! {賃貸|ちんたい}なので {壁|かべ}に {穴|あな}を {開|あ}けられませんが、{寝室|しんしつ}から {棚|たな}を {移|うつ}そうと {思|おも}います。 // Vivo de alquiler y no puedo agujerear la pared, pero sacaré la estantería del dormitorio.
+! まだ {固定|こてい}して いません。{今週末|こんしゅうまつ}、{道具|どうぐ}を {買|か}いに {行|い}く つもりです。 // Aún no los he fijado. Este fin de semana iré a comprar lo necesario.
+~ => {今|いま}は {突|つ}っ{張|ぱ}り{棒|ぼう}と いう {便利|べんり}な {物|もの}も ありますよ。 // Hoy hay barras de presión, que son muy prácticas.
+> {一番|いちばん} {困|こま}ったのは、{実|じつ}は {情報|じょうほう}でした。{言葉|ことば}が {分|わ}からない {外国|がいこく}の {方|かた}は、もっと {大変|たいへん}だったと {思|おも}います。 // Lo peor, en realidad, fue la información. Para los extranjeros que no entendían el idioma debió de ser aún más duro.
+? Propón cómo ayudar a quien no entiende bien japonés.
+= la ayuda :: やさしい|{簡単|かんたん}|{絵|え}|{英語|えいご}|{翻訳|ほんやく}|{通訳|つうやく}|アプリ|{多言語|たげんご}|{声|こえ}を|{案内|あんない}|{地図|ちず}|{放送|ほうそう}|{教|おし}え|{言葉|ことば}|{手伝|てつだ}
+= la propuesta :: ば|たら|{思|おも}|べき|でしょう|ほうが|ことが|ましょう|ます
+! {難|むずか}しい {言葉|ことば}を {避|さ}けて、やさしい {日本語|にほんご}と {絵|え}で {伝|つた}えれば いいと {思|おも}います。 // Creo que bastaría con evitar palabras difíciles y usar japonés sencillo y dibujos.
+! {私|わたし}で よければ、{案内|あんない}の {翻訳|ほんやく}を {手伝|てつだ}います。 // Si les sirvo, ayudo a traducir las indicaciones.
+~ {手伝|てつだ}|{私|わたし}|{通訳|つうやく} => {本当|ほんとう}ですか！ それは {心強|こころづよ}い。ぜひ お{願|ねが}いします。 // ¿De verdad? ¡Qué gran ayuda! Contamos con usted.
+~ => 「{高台|たかだい}へ {避難|ひなん}」より「{高|たか}い {所|ところ}へ {逃|に}げて」の ほうが {通|つう}じますね。 // Claro: se entiende mejor «huya a un sitio alto» que «evacúe a una elevación».
+> {訓練|くんれん}は {日曜|にちよう}の {朝|あさ} {九時|くじ}、{小学校|しょうがっこう}の {校庭|こうてい}です。{来|き}て いただけますか。 // El simulacro es el domingo a las nueve en el patio del colegio. ¿Podrá venir?
+? Confirma, o discúlpate y pide que te cuenten lo importante.
+= tu respuesta :: {行|い}|{参加|さんか}|{伺|うかが}|{必|かなら}ず|ぜひ|@perdon|{都合|つごう}|{出|で}られ|{喜|よろこ}んで|{資料|しりょう}
+! はい、{必|かなら}ず {参加|さんか}します。{何|なに}を {持|も}って いけば よろしいですか。 // Sí, iré sin falta. ¿Qué debo llevar?
+! {申|もう}し{訳|わけ}ありませんが、その {日|ひ}は {仕事|しごと}です。{資料|しりょう}だけでも いただけませんか。 // Lo siento, ese día trabajo. ¿Podrían darme al menos la documentación?
+~ @perdon|{仕事|しごと}|{都合|つごう} => {構|かま}いませんよ。{地図|ちず}を ポストに {入|い}れて おきます。 // No pasa nada. Le dejaré el mapa en el buzón.
+~ => {動|うご}きやすい {服|ふく}だけで {結構|けっこう}です。{炊|た}き{出|だ}しの {豚汁|とんじる}も {出|で}ますよ。 // Basta con ropa cómoda. ¡Y habrá sopa de cerdo para todos!
+< {備|そな}えて おけば、{憂|うれ}いなしです。では、{日曜|にちよう}に。 // Quien se prepara, no se lamenta. Hasta el domingo.
+#C 4 // {定年後|ていねんご}の {生|い}き{方|かた} // La vida después de jubilarse // Jubilado // En un banco del parque de Ueno, un jubilado reciente no sabe qué hacer con tanto tiempo. // @jubilado
+> {先月|せんげつ}、{四十年|よんじゅうねん} {勤|つと}めた {会社|かいしゃ}を {辞|や}めましてね。{毎朝|まいあさ} {目|め}が {覚|さ}めても、{行|い}く {所|ところ}が ないんですよ。 // El mes pasado dejé la empresa donde trabajé cuarenta años. Me despierto cada mañana y no tengo adónde ir.
+? Reconoce sus años de trabajo y muestra interés.
+= reconocimiento o empatía :: お{疲|つか}れ|{長|なが}い|{四十年|よんじゅうねん}|すごい|{立派|りっぱ}|ご{苦労|くろう}|{寂|さび}し|{分|わ}か|{大変|たいへん}|{気持|きも}ち|ゆっくり|{素晴|すば}らし
+! {四十年|よんじゅうねん}もですか。{長|なが}い {間|あいだ}、お{疲|つか}れ{様|さま}でした。 // ¿Cuarenta años? Enhorabuena por tanto tiempo de trabajo.
+! それは {寂|さび}しいでしょうね。どのような お{仕事|しごと}を なさって いたんですか。 // Debe de sentirse solo. ¿En qué trabajaba?
+~ か$|どのような|どんな|{何|なに} => {鉄道|てつどう}の {時刻表|じこくひょう}を {作|つく}って いました。{一分|いっぷん}の {遅|おく}れも {許|ゆる}せない {性格|せいかく}に なりましたよ。 // Hacía horarios de tren. Me he vuelto incapaz de perdonar un minuto de retraso.
+~ => ありがとうございます。そう {言|い}って くれたのは、{妻|つま}と あなただけです。 // Gracias. Solo me lo han dicho mi mujer y usted.
+> {趣味|しゅみ}を {持|も}てと {言|い}われますが、{仕事|しごと}しか して こなかった {人間|にんげん}には、{何|なに}を すれば いいのやら。 // Me dicen que me busque una afición, pero, para alguien que solo ha trabajado, a saber por dónde empezar.
+? Propón algo que encaje con él y di por qué.
+= la propuesta :: {旅|たび}|{旅行|りょこう}|{写真|しゃしん}|{料理|りょうり}|{散歩|さんぽ}|ボランティア|{教|おし}え|{習|なら}|{図書館|としょかん}|{畑|はたけ}|{園芸|えんげい}|{絵|え}|{音楽|おんがく}|{語学|ごがく}|{電車|でんしゃ}|{鉄道|てつどう}|{模型|もけい}|{日記|にっき}|{将棋|しょうぎ}|{歩|ある}
+= por qué le iría bien :: @porque|ば|たら|なら|{生|い}か|でき|どうでしょう|いかが|{思|おも}
+! {時刻表|じこくひょう}に {詳|くわ}しいなら、{鉄道|てつどう}の {旅|たび}を {計画|けいかく}して みては いかがですか。 // Si sabe tanto de horarios, ¿por qué no planea viajes en tren?
+! {経験|けいけん}を {生|い}かして、{子供|こども}に {何|なに}か {教|おし}える ボランティアは どうでしょう。 // ¿Y un voluntariado enseñando algo a los niños, aprovechando su experiencia?
+~ {電車|でんしゃ}|{鉄道|てつどう}|{旅|たび}|{旅行|りょこう} => {自分|じぶん}で {作|つく}った {時刻表|じこくひょう}で {旅|たび}を する… {考|かんが}えた ことも なかったな。 // Viajar con los horarios que yo mismo hice… Nunca lo había pensado.
+~ => なるほど。この {年|とし}でも {遅|おそ}くは ないですかね。 // Ya veo. Quizá no sea tarde ni a mi edad.
++
+> {妻|つま}には「{毎日|まいにち} {家|いえ}に いられると {息|いき}が {詰|つ}まる」と {言|い}われて しまいました。 // Mi mujer me ha dicho que, si estoy todo el día en casa, se ahoga.
+? Responde con tacto, quizá con humor, y da una idea.
+= tacto o humor :: {正直|しょうじき}|{仲|なか}|{奥|おく}さ|お{互|たが}い|{気持|きも}ち|{愛|あい}|{分|わ}か|はは|それは|{厳|きび}し|{大変|たいへん}|{悪気|わるぎ}|{慣|な}れ
+= la idea :: たら|ば|ては|{時間|じかん}|{外|そと}|{昼|ひる}|{家事|かじ}|{料理|りょうり}|{一緒|いっしょ}|{別|べつ}|{出|で}かけ|{思|おも}|{週|しゅう}
+! {正直|しょうじき}な {奥様|おくさま}ですね。{昼|ひる}の {間|あいだ}だけでも {別々|べつべつ}に {過|す}ごしては どうですか。 // Su mujer es sincera. ¿Y si pasan al menos el día por separado?
+! お{互|たが}い {慣|な}れて いないだけですよ。{昼|ひる}ご{飯|はん}を {作|つく}って あげたら、{喜|よろこ}ばれると {思|おも}います。 // Es que aún no están acostumbrados. Si le hace la comida, seguro que se alegra.
+~ {料理|りょうり}|ご{飯|はん}|{家事|かじ}|{作|つく} => {料理|りょうり}か…。{卵焼|たまごや}きなら、{三回|さんかい}に {一回|いっかい}は {成功|せいこう}します。 // Cocinar… La tortilla me sale bien una de cada tres veces.
+~ => {適度|てきど}な {距離|きょり}、と いう やつですね。 // La justa distancia, como dicen.
+> あなたは、{年|とし}を {取|と}ったら どんな {暮|く}らしが したいですか。 // Y usted, ¿cómo le gustaría vivir de mayor?
+? Cuenta cómo te imaginas la vejez.
+= cómo quieres vivir :: {暮|く}らし|{住|す}|{海|うみ}|{田舎|いなか}|{家族|かぞく}|{友人|ゆうじん}|{友達|ともだち}|{旅|たび}|{健康|けんこう}|{元気|げんき}|{静|しず}か|{働|はたら}|{本|ほん}|{庭|にわ}|{猫|ねこ}|{犬|いぬ}|{好|す}き
+= deseo o suposición :: たい|{思|おも}|でしょう|かもしれ|ば|たら|{理想|りそう}|なあ
+! {海|うみ}の {近|ちか}くで、{本|ほん}を {読|よ}みながら {静|しず}かに {暮|く}らしたいです。 // Me gustaría vivir tranquilo/a cerca del mar, leyendo.
+! {体|からだ}が {動|うご}く {限|かぎ}り、{好|す}きな {仕事|しごと}を {続|つづ}けられたらと {思|おも}います。 // Ojalá pueda seguir con un trabajo que me guste mientras el cuerpo aguante.
+~ {働|はたら}|{仕事|しごと} => {好|す}きな {仕事|しごと}、か。{私|わたし}も {辞|や}めて から、{好|す}きだったんだと {気|き}が{付|つ}きました。 // Un trabajo que guste… Yo, al dejarlo, me di cuenta de que me gustaba.
+~ => いいですねえ。{今|いま}の うちから {少|すこ}しずつ {準備|じゅんび}して おくと いいですよ。 // Qué bien. Conviene ir preparándolo poco a poco.
+> いやあ、{話|はな}したら {気|き}が {晴|は}れました。{明日|あした}、{駅|えき}に {行|い}って みますよ。 // Vaya, hablando se me ha despejado el ánimo. Mañana me acercaré a la estación.
+? Anímale y despídete con amabilidad.
+= ánimo o despedida :: {楽|たの}し|{気|き}を|{応援|おうえん}|ぜひ|{良|い}い|よい|{元気|げんき}|また|{行|い}ってらっしゃい|{聞|き}かせて|{旅|たび}|{体|からだ}|{素敵|すてき}
+! {楽|たの}しんで きて ください。また お{話|はなし}を {聞|き}かせて くださいね。 // Que lo disfrute. Ya me contará.
+! それは {素敵|すてき}ですね。どうぞ お{体|からだ}を {大切|たいせつ}に。 // ¡Qué bien! Cuídese mucho.
+~ => ええ。{電車|でんしゃ}が {一分|いっぷん} {遅|おく}れても、{怒|おこ}らない ことに します。 // Sí. Y si el tren llega un minuto tarde, no me enfadaré.
+< では、{定刻|ていこく}ですので、{失礼|しつれい}します。 // Bueno, es la hora exacta. Con su permiso.
+#C 4 // {酒蔵|さかぐら}の {跡継|あとつ}ぎ // Quién heredará la bodega // Bodeguero // En Takayama, un bodeguero de sake no tiene sucesor y te pide que opines sin rodeos. // @sakeya
+> うちは {江戸時代|えどじだい}から {続|つづ}く {酒蔵|さかぐら}ですが、{息子|むすこ}は {東京|とうきょう}で {会社員|かいしゃいん}です。{継|つ}げとは {言|い}えなくてね。 // Nuestra bodega viene de la época Edo, pero mi hijo es oficinista en Tokio. No me atrevo a pedirle que la herede.
+? Comenta la situación teniendo en cuenta a padre e hijo.
+= tu comentario :: {息子|むすこ}|{気持|きも}ち|{人生|じんせい}|{難|むずか}し|{迷|まよ}|{伝統|でんとう}|{惜|お}し|もったいない|{寂|さび}し|{無理|むり}|{尊重|そんちょう}|{話|はな}し|{分|わ}か
+= el matiz o la propuesta :: が|けれど|けど|でも|@porque|たら|ば|ただ|ては|{一度|いちど}|{一方|いっぽう}
+! {息子|むすこ}さんの {人生|じんせい}も {大切|たいせつ}ですが、{一度|いちど} {本音|ほんね}を {話|はな}して みては いかがですか。 // La vida de su hijo también importa, pero ¿por qué no le habla una vez con franqueza?
+! {伝統|でんとう}が {途絶|とだ}えるのは {惜|お}しいですが、{無理|むり}に {継|つ}がせても {続|つづ}かないと {思|おも}います。 // Sería una pena perder la tradición, pero si se le obliga no creo que dure.
+~ {話|はな}し|{本音|ほんね}|{聞|き}いて => {本音|ほんね}ですか。{酒|さけ}が {入|はい}らないと {言|い}えない {性分|しょうぶん}で…。 // ¿Con franqueza? Yo, si no bebo un poco, no suelto prenda…
+~ => おっしゃる{通|とお}りです。{私|わたし}も {父|ちち}に {強制|きょうせい}されて、ずいぶん {反発|はんぱつ}しました。 // Tiene razón. A mí me obligó mi padre y me rebelé bastante.
+> {実|じつ}は、{外国人|がいこくじん}の {若者|わかもの}が「{弟子|でし}に してくれ」と {言|い}って きたんです。{身内|みうち}でも {日本人|にほんじん}でも ない {人|ひと}に {任|まか}せて いい ものか。 // Resulta que un joven extranjero me ha pedido ser mi aprendiz. ¿Se le puede confiar esto a alguien que ni es de la familia ni es japonés?
+? Da tu opinión con un argumento.
+= tu opinión :: {任|まか}せ|{国籍|こくせき}|{関係|かんけい}|{情熱|じょうねつ}|{熱意|ねつい}|{技術|ぎじゅつ}|{受|う}け{入|い}れ|{大切|たいせつ}|いいと|{機会|きかい}|{不安|ふあん}|{思|おも}
+= el argumento :: @porque|より|ば|こそ|{以上|いじょう}|かどうか|ではなく|{一方|いっぽう}|ただ|まず
+! {国籍|こくせき}より {熱意|ねつい}が {大切|たいせつ}だと {思|おも}います。{外|そと}から {来|き}た {人|ひと}だからこそ {気|き}づく {良|よ}さも あります。 // Creo que importa más el entusiasmo que la nacionalidad. Hay virtudes que solo ve quien viene de fuera.
+! {不安|ふあん}なら、まず {一冬|ひとふゆ}だけ {働|はたら}いて もらって、{判断|はんだん}しては どうでしょうか。 // Si le da reparo, ¿por qué no le deja trabajar un invierno y luego decide?
+~ まず|{一冬|ひとふゆ}|{期間|きかん}|{試|ため} => {一冬|ひとふゆ}か。{仕込|しこ}みの {寒|さむ}さに {耐|た}えられたら、{本物|ほんもの}だな。 // Un invierno… Si aguanta el frío de la elaboración, es de verdad.
+~ => うちの {酒|さけ}の {味|あじ}を {一番|いちばん} {正確|せいかく}に {言|い}い{当|あ}てたのも、あの {若者|わかもの}でした。 // Fue precisamente ese joven quien mejor describió el sabor de nuestro sake.
++
+> {機械|きかい}を {入|い}れれば {人手|ひとで}は {要|い}らないと {銀行|ぎんこう}は {言|い}うんです。{手作|てづく}りに {拘|こだわ}るのは {時代|じだい}{遅|おく}れでしょうか。 // El banco dice que con máquinas no haría falta personal. ¿Es anticuado empeñarse en hacerlo a mano?
+? Argumenta qué haría falta conservar y qué podría cambiar.
+= lo que conservar o cambiar :: {手作|てづく}り|{機械|きかい}|{味|あじ}|{技術|ぎじゅつ}|{伝統|でんとう}|{残|のこ}|{変|か}え|{部分|ぶぶん}|{両方|りょうほう}|{価値|かち}|{守|まも}
+= el argumento :: @porque|が|ば|こそ|ところ|より|{思|おも}|ただ|{一方|いっぽう}|だけ|{以上|いじょう}
+! {重|おも}い {作業|さぎょう}は {機械|きかい}に {任|まか}せて、{味|あじ}を {決|き}める {部分|ぶぶん}だけ {手|て}で {残|のこ}せば いいと {思|おも}います。 // Dejaría a las máquinas lo pesado y a mano solo lo que decide el sabor.
+! {時代|じだい}{遅|おく}れだとは {思|おも}いません。{手作|てづく}りだからこそ、{高|たか}くても {買|か}う {人|ひと}が いるんです。 // No me parece anticuado. Precisamente por ser artesanal hay quien paga más.
+~ => {蔵|くら}の {菌|きん}まで {機械|きかい}に {任|まか}せる わけには いきませんからな。 // Y es que a las levaduras de la bodega no las puede sustituir una máquina.
+> {海外|かいがい}でも {売|う}りたいと {思|おも}って います。あなたの {国|くに}で {売|う}る なら、どう {工夫|くふう}したら いいでしょう。 // También me gustaría vender fuera. Para venderlo en su país, ¿qué convendría hacer?
+? Propón una idea pensando en tu país.
+= la idea :: {料理|りょうり}|{食事|しょくじ}|{瓶|びん}|ラベル|{説明|せつめい}|{小|ちい}さ|{試飲|しいん}|{店|みせ}|レストラン|ワイン|{動画|どうが}|{名前|なまえ}|{値段|ねだん}|{物語|ものがたり}|{歴史|れきし}|チーズ|{飲|の}み{方|かた}|{冷|ひ}や
+= la propuesta :: たら|ば|{思|おも}|べき|でしょう|ほうが|と{良|い}い|ては
+! ワインのように、{料理|りょうり}との {組|く}み{合|あ}わせを {説明|せつめい}したら {売|う}れると {思|おも}います。 // Si explica con qué platos combina, como con el vino, creo que se vendería.
+! {蔵|くら}の {歴史|れきし}を {短|みじか}い {物語|ものがたり}に して、ラベルに {載|の}せては どうでしょうか。 // ¿Y si resume la historia de la bodega en un relato corto y lo pone en la etiqueta?
+~ チーズ|ワイン|{料理|りょうり}|{食事|しょくじ} => チーズに {合|あ}うと {聞|き}いた ことは ありますが、{試|ため}すのが {怖|こわ}くてね。 // He oído que va bien con queso, pero me da miedo probarlo.
+~ => ほう、{売|う}るのは {酒|さけ}だけじゃ ないと いう ことですな。 // Vaya, o sea que no se vende solo el sake.
+> {一杯|いっぱい} いかがですか。{今年|ことし}の {新酒|しんしゅ}です。 // ¿Le apetece una copa? Es el sake nuevo de este año.
+? Acepta y coméntalo, o rechaza con una fórmula cortés.
+= tu respuesta :: いただき|いただく|{香|かお}り|{味|あじ}|おいし|{飲|の}め|{弱|よわ}|{運転|うんてん}|@perdon|{遠慮|えんりょ}|{結構|けっこう}|{気持|きも}ち|{嬉|うれ}し
+! では、お{言葉|ことば}に {甘|あま}えて いただきます。…{果物|くだもの}のような {香|かお}りが しますね。 // Pues se lo acepto. …Huele como a fruta.
+! お{気持|きも}ちだけ いただきます。{実|じつ}は お{酒|さけ}に {弱|よわ}い ものですから。 // Se lo agradezco, pero es que el alcohol me sienta mal.
+~ {弱|よわ}|{運転|うんてん}|{遠慮|えんりょ}|{結構|けっこう}|だけ|@perdon => では、{甘酒|あまざけ}を どうぞ。{子供|こども}でも {飲|の}めますから。 // Entonces, tome amazake: lo beben hasta los niños.
+~ => その {一言|ひとこと}の ために、{冬|ふゆ}の {夜中|よなか}に {起|お}きて いるんです。 // Por oír eso me levanto yo en plena noche en invierno.
+< また {雪|ゆき}の {季節|きせつ}に、{寄|よ}って ください。 // Vuelva en la época de nieve.
+#C 5 // {匠|たくみ}の {技|わざ}と {人工知能|じんこうちのう} // La artesanía y la inteligencia artificial // Artesano de yosegi // En Hakone, un maestro de la marquetería yosegi ha visto una máquina imitar sus dibujos. // @yosegi
+> {先日|せんじつ}、{人工知能|じんこうちのう}が {私|わたし}の {文様|もんよう}を {寸分|すんぶん}{違|たが}わず {再現|さいげん}しましてね。{正直|しょうじき}、{複雑|ふくざつ}な {心境|しんきょう}です。あなたなら どう {受|う}け{止|と}めますか。 // El otro día una inteligencia artificial reprodujo mis dibujos al milímetro. La verdad, tengo sentimientos encontrados. ¿Cómo lo encajaría usted?
+? Toma postura y reconoce lo que hay de cierto en la contraria.
+= tu postura :: {思|おも}|{考|かんが}え|{脅威|きょうい}|{価値|かち}|{奪|うば}|{置|お}き{換|か}|{代|か}わり|{違|ちが}|{複雑|ふくざつ}|{受|う}け{止|と}め|{恐|おそ}れ|{意味|いみ}
+= la concesión o el matiz :: ものの|とはいえ|{一方|いっぽう}|とは{限|かぎ}|にせよ|としても|ながら|が、|けれど|{確|たし}かに|{反面|はんめん}|にすぎ
+! {形|かたち}は {再現|さいげん}できたとしても、そこに {至|いた}る {時間|じかん}まで {再現|さいげん}した わけでは ないと {考|かんが}えます。 // Aunque haya reproducido la forma, creo que no ha reproducido el tiempo que llevó llegar a ella.
+! {確|たし}かに {脅威|きょうい}ではありますが、{見方|みかた}を {変|か}えれば、{新|あたら}しい {表現|ひょうげん}の {道具|どうぐ}とも {言|い}えるのではないでしょうか。 // Es cierto que es una amenaza, pero, visto de otro modo, ¿no es también una herramienta para expresarse?
+~ {道具|どうぐ}|{活用|かつよう}|{利用|りよう}|{使|つか}いこな => {道具|どうぐ}、ですか。{鉋|かんな}も {初|はじ}めは「{手抜|てぬ}き」と {言|い}われたそうですからな。 // Una herramienta… También del cepillo de carpintero dijeron al principio que era hacer trampa, según cuentan.
+~ => {時間|じかん}は {目|め}に {見|み}えませんからね。{見|み}えない ものを どう {伝|つた}えるか、そこが {難|むずか}しい。 // El tiempo no se ve. Y cómo transmitir lo que no se ve, ahí está lo difícil.
+> {客|きゃく}の {多|おお}くは、{機械|きかい}で {作|つく}った {安|やす}い {箱|はこ}との {区別|くべつ}が {付|つ}きません。{区別|くべつ}が {付|つ}かないなら、{同|おな}じ ことでは ありませんか。 // La mayoría de los clientes no distingue mis cajas de las baratas hechas a máquina. Si no se distinguen, ¿no es lo mismo?
+? Rebate o matiza el argumento con un razonamiento propio.
+= tu réplica :: {同|おな}じ|{違|ちが}|{限|かぎ}|わけでは|とは{言|い}え|{言|い}い{切|き}|{価値|かち}|{意味|いみ}|{疑問|ぎもん}|{一理|いちり}|ではない
+= el razonamiento :: からこそ|@porque|ば|{使|つか}|{年月|ねんげつ}|{作|つく}り{手|て}|{背景|はいけい}|{知|し}|{伝|つた}え|{過程|かてい}|{直|なお}|{物語|ものがたり}|{手|て}に
+! {区別|くべつ}が {付|つ}かない ことと、{違|ちが}いが ない ことは、{同|おな}じではないと {思|おも}います。{使|つか}い{込|こ}むほどに {差|さ}が {出|で}る はずです。 // No distinguirlas y que no haya diferencia no son lo mismo. Cuanto más se usen, más se notará.
+! {一理|いちり}ありますが、{作|つく}り{手|て}の {背景|はいけい}を {知|し}れば、{見|み}え{方|かた}は {自|おの}ずと {変|か}わるのではないでしょうか。 // Algo de razón hay, pero, conociendo a quien la hizo, ¿no cambia por sí sola la mirada?
+~ {使|つか}|{直|なお}|{年月|ねんげつ}|{長|なが}|{時間|じかん} => {三十年前|さんじゅうねんまえ}の {箱|はこ}が {直|なお}しに {戻|もど}って くる ことが あります。{嬉|うれ}しいものですよ、あれは。 // A veces vuelve para arreglar una caja de hace treinta años. Da mucha alegría.
+~ => なるほど。{売|う}る {前|まえ}に、まず {語|かた}れ、と。{口下手|くちべた}には {耳|みみ}の {痛|いた}い {話|はなし}です。 // Ya veo: antes de vender, contar. A un hombre de pocas palabras le escuece.
++
+> {弟子|でし}が「{下絵|したえ}は {機械|きかい}に {任|まか}せたい」と {言|い}い{出|だ}しまして。{許|ゆる}すべきか {否|いな}か、{決|き}めかねて いるんです。 // Mi aprendiz me ha dicho que quiere dejar los bocetos a la máquina. No acabo de decidir si permitirlo.
+? Da un parecer matizado: bajo qué condiciones sí o no.
+= tu parecer :: {判断|はんだん}|{許|ゆる}|{任|まか}せ|{認|みと}め|{反対|はんたい}|{賛成|さんせい}|べき|{構|かま}わない|{早|はや}い|{慎重|しんちょう}|{差|さ}し{支|つか}え
+= la condición o el límite :: {限|かぎ}り|{上|うえ}で|なら|ば|{前提|ぜんてい}|まず|{基礎|きそ}|ない{限|かぎ}|てから|{範囲|はんい}|{以上|いじょう}|までは|{条件|じょうけん}
+! {基礎|きそ}を {身|み}に つけた {上|うえ}でなら、{認|みと}めても {差|さ}し{支|つか}えないと {思|おも}います。 // Una vez asentada la base, creo que no hay inconveniente en permitirlo.
+! {自分|じぶん}の {手|て}で {描|か}けない {限|かぎ}り、{機械|きかい}の {良|よ}し{悪|あ}しも {判断|はんだん}できないのではないでしょうか。 // Mientras no sepa dibujarlo con su mano, ¿cómo va a juzgar si lo de la máquina es bueno?
+~ => {順序|じゅんじょ}の {問題|もんだい}、と いう わけですな。{頭|あたま}ごなしに {叱|しか}らなくて よかった。 // O sea, que es cuestión de orden. Menos mal que no lo regañé de entrada.
+> あなたの {国|くに}にも、{消|き}えつつある {手仕事|てしごと}は ありますか。 // ¿En su país también hay oficios manuales que se están perdiendo?
+? Habla de uno: por qué se pierde o qué se hace por salvarlo.
+= el oficio :: {職人|しょくにん}|{陶器|とうき}|{焼|や}き{物|もの}|{革|かわ}|{靴|くつ}|{籠|かご}|{織物|おりもの}|{刺繍|ししゅう}|レース|{木工|もっこう}|{鍛冶|かじ}|ギター|{扇子|せんす}|{瓦|かわら}|{塩|しお}|{手仕事|てしごと}|{工芸|こうげい}|{技術|ぎじゅつ}|{仕事|しごと}
+= la causa o el esfuerzo :: @porque|{後継者|こうけいしゃ}|{跡継|あとつ}ぎ|{安|やす}い|{若者|わかもの}|{若|わか}い|{減|へ}|つつ|{学校|がっこう}|{守|まも}|{支援|しえん}|{需要|じゅよう}|{観光|かんこう}|{途絶|とだ}え|{伴|ともな}
+! {籠|かご}{編|あ}みの {職人|しょくにん}が いますが、{後継者|こうけいしゃ}が おらず、{途絶|とだ}えつつあります。 // Hay artesanos cesteros, pero no tienen sucesores y el oficio se va extinguiendo.
+! {故郷|こきょう}の {陶器|とうき}は、{安|やす}い {輸入品|ゆにゅうひん}に {押|お}されながらも、{若|わか}い {世代|せだい}が {守|まも}ろうと して います。 // La cerámica de mi tierra, aunque la empujan las importaciones baratas, la intenta proteger la gente joven.
+~ {若|わか}い|{若者|わかもの}が|{学校|がっこう}|{守|まも}|{支援|しえん} => {若|わか}い {人|ひと}が {動|うご}いて いるなら、まだ {灯|ひ}は {消|き}えて いませんな。 // Si los jóvenes se mueven, la llama no se ha apagado.
+~ => どこも {同|おな}じですか。{一度|いちど} {途絶|とだ}えた {技|わざ}は、{本|ほん}では {戻|もど}らんのです。 // Así que es igual en todas partes. Una técnica perdida no se recupera con libros.
+> {最後|さいご}に {一|ひと}つ。{百年後|ひゃくねんご}に {残|のこ}る {物|もの}とは、どんな {物|もの}だと {思|おも}われますか。 // Una última cosa: ¿qué cree que perdura cien años?
+? Responde con una idea general, bien formulada.
+= tu respuesta :: {物|もの}|{人|ひと}|{心|こころ}|{愛|あい}|{使|つか}|{大切|たいせつ}|{必要|ひつよう}|{記憶|きおく}|{思|おも}い|{語|かた}|{美|うつく}し|{直|なお}|{受|う}け{継|つ}
+= la formulación :: ではないでしょうか|と{思|おも}|ものです|こそ|でしょう|に{他|ほか}な|と{考|かんが}え|のだと|{限|かぎ}り|だと
+! {誰|だれ}かが {直|なお}してでも {使|つか}い{続|つづ}けたいと {願|ねが}う {物|もの}ではないでしょうか。 // ¿No será aquello que alguien desea seguir usando, aunque haya que repararlo?
+! {人|ひと}に {語|かた}り{継|つ}がれる {物語|ものがたり}を {持|も}った {物|もの}こそ、{残|のこ}るのだと {思|おも}います。 // Creo que perdura lo que tiene una historia que la gente se va contando.
+~ => …その {言葉|ことば}、{箱|はこ}の {底|そこ}に {彫|ほ}って おきたい くらいです。 // …Me dan ganas de grabar esas palabras en el fondo de una caja.
+< {今日|きょう}は {手|て}より {頭|あたま}を {使|つか}いました。よい {時間|じかん}でした。 // Hoy he trabajado más con la cabeza que con las manos. Ha sido un buen rato.
+#C 5 // {核|かく}の {記憶|きおく}を {伝|つた}える // Transmitir la memoria // Voluntaria de la paz // En Nagasaki, una voluntaria se pregunta cómo contar el pasado cuando ya no queden testigos. // @voluntariang
+> {被爆|ひばく}{体験|たいけん}を {直接|ちょくせつ} {語|かた}れる {方|かた}は、{年々|ねんねん} {少|すく}なく なって います。{体験|たいけん}して いない {者|もの}が {語|かた}る ことに、{意味|いみ}は あると お{考|かんが}えですか。 // Cada año quedan menos personas que puedan contar en primera persona el bombardeo. ¿Cree que tiene sentido que lo cuente quien no lo vivió?
+? Responde con respeto y argumenta.
+= tu opinión :: {意味|いみ}|{意義|いぎ}|{思|おも}|{考|かんが}え|{必要|ひつよう}|べき|{大切|たいせつ}|{責任|せきにん}|{使命|しめい}
+= el argumento :: からこそ|@porque|ば|{一方|いっぽう}|としても|{限|かぎ}|{途絶|とだ}え|{忘|わす}れ|{風化|ふうか}|{次|つぎ}の{世代|せだい}|{受|う}け{継|つ}|{聞|き}いた
+! {大|おお}いに あると {思|おも}います。{語|かた}る {人|ひと}が いなくなれば、{記憶|きおく}は {風化|ふうか}して しまいますから。 // Creo que muchísimo: si nadie lo cuenta, la memoria se desgasta.
+! {体験|たいけん}して いないからこそ、{聞|き}く {人|ひと}と {同|おな}じ {立場|たちば}で {語|かた}れるのだと {思|おも}います。 // Precisamente por no haberlo vivido, se puede contar desde el mismo lugar que quien escucha.
+~ {同|おな}じ{立場|たちば}|からこそ => {同|おな}じ {立場|たちば}で…。そう {考|かんが}えると、{肩|かた}の {荷|に}が {少|すこ}し {下|お}りる {気|き}が します。 // Desde el mismo lugar… Visto así, siento que se me aligera un poco la carga.
+~ => {風化|ふうか}は、{石|いし}よりも {先|さき}に {言葉|ことば}から {始|はじ}まるのかもしれませんね。 // Quizá el desgaste empieza por las palabras antes que por la piedra.
+> {若|わか}い {方|かた}から「{怖|こわ}くて {聞|き}きたくない」と {言|い}われる ことも あります。どこまで {生々|なまなま}しく {語|かた}るべきか、{今|いま}も {迷|まよ}います。 // A veces los jóvenes me dicen que les da miedo y no quieren oírlo. Aún dudo de hasta qué punto ser cruda.
+? Aconseja cómo equilibrar crudeza y cuidado.
+= tu consejo :: {配慮|はいりょ}|{相手|あいて}|{年齢|ねんれい}|{事実|じじつ}|{隠|かく}|{選|えら}|{段階|だんかい}|{伝|つた}え|{語|かた}|{日常|にちじょう}|{聞|き}き{手|て}|{怖|こわ}|{想像|そうぞう}|{暮|く}らし
+= el matiz :: {応|おう}じ|ながら|が|ものの|つつ|ば|ては|より|ずに|べき|{一方|いっぽう}|ほうが|ではなく|{上|うえ}で
+! {事実|じじつ}を {隠|かく}さずに、{相手|あいて}の {年齢|ねんれい}に {応|おう}じて {語|かた}り{方|かた}を {変|か}えては いかがでしょうか。 // ¿Y si, sin ocultar los hechos, adapta la manera de contarlo a la edad de quien escucha?
+! {惨状|さんじょう}そのものより、{失|うしな}われた {日常|にちじょう}を {語|かた}る ほうが、{心|こころ}に {届|とど}くように {思|おも}います。 // Me parece que, más que la escena atroz, llega al corazón hablar de la vida cotidiana que se perdió.
+~ {日常|にちじょう}|{暮|く}らし|{生活|せいかつ} => お{弁当箱|べんとうばこ}の {前|まえ}で、いつも {子供|こども}たちの {足|あし}が {止|と}まるんです。{本当|ほんとう}に、おっしゃる{通|とお}りです。 // Los niños siempre se detienen ante la fiambrera. Tiene usted toda la razón.
+~ => {語|かた}らない ことも、{一|ひと}つの {伝|つた}え{方|かた}なのですね。{考|かんが}えて みます。 // Así que lo que no se cuenta también transmite. Lo pensaré.
++
+> {当時|とうじ}を {知|し}らない {世代|せだい}が「{自分|じぶん}には {関係|かんけい}ない」と {感|かん}じるのは、{無理|むり}も ない ことでしょうか。 // ¿Es comprensible que una generación que no lo conoció sienta que no va con ella?
+? Opina y di cómo se podría acercar el tema.
+= tu opinión :: {無理|むり}も|{仕方|しかた}|{自然|しぜん}|{理解|りかい}|{思|おも}|{残念|ざんねん}|{責|せ}め|{分|わ}か|{関係|かんけい}|{当然|とうぜん}
+= cómo acercarlo :: ば|たら|{今|いま}|{身近|みぢか}|{自分|じぶん}|{想像|そうぞう}|{地元|じもと}|{家族|かぞく}|{同|おな}じ{年|とし}|{現代|げんだい}|きっかけ|{対話|たいわ}|{同年代|どうねんだい}
+! {無理|むり}も ないと {思|おも}いますが、{同年代|どうねんだい}の {若者|わかもの}の {日記|にっき}に {触|ふ}れれば、{見方|みかた}が {変|か}わる はずです。 // Lo veo comprensible, pero, si leyeran el diario de un joven de su edad, lo verían de otra manera.
+! {責|せ}める ことは できません。{今|いま} {起|お}きて いる {争|あらそ}いと {結|むす}び{付|つ}けて {語|かた}れば、{身近|みぢか}に {感|かん}じられるのでは。 // No se les puede culpar. Si se relaciona con los conflictos de hoy, quizá lo sientan cercano.
+~ => {入|い}り{口|ぐち}は {一|ひと}つで なくて よい、と いう ことですね。 // Es decir, que no tiene por qué haber una sola puerta de entrada.
+> あなたの {国|くに}では、{辛|つら}い {過去|かこ}に どう {向|む}き{合|あ}って いますか。 // ¿Cómo se afronta en su país un pasado doloroso?
+? Explícalo con prudencia, sin simplificar.
+= el pasado o cómo se afronta :: {過去|かこ}|{内戦|ないせん}|{戦争|せんそう}|{歴史|れきし}|{独裁|どくさい}|{犠牲|ぎせい}|{記憶|きおく}|{沈黙|ちんもく}|{教育|きょういく}|{学校|がっこう}|{祖父|そふ}|{祖母|そぼ}|{家族|かぞく}|{記念|きねん}|{国|くに}
+= la prudencia o el matiz :: {未|いま}だ|{一方|いっぽう}|ものの|によって|{意見|いけん}|{分|わ}かれ|{簡単|かんたん}|{難|むずか}し|{一概|いちがい}|が|まだ|{傾向|けいこう}|ようやく|{少|すこ}しずつ
+! {内戦|ないせん}に ついては、{未|いま}だに {意見|いけん}が {分|わ}かれて おり、{家庭|かてい}でも {話題|わだい}に しにくいのが {実情|じつじょう}です。 // Sobre la guerra civil aún hay opiniones enfrentadas y, en realidad, cuesta hablar de ella incluso en casa.
+! {長|なが}い {沈黙|ちんもく}の {後|あと}、ようやく {学校|がっこう}でも {語|かた}られるように なりましたが、{一概|いちがい}には {言|い}えません。 // Tras un largo silencio, por fin se trata también en las escuelas, aunque no se puede generalizar.
+~ {沈黙|ちんもく}|{話|はな}しにく|{話題|わだい}に|{語|かた}ら => {沈黙|ちんもく}も また、{傷|きず}の {形|かたち}なのでしょうね。{話|はな}して くださって、ありがとうございます。 // El silencio también es una forma de herida. Gracias por contármelo.
+~ => {軽々|かるがる}しく {比|くら}べる ことは できませんが、{伺|うかが}えて よかったです。 // No se puede comparar a la ligera, pero me alegro de haberlo escuchado.
+> もし よろしければ、この {芳名録|ほうめいろく}に {一言|ひとこと} {残|のこ}して いただけませんか。 // Si no le importa, ¿dejaría unas palabras en este libro de visitas?
+? Di en voz alta lo que vas a escribir: breve y solemne.
+= el mensaje :: {平和|へいわ}|{祈|いの}|{願|ねが}|{忘|わす}れ|{二度|にど}と|{語|かた}り|{伝|つた}え|{記憶|きおく}|{誓|ちか}|{学|まな}|{安|やす}らか
+= el tono solemne :: ます|ように|ません|こと|たい|べし|べく|まい|んことを
+! ここで {聞|き}いた ことを、{決|けっ}して {忘|わす}れず、{伝|つた}えて いく ことを {誓|ちか}います。 // Prometo no olvidar nunca lo que aquí he oído y transmitirlo.
+! {二度|にど}と {同|おな}じ {過|あやま}ちが {繰|く}り{返|かえ}されない ことを、{心|こころ}より {祈|いの}ります。 // Ruego de corazón que no se repita jamás el mismo error.
+~ => ありがとうございます。{次|つぎ}に {開|ひら}く {方|かた}が、きっと {読|よ}んで くださいます。 // Gracias. Seguro que lo leerá quien abra después el libro.
+< どうぞ、お{気|き}を つけて お{帰|かえ}りください。 // Vuelva con cuidado.
+#C 5 // {学|まな}ぶとは {何|なに}か // ¿Para qué se aprende? // Filósofa // En el Paseo de la Filosofía de Kioto, una profesora te lanza preguntas como quien tira piedras a un estanque. // @filosofa
+> {翻訳機|ほんやくき}が これほど {進|すす}んだ {時代|じだい}に、なぜ わざわざ {外国語|がいこくご}を {学|まな}ぶのですか。{意地悪|いじわる}な {質問|しつもん}ですが。 // Con lo que han avanzado los traductores, ¿por qué molestarse en aprender idiomas? Es una pregunta con malicia, lo sé.
+? Defiende tu motivo yendo más allá de lo práctico.
+= tu motivo :: {考|かんが}え{方|かた}|{世界|せかい}|{文化|ぶんか}|{人|ひと}|{心|こころ}|{自分|じぶん}|{見方|みかた}|{視点|してん}|{発想|はっそう}|{楽|たの}し|{言葉|ことば}|{直接|ちょくせつ}|{理解|りかい}|{喜|よろこ}び
+= el argumento :: からこそ|@porque|ば|だけで|ではなく|{限|かぎ}|{以上|いじょう}|より|ことで|にすぎ|とは{言|い}え|はず|{思|おも}
+! {意味|いみ}は {機械|きかい}が {伝|つた}えて くれても、{言葉|ことば}の {奥|おく}に ある {考|かんが}え{方|かた}までは {伝|つた}わらないと {思|おも}うからです。 // Porque creo que, aunque la máquina transmita el significado, no transmite la forma de pensar que hay detrás de las palabras.
+! {別|べつ}の {言葉|ことば}で {考|かんが}える ことで、{自分|じぶん}の {世界|せかい}の {見方|みかた}が {揺|ゆ}らぐ、その {瞬間|しゅんかん}が {好|す}きなんです。 // Me gusta el instante en que, al pensar en otra lengua, se tambalea mi modo de ver el mundo.
+~ {揺|ゆ}ら|{自分|じぶん}|{変|か}わ|{視点|してん}|{見方|みかた} => {揺|ゆ}らぐ ことを {楽|たの}しめるなら、あなたは もう {半分|はんぶん} {哲学者|てつがくしゃ}です。 // Si sabe disfrutar de ese tambaleo, ya es medio filósofo.
+~ => {訳|やく}せない {部分|ぶぶん}にこそ、その {言葉|ことば}の {魂|たましい}が {宿|やど}る、と。 // O sea, que el alma de una lengua habita justo en lo que no se puede traducir.
+> では、{日本語|にほんご}で {話|はな}して いる あなたと、{母語|ぼご}で {話|はな}して いる あなたは、{同|おな}じ {人|ひと}ですか。 // Entonces, ¿es usted la misma persona cuando habla japonés y cuando habla su lengua?
+? Reflexiona en voz alta sobre tu propia experiencia.
+= la comparación :: {同|おな}じ|{違|ちが}|{別|べつ}|{別人|べつじん}|{性格|せいかく}|{母語|ぼご}|{日本語|にほんご}|{自分|じぶん}|{変|か}わ
+= el detalle o el matiz :: {気|き}が|{控|ひか}えめ|{丁寧|ていねい}|{慎重|しんちょう}|{素直|すなお}|{静|しず}か|{大胆|だいたん}|けれど|が|かもしれ|より|{遠慮|えんりょ}|{冗談|じょうだん}|{声|こえ}|{根|ね}|{一方|いっぽう}
+! {根|ね}は {同|おな}じですが、{日本語|にほんご}だと {少|すこ}し {控|ひか}えめに なる {気|き}が します。 // En el fondo soy la misma persona, pero en japonés me noto algo más comedido/a.
+! {別人|べつじん}とまでは {言|い}いませんが、{母語|ぼご}では {言|い}えない ことが、{不思議|ふしぎ}と {素直|すなお}に {言|い}えたり します。 // No diría que otra persona, pero cosas que en mi lengua no me salen, aquí, curiosamente, las digo con naturalidad.
+~ {素直|すなお}|{大胆|だいたん}|{言|い}えた => {借|か}り{物|もの}の {言葉|ことば}だから こそ {正直|しょうじき}に なれる。{面白|おもしろ}い {逆説|ぎゃくせつ}ですね。 // Ser sincero precisamente por usar palabras prestadas. Una paradoja interesante.
+~ => {言葉|ことば}は {服|ふく}に {似|に}て いますね。{着替|きが}えると、{歩|ある}き{方|かた}まで {変|か}わる。 // Las lenguas se parecen a la ropa: al cambiarse, cambia hasta la manera de andar.
++
+> {忘|わす}れて しまう ことは、{学|まな}びに とって {敵|てき}でしょうか、それとも {味方|みかた}でしょうか。 // ¿El olvido es enemigo o aliado del aprendizaje?
+? Elige, o rompe la alternativa, y justifícalo.
+= tu elección :: {敵|てき}|{味方|みかた}|{両方|りょうほう}|どちら|{必要|ひつよう}|{忘|わす}れ
+= la justificación :: からこそ|@porque|ば|ことで|{何度|なんど}も|もう{一度|いちど}|{残|のこ}|{本当|ほんとう}に|{出会|であ}|{定着|ていちゃく}|{繰|く}り{返|かえ}|{思|おも}い{出|だ}|たびに
+! {味方|みかた}だと {思|おも}います。{忘|わす}れるからこそ、{同|おな}じ {言葉|ことば}に {何度|なんど}も {出会|であ}い{直|なお}せるのです。 // Aliado, creo. Porque olvidamos podemos reencontrarnos una y otra vez con la misma palabra.
+! どちらとも {言|い}えませんが、{思|おも}い{出|だ}そうと する たびに {記憶|きおく}が {強|つよ}く なるのは {確|たし}かです。 // No sabría decir, pero lo seguro es que cada vez que intento recordar, la memoria se refuerza.
+~ => {忘|わす}れる ことを {許|ゆる}す、か。{学生|がくせい}に {聞|き}かせたい {言葉|ことば}です。 // Permitirse olvidar… Ojalá lo oyeran mis alumnos.
+> {学|まな}ぶほど {分|わ}からない ことが {増|ふ}える、と {嘆|なげ}く {学生|がくせい}が います。{何|なん}と {声|こえ}を かけますか。 // Tengo una alumna que se lamenta de que, cuanto más estudia, menos sabe. ¿Qué le diría?
+? Anímala con una idea o una imagen.
+= el ánimo :: {証|あかし}|{証拠|しょうこ}|{進|すす}|{成長|せいちょう}|{当然|とうぜん}|{自然|しぜん}|{素晴|すば}らし|{大丈夫|だいじょうぶ}|{喜|よろこ}|{恐|おそ}れ|{焦|あせ}|{誇|ほこ}|{広|ひろ}が|{見|み}え
+= la imagen o la razón :: {山|やま}|{海|うみ}|{島|しま}|{道|みち}|{景色|けしき}|{地図|ちず}|{円|えん}|ほど|@porque|ように|こそ|ば|{地平線|ちへいせん}|{視野|しや}
+! それは {視野|しや}が {広|ひろ}がった {証拠|しょうこ}ですよ。{山|やま}も、{登|のぼ}るほど {遠|とお}くが {見|み}えて きますから。 // Es prueba de que su horizonte se ha ampliado. También en la montaña, cuanto más se sube, más lejos se ve.
+! {分|わ}からないと {気|き}づけた こと {自体|じたい}が {成長|せいちょう}です。{焦|あせ}る {必要|ひつよう}は ありません。 // Darse cuenta de que no se sabe ya es crecer. No hay que tener prisa.
+~ => {無知|むち}を {知|し}る、ですか。{二千年|にせんねん} {以上|いじょう} {前|まえ}の {議論|ぎろん}を、{今|いま} この {道|みち}で {続|つづ}けて いる わけですね。 // Saber que no se sabe… Seguimos en este paseo un debate de hace más de dos mil años.
+> {楽|たの}しい {時間|じかん}でした。では、{今度|こんど}は あなたが {私|わたし}に {一|ひと}つ {問|と}いを {投|な}げて ください。 // Ha sido un placer. Ahora, lánceme usted una pregunta.
+? Hazle una pregunta abierta que dé que pensar.
+= la pregunta :: か$|でしょうか|ですか|ますか|のか
+= el tema :: {幸|しあわ}せ|{幸福|こうふく}|{自由|じゆう}|{時間|じかん}|{言葉|ことば}|{人|ひと}|{心|こころ}|{死|し}|{生|い}き|{美|うつく}し|{愛|あい}|{真実|しんじつ}|{沈黙|ちんもく}|{学|まな}|{哲学|てつがく}|{自分|じぶん}|{先生|せんせい}|{答|こた}え|{桜|さくら}|{正|ただ}し
+! {言葉|ことば}に できない ことは、{存在|そんざい}しないのと {同|おな}じでしょうか。 // Lo que no se puede poner en palabras, ¿es como si no existiera?
+! {先生|せんせい}に とって、{幸|しあわ}せとは {何|なに}かを {得|え}る ことですか、それとも {手放|てばな}す ことですか。 // Para usted, ¿la felicidad es obtener algo o soltarlo?
+~ => …{参|まい}りました。{答|こた}えは、{次|つぎ}に お{会|あ}いする {日|ひ}まで {預|あず}からせて ください。 // …Me rindo. Déjeme guardar la respuesta hasta el día en que volvamos a vernos.
+< {問|と}いを {持|も}って {歩|ある}けば、{道|みち}は {短|みじか}いものです。 // Con una pregunta encima, el camino se hace corto.
+#C 5 // {和解|わかい}の {仲立|なかだ}ち // Mediar entre dos partes // Diplomático // En la zona de embajadas de Shiba, un diplomático ensaya contigo una mediación difícil. // @diplo
+> {両国|りょうこく}の {漁業|ぎょぎょう}{交渉|こうしょう}が {行|い}き{詰|づ}まって おりましてね。{練習|れんしゅう}の つもりで、{仲介役|ちゅうかいやく}を お{願|ねが}いできませんか。 // Las negociaciones pesqueras entre los dos países están en punto muerto. ¿Haría de mediador/a, a modo de ensayo?
+? Acepta con modestia y fija una primera regla.
+= aceptar con modestia :: {私|わたし}で|{僭越|せんえつ}|{微力|びりょく}|{及|およ}ばず|{務|つと}め|{承知|しょうち}|{喜|よろこ}んで|{引|ひ}き{受|う}け|{力|ちから}|{構|かま}わな|{分|わ}かりました
+= la primera regla :: まず|{前提|ぜんてい}|{双方|そうほう}|お{互|たが}い|{途中|とちゅう}|{最後|さいご}まで|{遮|さえぎ}|{聞|き}|{中立|ちゅうりつ}|{確認|かくにん}|{公平|こうへい}|{順番|じゅんばん}|{冷静|れいせい}
+! {微力|びりょく}ながら、お{引|ひ}き{受|う}けいたします。まず、{双方|そうほう}の お{話|はなし}を {遮|さえぎ}らずに {伺|うかが}う ことを {前提|ぜんてい}と させて ください。 // Con mis modestas fuerzas, acepto. Permítame poner como premisa que se escuche a ambas partes sin interrumpir.
+! {私|わたし}で よろしければ。{中立|ちゅうりつ}な {立場|たちば}で、{順番|じゅんばん}に お{話|はなし}を {伺|うかが}います。 // Si le sirvo… Les escucharé por turnos desde una posición neutral.
+~ => {結構|けっこう}です。では、{私|わたし}が A{国|こく}の {代表|だいひょう}を {演|えん}じましょう。{手強|てごわ}いですよ。 // Perfecto. Yo haré de representante del país A. Soy duro de pelar.
+> 「{我|わ}が{国|くに}の {漁師|りょうし}は {百年|ひゃくねん} {前|まえ}から この {海域|かいいき}で {操業|そうぎょう}して きた。{一歩|いっぽ}も {譲|ゆず}れない。」 // «Nuestros pescadores faenan en estas aguas desde hace cien años. No cederemos ni un paso.»
+? Reconoce su posición y busca el interés que hay detrás.
+= reconocer su posición :: {理解|りかい}|お{気持|きも}ち|{重|おも}み|{承知|しょうち}|{尊重|そんちょう}|ごもっとも|{受|う}け{止|と}め|{歴史|れきし}|{分|わ}かり|{立場|たちば}|なるほど
+= indagar en el interés :: か$|でしょうか|{具体的|ぐたいてき}|{最|もっと}も|{一番|いちばん}|{何|なに}を|{懸念|けねん}|{守|まも}りたい|お{聞|き}かせ|{伺|うかが}|{理由|りゆう}|{背景|はいけい}
+! {百年|ひゃくねん}の {歴史|れきし}の {重|おも}みは {十分|じゅうぶん} {理解|りかい}して おります。その{上|うえ}で、{最|もっと}も {守|まも}りたい ものは {何|なん}でしょうか。 // Comprendo bien el peso de cien años de historia. Dicho eso, ¿qué es lo que más desean proteger?
+! お{立場|たちば}は {承知|しょうち}いたしました。{差|さ}し{支|つか}えなければ、{懸念|けねん}されて いる {点|てん}を {具体的|ぐたいてき}に お{聞|き}かせください。 // Entiendo su posición. Si no tiene inconveniente, dígame en concreto qué le preocupa.
+~ => 「…{海|うみ}ではない。{村|むら}の {若者|わかもの}の {働|はたら}き{口|ぐち}だ。」…お{見事|みごと}。{本音|ほんね}を {引|ひ}き{出|だ}しましたね。 // «…No es el mar. Es el trabajo de los jóvenes del pueblo.» …Magnífico: me ha sacado lo que pienso de verdad.
+> {次|つぎ}に、B{国|こく}は「{資源|しげん}が {枯渇|こかつ}する」と {全面|ぜんめん}{禁漁|きんりょう}を {求|もと}めて います。どう {折|お}り{合|あ}いを つけますか。 // Por su parte, el país B exige una veda total porque los recursos se agotan. ¿Cómo los acercaría?
+? Propón un acuerdo intermedio y qué gana cada parte.
+= la propuesta :: {期間|きかん}|{段階的|だんかいてき}|{共同|きょうどう}|{調査|ちょうさ}|{制限|せいげん}|{漁獲量|ぎょかくりょう}|{上限|じょうげん}|{季節|きせつ}|{区域|くいき}|{交代|こうたい}|{試験的|しけんてき}|{基金|ききん}|{分|わ}け|{妥協|だきょう}|{案|あん}
+= lo que gana cada parte :: {双方|そうほう}|{両国|りょうこく}|ば|ことで|{一方|いっぽう}|{雇用|こよう}|{仕事|しごと}|{資源|しげん}|{保護|ほご}|{利益|りえき}|{守|まも}|つつ|{回復|かいふく}|{両立|りょうりつ}|{納得|なっとく}
+! {全面|ぜんめん}{禁漁|きんりょう}ではなく、{漁獲量|ぎょかくりょう}に {上限|じょうげん}を {設|もう}ければ、{雇用|こよう}を {守|まも}りつつ {資源|しげん}も {回復|かいふく}できるはずです。 // Si en lugar de una veda total se fija un tope de capturas, se protege el empleo y a la vez se recuperan los recursos.
+! {三年間|さんねんかん}の {共同|きょうどう}{調査|ちょうさ}を {提案|ていあん}します。その{間|あいだ}、{漁師|りょうし}を {調査員|ちょうさいん}として {雇|やと}えば、{双方|そうほう}に {利益|りえき}が あります。 // Propongo un estudio conjunto de tres años. Si entretanto se contrata a los pescadores como investigadores, ganan ambos.
+~ {調査|ちょうさ}|{共同|きょうどう}|{基金|ききん} => {漁師|りょうし}を {敵|てき}ではなく {専門家|せんもんか}として {迎|むか}える。{誰|だれ}の {面子|めんつ}も {潰|つぶ}れませんね。 // Recibir a los pescadores como expertos y no como enemigos. Nadie pierde la cara.
+~ => {現実的|げんじつてき}な {落|お}とし{所|どころ}です。{問題|もんだい}は、{誰|だれ}が それを {監視|かんし}するか ですが。 // Es un punto de encuentro realista. El problema es quién lo vigila.
++
+> {報道陣|ほうどうじん}が {詰|つ}めかけて います。「{交渉|こうしょう}は {決裂|けつれつ}か」と。{何|なん}と お{答|こた}えに なりますか。 // La prensa se agolpa: «¿Se han roto las negociaciones?» ¿Qué responde?
+? Contesta sin mentir ni revelar más de la cuenta.
+= no confirmar la ruptura :: {決裂|けつれつ}|{継続|けいぞく}|{続|つづ}|{協議|きょうぎ}|{交渉|こうしょう}|{前向|まえむ}き|{話|はな}し{合|あ}|{対話|たいわ}|{進展|しんてん}|{建設的|けんせつてき}
+= la reserva :: {控|ひか}え|{現時点|げんじてん}|{詳細|しょうさい}|{差|さ}し{控|ひか}|{段階|だんかい}|{申|もう}し{上|あ}げ|{改|あらた}めて|{以上|いじょう}|{引|ひ}き{続|つづ}き|お{答|こた}え|コメント
+! {協議|きょうぎ}は {継続中|けいぞくちゅう}です。{詳細|しょうさい}に ついては、{現時点|げんじてん}では お{答|こた}えを {差|さ}し{控|ひか}えます。 // Las conversaciones continúan. Por el momento, me abstengo de dar detalles.
+! {決裂|けつれつ}と いう {事実|じじつ}は ございません。{引|ひ}き{続|つづ}き {対話|たいわ}を {重|かさ}ね、{改|あらた}めて ご{報告|ほうこく}いたします。 // No hay tal ruptura. Seguiremos dialogando y les informaremos más adelante.
+~ => {満点|まんてん}です。{嘘|うそ}は {一|ひと}つも なく、{見出|みだ}しにも ならない。 // Matrícula de honor: ni una mentira, ni un titular.
+> {最後|さいご}に、{合意|ごうい}の {席|せき}で {両国|りょうこく}に {贈|おく}る {言葉|ことば}を お{願|ねが}いします。 // Por último, unas palabras para ambos países en la firma del acuerdo.
+? Cierra con una frase formal y conciliadora.
+= el mensaje conciliador :: {合意|ごうい}|{友好|ゆうこう}|{信頼|しんらい}|{未来|みらい}|{協力|きょうりょく}|{敬意|けいい}|{感謝|かんしゃ}|{第一歩|だいいっぽ}|{始|はじ}まり|{海|うみ}|{架|か}け{橋|はし}|{次|つぎ}の{世代|せだい}
+= el registro formal :: {申|もう}し{上|あ}げ|ます|{願|ねが}|ございます|ことを|おります|いたします|ません
+! {本日|ほんじつ}の {合意|ごうい}が、{両国|りょうこく}の {信頼|しんらい}の {第一歩|だいいっぽ}と なる ことを {願|ねが}って やみません。 // Deseo de todo corazón que el acuerdo de hoy sea el primer paso de la confianza entre ambos países.
+! {互|たが}いに {歩|あゆ}み{寄|よ}られた {皆様|みなさま}の ご{英断|えいだん}に、{深|ふか}く {敬意|けいい}を {表|ひょう}します。{海|うみ}が {両国|りょうこく}を {結|むす}びますように。 // Expreso mi profundo respeto por la valiente decisión de quienes se han acercado. Que el mar una a los dos países.
+~ => お{見事|みごと}です。{本番|ほんばん}も あなたに お{願|ねが}いしたい {気分|きぶん}ですよ。 // Magnífico. Me entran ganas de pedirle que venga usted a la de verdad.
+< {次|つぎ}は {本物|ほんもの}の {会議室|かいぎしつ}で お{会|あ}いしましょう。 // La próxima, en la sala de reuniones de verdad.
+#C 5 // {森|もり}と {観光|かんこう}の {間|あいだ}で // Limitar el acceso a un bosque // Antiguo leñador // En Yakushima, un antiguo leñador que taló cedros y ahora los guarda te pregunta por el cupo de visitantes. // @ancianoyk
+> {昔|むかし}は この {手|て}で {杉|すぎ}を {伐|き}っとった。{今|いま}は {守|まも}る {側|がわ}じゃ。{勝手|かって}な {話|はなし}だと {思|おも}わんか。 // Antes talaba cedros con estas manos. Ahora estoy del lado de quienes los guardan. ¿No te parece descarado?
+? Responde con tacto: ni halago vacío ni reproche.
+= tu respuesta :: {痛|いた}み|{分|わ}か|{思|おも}|{勝手|かって}|{時代|じだい}|{知|し}っている|{重|おも}み|{説得力|せっとくりょく}|{責|せ}め|{経験|けいけん}|{矛盾|むじゅん}|{立派|りっぱ}|{生活|せいかつ}
+= el razonamiento :: からこそ|@porque|{以上|いじょう}|ば|のでは|ではないでしょうか|{当時|とうじ}|{限|かぎ}|ものの|が|{上|うえ}で
+! {伐|き}った {方|かた}だからこそ、{森|もり}の {痛|いた}みが {分|わ}かるのではないでしょうか。 // ¿No será que, precisamente por haberlos talado, conoce el dolor del bosque?
+! {勝手|かって}だとは {思|おも}いません。{当時|とうじ}は {生活|せいかつ}が かかって いた わけですから、{誰|だれ}も {責|せ}められません。 // No me parece descarado. Entonces les iba la vida en ello; nadie puede culparlos.
+~ {痛|いた}み|からこそ|{説得力|せっとくりょく}|{知|し}って => …{伐|き}り{株|かぶ}に {手|て}を {当|あ}てるとな、まだ {匂|にお}いが するんじゃ。{忘|わす}れられる ものか。 // …Si pones la mano en un tocón, aún huele. ¿Cómo voy a olvidarlo?
+~ => {時代|じだい}の せいに するのは {楽|らく}じゃがな。まあ、そう {言|い}って くれる {気持|きも}ちは {有難|ありがた}い。 // Echar la culpa a los tiempos es fácil. Pero, en fin, te agradezco la intención.
+> {登山者|とざんしゃ}が {増|ふ}えて {根|ね}が {踏|ふ}まれとる。{入山|にゅうざん}を {一日|いちにち} {百人|ひゃくにん}に {絞|しぼ}ろうと いう {話|はなし}が {出|で}とるが、{宿|やど}の {者|もの}は {猛反対|もうはんたい}じゃ。 // Con tantos excursionistas se pisan las raíces. Se habla de limitar el acceso a cien personas al día, pero los de los alojamientos se oponen con fuerza.
+? Sopesa las dos partes y apunta una salida.
+= sopesar :: {双方|そうほう}|{一方|いっぽう}|{宿|やど}|{生活|せいかつ}|{自然|しぜん}|{森|もり}|{経済|けいざい}|{観光|かんこう}|{両立|りょうりつ}|{難|むずか}し|{気持|きも}ち|{反対|はんたい}
+= la salida :: {予約制|よやくせい}|{入山料|にゅうざんりょう}|{料金|りょうきん}|{季節|きせつ}|{分散|ぶんさん}|{木道|もくどう}|{段階的|だんかいてき}|ガイド|{制限|せいげん}|{案|あん}|{使|つか}|{充|あ}て|{平日|へいじつ}|{滞在|たいざい}|ば|べき
+! {宿|やど}の {方々|かたがた}の {生活|せいかつ}も かかって いますから、{入山料|にゅうざんりょう}を {取|と}って {道|みち}の {整備|せいび}に {充|あ}てては いかがでしょうか。 // También está en juego el sustento de los alojamientos. ¿Y si se cobra una entrada y se destina a arreglar los caminos?
+! {森|もり}が {失|うしな}われれば {観光|かんこう}も {成|な}り{立|た}ちません。{予約制|よやくせい}に して、{平日|へいじつ}に {分散|ぶんさん}させるべきだと {思|おも}います。 // Si se pierde el bosque, tampoco hay turismo. Creo que debería haber reserva previa y repartir las visitas entre semana.
+~ {入山料|にゅうざんりょう}|{料金|りょうきん}|{充|あ}て => {金|かね}を {取|と}るなら、{使|つか}い{道|みち}を {一円|いちえん}まで {見|み}せにゃならん。そこまで やれば、{皆|みな}も {黙|だま}るじゃろう。 // Si se cobra, hay que enseñar hasta el último yen. Haciendo eso, todos callarían.
+~ => {長|なが}く {泊|と}まって もらえば、{人数|にんずう}が {減|へ}っても {宿|やど}は {困|こま}らん。{理屈|りくつ}は {通|とお}っとる。 // Si se quedan más noches, aunque vengan menos, los alojamientos no sufren. Tiene lógica.
++
+> {若|わか}い {者|もん}は「{写真|しゃしん}を {撮|と}ったら {終|お}わり」で、{苔|こけ}の {一|ひと}つも {見|み}よらん。どうすれば {森|もり}の {声|こえ}が {届|とど}くかのう。 // Los jóvenes hacen la foto y listo; ni miran el musgo. ¿Cómo hacer que les llegue la voz del bosque?
+? Propón cómo despertar esa atención, sin caer en el tópico.
+= la propuesta :: {歩|ある}|{立|た}ち{止|ど}|{聞|き}|{触|ふ}れ|{静|しず}|{語|かた}|ガイド|{体験|たいけん}|{匂|にお}|{音|おと}|{夜|よる}|{雨|あめ}|{一緒|いっしょ}|{話|はなし}|{目|め}を
+= cómo o por qué :: ば|たら|ては|ことで|@porque|{思|おも}|のでは|より|はず|だけでも
+! {五分|ごふん}だけでも {黙|だま}って {立|た}ち{止|ど}まって もらえば、{自|おの}ずと {聞|き}こえて くるのでは ないでしょうか。 // Si se les pide que se paren cinco minutos en silencio, quizá lo oigan por sí solos.
+! {規則|きそく}を {並|なら}べるより、{伐|き}り{株|かぶ}の {前|まえ}で ご{自身|じしん}の {話|はなし}を {語|かた}られた ほうが {心|こころ}に {残|のこ}ると {思|おも}います。 // Más que enumerar normas, si usted cuenta su historia ante un tocón, creo que se les quedará dentro.
+~ {話|はなし}|{語|かた} => わしの {話|はなし}か。{懺悔|ざんげ}みたいに なるが、それも {供養|くよう}かもしれん。 // Mi historia… Sonará a confesión, pero quizá también sea una ofrenda.
+~ => {黙|だま}る ことを {教|おし}える、か。{一番|いちばん} {難|むずか}しいのう。 // Enseñar a callar… Lo más difícil de todo.
+> {縄文杉|じょうもんすぎ}は {何千年|なんぜんねん}も {立|た}っとる。{人間|にんげん}の {百年|ひゃくねん}なんぞ、{瞬|まばた}きじゃ。そう {思|おも}うと、{虚|むな}しく ならんか。 // El cedro Jōmon lleva miles de años en pie. Cien años humanos son un parpadeo. ¿No te entra un vacío al pensarlo?
+? Da tu visión: vacío, consuelo u otra cosa.
+= tu visión :: {虚|むな}し|{救|すく}|{安心|あんしん}|{楽|らく}|{小|ちい}さ|{気持|きも}ち|{慰|なぐさ}|{尊|とうと}|{短|みじか}|{怖|こわ}|{感|かん}じ|{大切|たいせつ}|{悩|なや}み|{一瞬|いっしゅん}
+= la razón :: からこそ|@porque|ば|{限|かぎ}り|むしろ|かえって|ように|{思|おも}|{一部|いちぶ}|{同時|どうじ}に|が
+! むしろ {救|すく}われる {気|き}が します。{自分|じぶん}の {悩|なや}みが {小|ちい}さく {思|おも}えますから。 // Más bien me consuela: mis preocupaciones se hacen pequeñas.
+! {短|みじか}いからこそ、{一日|いちにち} {一日|いちにち}が {尊|とうと}く {感|かん}じられるのだと {思|おも}います。 // Creo que precisamente por ser breve sentimos valioso cada día.
+~ => ほう。{瞬|まばた}きの {間|ま}に、ええ ことを {言|い}う {人|ひと}に {会|お}うた。 // Vaya. En un parpadeo he dado con alguien que dice cosas buenas.
+> {杉|すぎ}の {苗|なえ}を {一本|いっぽん}、{植|う}えて いかんか。{大|おお}きく なる {頃|ころ}には、わしも お{前|まえ}さんも おらんがな。 // ¿Quieres plantar un cedro joven? Cuando sea grande, ni tú ni yo estaremos aquí.
+? Acepta dándole sentido al gesto.
+= aceptar :: {植|う}え|ぜひ|{喜|よろこ}んで|{光栄|こうえい}|もちろん|{私|わたし}で|させて
+= el sentido :: {未来|みらい}|{次|つぎ}|{誰|だれ}か|{千年|せんねん}|{見|み}られな|{後|あと}|{残|のこ}|{託|たく}|{子供|こども}|{世代|せだい}|{木陰|こかげ}|{約束|やくそく}|{会|あ}え
+! {喜|よろこ}んで {植|う}えさせて いただきます。{見届|みとど}けられなくても、{誰|だれ}かが {木陰|こかげ}で {休|やす}んで くれれば {十分|じゅうぶん}です。 // Lo planto encantado/a. Aunque no lo vea crecer, me basta con que alguien descanse a su sombra.
+! ぜひ。{千年後|せんねんご}の {誰|だれ}かへの {手紙|てがみ}だと {思|おも}って {植|う}えます。 // Claro que sí. Lo plantaré como una carta a alguien de dentro de mil años.
+~ => よし。{深|ふか}く {掘|ほ}らんで ええ。{根|ね}は、{自分|じぶん}で {行|い}き{先|さき}を {知|し}っとる。 // Bien. No hace falta cavar hondo: las raíces ya saben adónde van.
+< {雨|あめ}が {来|く}るぞ。{森|もり}が {喜|よろこ}ぶ。お{前|まえ}さんも、{濡|ぬ}れて {帰|かえ}れ。 // Viene lluvia. El bosque se alegra. Tú también, vuélvete mojado/a.
+#C 5 // {研究|けんきゅう}{発表|はっぴょう}の {質疑|しつぎ}{応答|おうとう} // Turno de preguntas // Arqueólogo // En Nara acabas de exponer tu trabajo sobre la Ruta de la Seda. Un arqueólogo exigente levanta la mano. // @arqueo
+> {大変|たいへん} {興味深|きょうみぶか}い ご{発表|はっぴょう}でした。ただ、{結論|けつろん}が やや {性急|せいきゅう}に {過|す}ぎる {印象|いんしょう}を {受|う}けました。{根拠|こんきょ}は {十分|じゅうぶん}でしょうか。 // Una exposición muy interesante. Solo que la conclusión me ha parecido algo precipitada. ¿Es suficiente la base?
+? Agradece la crítica y reconoce los límites sin hundir tu tesis.
+= agradecer la crítica :: @gracias|ご{指摘|してき}|ご{質問|しつもん}|{貴重|きちょう}|おっしゃる{通|とお}り|ごもっとも|{恐|おそ}れ{入|い}
+= el límite o la defensa :: {限|かぎ}|{資料|しりょう}|{根拠|こんきょ}|{今後|こんご}|{課題|かだい}|{現段階|げんだんかい}|{可能性|かのうせい}|{断定|だんてい}|{仮説|かせつ}|{検証|けんしょう}|ものの|とはいえ|{不十分|ふじゅうぶん}|{補|おぎな}
+! {貴重|きちょう}な ご{指摘|してき}、ありがとうございます。{現段階|げんだんかい}では あくまで {仮説|かせつ}であり、{断定|だんてい}する {意図|いと}は ございません。 // Gracias por tan valiosa observación. A estas alturas es solo una hipótesis; no pretendo afirmarlo como definitivo.
+! おっしゃる{通|とお}り、{資料|しりょう}は {限|かぎ}られて います。とはいえ、{三|みっ}つの {遺跡|いせき}で {同|おな}じ {傾向|けいこう}が {見|み}られる {点|てん}は {注目|ちゅうもく}に {値|あたい}すると {考|かんが}えます。 // Como dice, el material es limitado. Aun así, creo que es digno de atención que en tres yacimientos se vea la misma tendencia.
+~ {仮説|かせつ}|{断定|だんてい}|{可能性|かのうせい} => {仮説|かせつ}と {明示|めいじ}されるのであれば、{異論|いろん}は ありません。 // Si se presenta expresamente como hipótesis, no tengo objeción.
+~ => なるほど。{傾向|けいこう}として {読|よ}むなら、{確|たし}かに {無視|むし}できませんね。 // Ya veo. Leído como tendencia, desde luego no se puede ignorar.
+> この {硝子|がらす}の {器|うつわ}が {西方|せいほう}から {運|はこ}ばれた とする {根拠|こんきょ}を、{一般|いっぱん}の {方|かた}にも {分|わ}かるように {説明|せつめい}して いただけますか。 // ¿Podría explicar, para que lo entienda el público general, en qué se basa para decir que este vaso de vidrio vino de Occidente?
+? Explica una prueba en palabras sencillas.
+= la prueba :: {成分|せいぶん}|{材料|ざいりょう}|{形|かたち}|{模様|もよう}|{似|に}|{技法|ぎほう}|{色|いろ}|{同|おな}じ|{分析|ぶんせき}|{遺跡|いせき}|ペルシャ|{作|つく}り{方|かた}|{見|み}つか|{出土|しゅつど}
+= la explicación :: つまり|@porque|ということ|と{考|かんが}え|{例|たと}え|{言|い}わば|いわば|{要|よう}するに|ためです|ことから|{指紋|しもん}|ように|と{言|い}え
+! {硝子|がらす}の {成分|せいぶん}を {分析|ぶんせき}した ところ、{西|にし}アジアの ものと {一致|いっち}しました。{言|い}わば {硝子|がらす}の {指紋|しもん}です。 // Al analizar la composición del vidrio, coincidió con la de Asia occidental. Es, por así decirlo, la huella dactilar del vidrio.
+! {同|おな}じ {形|かたち}と {模様|もよう}の {器|うつわ}が、ペルシャの {遺跡|いせき}からも {見|み}つかって いる ためです。 // Porque en yacimientos de Persia se han hallado vasos de la misma forma y dibujo.
+~ {指紋|しもん}|{言|い}わば|いわば|{例|たと}え => 「{硝子|がらす}の {指紋|しもん}」。その {表現|ひょうげん}、{次|つぎ}の {講演|こうえん}で {拝借|はいしゃく}しても よろしいですか。 // «La huella dactilar del vidrio.» ¿Me presta esa expresión para mi próxima conferencia?
+~ => {簡潔|かんけつ}で {分|わ}かりやすい ご{説明|せつめい}です。 // Una explicación breve y clara.
++
+> {率直|そっちょく}に {申|もう}し{上|あ}げて、{先行|せんこう}{研究|けんきゅう}との {違|ちが}いが {見|み}えにくいのですが、{新|あたら}しい {点|てん}は どこに あるのでしょうか。 // Con franqueza: no se aprecia bien la diferencia con los estudios previos. ¿Dónde está la novedad?
+? Señala qué aporta tu trabajo frente a lo anterior.
+= lo anterior :: {先行|せんこう}|{従来|じゅうらい}|これまで|{今|いま}まで|{既存|きぞん}|{他|ほか}の|{研究|けんきゅう}
+= tu aportación :: {対|たい}し|{初|はじ}めて|{新|あら}たに|{新|あたら}し|{着目|ちゃくもく}|{注目|ちゅうもく}|{比較|ひかく}|{明|あき}らか|{点|てん}に|{視点|してん}|{加|くわ}え|{焦点|しょうてん}
+! {従来|じゅうらい}の {研究|けんきゅう}が {形|かたち}に {注目|ちゅうもく}して いたのに {対|たい}し、{本研究|ほんけんきゅう}は {使|つか}われ{方|かた}に {焦点|しょうてん}を {当|あ}てて います。 // Mientras que los estudios anteriores se fijaban en la forma, este pone el foco en cómo se usaba.
+! これまで {別々|べつべつ}に {扱|あつか}われて きた {資料|しりょう}を、{初|はじ}めて {同|おな}じ {基準|きじゅん}で {比較|ひかく}した {点|てん}に {意義|いぎ}が あると {考|かんが}えます。 // Creo que su valor está en haber comparado por primera vez, con un mismo criterio, materiales tratados hasta ahora por separado.
+~ => それを {冒頭|ぼうとう}で おっしゃれば、{聴衆|ちょうしゅう}の {目|め}の {色|いろ}が {変|か}わりますよ。 // Si lo dijera al principio, al público le cambiaría la mirada.
+> {仮|かり}に、{反対|はんたい}の {証拠|しょうこ}が {出|で}て きたら、どう なさいますか。 // Supongamos que aparece una prueba en contra. ¿Qué haría?
+? Responde con honestidad intelectual.
+= la actitud :: {見直|みなお}|{修正|しゅうせい}|{撤回|てっかい}|{認|みと}め|{受|う}け{入|い}れ|{再検討|さいけんとう}|{検証|けんしょう}|{喜|よろこ}|{歓迎|かんげい}|{考|かんが}え{直|なお}|{改|あらた}め
+= el razonamiento :: @porque|こそ|ば|{以上|いじょう}|ものです|べき|ためらわ|{覚悟|かくご}|{上|うえ}で|{学問|がくもん}|{真実|しんじつ}|{所存|しょぞん}|ではなく|つもり
+! {潔|いさぎよ}く {説|せつ}を {見直|みなお}します。{間違|まちが}いを {認|みと}めて こそ、{学問|がくもん}は {前|まえ}に {進|すす}む ものですから。 // Revisaría mi teoría sin reparos: la ciencia avanza precisamente reconociendo los errores.
+! その{証拠|しょうこ}を {慎重|しんちょう}に {検証|けんしょう}した {上|うえ}で、{必要|ひつよう}と あれば {撤回|てっかい}も {辞|じ}さない {覚悟|かくご}です。 // Verificaría con cuidado esa prueba y, si fuera necesario, estoy dispuesto/a incluso a retirarla.
+~ => {結構|けっこう}。{私|わたし}が {二十年前|にじゅうねんまえ}に {立|た}てた {説|せつ}も、{昨年|さくねん} {教|おし}え{子|ご}に {覆|くつがえ}されましてね。{愉快|ゆかい}でした。 // Muy bien. El año pasado una antigua alumna echó abajo una teoría mía de hace veinte años. Fue un placer.
+> {最後|さいご}の {質問|しつもん}です。{千年以上|せんねんいじょう} {前|まえ}の {器|うつわ}が、{今|いま}を {生|い}きる {私|わたし}たちに {何|なに}を {語|かた}ると お{考|かんが}えですか。 // Última pregunta: ¿qué cree que nos dice hoy un vaso de hace más de mil años?
+? Cierra con una reflexión para todo el público.
+= la reflexión :: {人|ひと}|{交流|こうりゅう}|{世界|せかい}|{道|みち}|{繋|つな}が|つなが|{旅|たび}|{文化|ぶんか}|{国境|こっきょう}|{手|て}から{手|て}|{時代|じだい}|{美|うつく}し|{昔|むかし}|{異|こと}な
+= el cierre formal :: ではないでしょうか|と{思|おも}|と{考|かんが}え|でしょう|のです|{以上|いじょう}|と{言|い}え|と{存|ぞん}じ|ます
+! {国境|こっきょう}が できる {遥|はる}か {前|まえ}から、{人|ひと}は {美|うつく}しい ものを {手|て}から {手|て}へ {渡|わた}して きた、と {語|かた}って いるのではないでしょうか。 // ¿No nos dice que, mucho antes de que hubiera fronteras, la gente ya se pasaba de mano en mano las cosas bellas?
+! {異|こと}なる {文化|ぶんか}は {衝突|しょうとつ}するばかりでなく、{混|ま}ざり{合|あ}って {豊|ゆた}かに なる ものだと {教|おし}えて くれると {思|おも}います。 // Creo que nos enseña que las culturas distintas no solo chocan: también se mezclan y se enriquecen.
+~ => {以上|いじょう}で {質疑|しつぎ}を {終|お}わります。{皆様|みなさま}、{発表者|はっぴょうしゃ}に {盛大|せいだい}な {拍手|はくしゅ}を。 // Con esto termina el turno de preguntas. Un gran aplauso para quien nos ha hablado.
+< {後|のち}ほど、{控|ひか}え{室|しつ}で お{茶|ちゃ}でも いかがですか。{続|つづ}きが {聞|き}きたい。 // ¿Un té luego en la salita? Quiero oír más.
+#C 5 // {俳句|はいく}の {添削|てんさく} // Corregir un haiku // Aficionado al haiku // En Matsuyama, patria de Masaoka Shiki, un aficionado te pide que critiques su haiku… y que hagas uno. // @haikuista
+> {一句|いっく} {詠|よ}んで みたのですが、ご{批評|ひひょう}を いただけませんか。「{湯|ゆ}けむりに {消|き}えし {足音|あしおと} {冬|ふゆ}の{月|つき}」。 // He compuesto un haiku. ¿Me daría su crítica? «Pasos borrados / en el vapor del baño. / Luna de invierno.»
+? Haz una crítica: un acierto y una duda o sugerencia.
+= el acierto :: {美|うつく}し|{余韻|よいん}|{情景|じょうけい}|{目|め}に{浮|う}か|{静|しず}|{素敵|すてき}|{見事|みごと}|{印象|いんしょう}|{伝|つた}わ|{好|す}き|{素晴|すば}らし|{趣|おもむき}|{音|おと}
+= la duda o la sugerencia :: が|ただ|もう{少|すこ}し|いっそ|{強|し}いて|かもしれ|でしょうか|たら|ば|{一方|いっぽう}|{説明|せつめい}|{惜|お}し
+! {足音|あしおと}が {消|き}えた {後|あと}の {余韻|よいん}が {見事|みごと}です。{強|し}いて {言|い}えば、「{消|き}えし」が やや {説明的|せつめいてき}かもしれません。 // Es espléndida la resonancia tras borrarse los pasos. Por poner un pero, «borrados» quizá explica un poco.
+! {情景|じょうけい}が {目|め}に {浮|う}かびます。ただ、{誰|だれ}の {足音|あしおと}なのか、もう {少|すこ}し {匂|にお}わせても いいのではないでしょうか。 // Se ve la escena. Eso sí, ¿no podría insinuar un poco más de quién son los pasos?
+~ {誰|だれ} => {実|じつ}は、{亡|な}き {父|ちち}の {下駄|げた}の {音|おと}なんです。…そうか、{詠|よ}まなければ {伝|つた}わりませんね。 // En realidad es el sonido de los geta de mi difunto padre. …Claro, si no lo escribo, no se transmite.
+~ => なるほど、{説明|せつめい}しすぎて いましたか。{耳|みみ}が {痛|いた}いが、ありがたい。 // Ya veo, explicaba de más. Duele, pero se agradece.
+> {正岡子規|まさおかしき}は「{写生|しゃせい}」、つまり {見|み}た ままを {詠|よ}めと {説|と}きました。{想像|そうぞう}で {詠|よ}むのは {邪道|じゃどう}でしょうか。 // Masaoka Shiki defendía el «apunte del natural»: escribir lo que se ve. ¿Es una herejía componer de imaginación?
+? Da tu postura sobre observar e imaginar.
+= tu postura :: {写生|しゃせい}|{想像|そうぞう}|{観察|かんさつ}|{見|み}た|{邪道|じゃどう}|{両方|りょうほう}|{区別|くべつ}|{基本|きほん}|{自由|じゆう}|{嘘|うそ}|{大切|たいせつ}|{心|こころ}
+= el argumento :: からこそ|@porque|ば|{上|うえ}で|ものの|{一方|いっぽう}|としても|{限|かぎ}|わけでは|より|あって|{思|おも}|が
+! {邪道|じゃどう}とは {思|おも}いません。{丁寧|ていねい}な {観察|かんさつ}が あってこそ、{想像|そうぞう}も {生|い}きて くるのでは ないでしょうか。 // No me parece una herejía. ¿No es la observación cuidadosa la que da vida a la imaginación?
+! {見|み}た ままを {写|うつ}した つもりでも、{選|えら}んだ {時点|じてん}で {既|すで}に {心|こころ}が {入|はい}って いると {思|おも}います。 // Aunque uno crea copiar lo que ve, al elegir ya ha puesto el corazón.
+~ {選|えら}|{心|こころ} => {選|えら}ぶ ことが {既|すで}に {創作|そうさく}、ですか。{子規|しき}{先生|せんせい}も {頷|うなず}かれる でしょう。 // Elegir ya es crear… El maestro Shiki asentiría.
+~ => {土台|どだい}が あってこその {飛躍|ひやく}、と いう わけですな。 // O sea, que para dar el salto hace falta suelo.
++
+> {季語|きご}は {窮屈|きゅうくつ}だ、{無|な}くて よいと いう {人|ひと}も います。{外|そと}から {見|み}て、{季語|きご}を どう {思|おも}われますか。 // Hay quien dice que la palabra de estación encorseta y que sobra. ¿Cómo lo ve usted desde fuera?
+? Valora la función de la palabra de estación.
+= tu valoración :: {季語|きご}|{季節|きせつ}|{窮屈|きゅうくつ}|{必要|ひつよう}|{制約|せいやく}|{便利|べんり}|{豊|ゆた}か|{魅力|みりょく}|{自由|じゆう}|{共有|きょうゆう}|{決|き}まり
+= el argumento :: からこそ|@porque|ば|{一方|いっぽう}|だけで|ことで|が|ものの|より|{一言|ひとこと}|{思|おも}|とも
+! {一言|ひとこと}で {季節|きせつ}の {空気|くうき}を {共有|きょうゆう}できるのは、{大|おお}きな {魅力|みりょく}だと {思|おも}います。 // Poder compartir con una sola palabra el aire de una estación me parece un gran atractivo.
+! {制約|せいやく}が あるからこそ、{言葉|ことば}が {磨|みが}かれるのでは ないでしょうか。 // ¿No se pulen las palabras precisamente porque hay un límite?
+~ => {縛|しば}られて こそ {飛|と}べる。{凧|たこ}と {同|おな}じですな。 // Solo atado se vuela. Como las cometas.
+> さて、{今度|こんど}は あなたの {番|ばん}です。{字余|じあま}りでも {構|かま}いません。{今|いま}、{目|め}に {映|うつ}る ものを {一句|いっく}。 // Bueno, ahora le toca a usted. No importa si sobran sílabas. Un haiku con lo que tiene ante los ojos.
+? Improvisa un haiku (o algo parecido) con alguna imagen de la naturaleza o la ciudad.
+= una imagen :: {月|つき}|{花|はな}|{雪|ゆき}|{風|かぜ}|{雨|あめ}|湯|{空|そら}|{海|うみ}|{山|やま}|{桜|さくら}|{秋|あき}|{春|はる}|{夏|なつ}|{冬|ふゆ}|{鳥|とり}|{虫|むし}|{坂|さか}|{駅|えき}|{電車|でんしゃ}|灯|{影|かげ}|{落|お}ち{葉|ば}|{雲|くも}|{夕|ゆう}|{朝|あさ}|{夜|よる}|{猫|ねこ}|{蜜柑|みかん}|みかん|{道|みち}|{霧|きり}
+! {旅人|たびびと}の {影|かげ}も {湯|ゆ}に {入|い}る {秋|あき}の{暮|くれ} // También la sombra / del viajero entra al baño. / Tarde de otoño.
+! {坂|さか}の {町|まち} {蜜柑|みかん}ひとつの {灯|ひ}を {提|さ}げて // Pueblo de cuestas: / en la mano, encendida, / una mandarina.
+~ {蜜柑|みかん}|みかん|{影|かげ}|灯 => …これは {参|まい}った。{字|じ}の {奥|おく}に、ちゃんと {体温|たいおん}が あります。 // …Me rindo. Detrás de las letras hay calor humano.
+~ => いいですね。{余計|よけい}な {説明|せつめい}が ない。{私|わたし}が {見習|みなら}うべきでした。 // Qué bien: sin explicaciones de más. Soy yo quien debía aprender.
+> {俳句|はいく}{投函箱|とうかんばこ}が {町中|まちじゅう}に ありますから、ぜひ {出|だ}して いって ください。{入選|にゅうせん}したら、どう します？ // Hay buzones de haiku por toda la ciudad; échelo, por favor. Y si lo premian, ¿qué hará?
+? Responde con humor o modestia.
+= tu respuesta :: {入選|にゅうせん}|まさか|{光栄|こうえい}|{恐|おそ}れ{多|おお}|{恥|は}ずかし|{自慢|じまん}|お{祝|いわ}い|{祝杯|しゅくはい}|{夢|ゆめ}|{先生|せんせい}|おごり|ご{馳走|ちそう}|{万|まん}が{一|いち}|{出|だ}し|{知|し}らせ|{弟子|でし}
+! まさか。{万|まん}が{一|いち} {入選|にゅうせん}したら、{道後|どうご}の {湯|ゆ}で {祝杯|しゅくはい}を {挙|あ}げましょう。 // ¡Qué va! Si por un casual lo premian, brindaremos en los baños de Dōgo.
+! お{恥|は}ずかしい {限|かぎ}りですが、{先生|せんせい}の {弟子|でし}だと {言|い}いふらします。 // Me moriría de vergüenza, pero iré contando por ahí que soy discípulo/a suyo/a.
+~ {弟子|でし}|{先生|せんせい} => おやめなさい、{私|わたし}が {落選|らくせん}したら {立場|たちば}が ない！ // ¡Ni se le ocurra! Si a mí no me premian, ¿en qué lugar quedo?
+~ => ははは、{約束|やくそく}ですよ。{坊|ぼ}っちゃん{団子|だんご}も {付|つ}けましょう。 // Ja, ja, trato hecho. Y añadimos unos dango de Botchan.
+< では、{秋|あき}の {句会|くかい}で お{会|あ}いしましょう。 // Nos vemos en la reunión de haiku de otoño.
 `;

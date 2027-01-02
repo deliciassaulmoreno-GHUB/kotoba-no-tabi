@@ -39,7 +39,7 @@ const PLACE = '{駅|えき}|{学校|がっこう}|{家|いえ}|うち|レスト�
 const SLIPS = [
   [`(?:${I_ADJ})いでした`, 'Un adjetivo en い lleva el pasado dentro: {高|たか}い → {高|たか}<b>かったです</b>, no «{高|たか}いでした».', /[^飲読休のよす]みたいで|おもいでし/],
   [`(?:${I_ADJ})い(?:じゃ|では)(?:ない(?!か|ですか|$)|ありません(?!か))`, 'La negación de un adjetivo en い es <b>くない</b>: {高|たか}い → {高|たか}<b>くないです</b>.'],
-  [`(?:${I_ADJ})いだ(?:$|から|と|けど|よ|ね)`, 'Detrás de un adjetivo en い no va だ: {高|たか}い<b>から</b>, {高|たか}い<b>と {思|おも}う</b>.', /[^飲読休のよす]みたいだ/],
+  [`(?:${I_ADJ})いだ(?:$|から|と|けど|よ|ね)`, 'Detrás de un adjetivo en い no va だ: {高|たか}い<b>から</b>, {高|たか}い<b>と {思|おも}う</b>.', /[^飲読休のよす]みたいだ|[くぐ]らいだ/],
   [`(?:${NA_ADJ})(?:くない|くなかった|かった(?!ら))`, 'きれい, {好|す}き, {有名|ゆうめい}… no son adjetivos en い: {好|す}き<b>じゃ ない</b>, {好|す}き<b>でした</b>.'],
   ['を(?:{好|す}き|{嫌|きら}い|{上手|じょうず}|{下手|へた}|{苦手|にがて})', 'Lo que gusta o se da bien lleva <b>が</b>: {寿司|すし}<b>が</b> {好|す}きです.'],
   ['を(?:{欲|ほ}しい|{分|わ}か[りるっら]|できま)', 'Con ほしい, わかる y できる lo normal es <b>が</b>: {日本語|にほんご}<b>が</b> わかります.'],
@@ -56,7 +56,7 @@ const POLITE = /です|ます|ません|でした|ました|ください|下さ�
 // Qué ideas se han dicho, qué falta y qué conviene mirar
 function readAnswer(c, t, text) {
   const p = plainJP(text), hit = t.ideas.map(x => x.re.test(p)), notes = SLIPS.filter(s => s.re.test(p) && !(s.but && s.but.test(text))).map(s => s.es);
-  if (!c.casual && p.length > 5 && !POLITE.test(p) && !/(?:ので|から|けど|が|て)$/.test(p)) notes.push('Se entiende, pero con alguien que no conoces mucho conviene terminar en <b>です</b> o <b>ます</b>.');
+  if (!c.casual && !/haiku/.test(t.goal) && p.length > 5 && !POLITE.test(p) && !/(?:ので|から|けど|が|て)$/.test(p)) notes.push('Se entiende, pero con alguien que no conoces mucho conviene terminar en <b>です</b> o <b>ます</b>.');
   const r = t.reacts.find(x => !x.re || x.re.test(p));
   return { ok: hit.every(Boolean), some: hit.some(Boolean), hit, notes: notes.slice(0, 2), react: r, jp: /[ぁ-ヶ一-龯]/.test(p) };
 }

@@ -1,6 +1,7 @@
 'use strict';
 // ============================================================
 //  «Un año en Japón»: situaciones de la vida real que se resuelven hablando
+//  Del v13 en adelante es la segunda parte, «Segundo año: la casa vieja» (N3–N1): menú y cuenta aparte, misma mecánica
 //  @id nivel mapa a_quién // título // recompensa
 //  i  narración (la primera línea es la pista)      > frase de esa persona // ES     Nombre: frase de otra persona // ES
 //  ?  qué quieres decir // lo correcto // mal // mal      !  lo que te contestan si te equivocas (una por cada opción mala)
@@ -133,7 +134,7 @@ o ¿Cuándo se toma la medicina blanca? // Solo si tienes mucha fiebre // Tres v
 ! あしたは… まだ {来|き}て いませんよ。 // Mañana… aún no ha llegado.
 Médico: いけません。 {熱|ねつ}が {下|さ}がるまで、{家|いえ}で {寝|ね}て いて ください。 // Ni hablar. Quédese en casa, en la cama, hasta que baje la fiebre.
 o ¿Hasta cuándo tienes que quedarte en casa? // Hasta que baje la fiebre // Hasta mañana // Hasta que se acabe la medicina // Una semana
-? El médico se despide con «お大事に». Tú respondes: // ありがとうございました。 // お{大事|だいじ}に。 // どういたしまして。
+? El médico se despide con «お{大事|だいじ}に». Tú respondes: // ありがとうございました。 // お{大事|だいじ}に。 // どういたしまして。
 ! え、{私|わたし}ですか。 {私|わたし}は {元気|げんき}ですよ。 // ¿Yo? Yo estoy bien.
 ! あの… お{礼|れい}は、まだ {言|い}われて いませんが。 // Eh… Aún no me ha dado las gracias.
 d おじいさんが おかゆを {作|つく}って くれました。 {一人|ひとり}で {暮|く}らして いても、{一人|ひとり}では ありません。 // El abuelo me preparó unas gachas. Aunque viva solo/a, no estoy solo/a.
@@ -327,6 +328,258 @@ Jefe: もちろんだとも。{返事|へんじ}は{急|いそ}がない。{君|
 ! もう{少|すこ}しだけ、いてもいいですか…。 // ¿Podemos quedarnos un poquito más…?
 ! 「お{世話|せわ}になりました」ですね。お{世話|せわ}したのは、{皆|みな}さんのほうです。 // Será «osewa ni narimashita»: quienes le cuidaron fueron ellos.
 d {一年|いちねん}{前|まえ}、{私|わたし}は{言葉|ことば}を{探|さが}しに{来|き}た。{見|み}つけたのは、{言葉|ことば}を{待|ま}っていてくれる{人|ひと}たちだった。{旅|たび}は、まだ{続|つづ}く。 // Hace un año vine a buscar palabras. Lo que encontré fue gente dispuesta a esperarlas. El viaje continúa.
+
+@v13 3 shirakawa irori // La casa vacía // Llave de hierro oxidada
+i En Shirakawa-gō hay una casa de tejado de paja en la que no vive nadie. La abuela del hogar tiene la llave.
+i Has venido a pasar el día a Shirakawa-gō. Detrás de la casa de la abuela hay otra, con el tejado de paja lleno de hierba y las ventanas cerradas. No puedes dejar de mirarla.
+> そんなに{気|き}になるかい。あの{家|いえ}は、もう{七年|ななねん}も{誰|だれ}も{住|す}んでいないんだよ。 // ¿Tanto te llama la atención? En esa casa no vive nadie desde hace ya siete años.
+o ¿Qué te cuenta de la casa? // Que lleva siete años vacía // Que tiene siete habitaciones // Que la cierran siete meses al año // Que en ella viven siete personas
+? Pregunta qué pasó con quienes vivían allí. // {住|す}んでいた{方|かた}は、どうなさったんですか。 // {住|す}んでいた{方|かた}は、どうして{怒|おこ}ったんですか。 // {住|す}んでいる{方|かた}は、どちらにいますか。
+! {怒|おこ}ってなんかいないよ。{優|やさ}しい{人|ひと}だった。 // No se enfadó nadie. Era muy buena persona.
+! だから、{誰|だれ}も{住|す}んでいないと{言|い}っただろう。 // Ya te he dicho que no vive nadie.
+> {私|わたし}の{妹|いもうと}の{家|いえ}でね。{体|からだ}を{悪|わる}くして、{名古屋|なごや}の{息子|むすこ}のところへ{行|い}ったんだ。{冬|ふゆ}の{雪下|ゆきお}ろしが、もうできなくなって。 // Era la casa de mi hermana. Enfermó y se fue a Nagoya, con su hijo. Ya no podía quitar la nieve del tejado en invierno.
+o ¿Por qué se marchó su hermana? // No podía ocuparse de la nieve por su salud // Encontró trabajo en Nagoya // Se peleó con su hijo // No le gustaba el pueblo
+? Te gustaría verla por dentro. Pídelo con educación. // もしよろしければ、{中|なか}を{見|み}せていただけませんか。 // もしよろしければ、{中|なか}を{見|み}てあげましょうか。 // もしよろしければ、{中|なか}を{見|み}ないでください。
+! {見|み}てくれるのかい？{医者|いしゃ}みたいなことを{言|い}うね。 // ¿Que me haces el favor de mirarla? Hablas como un médico.
+! {誰|だれ}も{見|み}やしないよ。{変|か}わった{人|ひと}だねえ。 // Si no la mira nadie. Qué persona más rara.
+> いいとも。ただし、{床|ゆか}が{古|ふる}いから、{真|ま}ん{中|なか}は{歩|ある}かないで。{柱|はしら}のそばを{通|とお}りなさい。 // Claro que sí. Pero el suelo está viejo: no pises por el centro. Ve pegado a los pilares.
+o ¿Por dónde tienes que andar? // Cerca de los pilares // Por el centro de la sala // Por encima de las esteras nuevas // Solo por el pasillo
+i Dentro huele a humo antiguo. En el centro hay un hogar apagado y, en un pilar, rayas con fechas: la altura de unos niños.
+? Te ha conmovido. Dilo. // {家族|かぞく}の{思|おも}い{出|で}が、{柱|はしら}に{残|のこ}っているんですね。 // {家族|かぞく}の{忘|わす}れ{物|もの}が、{柱|はしら}に{残|のこ}っていますよ。 // {家族|かぞく}の{誰|だれ}かが、{柱|はしら}を{汚|よご}したんですね。
+! {忘|わす}れ{物|もの}？{傘|かさ}でもあったかい。 // ¿Algo olvidado? ¿Un paraguas?
+! {汚|よご}したんじゃないよ。{大事|だいじ}な{印|しるし}なんだ。 // No lo ensuciaron. Son marcas muy queridas.
+> …この{春|はる}、{壊|こわ}すことになっているんだ。{住|す}む{人|ひと}がいなければ、{家|いえ}はすぐに{傷|いた}むからね。 // …Esta primavera la van a derribar. Sin nadie que la habite, una casa se estropea enseguida.
+o ¿Qué va a pasar con la casa? // La van a tirar en primavera // La van a vender en primavera // Su hermana volverá en primavera // La van a mover a Nagoya
+m Dile que es una pena y que te gustaría hacer algo // もったいないです。 / {私|わたし}に / {何|なに}か / できることは / ありませんか
+> ふふ。それなら、まず{一晩|ひとばん}{泊|と}まってごらん。{夜|よる}の{寒|さむ}さを{知|し}ってからでも、{遅|おそ}くないよ。 // Je, je. Pues, para empezar, pasa aquí una noche. Ya decidirás cuando conozcas el frío que hace.
+o ¿Qué te propone? // Que duermas una noche antes de decidir // Que vuelvas cuando haga menos frío // Que te lleves la llave a casa // Que hables con su hermana esta noche
+d {誰|だれ}もいない{家|いえ}に、まだ{誰|だれ}かの{声|こえ}が{残|のこ}っている{気|き}がした。{今夜|こんや}は{寒|さむ}くて{眠|ねむ}れそうにない。でも、{帰|かえ}りたいとは{思|おも}わなかった。 // En una casa sin nadie me pareció que aún quedaba la voz de alguien. Esta noche hace tanto frío que no creo que duerma. Pero no he tenido ganas de irme.
+
+@v14 3 shirakawa nietonieve // El grifo mudo // Calcetines de lana de Haru
+i En la casa vieja no sale agua. Haru, del pueblo, sabe por qué.
+i Has pedido unos meses de plazo antes de que derriben la casa, y vienes los fines de semana a limpiarla. Esta mañana, a <b>ocho bajo cero</b>, abres el grifo y no sale <b>nada</b>.
+> おはよう！うわ、{顔|かお}が{真|ま}っ{白|しろ}だよ。どうしたの？ // ¡Buenos días! Uy, estás blanco/a. ¿Qué pasa?
+? Explica qué le pasa al agua. // {蛇口|じゃぐち}をひねっても、{水|みず}が{出|で}ないんだ。 // {蛇口|じゃぐち}をひねると、{水|みず}が{止|と}まらないんだ。 // {蛇口|じゃぐち}をひねらなくても、{水|みず}が{出|で}るんだ。
+! えっ、{水|みず}びたし？{早|はや}く{止|と}めなきゃ！ // ¿Qué? ¿Está todo inundado? ¡Hay que cortarla!
+! {便利|べんり}だね…って、それ、{壊|こわ}れてるよ！ // Qué práctico… ¡Oye, eso es que está roto!
+> ああ、{凍|こお}ったんだよ。{寝|ね}る{前|まえ}に、{水|みず}を{少|すこ}しだけ{出|だ}しておいた？ // Ah, se ha congelado. ¿Dejaste correr un poco de agua antes de acostarte?
+o ¿Qué había que haber hecho anoche? // Dejar salir un hilo de agua // Cerrar bien la llave de paso // Encender el hogar // Tapar el grifo con una toalla
+? No lo sabías. Reconócelo. // {知|し}らなかった。{教|おし}えてもらえばよかった。 // {知|し}らなかった。{教|おし}えてあげればよかった。 // {知|し}っていたけど、{教|おし}えなかった。
+! {教|おし}えてくれるの？ぼくに？ // ¿Enseñarme tú? ¿A mí?
+! ええっ、{知|し}ってたの？ひどいなあ。 // ¿Cómo? ¿Lo sabías? Qué mal.
+> {大丈夫|だいじょうぶ}。でも、{熱|あつ}いお{湯|ゆ}をかけちゃだめだよ。{管|くだ}が{割|わ}れるから。タオルを{巻|ま}いて、ぬるいお{湯|ゆ}をゆっくりかけるんだ。 // Tranqui. Pero no le eches agua hirviendo, que revienta la tubería. Envuélvela con una toalla y échale agua tibia despacio.
+o ¿Cómo hay que descongelarla? // Con una toalla y agua tibia, despacio // Con agua hirviendo, de golpe // Golpeando la tubería con cuidado // Esperando a que salga el sol
+m Pregunta si puede ayudarte, que es la primera vez que lo haces // {初|はじ}めてだから、 / {一緒|いっしょ}に / やって / もらえない？
+i Veinte minutos después se oye un «¡clong!» y el agua vuelve. Pero en el suelo hay un charco: una junta pierde.
+> あ、ここから{漏|も}れてる。これは、ぼくには{無理|むり}だ。{水道屋|すいどうや}さんに{電話|でんわ}しよう。 // Ah, pierde por aquí. Esto yo no sé arreglarlo. Llamemos al fontanero.
+Técnico: はい、{白川|しらかわ}{水道|すいどう}です。 // Shirakawa Fontanería, dígame.
+? Llamas tú. ¿Cómo empiezas? // もしもし、{水道|すいどう}の{修理|しゅうり}をお{願|ねが}いしたいのですが。 // もしもし、{水道|すいどう}の{修理|しゅうり}をなさりたいのですが。 // もしもし、{水道|すいどう}の{修理|しゅうり}をしてあげたいのですが。
+! はい…？{私|わたし}が{修理|しゅうり}をしたい、と…？まあ、{仕事|しごと}ですから。 // ¿Sí…? ¿Que yo deseo repararlo…? Bueno, es mi trabajo.
+! え、うちの{水道|すいどう}は{壊|こわ}れていませんよ。 // ¿Eh? Nuestra fontanería no está rota.
+Técnico: {雪|ゆき}で{道|みち}が{混|こ}んでいて、{伺|うかが}えるのは{早|はや}くても{二時|にじ}{過|す}ぎですね。それまで{元栓|もとせん}を{閉|し}めておいてください。 // Con la nieve hay atasco; como muy pronto llegaré pasadas las dos. Hasta entonces, deje cerrada la llave de paso.
+o ¿Qué tienes que hacer mientras tanto? // Cerrar la llave de paso // Recoger al técnico a las dos // Dejar correr el agua // Quitar la nieve del camino
+> {二時|にじ}まで、うちで{餅|もち}を{焼|や}こうよ。おばあちゃんも{待|ま}ってるよ。 // Hasta las dos, vamos a mi casa a asar mochi. La abuela también te espera.
+? Acepta con ganas. // いいの？じゃあ、{遠慮|えんりょ}なくごちそうになるよ。 // いいの？じゃあ、{遠慮|えんりょ}しておくよ。 // いいよ。じゃあ、ごちそうしてあげるよ。
+! えー、{来|こ}ないの？{餅|もち}、{嫌|きら}い？ // Jo, ¿no vienes? ¿No te gusta el mochi?
+! え、{持|も}ってきてくれるの？うちにもあるよ？ // ¿Lo traes tú? Si en casa hay.
+> {去年|きょねん}まで、あの{家|いえ}の{前|まえ}は{暗|くら}くて{怖|こわ}かったんだ。{今|いま}は{電気|でんき}がついてて、ちょっと{嬉|うれ}しいよ。 // Hasta el año pasado me daba miedo pasar por delante de esa casa, tan oscura. Ahora hay luz, y me alegra un poco.
+o ¿Por qué se alegra Haru? // Porque en la casa vuelve a haber luz // Porque la casa ya no hace ruido // Porque han puesto farolas // Porque le has traído dulces
+d {家|いえ}の{直|なお}し{方|かた}より{先|さき}に、{冬|ふゆ}の{暮|く}らし{方|かた}を{教|おし}わった。{先生|せんせい}は、{私|わたし}よりずっと{年下|としした}だった。 // Antes que a reparar una casa, he aprendido a vivir en invierno. Mi maestro era mucho más joven que yo.
+
+@v15 3 shirakawa lenador // La ronda de saludos // Hacha pequeña, recién afilada
+i Si vas a pasar tiempo en el pueblo, toca presentarse. El leñador es el primero de la lista.
+i Haru te ha dicho que aquí, quien llega, va <b>casa por casa</b> con un detallito. Llevas diez paquetes de galletas. La primera puerta es la del leñador, que no tiene fama de hablador.
+> …{誰|だれ}だ。 // …¿Quién es?
+? Preséntate: estás arreglando la casa vacía. // はじめまして。{奥|おく}の{空|あ}き{家|や}を{直|なお}している{者|もの}です。 // はじめまして。{奥|おく}の{空|あ}き{家|や}を{壊|こわ}した{者|もの}です。 // おかえりなさい。{奥|おく}の{空|あ}き{家|や}からです。
+! {壊|こわ}した？まだ{建|た}っとるぞ。 // ¿Derribado? Si aún está en pie.
+! …ここは{俺|おれ}の{家|いえ}だ。「おかえり」は{俺|おれ}が{言|い}われる{側|がわ}だが…{変|へん}だな。 // …Es mi casa, sí, pero que me lo diga un desconocido… Qué raro.
+? Entrégale el detalle con la fórmula habitual. // つまらないものですが、どうぞ。 // すばらしいものですから、どうぞ。 // いらないものですが、どうぞ。
+! ほう、{自信|じしん}があるんだな。 // Vaya, qué seguridad.
+! いらんものを{持|も}ってきたのか。 // ¿Me traes lo que te sobra?
+> …{甘|あま}いものは{食|く}わん。だが、{女房|にょうぼう}が{喜|よろこ}ぶ。ありがとよ。 // …Yo no como dulces. Pero a mi mujer le gustarán. Gracias.
+o ¿Qué hará con las galletas? // Dárselas a su mujer // Devolvértelas // Comérselas luego // Repartirlas en el pueblo
+> {村|むら}にはな、{決|き}まりがある。ごみは{火曜|かよう}と{金曜|きんよう}、{朝|あさ}{八時|はちじ}まで。{前|まえ}の{晩|ばん}に{出|だ}すな。{猿|さる}が{来|く}る。 // En el pueblo hay normas. La basura, martes y viernes, antes de las ocho. No la saques la víspera: vienen los monos.
+o ¿Por qué no se puede sacar la basura la noche antes? // Porque atrae a los monos // Porque la cubre la nieve // Porque el camión pasa a las ocho de la tarde // Porque molesta a los turistas
+? Asegúrate de haberlo entendido. // {火曜|かよう}と{金曜|きんよう}の{朝|あさ}に{出|だ}せばいいんですね。 // {火曜|かよう}と{金曜|きんよう}の{夜|よる}に{出|だ}せばいいんですね。 // {火曜|かよう}か{金曜|きんよう}に{猿|さる}を{出|だ}せばいいんですね。
+! {夜|よる}はだめだと{言|い}ったろう。 // Te he dicho que por la noche no.
+! …{猿|さる}は{勝手|かって}に{出|で}る。 // …Los monos salen solos.
+> それから、{来月|らいげつ}の{第一|だいいち}{日曜|にちよう}は、{村|むら}{総出|そうで}で{水路|すいろ}の{掃除|そうじ}だ。{出|で}られるか。 // Y el primer domingo del mes que viene, todo el pueblo limpia los canales. ¿Podrás venir?
+o ¿Qué se hace ese domingo? // Limpiar los canales entre todos // Limpiar las casas vacías // Cortar leña para el pueblo // Celebrar una fiesta junto al canal
+m Dile que irás sin falta y que si necesitas llevar algo // {必|かなら}ず{行|い}きます。 / {何|なに}か / {持|も}っていく / {物|もの}は / ありますか
+> {長靴|ながぐつ}だけでいい。{道具|どうぐ}は{貸|か}してやる。…{日本語|にほんご}、{誰|だれ}に{習|なら}った。 // Con unas botas basta. Las herramientas te las presto. …¿Quién te ha enseñado japonés?
+? Responde con modestia y sinceridad. // {色々|いろいろ}な{人|ひと}に{教|おし}わりました。まだ{勉強中|べんきょうちゅう}です。 // {誰|だれ}にも{教|おし}わりませんでした。{簡単|かんたん}ですから。 // {色々|いろいろ}な{人|ひと}に{教|おし}えました。もう{先生|せんせい}です。
+! {簡単|かんたん}か。なら、{俺|おれ}の{方言|ほうげん}も{分|わ}かるな。 // ¿Fácil? Entonces entenderás también mi dialecto.
+! {先生|せんせい}か。じゃあ、{孫|まご}の{宿題|しゅくだい}を{頼|たの}む。 // ¿Profe? Pues ayuda a mi nieto con los deberes.
+> …{薪|まき}、{足|た}りてるか。{後|あと}で{一束|ひとたば}、{置|お}いといてやる。{礼|れい}はいらん。 // …¿Tienes bastante leña? Luego te dejo un haz. No hace falta que me lo agradezcas.
+o ¿Qué va a hacer el leñador? // Dejarte leña sin pedir nada // Venderte leña barata // Pedirte leña prestada // Enseñarte a cortar leña
+d {十軒|じゅっけん}{回|まわ}って、クッキーは{全部|ぜんぶ}なくなった。その{代|か}わり、{大根|だいこん}が{三本|さんぼん}と、{薪|まき}が{一束|ひとたば}、{玄関|げんかん}に{置|お}いてあった。 // Visité diez casas y me quedé sin galletas. A cambio, en la entrada había tres nabos y un haz de leña.
+
+@v16 4 shirakawa techador // Cuarenta toneladas de paja // Aguja de techador
+i El tejado tiene que cambiarse. El techador de Shirakawa-gō viene a dar su diagnóstico.
+i El agua y el hogar ya funcionan, pero el tejado gotea. El techador lleva media hora arriba, callado, metiendo la mano entre la paja.
+> {結論|けつろん}から{言|い}うと、{北側|きたがわ}はもう{限界|げんかい}です。{南側|みなみがわ}は、{手入|てい}れをすれば、あと{五年|ごねん}は{持|も}つでしょう。 // Empezaré por la conclusión: el lado norte ya no da más de sí. El sur, con cuidados, aguantará otros cinco años.
+o ¿En qué estado está el tejado? // El norte hay que cambiarlo ya; el sur aguanta // El sur hay que cambiarlo ya; el norte aguanta // Los dos lados aguantan cinco años // Ninguno de los dos tiene arreglo
+? Pregunta cuánto costaría, sin sonar brusco. // {差|さ}し{支|つか}えなければ、{費用|ひよう}の{目安|めやす}を{教|おし}えていただけますか。 // {差|さ}し{支|つか}えなければ、{費用|ひよう}を{払|はら}っていただけますか。 // で、{結局|けっきょく}いくら{取|と}るつもりですか。
+! {私|わたし}が…{払|はら}うんですか。それは{差|さ}し{支|つか}えますね。 // ¿Que pague… yo? Pues sí que hay inconveniente.
+! {取|と}る、とは{人聞|ひとぎ}きの{悪|わる}い。{職人|しょくにん}の{手間賃|てまちん}ですよ。 // «Sacarle», dice; qué mal suena. Es el jornal de un oficio.
+> {業者|ぎょうしゃ}に{全部|ぜんぶ}{任|まか}せれば、{片側|かたがわ}だけで{一千万|いっせんまん}はくだりません。ただ、{昔|むかし}ながらの「{結|ゆい}」でやれば、{話|はなし}は{別|べつ}です。 // Si se encarga todo a una empresa, solo un lado no baja de los diez millones. Pero si se hace con el «yui» de siempre, la cosa cambia.
+o ¿Cuánto costaría hacerlo con una empresa? // Diez millones o más, solo un lado // Diez millones como mucho, los dos lados // Un millón por cada lado // Menos de diez millones, un solo lado
+? No conoces bien esa palabra. Pregunta. // {恐|おそ}れ{入|い}りますが、「{結|ゆい}」とはどういう{仕組|しく}みなのでしょうか。 // {恐|おそ}れ{入|い}りますが、「{結|ゆい}」さんはどちらにお{住|す}まいでしょうか。 // 「{結|ゆい}」なら{知|し}っています。{髪|かみ}を{結|ゆ}うことですね。
+! {人|ひと}の{名前|なまえ}ではありませんよ。まあ、いれば{便利|べんり}ですが。 // No es el nombre de nadie. Aunque, de existir, sería muy útil.
+! {髪|かみ}…。{屋根|やね}の{髪|かみ}と{言|い}えなくもないですが。 // El pelo… Bueno, la paja es como el pelo del tejado.
+> {互|たが}いに{労力|ろうりょく}を{貸|か}し{合|あ}うことです。{今年|ことし}うちの{屋根|やね}を{手伝|てつだ}ってもらったら、{来年|らいねん}は{相手|あいて}の{屋根|やね}に{行|い}く。お{金|かね}ではなく、{汗|あせ}で{返|かえ}すわけです。 // Es prestarse trabajo unos a otros. Si este año me ayudan con mi tejado, el año que viene voy yo al suyo. No se paga con dinero, sino con sudor.
+o ¿Cómo se devuelve la ayuda en el «yui»? // Trabajando luego para los demás // Pagando un poco cada año // Regalando paja al pueblo // Dejando dormir gente en casa
+m Di que, puesto que te ayudan, tú también ayudarás siempre que haga falta // {助|たす}けていただく{以上|いじょう}、 / {私|わたし}も / {必要|ひつよう}な{時|とき}は / いつでも / {駆|か}けつけます
+> その{言葉|ことば}、{忘|わす}れませんよ。ただし、{人|ひと}が{二百人|にひゃくにん}は{要|い}ります。{村|むら}だけでは、{到底|とうてい}{足|た}りません。 // No olvidaré esas palabras. Eso sí, hacen falta unas doscientas personas. Solo con el pueblo no llegamos ni de lejos.
+o ¿Cuál es el problema? // Que no hay gente suficiente en el pueblo // Que no queda paja en la zona // Que faltan doscientos mil yenes // Que el pueblo no quiere ayudar
+? Propón buscar voluntarios fuera. // ボランティアを{全国|ぜんこく}から{募|つの}ってみるというのはいかがでしょう。 // ボランティアを{全国|ぜんこく}に{断|ことわ}ってみるというのはいかがでしょう。 // ボランティアは{全国|ぜんこく}にいるのだから、{来|く}るべきです。
+! {断|ことわ}る{前|まえ}に、まず{来|き}てもらわないと。 // Antes de rechazarlos, tendrían que venir.
+! 「べき」で{人|ひと}は{動|うご}きません。{雪|ゆき}と{同|おな}じです。 // A la gente no la mueve un «deberían». Es como la nieve.
+> {面白|おもしろ}い。{素人|しろうと}でも、{縄|なわ}を{運|はこ}ぶことはできます。{募集|ぼしゅう}の{文章|ぶんしょう}は、あなたが{書|か}いてください。{私|わたし}が{書|か}くと、{怖|こわ}がられますので。 // Interesante. Hasta quien no sabe puede acarrear cuerda. El anuncio escríbalo usted: si lo escribo yo, la gente se asusta.
+f {募集|ぼしゅう}{人数|にんずう} // {二百名|にひゃくめい}{程度|ていど} // {二十名|にじゅうめい}{以内|いない} // {二名|にめい} // {制限|せいげん}なし // Cuánta gente ha dicho que hace falta
+f {作業|さぎょう}{内容|ないよう} // {茅葺|かやぶ}き{屋根|やね}の{葺|ふ}き{替|か}え // {庭木|にわき}の{植|う}え{替|か}え // {雪|ゆき}だるま{作|づく}り // {旧家|きゅうか}の{解体|かいたい} // En qué consiste el trabajo
+f {経験|けいけん} // {不問|ふもん} // {五年|ごねん}{以上|いじょう} // {要|よう}{資格|しかく} // {職人|しょくにん}のみ // Si hace falta experiencia
+d {屋根|やね}は、{一人|ひとり}では{葺|ふ}けない。{考|かんが}えてみれば、この{国|くに}に{来|き}てから、{一人|ひとり}でできたことなど、{一|ひと}つもなかった。 // Un tejado no se puede cubrir en solitario. Pensándolo bien, desde que llegué a este país no he hecho nada yo solo/a.
+
+@v17 4 nara carpintera // La viga que canta // Cuña de ciprés
+i Un pilar de la casa está podrido por abajo. En Nara trabaja una carpintera de templos que sabe injertar madera.
+i El techador te ha dado un nombre: «Si ella dice que no, es que no». La carpintera ni levanta la vista del cepillo.
+> {民家|みんか}は{専門外|せんもんがい}です。{再来年|さらいねん}まで、{寺|てら}の{仕事|しごと}で{埋|う}まっておりますので。 // Las casas no son mi especialidad. Y hasta dentro de dos años estoy completa con trabajos de templos.
+o ¿Qué dos razones da para negarse? // No es su especialidad y no tiene hueco // No le interesa y es muy caro // Está lejos y no tiene herramientas // Está enferma y se jubila pronto
+? No te rindas, pero respeta su tiempo. // お{忙|いそが}しいことは{重々|じゅうじゅう}{承知|しょうち}しておりますが、{写真|しゃしん}だけでもご{覧|らん}いただけませんか。 // お{忙|いそが}しいはずがありません。{写真|しゃしん}だけでもご{覧|らん}ください。 // お{忙|いそが}しいようですので、{写真|しゃしん}は{持|も}って{帰|かえ}ります。
+! …{私|わたし}の{予定|よてい}を、どうしてあなたがご{存|ぞん}じなんです。 // …¿Y cómo sabe usted qué agenda tengo yo?
+! そうですか。では、お{気|き}をつけて。 // Ya. Pues vaya con cuidado.
+> …この{柱|はしら}、{栗|くり}ですね。{根元|ねもと}だけが{腐|くさ}っている。{上|うえ}は、まだ{生|い}きていますよ。 // …Este pilar es de castaño. Solo está podrida la base. Arriba sigue vivo.
+o ¿Qué ve en la foto? // Que solo está mal la parte de abajo // Que el pilar entero está podrido // Que la madera es de ciprés nuevo // Que está mal la parte de arriba
+? Pregunta si se puede salvar sin cambiarlo entero. // {丸|まる}ごと{取|と}り{替|か}えずに{済|す}む{方法|ほうほう}はありますか。 // {丸|まる}ごと{取|と}り{替|か}えずに{済|す}むわけがありませんよね。 // {丸|まる}ごと{取|と}り{替|か}えないと、{気|き}が{済|す}みません。
+! やる{前|まえ}から{決|き}めつけるなら、{聞|き}かないでください。 // Si ya lo da por hecho, no me pregunte.
+! {気|き}が{済|す}むかどうかで、{木|き}を{切|き}られては{困|こま}ります。 // No se tala un árbol para quedarse uno a gusto.
+> 「{根継|ねつ}ぎ」といって、{悪|わる}い{部分|ぶぶん}だけを{切|き}り、{新|あたら}しい{木|き}を{組|く}んで{継|つ}ぎます。{釘|くぎ}は{一本|いっぽん}も{使|つか}いません。 // Se llama «netsugi»: se corta solo la parte mala y se ensambla madera nueva. No se usa ni un clavo.
+o ¿En qué consiste el «netsugi»? // Sustituir solo la base, ensamblando madera // Cubrir el pilar con madera nueva // Clavar un refuerzo a cada lado // Darle la vuelta al pilar
+i En la última foto se ven las rayas con la altura de los niños. Ella se queda mirándola mucho rato.
+> この{印|しるし}…。うちの{実家|じっか}の{柱|はしら}にもありました。{建|た}て{替|か}えの{時|とき}、{父|ちち}が{捨|す}ててしまいましてね。 // Estas marcas… También las había en casa de mis padres. Cuando la reconstruyeron, mi padre tiró el pilar.
+? Responde a lo que te ha contado, sin aprovecharte. // それは、お{辛|つら}かったでしょうね。 // それなら、{引|ひ}き{受|う}けてくれますよね。 // それは、{捨|す}てて{正解|せいかい}でしたね。
+! …{泣|な}き{落|お}としは、{嫌|きら}いです。 // …No me gusta que me ablanden con pena.
+! …お{帰|かえ}りください。 // …Haga el favor de marcharse.
+> {昔|むかし}の{話|はなし}です。…{盆休|ぼんやす}みの{四日間|よっかかん}だけなら、{体|からだ}が{空|あ}きます。{弟子|でし}を{一人|ひとり}、{連|つ}れて{行|い}っても{構|かま}いませんか。 // Son cosas de antes. …Solo los cuatro días del Obon tengo libres. ¿Le importa que lleve a un aprendiz?
+o ¿Cuándo podría ir? // Los cuatro días de vacaciones de Obon // Dentro de dos años // Cuatro semanas en verano // El día cuatro de cada mes
+m Dile que no tienes palabras para agradecérselo // {何|なん}と / お{礼|れい}を / {申|もう}し{上|あ}げて / よいか / {分|わ}かりません
+> お{礼|れい}は{結構|けっこう}。その{代|か}わり、{作業中|さぎょうちゅう}は{静|しず}かに。{木|き}の{音|おと}が{聞|き}こえなくなりますから。 // No hace falta. A cambio, silencio mientras trabajo: si no, no oigo la madera.
+o ¿Qué te pide? // Que no haya ruido mientras trabaja // Que le pagues por adelantado // Que pongas música suave // Que no mires cómo lo hace
+d {黙|だま}ることも、{言葉|ことば}の{一|ひと}つだと{知|し}った。{鉋|かんな}の{音|おと}がやんだとき、{彼女|かのじょ}は{柱|はしら}を{二回|にかい}{叩|たた}いて、「{歌|うた}っていますよ」と{言|い}った。 // He aprendido que callar también es hablar. Cuando cesó el cepillo, ella dio dos golpecitos al pilar y dijo: «Está cantando».
+
+@v18 4 takayama sakeya // El impreso de las catorce casillas // Botella de sake sin etiqueta
+i Hay una ayuda pública para casas antiguas. El bodeguero de Takayama preside la asociación y sabe cómo se pide.
+i Las cuerdas y la madera cuestan dinero. El bodeguero ha conseguido una cita en la ventanilla de patrimonio, y te acompaña. El plazo acaba <b>este viernes</b>.
+> {役所|やくしょ}の{書類|しょるい}は{酒|さけ}と{同|おな}じでね。{急|いそ}いで{造|つく}ると、{必|かなら}ず{失敗|しっぱい}する。{落|お}ち{着|つ}いていきましょう。 // Los papeles son como el sake: si se hacen con prisas, salen mal seguro. Vayamos con calma.
+Encargada: {古民家|こみんか}{再生|さいせい}{補助金|ほじょきん}のご{相談|そうだん}ですね。{対象|たいしょう}となるのは、{築|ちく}{五十年|ごじゅうねん}{以上|いじょう}で、{完成後|かんせいご}に{公開|こうかい}される{建物|たてもの}に{限|かぎ}ります。 // Viene por la ayuda para recuperar casas antiguas, ¿verdad? Solo se concede a edificios de más de cincuenta años que se abran al público al terminar.
+o ¿Qué dos condiciones hay? // Más de 50 años y abrirse al público // Más de 50 años y estar habitada // Menos de 50 años y ser de madera // Más de 15 años y abrirse al público
+? La casa tiene unos 180 años. Explica que cumple los requisitos. // {築|ちく}およそ{百八十年|ひゃくはちじゅうねん}ですので、{条件|じょうけん}は{満|み}たしているかと{存|ぞん}じます。 // {築|ちく}およそ{百八十年|ひゃくはちじゅうねん}ですので、{条件|じょうけん}は{外|はず}れているかと{存|ぞん}じます。 // {築|ちく}およそ{百八十年|ひゃくはちじゅうねん}ですので、{条件|じょうけん}を{変|か}えてくださるかと{存|ぞん}じます。
+! {外|はず}れて…はいないと{思|おも}いますよ？{五十年|ごじゅうねん}{以上|いじょう}ですから。 // Pues… yo diría que sí las cumple. Son más de cincuenta.
+! {条件|じょうけん}は、{私|わたし}どもの{一存|いちぞん}では{変|か}えられません。 // Las condiciones no podemos cambiarlas por nuestra cuenta.
+Encargada: {承知|しょうち}しました。{完成後|かんせいご}は、どのようにご{活用|かつよう}になるご{予定|よてい}ですか。{個人|こじん}の{別荘|べっそう}ですと、{対象外|たいしょうがい}になります。 // De acuerdo. ¿Qué uso le dará una vez terminada? Si es una casa de vacaciones particular, queda excluida.
+o ¿Qué uso dejaría fuera la solicitud? // Que fuera una segunda residencia privada // Que fuera un museo del pueblo // Que se usara solo en verano // Que vivieran en ella varias familias
+i No lo habías pensado en voz alta hasta ahora. Recuerdas a Haru haciendo los deberes junto al hogar, y a los excursionistas que no entienden los carteles.
+? Di para qué será la casa. // {言葉|ことば}を{学|まな}ぶ{人|ひと}と{村|むら}の{人|ひと}が{集|つど}う{場所|ばしょ}にするつもりです。 // {言葉|ことば}を{学|まな}ぶ{人|ひと}が{村|むら}の{人|ひと}を{避|さ}ける{場所|ばしょ}にするつもりです。 // {言葉|ことば}を{売|う}る{人|ひと}に、{村|むら}ごと{貸|か}すつもりです。
+! {避|さ}ける…？それは、{公開|こうかい}とは{言|い}いにくいですね。 // ¿Que los evite…? Eso cuesta llamarlo «abierto al público».
+! {村|むら}は…{貸|か}し{出|だ}しの{対象外|たいしょうがい}です。 // El pueblo… no está disponible para alquiler.
+> ほう…。{初|はじ}めて{聞|き}いたな。いい{顔|かお}で{言|い}うじゃないか。 // Vaya… Primera noticia. Y qué cara más buena has puesto al decirlo.
+f {建物|たてもの}の{種別|しゅべつ} // {古民家|こみんか} // {寺院|じいん} // {新築|しんちく} // {倉庫|そうこ} // Qué tipo de edificio es
+f {築年数|ちくねんすう} // {約|やく}{百八十年|ひゃくはちじゅうねん} // {約|やく}{八十年|はちじゅうねん} // {約|やく}{十八年|じゅうはちねん} // {不明|ふめい} // Los años que tiene
+f {活用|かつよう}{方法|ほうほう} // {交流|こうりゅう}{施設|しせつ}として{公開|こうかい} // {個人|こじん}の{別荘|べっそう} // {駐車場|ちゅうしゃじょう}に{転用|てんよう} // {未定|みてい} // Para qué servirá
+f {着工|ちゃっこう}{予定|よてい} // {交付|こうふ}{決定後|けっていご} // {申請前|しんせいまえ} // {完成後|かんせいご} // {工事済|こうじず}み // Las obras no pueden empezar antes de que aprueben la ayuda
+Encargada: {一点|いってん}だけ。{見積書|みつもりしょ}が{一社分|いっしゃぶん}しかございません。{二社|にしゃ}{以上|いじょう}のものが{必要|ひつよう}ですので、{金曜|きんよう}の{五時|ごじ}までにお{持|も}ちいただけますか。 // Solo una cosa: trae presupuesto de una sola empresa. Hacen falta dos o más. ¿Podría traerlo antes del viernes a las cinco?
+o ¿Qué falta? // Otro presupuesto, antes del viernes a las cinco // Dos firmas más, antes del viernes // Cambiar de empresa antes de las cinco // Una foto de la casa por dentro
+m Di que, aunque cueste, lo traerás a tiempo // {何|なん}としてでも、 / {期限|きげん}までに / {揃|そろ}えて / お{持|も}ち / いたします
+> {木材屋|もくざいや}なら、{俺|おれ}の{同級生|どうきゅうせい}がいる。{今夜|こんや}、{一杯|いっぱい}やりながら{頼|たの}んでみよう。…いや、{先|さき}に{頼|たの}んでから{一杯|いっぱい}だな。 // Uno de mi clase tiene un almacén de madera. Esta noche se lo pido tomando algo. …No: primero se lo pido, y luego tomamos algo.
+o ¿Qué va a hacer primero? // Pedirle el presupuesto a su amigo // Tomar una copa con su amigo // Comprar la madera él mismo // Llamar otra vez a la ventanilla
+d {十四|じゅうよん}の{欄|らん}を{埋|う}めながら、{自分|じぶん}が{何|なに}をしたいのか、{初|はじ}めて{分|わ}かった。{書類|しょるい}も、{捨|す}てたものではない。 // Rellenando catorce casillas supe por primera vez qué quería hacer. También los papeles tienen lo suyo.
+
+@v19 5 shirakawa lenador // La voz en contra // Acta de la asamblea, con tu sello
+i El pueblo se reúne para votar si acepta el proyecto. El leñador te avisa: no todos están a favor.
+i Ha llegado la aprobación de la ayuda, pero el pueblo tiene la última palabra. En la asamblea, veinte personas sentadas en el tatami. El leñador, a tu lado, mira al suelo.
+> {先|さき}に{言|い}っておく。{俺|おれ}は{賛成|さんせい}だが、{区長|くちょう}は{渋|しぶ}い{顔|かお}をしとる。{十年|じゅうねん}{前|まえ}に、{痛|いた}い{目|め}に{遭|あ}っとるからな。 // Te lo digo de antemano: yo estoy a favor, pero el alcalde pone mala cara. Hace diez años salimos escaldados.
+o ¿Por qué recela el alcalde? // Por una mala experiencia hace diez años // Porque el leñador se opone // Porque no ha leído el proyecto // Porque quiere la casa para él
+Alcalde: {率直|そっちょく}に{申|もう}します。よそから{来|き}た{方|かた}が{夢|ゆめ}を{語|かた}り、{三年|さんねん}もせずに{去|さ}っていく。{残|のこ}された{建物|たてもの}の{始末|しまつ}をしたのは、いつも{我々|われわれ}でした。 // Seré franco. Viene alguien de fuera, habla de sus sueños y en menos de tres años se marcha. Y quienes nos hemos hecho cargo de lo que dejan hemos sido siempre nosotros.
+o ¿Cuál es su verdadera objeción? // Que los de fuera se van y el pueblo carga con lo que queda // Que los de fuera hablan demasiado alto // Que el edificio tardará tres años en acabarse // Que el pueblo no tiene sueños propios
+? Empieza reconociendo su preocupación, sin defenderte. // ご{懸念|けねん}はもっともです。{同|おな}じ{立場|たちば}なら、{私|わたし}も{同|おな}じことを{申|もう}し{上|あ}げたと{思|おも}います。 // ご{懸念|けねん}には{及|およ}びません。{同|おな}じ{立場|たちば}でも、{私|わたし}なら{信|しん}じたと{思|おも}います。 // ご{懸念|けねん}は{存|ぞん}じません。{前|まえ}の{方|かた}に{仰|おっしゃ}ってください。
+! {及|およ}びません、ですか。{前|まえ}の{方|かた}も、{同|おな}じ{言葉|ことば}をお{使|つか}いでした。 // «No hay de qué preocuparse»… El anterior usó las mismas palabras.
+! …その{前|まえ}の{方|かた}の{電話|でんわ}が、もう{繋|つな}がらんのです。 // …Es que el teléfono del anterior ya no da señal.
+? Propón una garantía concreta. // {万一|まんいち}{私|わたし}が{離|はな}れることになっても{運営|うんえい}が{続|つづ}くよう、{村|むら}との{共同|きょうどう}{名義|めいぎ}にさせていただきたく{存|ぞん}じます。 // {万一|まんいち}{私|わたし}が{離|はな}れることになったら、その{時|とき}はその{時|とき}で{考|かんが}えさせていただきたく{存|ぞん}じます。 // {万一|まんいち}{村|むら}の{方々|かたがた}が{離|はな}れることになっても、{私|わたし}は{一向|いっこう}に{構|かま}いません。
+! その{時|とき}では{遅|おそ}いと、{申|もう}し{上|あ}げているのです。 // Precisamente lo que digo es que entonces ya es tarde.
+! …{我々|われわれ}は、{四百年|よんひゃくねん}{離|はな}れておりませんが。 // …Nosotros llevamos cuatrocientos años sin marcharnos.
+Alcalde: {共同|きょうどう}{名義|めいぎ}…。つまり、{手放|てばな}せなくなるのは、あなたのほうも{同|おな}じだと。 // A nombre de los dos… Es decir, que usted tampoco podría desentenderse.
+m Di que no es cuestión de si te vas o te quedas, sino de dejar algo que dure sin ti // {去|さ}るか{残|のこ}るか / ではなく、 / {私|わたし}がいなくても / {続|つづ}く{形|かたち}を / {残|のこ}したいのです
+Abuela del hogar: {私|わたし}からも{一言|ひとこと}。{妹|いもうと}が{電話|でんわ}で{泣|な}いておりました。{嬉|うれ}しくて、ですよ。{灯|あか}りがついたと{聞|き}いてね。 // Yo también quiero decir algo. Mi hermana lloraba por teléfono. De alegría: por saber que hay luz en la casa.
+o ¿Por qué lloraba la hermana? // De alegría, porque la casa vuelve a tener luz // De pena, porque van a cambiar la casa // De enfado, porque nadie le preguntó // De nervios, porque quiere volver ya
+Alcalde: {採決|さいけつ}の{前|まえ}に、{条件|じょうけん}を{一|ひと}つ。{年|ねん}に{一度|いちど}、{収支|しゅうし}と{活動|かつどう}を{寄|よ}り{合|あ}いで{報告|ほうこく}していただく。{包|つつ}み{隠|かく}さず、です。 // Antes de votar, una condición: una vez al año informará a la asamblea de las cuentas y las actividades. Sin ocultar nada.
+o ¿Qué condición pone? // Rendir cuentas ante la asamblea cada año // Pagar una cuota anual al pueblo // Vivir en el pueblo todo el año // Hacer una asamblea al mes
+? Acepta la condición de buen grado. // {異存|いぞん}はございません。むしろ、こちらからお{願|ねが}いしたいくらいです。 // {異存|いぞん}がございます。むしろ、そちらからお{願|ねが}いされたいくらいです。 // {依存|いぞん}しております。いつまでもお{願|ねが}いしたいくらいです。
+! {異存|いぞん}が…おありで。では、{採決|さいけつ}は{見送|みおく}りますか。 // ¿Que tiene… objeciones? ¿Aplazamos entonces la votación?
+! {依存|いぞん}されては{困|こま}りますな。{自立|じりつ}していただかないと。 // No nos conviene que dependa de nosotros; tendrá que valerse por sí.
+Alcalde: では、{賛成|さんせい}の{方|かた}は{挙手|きょしゅ}を。…{十九|じゅうく}。{反対|はんたい}、なし。{私|わたし}ですか？{議長|ぎちょう}は{手|て}を{挙|あ}げんのです。だが、{心|こころ}は{挙|あ}げておりますよ。 // Quienes estén a favor, que levanten la mano. …Diecinueve. En contra, nadie. ¿Yo? El que preside no vota. Pero, por dentro, la tengo levantada.
+o ¿Qué ha hecho el alcalde? // No ha votado por presidir, pero está a favor // Ha votado en contra en silencio // Se ha abstenido porque duda // Ha votado el primero a favor
+> …な。{言|い}った{通|とお}り、{渋|しぶ}い{顔|かお}だったろう。あれは、{嬉|うれ}しい{時|とき}の{顔|かお}だ。 // …¿Ves? Mala cara, ya te lo dije. Es la que pone cuando está contento.
+d {反対|はんたい}の{声|こえ}とは、{扉|とびら}ではなく、{窓|まど}なのかもしれない。{覗|のぞ}いてみれば、その{向|む}こうには、{傷|きず}ついた{誰|だれ}かの{歳月|さいげつ}がある。 // Quizá una voz en contra no sea una puerta cerrada, sino una ventana. Si te asomas, al otro lado están los años de alguien a quien hicieron daño.
+
+@v20 5 odaiba tele // Lo que usted no dijo // Ejemplar corregido
+i Un programa ha hablado de la casa… y ha contado algo que no es verdad. El regidor está en los estudios de Odaiba.
+i Un reportaje ha titulado: «<b>Un extranjero salva un pueblo moribundo</b>». En Shirakawa nadie ha dicho nada, y ese silencio pesa. Vas a la cadena a pedir una corrección.
+> {先日|せんじつ}の{特集|とくしゅう}、{大変|たいへん}な{反響|はんきょう}でしたよ！{視聴率|しちょうりつ}も{上々|じょうじょう}で。{今日|きょう}はその{御礼|おれい}に？ // ¡Qué repercusión tuvo el reportaje! Y la audiencia, excelente. ¿Viene a darnos las gracias?
+? Plantea el motivo con firmeza y cortesía. // {取|と}り{上|あ}げていただいたことには{感謝|かんしゃ}しておりますが、{事実|じじつ}と{異|こと}なる{点|てん}がございまして、{伺|うかが}いました。 // {取|と}り{上|あ}げていただいたことには{感謝|かんしゃ}しておりますので、{事実|じじつ}と{異|こと}なる{点|てん}は{目|め}をつぶります。 // {取|と}り{上|あ}げられて{迷惑|めいわく}しております。{責任者|せきにんしゃ}を{出|だ}していただけますか。
+! それは{助|たす}かります！では、{続編|ぞくへん}もこの{調子|ちょうし}で！ // ¡Qué alivio! ¡Pues la segunda parte, en la misma línea!
+! ま、まあ、{落|お}ち{着|つ}いて…。{警備|けいび}を{呼|よ}ぶようなことには…。 // Ca-calma… No lleguemos a tener que llamar a seguridad…
+> {事実|じじつ}と{異|こと}なる…。「{瀕死|ひんし}の{村|むら}」は、{確|たし}かに{演出|えんしゅつ}が{過|す}ぎたかもしれません。しかし、{嘘|うそ}とまでは{言|い}えないのでは？ // ¿Que no se ajusta a los hechos? Lo de «pueblo moribundo» quizá fue cargar las tintas. Pero tanto como mentira…
+o ¿Cuál es su postura? // Admite que exageró, pero no que mintiera // Admite que mintió y se disculpa // Niega haber usado esa expresión // Echa la culpa al pueblo
+? Explica por qué importa, desde el punto de vista del pueblo. // {言葉|ことば}の{綾|あや}では{済|す}まないのです。{四百年|よんひゃくねん}{守|まも}り{続|つづ}けてきた{方々|かたがた}の{歩|あゆ}みを、{無|な}かったことにしてしまいますから。 // {言葉|ことば}の{綾|あや}で{済|す}む{話|はなし}です。{四百年|よんひゃくねん}も{経|た}てば、{皆|みな}さんお{忘|わす}れになりますから。 // {言葉|ことば}が{足|た}りないのです。「{完全|かんぜん}に{滅|ほろ}びた」とお{書|か}きになるべきでした。
+! {四百年|よんひゃくねん}は、さすがに{待|ま}てませんね…。 // Hombre, cuatrocientos años no podemos esperar…
+! そ、それは、もっとまずいのでは…。 // E-eso sería todavía peor, ¿no?
+> …なるほど。「{救|すく}った」という{言|い}い{方|かた}が、{救|すく}われた{側|がわ}を{作|つく}ってしまう、と。 // …Ya entiendo. Al decir «salvó», fabricamos a unos salvados.
+o ¿Qué ha comprendido? // Que hablar de un salvador rebaja a los demás // Que el pueblo no quería que lo salvaran // Que hay que nombrar a más salvadores // Que la palabra «salvar» está mal escrita
+? Sugiere cómo debería contarse. // {主語|しゅご}を「{私|わたし}」ではなく、「{村|むら}」に{改|あらた}めていただければ{幸|さいわ}いです。 // {主語|しゅご}を「{村|むら}」ではなく、「{私|わたし}」に{改|あらた}めていただければ{幸|さいわ}いです。 // {主語|しゅご}は{要|い}りません。{日本語|にほんご}ですから。
+! あれ、{元|もと}から「あなた」が{主語|しゅご}でしたが…。 // Anda, si ya era usted el sujeto…
+! {省|はぶ}いたら、{誰|だれ}が{何|なに}をしたのか{分|わ}からない{番組|ばんぐみ}になりますよ。 // Si lo quitamos, será un programa en el que no se sabe quién hizo qué.
+m Di que tú solo eres una más de las muchas manos // {私|わたし}は / {数|かず}ある{手|て}の / {一|ひと}つに / {過|す}ぎないの / ですから
+> {承知|しょうち}しました。{来週|らいしゅう}の{放送|ほうそう}で{訂正|ていせい}いたします。{併|あわ}せて、{村|むら}の{方々|かたがた}ご{自身|じしん}の{声|こえ}を{収|おさ}めた{短|みじか}い{映像|えいぞう}を、{改|あらた}めて{撮|と}らせていただけないでしょうか。 // Entendido. Lo corregiremos en la emisión de la semana que viene. Y, además, ¿nos dejarían grabar una pieza breve con las voces de la propia gente del pueblo?
+o ¿Qué dos cosas ofrece? // Corregirlo y grabar a la gente del pueblo // Corregirlo y pagar una compensación // Repetir el reportaje y entrevistarte otra vez // Retirar el vídeo y cerrar el caso
+? No puedes decidirlo en solitario. // {私|わたし}の{一存|いちぞん}では{決|き}めかねますので、{寄|よ}り{合|あ}いに{諮|はか}った{上|うえ}でお{返事|へんじ}いたします。 // {私|わたし}の{一存|いちぞん}で{決|き}めますので、{寄|よ}り{合|あ}いには{黙|だま}っておいてください。 // {私|わたし}には{関係|かんけい}がありませんので、{勝手|かって}に{撮|と}ってください。
+! …それは、{先程|さきほど}のお{話|はなし}と{矛盾|むじゅん}しませんか。 // …¿Eso no contradice lo que acaba de decirme?
+! {関係|かんけい}が…ない？ここまでいらして？ // ¿Que no tiene… que ver con usted? ¿Después de venir hasta aquí?
+> {楽|たの}しみにお{待|ま}ちします。…{正直|しょうじき}、{怒鳴|どな}られるかと{身構|みがま}えておりました。{静|しず}かに{言|い}われるほうが、{堪|こた}えますね。 // Lo espero con ganas. …La verdad, venía preparado para que me gritaran. Dicho con calma cala más.
+o ¿Qué le ha impresionado? // Que se lo dijeras con calma // Que le gritaras sin motivo // Que le trajeras un regalo // Que no le pidieras nada
+d {翌週|よくしゅう}の{題名|だいめい}は、「{村|むら}が{灯|とも}した{明|あ}かり」。{私|わたし}の{名|な}は、{最後|さいご}に{小|ちい}さく{流|なが}れた。それを{見|み}て、{初|はじ}めて、{村|むら}の{一員|いちいん}になれた{気|き}がした。 // El título de la semana siguiente fue «La luz que encendió un pueblo». Mi nombre pasó al final, en pequeño. Al verlo sentí, por primera vez, que era del pueblo.
+
+@v21 5 shirakawa irori // La raya nueva // Una raya en el pilar, con tu nombre
+i La casa está lista. La abuela del hogar te espera en Shirakawa-gō: hoy se enciende el fuego.
+i Doscientas personas pasaron la paja de mano en mano. Hoy la casa abre la puerta. Junto al hogar están el techador, la carpintera, el bodeguero, Haru… y una señora mayor que ha venido desde Nagoya.
+> {紹介|しょうかい}するよ。{妹|いもうと}だ。{昨夜|ゆうべ}から、「{夢|ゆめ}じゃないだろうね」と、{同|おな}じことばかり{言|い}っていてね。 // Te presento a mi hermana. Desde anoche no hace más que repetir: «¿No será un sueño?».
+? Saluda a quien vivió aquí, como merece la ocasión. // お{目|め}にかかれて{光栄|こうえい}です。{大切|たいせつ}なお{住|す}まいをお{預|あず}かりし、{身|み}の{引|ひ}き{締|し}まる{思|おも}いでおります。 // お{目|め}にかけて{光栄|こうえい}です。{大切|たいせつ}なお{住|す}まいをいただき、{身|み}の{縮|ちぢ}む{思|おも}いをさせております。 // お{目|め}が{高|たか}いですね。{立派|りっぱ}なお{住|す}まいをお{選|えら}びになりました。
+! {縮|ちぢ}む{思|おも}いを…{誰|だれ}にさせているんだい。 // ¿Y a quién… le haces pasar tanto apuro?
+! {選|えら}んだんじゃないよ。{嫁|とつ}いだんだ、この{家|いえ}に。 // No la eligió: entró en ella al casarse.
+Señora: {匂|にお}いが、あの{頃|ころ}のままです。{新|あたら}しいのに、{懐|なつ}かしい。…{不思議|ふしぎ}なものですねえ。 // Huele igual que entonces. Es nueva y a la vez la reconozco. …Qué cosa tan extraña.
+o ¿Qué siente la señora? // Que lo nuevo le resulta familiar // Que todo ha cambiado demasiado // Que el olor le molesta // Que prefiere la casa de Nagoya
+? Cédele el honor de encender el hogar. // {火入|ひい}れは、ぜひお{二人|ふたり}にお{願|ねが}いできればと{存|ぞん}じます。 // {火|ひ}の{始末|しまつ}は、ぜひお{二人|ふたり}に{責任|せきにん}を{取|と}っていただければと{存|ぞん}じます。 // {火入|ひい}れは、{私|わたし}がやりますので、お{二人|ふたり}は{離|はな}れていてください。
+! {始末|しまつ}と{言|い}われると、{火事|かじ}でも{出|だ}したみたいだねえ。 // Dicho así, parece que hubiéramos provocado un incendio.
+! おや、{寂|さび}しいことを{言|い}うね。 // Vaya, qué cosa más triste dices.
+> いいや。{三人|さんにん}でやろう。{昔|むかし}、{一人|ひとり}。{今|いま}、{一人|ひとり}。そして、これから{来|く}る{人|ひと}の{分|ぶん}が、{一人|ひとり}だ。 // No. Lo haremos entre tres: una por el ayer, otra por el hoy, y tú, por quienes vendrán.
+o ¿A quién representas tú? // A quienes vendrán en el futuro // A quienes construyeron la casa // A quienes viven ahora en el pueblo // A quienes se marcharon a Nagoya
+i El humo sube despacio hacia la paja nueva. Nadie habla. Entonces todos te miran: toca decir algo.
+? Abre con una frase a la altura del momento. // {煙|けむり}が{昇|のぼ}るのを{眺|なが}めながら、{言葉|ことば}を{探|さが}しておりましたが、{見|み}つかったのは{感謝|かんしゃ}の{一言|ひとこと}に{尽|つ}きます。 // {煙|けむり}が{昇|のぼ}るのを{眺|なが}めながら、{言葉|ことば}を{探|さが}しておりましたが、{面倒|めんどう}になりましたので{以上|いじょう}です。 // {煙|けむり}に{巻|ま}くようで{恐縮|きょうしゅく}ですが、{感謝|かんしゃ}は{尽|つ}きました。
+! ははは、{正直|しょうじき}でよろしい。でも、もう{一声|ひとこえ}。 // Ja, ja, eso es sinceridad. Pero di algo más.
+! {尽|つ}きたら{困|こま}るよ。まだ{始|はじ}まったばかりじゃないか。 // ¿Agotado? ¡Si acabamos de empezar!
+m Di que, sin cada una de estas manos, la casa no estaría en pie // どなたの{手|て}が / {欠|か}けても、 / この{家|いえ}は / {今日|きょう}という{日|ひ}を / {迎|むか}えられませんでした
+Haru: ねえねえ、{柱|はしら}のところに{来|き}て！{背中|せなか}、ぴったりつけて。{動|うご}かないでよ。 // ¡Oye, oye, ven al pilar! Pega bien la espalda. Y no te muevas.
+o ¿Qué quiere hacer Haru? // Marcar tu altura en el pilar // Hacerte una foto de espaldas // Comprobar si el pilar se mueve // Jugar al escondite
+i Haru traza una raya con un lápiz. Debajo de las antiguas, escribe la fecha y tu nombre.
+? No sabes qué decir. Dilo, precisamente. // {言葉|ことば}にならない、とは、こういう{時|とき}のための{言葉|ことば}だったんですね。 // {言葉|ことば}にならない、とは、{日本語|にほんご}が{下手|へた}だという{意味|いみ}だったんですね。 // {言葉|ことば}にするまでもない、つまらないことですね。
+! ちがうよ！{一番|いちばん}{上手|じょうず}な{時|とき}に{言|い}うんだよ。 // ¡Que no! Eso se dice cuando mejor hablas.
+! えー！つまらなくないよ！ // ¡Eh! ¡De tontería, nada!
+> {言葉|ことば}はね、{家|いえ}と{同|おな}じだよ。{使|つか}う{人|ひと}がいる{限|かぎ}り、{傷|いた}まない。だから、また{帰|かえ}っておいで。「おじゃまします」は、もう{要|い}らないよ。 // Las palabras son como las casas: mientras alguien las use, no se estropean. Así que vuelve. Y ya no hace falta que digas «con permiso».
+? ¿Qué se dice al entrar en la propia casa? // ただいま。 // おじゃまします。 // いってきます。
+! だから、それは{要|い}らないと{言|い}ったろう。 // Te acabo de decir que eso ya no hace falta.
+! おや、もう{出|で}かけるのかい。{火|ひ}を{入|い}れたばかりだよ。 // ¿Ya te vas? Si acabamos de encender el fuego.
+> おかえり。 // Bienvenido/a a casa.
+d {言葉|ことば}を{探|さが}す{旅|たび}は、{帰|かえ}る{場所|ばしょ}を{探|さが}す{旅|たび}でもあった。{柱|はしら}の{線|せん}は、もう{伸|の}びない。けれど、ここに{来|く}るたび、{私|わたし}は{少|すこ}しずつ{伸|の}びていくのだろう。 // El viaje en busca de palabras era también la búsqueda de un lugar al que volver. La raya del pilar ya no subirá. Pero cada vez que venga aquí, supongo que yo creceré un poco.
 `;
 const YO = 'Yo';                                             // la voz con la que suenan tus frases
 const VIDA = (() => {
@@ -356,7 +609,9 @@ function vidaLines(name) {
 // ---------- Avance: S.vida[id] = { k: por dónde va, e: fallos, s: estrellas al terminar } ----------
 const vidaSt = e => (S.vida || {})[e.id];
 const vidaDone = e => ((vidaSt(e) || {}).s || 0) > 0;
-const vidaCount = () => VIDA.filter(vidaDone).length;
+const VIDA2 = 12, vidaPart = e => (VIDA.indexOf(e) < VIDA2 ? 1 : 2);       // los 12 primeros, el primer año
+const vidaOf = p => (p === 2 ? VIDA.slice(VIDA2) : VIDA.slice(0, VIDA2)), vidaName = p => (p === 2 ? 'Segundo año: la casa vieja' : 'Un año en Japón');
+const vidaCount = (p = 1) => vidaOf(p).filter(vidaDone).length;
 const vidaNow = () => (S.level < 1 ? null : VIDA.find(e => !vidaDone(e) && e.lvl <= S.level) || null);      // de una en una, en orden
 const vidaMark = at => { const e = at && vidaNow(); return e && e.at === at ? (vidaSt(e) ? '?V' : '!V') : null; };
 const vidaHint = e => (isOpen(e.map) ? `${esc(e.hint)}<br><small>📍 ${placeName(e.map)}</small>` : `${esc(e.hint)}<br>${lockMsg(e.map)}`);
@@ -365,7 +620,7 @@ const small = t => (S.opts.romaji && /[ぁ-んァ-ヶ一-龯]/.test(t) ? `<small
 
 async function vidaTalk(n) {
   const e = vidaNow(); if (!e || e.at !== n.id) return false;
-  const c = await choose([vidaSt(e) ? 'Seguir donde lo dejé' : 'Vamos allá', 'Ahora no'], { prompt: { who: n.name, es: `🎒 <b>${esc(e.title)}</b><br>${vidaSt(e) ? '¿Lo retomamos?' : 'Un capítulo de tu año en Japón. Tendrás que hablar tú: ¿te atreves?'}` } });
+  const c = await choose([vidaSt(e) ? 'Seguir donde lo dejé' : 'Vamos allá', 'Ahora no'], { prompt: { who: n.name, es: `🎒 <b>${esc(e.title)}</b><br>${vidaSt(e) ? '¿Lo retomamos?' : `Un capítulo de ${vidaPart(e) === 2 ? 'tu segundo año' : 'tu año'} en Japón. Tendrás que hablar tú: ¿te atreves?`}` } });
   if (c !== 0) return false;
   await vidaRun(e); return true;
 }
@@ -417,17 +672,20 @@ async function vidaRun(e, again) {
   all[e.id] = { k: 0, e: st.e, s: Math.max(s, (all[e.id] || {}).s || 0) }; S.xp += first ? 50 : 10; save(); sfx('stamp');
   await showOverlay('card', `<div class="ctitle">🎒 ${first ? '¡Capítulo superado!' : 'Repaso terminado'}</div><div class="big" style="font-size:22px">${esc(e.title)}</div><div class="stars">${'⭐'.repeat(s)}<span>${'⭐'.repeat(3 - s)}</span></div><div class="mean">${st.e ? `${st.e} ${st.e === 1 ? 'tropiezo' : 'tropiezos'}` : '¡Sin un solo tropiezo!'}</div>${first ? `<div class="small">Has recibido: <b>${esc(e.reward)}</b> · +50 de experiencia</div>` : ''}<div class="hint">Z o toca para continuar</div>`, ['a']);
   await vidaPage(e, st.log);
-  if (first) { const nxE = vidaNow(); if (nxE) await say(`🎒 Siguiente: <b>${esc(nxE.title)}</b><br>${vidaHint(nxE)}`); else if (vidaCount() === VIDA.length) await say({ who: 'Sakura', es: 'Has vivido un año entero en japonés. Tu diario está en <b>Menú → Misiones → Un año en Japón</b>.' }); }
+  if (first) { const nxE = vidaNow(); const p = vidaPart(e);
+    if (vidaCount(p) === vidaOf(p).length) await say({ who: 'Sakura', es: p === 2 ? 'La casa vieja vuelve a tener luz, y es gracias a tus palabras. Tu diario está en <b>Menú → Misiones → Segundo año</b>.' : 'Has vivido un año entero en japonés. Tu diario está en <b>Menú → Misiones → Un año en Japón</b>.' });
+    if (nxE) await say(`${vidaPart(nxE) === 2 ? '🏚️' : '🎒'} Siguiente: <b>${esc(nxE.title)}</b><br>${vidaHint(nxE)}`); }
   checkRank();
 }
 const vidaPage = (e, log) => showOverlay('panel lread', `<h2>📓 ${esc(e.title)}</h2><div class="lt diary"><div class="ljp">${jpHTML(e.diary.jp)} ${spkBtn(e.diary.jp, YO)}</div><div class="exe">${esc(e.diary.es)}</div></div>${log && log.length ? `<h3>Lo que se ha dicho</h3>${log.map(l => `<div class="lt"><span class="lwho">${esc(l.who === YO ? S.name : l.who)}</span><div class="ljp">${jpHTML(l.jp)} ${spkBtn(l.jp, l.who)}</div><div class="exe">${esc(l.es)}</div></div>`).join('')}` : ''}<button class="close">✖</button>`);
-async function showVida() {
-  for (let i = Math.max(0, VIDA.indexOf(vidaNow()));;) {
+async function showVida(part = 1) {
+  const list = vidaOf(part);
+  for (let i = Math.max(0, list.indexOf(vidaNow()));;) {
     const now = vidaNow();
-    i = await choose([...VIDA.map(e => `${vidaDone(e) ? '✅' : e === now ? '🎒' : '🔒'} ${esc(e.title)}<small>${LEVELS[e.lvl].tag} · ${vidaDone(e) ? '⭐'.repeat(vidaSt(e).s) : placeName(e.map).replace('Tokio · ', '')}</small>`), 'Volver'], { cls: 'menu texts', start: i });
-    const e = VIDA[i]; if (!e) return;
+    i = await choose([...list.map(e => `${vidaDone(e) ? '✅' : e === now ? '🎒' : '🔒'} ${esc(e.title)}<small>${LEVELS[e.lvl].tag} · ${vidaDone(e) ? '⭐'.repeat(vidaSt(e).s) : placeName(e.map).replace('Tokio · ', '')}</small>`), 'Volver'], { cls: 'menu texts', start: i });
+    const e = list[i]; if (!e) return;
     if (vidaDone(e)) { const c = await choose(['📓 Leer mi diario', '🔁 Vivirlo otra vez', 'Volver'], { cls: 'menu' }); if (c === 0) await vidaPage(e); else if (c === 1) await vidaRun(e, true); }
-    else await say(e === now ? vidaHint(e) : e.lvl > S.level ? `Este capítulo se abre al llegar a <b>${LEVELS[e.lvl].tag}</b>.` : 'Antes tienes que terminar el capítulo anterior.');
+    else await say(e === now ? vidaHint(e) : e.lvl > S.level ? `Este capítulo se abre al llegar a <b>${LEVELS[e.lvl].tag}</b>.` : `Antes tienes que terminar <b>${esc(now.title)}</b>${vidaPart(now) !== part ? `, de «${vidaName(vidaPart(now))}»` : ''}.`);
   }
 }
 

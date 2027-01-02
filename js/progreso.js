@@ -63,15 +63,43 @@ function progressHTML() {
     <h3>🗣️ Usarlo tú</h3><div class="pcard"><div class="srow">Conversaciones <b>${done.length} de ${cd.length}</b></div><div class="srow">Frases en voz alta <b>${(S.habla || {}).n || 0}</b></div><div class="srow">Escribir sin opciones <b>${wr === null ? 'sin probar' : `${wr}% de aciertos`}</b></div>${Object.keys(S.escrito || {}).length ? `<div class="srow">Textos escritos <b>${Object.keys(S.escrito).length} de ${TEMAS.length}</b></div>` : ''}${Object.keys(S.papeles || {}).length ? `<div class="srow">Cosas reales resueltas <b>${PAPELES.filter(papelOk).length} de ${PAPELES.length}</b></div>` : ''}${(S.mano || {}).n ? `<div class="srow">Trazados a mano <b>${S.mano.n}</b></div>` : ''}</div>` : ''}
     <h3>📆 Constancia</h3><div class="pcard">${bars}<div class="small">Respuestas al día. Has jugado <b>${act} de los últimos 14 días</b>${S.log && Object.keys(S.log).length < 14 ? '; se cuentan desde que existe esta pantalla' : ''}.</div>${pace}</div>`;
 }
+// Resumen en texto para afinar la dificultad fuera del juego: solo números, sin nombre ni nada escrito por quien juega. No sale del aparato si no se copia
+function progressText() {
+  const L = S.level, W = Math.max(1, L), d = Object.entries(S.log || {}).filter(([, v]) => Array.isArray(v) && v.some(Boolean)).slice(-30), due = dueList().length, o = S.opts || {};
+  const cat = (n, c) => { const l = levelPool(L).filter(e => e.cat === c), seen = l.filter(e => S.known[e.id]); return l.length ? `${n} ${seen.filter(e => mastery(e.id) >= 3).length}/${seen.length}/${l.length}` : ''; };
+  const ch = Object.entries(S.charla || {}).filter(([, x]) => x && x.n).map(([id, x]) => { const c = CHARLAS.find(y => y.id === id); return c && `${id} ${x.b}/${c.turns.length}x${x.n}`; }).filter(Boolean);
+  const vd = VIDA.filter(vidaDone).map(e => `${e.id} ${vidaSt(e).e || 0}`);
+  return [`KOTOBA NO TABI · resumen · ${(document.querySelector('script[src*="?v="]') || { src: '?' }).src.split('?')[1]}`,
+    `Nivel ${LEVELS[L].tag} · sellos ${Object.keys(S.stamps || {}).length} · experiencia ${S.xp || 0} · repasos pendientes ${due}`,
+    `Visto (firme/visto/total): ${(L ? [['palabras', 'word'], ['kanji', 'kanji'], ['gramática', 'grammar']] : [['sílabas', 'kana']]).map(x => cat(...x)).filter(Boolean).join(' · ')}`,
+    `Memoria 30 días: ${sumLog(30, 3)}/${sumLog(30, 2)}`,
+    L ? `Examen (aciertos %/respuestas): ${typeScores(W).filter(x => x.n).map(x => `${x.t} ${x.pct}/${x.n}`).join(' · ') || 'sin datos'}` : '',
+    `Simulacros: ${(S.sims || []).slice(-6).map(s => `${LEVELS[s.L].tag} ${s.n}/180`).join(' · ') || 'ninguno'}`,
+    `Combates y preguntas: ${(S.stats || {}).ok || 0} bien, ${(S.stats || {}).ko || 0} mal`,
+    `Conversaciones (propias/turnos x veces): ${ch.join(' · ') || 'ninguna'} · por repetir ${Object.keys(S.fallos || {}).length}`,
+    `Capítulos (tropiezos): ${vd.join(' · ') || 'ninguno'}`,
+    `Romaji ${o.romaji ? 'sí' : 'no'} · frases en voz alta ${(S.habla || {}).n || 0}`,
+    'Día: respuestas, aciertos, repasos a distancia, recordados, novedades, conversaciones, en voz alta', ...d.map(([k, v]) => `${k}: ${v.join(' ')}`)].filter(Boolean).join('\n');
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch { /* sin permiso o sin https: a la antigua */ }
+  const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* nada */ } a.remove(); return ok;
+}
+async function shareProgress() {
+  const t = progressText(), c = await choose(['📋 Copiar', '👀 Ver lo que se copia', 'Volver'], { cls: 'menu', prompt: { who: 'Sakura', es: 'Es un resumen de <b>solo números</b> de cómo te va: aciertos, repasos y conversaciones. No lleva tu nombre ni nada que hayas escrito, y no sale de aquí si tú no lo pegas en otro sitio. Sirve para ajustar la dificultad del juego.' } });
+  if (c === 1) { await showOverlay('panel lread', `<h2>📋 Resumen</h2><pre class="resumen">${esc(t)}</pre><button class="close">✖</button>`); return shareProgress(); }
+  if (c === 0) await say({ who: 'Sakura', es: await copyText(t) ? 'Copiado. Pégalo donde quieras.' : 'Este aparato no me deja copiar. En «Ver lo que se copia» puedes seleccionar el texto con el dedo.' });
+}
 async function progressScreen() {
   for (;;) {
     logDay(); const L = Math.max(1, S.level), steps = nextSteps(L, S.level ? skillScores(L) : []);
     const r = await new Promise(res => {
-      const el = overlay('panel charla', `<div class="cscroll">${progressHTML()}</div><div class="hbtn"></div>`), bs = [...steps.map(s => s[0]), '✖ Cerrar'], box = el.querySelector('.hbtn'), sc = el.querySelector('.cscroll'); let i = 0;
+      const el = overlay('panel charla', `<div class="cscroll">${progressHTML()}</div><div class="hbtn"></div>`), bs = [...steps.map(s => s[0]), '📋 Resumen', '✖ Cerrar'], box = el.querySelector('.hbtn'), sc = el.querySelector('.cscroll'); let i = 0;
       const show = () => { box.innerHTML = bs.map((b, j) => `<button class="btn ${j === i ? 'sel' : ''}" data-i="${j}">${b}</button>`).join(''); }, end = v => { popModal(m); el.remove(); sfx('sel'); res(v); };
       const m = { key(k) { if (k === 'up' || k === 'down') sc.scrollTop += k === 'up' ? -90 : 90; else if (k === 'left' || k === 'right') { i = (i + (k === 'left' ? bs.length - 1 : 1)) % bs.length; sfx('sel'); show(); } else if (k === 'a') end(i); else end(-1); } };
       box.onclick = e => { const b = e.target.closest('[data-i]'); if (b) end(+b.dataset.i); }; show(); pushModal(m);
     });
-    if (!steps[r]) return; await steps[r][1]();
+    if (r === steps.length) { await shareProgress(); continue; } if (!steps[r]) return; await steps[r][1]();
   }
 }
